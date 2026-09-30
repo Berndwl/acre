@@ -178,7 +178,7 @@ class BeliefGatedDeductionBlockV41(nn.Module):
             gate_cpu = gate.cpu()
             rule_prop_true_cpu = rule_prop_true.cpu()
             rule_prop_false_cpu = rule_prop_false.cpu()
-            gated_msg_norm_cpu = gated_msg.norm(dim=-1).cpu()
+            gated_msg_norm_cpu = gated_msg.norm(dim=-1).detach().cpu()
             src_cpu = src.cpu()
             dst_cpu = dst.cpu()
             e_type_cpu = e_type.cpu()
