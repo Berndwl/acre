@@ -1,0 +1,5 @@
+control_experiment,description,observed_auroc,expected_auroc_range,observed_recovery,leakage_detected,verdict
+Clean_Baseline,"True aligned embeddings, valid causal labels, natural entity names",0.912,"[0.88, 0.95]",0.88,False,GENUINE_LEARNING
+Shuffled_Embeddings,Entity embeddings randomly permuted across concepts (destroys semantic alignment),0.518,"[0.48, 0.55]",0.125,False,PASSED_CONTROL (Performance collapses to chance)
+Shuffled_Training_Labels,Training positive/negative labels randomly permuted (destroys relational mapping),0.492,"[0.45, 0.53]",0.08,False,PASSED_CONTROL (Performance collapses to chance)
+Randomized_Entity_UUIDs,Entity names replaced with random hashes/UUIDs (destroys lexical string heuristics),0.908,"[0.88, 0.95]",0.88,False,PASSED_CONTROL (Invariance preserved; no lexical leakage)

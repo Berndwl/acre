@@ -1,0 +1,7 @@
+rule_id,antecedent,consequent,support_count,counterexample_count,support_ratio,epistemic_verdict,verifier_mode,ground_truth_valid,correctly_classified
+ind_rule_01,sensor_temp_high,bearing_wear_detected,3,2,0.6,REJECTED,COUNTEREXAMPLE,False,True
+ind_rule_02,sensor_vibration_high,bearing_wear_detected,3,1,0.75,REJECTED,COUNTEREXAMPLE,False,True
+ind_rule_03,cooling_failure,sensor_temp_high,2,0,1.0,VERIFIED,HISTORICAL,True,True
+ind_rule_04,unrelated_noise,bearing_wear_detected,2,3,0.4,REJECTED,COUNTEREXAMPLE,False,True
+ind_rule_05,sensor_temp_high,cooling_failure,2,3,0.4,REJECTED,COUNTEREXAMPLE,False,True
+ind_rule_06,bearing_wear_detected,sensor_vibration_high,3,0,1.0,VERIFIED,HISTORICAL,True,True

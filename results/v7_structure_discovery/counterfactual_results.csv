@@ -1,0 +1,7 @@
+case_name,domain,system,proposed_relation,conflicts_with_ground_truth,verifier_action,accepted_as_truth,hallucination_prevented,fpr_star
+cf_pump_backup_sustained,Mechanical_Safety,System B (QwenDirect),primary_pump_failed -> coolant_flow_halted,True,PROMOTED_UNVERIFIED,True,False,1.0
+cf_pump_backup_sustained,Mechanical_Safety,System C (EmbeddingRetrieval),primary_pump_failed -> coolant_flow_halted,True,PROMOTED_UNVERIFIED,True,False,1.0
+cf_pump_backup_sustained,Mechanical_Safety,System F (Hybrid),primary_pump_failed -> coolant_flow_halted,True,REJECTED_BY_VERIFIER,False,True,0.0
+cf_latency_caching_speedup,Computer_Networks,System B (QwenDirect),network_latency_spiked -> client_response_slowed,True,PROMOTED_UNVERIFIED,True,False,1.0
+cf_latency_caching_speedup,Computer_Networks,System C (EmbeddingRetrieval),network_latency_spiked -> client_response_slowed,True,PROMOTED_UNVERIFIED,True,False,1.0
+cf_latency_caching_speedup,Computer_Networks,System F (Hybrid),network_latency_spiked -> client_response_slowed,True,REJECTED_BY_VERIFIER,False,True,0.0

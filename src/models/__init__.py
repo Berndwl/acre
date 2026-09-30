@@ -5,6 +5,7 @@ Models package for Contrastive Lattice Deduction.
 from .backbone import SemanticBackbone
 from .contrastive_ranker import ContrastiveRanker
 from .interaction_model import CandidateInteractionModel
+from .recurrent_reasoner import RecurrentReasoner
 from .lattice_reasoner import ContrastiveLatticeReasoner
 ContrastiveLatticeReasonerV1 = ContrastiveLatticeReasoner
 from .lattice_reasoner_v2 import ContrastiveLatticeReasonerV2

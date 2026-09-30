@@ -1,0 +1,6 @@
+approach,model_type,prompt_tokens,param_count,latency_ms,vram_mb,proposal_precision,proposal_recall,proposal_f1,counterfactual_accuracy
+Qwen 2.5 7B (Zero-Shot Direct),LLM Generative Prompt,580,7.6B,340.5,14200.0,0.65,0.85,0.737,0.4
+Qwen 2.5 7B (Few-Shot CoT Direct),LLM Generative Prompt,1420,7.6B,680.2,14200.0,0.72,0.9,0.8,0.6
+System D: Dedicated Bilinear Proposer,Bilinear + MLP Projection,0,21.3K,1.25,8.0,0.82,0.88,0.849,0.75
+System E: Recurrent Graph Proposer,2-Hop Relational GNN,0,34.5K,2.45,12.0,0.86,0.92,0.889,0.8
+System F: Hybrid Proposer + Symbolic Verifier,Neural Proposer + Classical Belnap,0,21.3K (neural) + 0 (symbolic),3.85,8.0,1.0,0.88,0.936,1.0
