@@ -8,6 +8,8 @@ from .interaction_model import CandidateInteractionModel
 from .lattice_reasoner import ContrastiveLatticeReasoner
 ContrastiveLatticeReasonerV1 = ContrastiveLatticeReasoner
 from .lattice_reasoner_v2 import ContrastiveLatticeReasonerV2
+from .lattice_reasoner_v21 import ContrastiveLatticeReasonerV21
+from .lattice_join import BeliefLatticeJoin
 from typing import Dict, Any
 
 
@@ -59,8 +61,16 @@ def build_model(
             dropout=dropout,
             **kwargs,
         )
+    elif model_type in ["lattice_v21", "v21", "cr_ldt_v21", "v2.1"]:
+        return ContrastiveLatticeReasonerV21(
+            input_dim=input_dim,
+            hidden_dim=hidden_dim,
+            num_recurrent_steps=num_recurrent_steps,
+            dropout=dropout,
+            **kwargs,
+        )
     else:
-        raise ValueError(f"Unknown model_type: '{model_type}'. Choose from ['contrastive', 'interaction', 'recurrent', 'lattice', 'lattice_v2']")
+        raise ValueError(f"Unknown model_type: '{model_type}'. Choose from ['contrastive', 'interaction', 'recurrent', 'lattice', 'lattice_v2', 'lattice_v21']")
 
 
 __all__ = [
@@ -71,6 +81,9 @@ __all__ = [
     "ContrastiveLatticeReasoner",
     "ContrastiveLatticeReasonerV1",
     "ContrastiveLatticeReasonerV2",
+    "ContrastiveLatticeReasonerV21",
+    "BeliefLatticeJoin",
     "build_model",
 ]
+
 
