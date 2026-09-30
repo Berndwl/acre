@@ -899,3 +899,18 @@ HTML_UI = """
 def serve_playground_dashboard():
     """Serves the interactive graphical playground dashboard."""
     return HTMLResponse(content=HTML_UI)
+
+
+# Mount ACRE Core & Lab Endpoints
+from src.acre.api.routes import router as acre_router
+from src.acre.ui.dashboard import ACRE_HTML_UI
+
+app.include_router(acre_router)
+
+
+@app.get("/acre", response_class=HTMLResponse, tags=["ACRE Lab"], include_in_schema=False)
+@app.get("/acre-lab", response_class=HTMLResponse, tags=["ACRE Lab"], include_in_schema=False)
+def serve_acre_lab_dashboard():
+    """Serves the ACRE Lab active epistemic discovery research dashboard."""
+    return HTMLResponse(content=ACRE_HTML_UI)
+
