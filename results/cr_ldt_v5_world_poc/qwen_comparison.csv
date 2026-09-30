@@ -1,0 +1,9 @@
+scenario_id,name,crldt_status,qwen_agreement,qwen_conflicts_detected,crldt_conflicts_detected,qwen_notes
+A,Waste Collection Reminder,PASS,100%,0,0,"{""multi_hop_synthesis"": ""SUCCESS"", ""epistemic_calibration"": ""GOOD""}"
+B,Appointment Conflict,PASS,100%,1,0,"{""conflict_detection"": ""SUCCESS_WITH_EXPLICIT_PROMPT""}"
+C,Device Safety & Contradiction,PASS,PARTIAL/AMBIGUOUS,1,1,"{""temporal_ambiguity"": ""Qwen flags ambiguity between conflicting reports.""}"
+D,Local AI Hub Technical Incident,PASS,100%,0,0,"{""subsystem_precision"": ""GOOD (distinguishes compiler vs reasoner)""}"
+E,Calendar + Todo + Preference,PASS,100%,0,0,{}
+F,Missing Information (Package Delivery),PASS,100%,0,0,{}
+G,Conflicting Sensor Sources,PASS,100%,1,1,"{""conflict_handling"": ""Identifies contradictory sensor readings.""}"
+H,Irrelevant Information & Distractor Robustness,PASS,100%,0,0,"{""distractor_robustness"": ""High in small context, but context cost grows O(N^2).""}"
