@@ -246,7 +246,22 @@ def generate_benchmark_suite(
     save_jsonl(ood_candidates, p)
     paths["ood_candidates"] = p
 
-    # 7. OOD-5: Held-out domain (pipeline)
+    # 7. OOD-4: Compositional Transfer (unseen multi-hop rule chains)
+    ood_compositional = generate_dataset_split(
+        domains=id_domains,
+        num_samples=cfg["ood_size"],
+        seed=seed + 50,
+        min_candidates=4,
+        max_candidates=8,
+        min_depth=3,
+        max_depth=6,
+        unseen_rule_combos=True,
+    )
+    p = os.path.join(output_dir, "ood_compositional.jsonl")
+    save_jsonl(ood_compositional, p)
+    paths["ood_compositional"] = p
+
+    # 8. OOD-5: Held-out domain (pipeline)
     ood_heldout = generate_dataset_split(
         domains=held_out_domains,
         num_samples=cfg["ood_size"],

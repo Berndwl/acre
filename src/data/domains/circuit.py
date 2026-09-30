@@ -57,6 +57,10 @@ class CircuitDomain(BaseDomain):
             "Telemetry channel for {target} outputs raw value: {val}.",
             "Diagnostic bus reports sensor {target} value is {val}.",
         ],
+        "multi_hop": [
+            "Chained topology inspection: downstream element {target} verifies nominal continuity across the upstream series chain ({val}).",
+            "Multi-stage diagnostic probe at {target} confirms that upstream dependency cascade holds: {val}.",
+        ],
     }
 
     CANDIDATE_TEMPLATES = [
@@ -144,7 +148,10 @@ class CircuitDomain(BaseDomain):
 
         for step_idx in range(steps_count):
             to_eliminate = elim_per_step[step_idx]
-            obs_type = rng.choice(["voltage", "continuity", "thermal", "sensor_output"])
+            if unseen_rule_combos and step_idx % 2 == 1:
+                obs_type = "multi_hop"
+            else:
+                obs_type = rng.choice(["voltage", "continuity", "thermal", "sensor_output"])
             
             if to_eliminate:
                 target_comp = to_eliminate[0].attributes["component"]

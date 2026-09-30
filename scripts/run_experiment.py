@@ -145,6 +145,7 @@ def run_full_suite(
         "OOD_Entities": ("ood_entities.jsonl", "ood_entities_embeddings.pt"),
         "OOD_Depth": ("ood_depth.jsonl", "ood_depth_embeddings.pt"),
         "OOD_Candidates": ("ood_candidates.jsonl", "ood_candidates_embeddings.pt"),
+        "OOD_Compositional": ("ood_compositional.jsonl", "ood_compositional_embeddings.pt"),
         "OOD_HeldoutDomain": ("ood_heldout_domain.jsonl", "ood_heldout_domain_embeddings.pt"),
     }
 
@@ -352,11 +353,11 @@ def write_summary_report(
     lines.append("\n### Exact Viable-Set Accuracy (%)")
     lines.append("Evaluates whether the model predicts the exact boolean viability mask across all candidates.")
 
-    header = "| Model | Test ID | OOD Entities | OOD Depth (5-8) | OOD Candidates (12-20) | Held-Out Domain |"
+    header = "| Model | Test ID | OOD Entities | OOD Depth (5-8) | OOD Candidates (12-20) | OOD Compositional | Held-Out Domain |"
     lines.append(header)
-    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
 
-    splits_order = ["Test_ID", "OOD_Entities", "OOD_Depth", "OOD_Candidates", "OOD_HeldoutDomain"]
+    splits_order = ["Test_ID", "OOD_Entities", "OOD_Depth", "OOD_Candidates", "OOD_Compositional", "OOD_HeldoutDomain"]
 
     for m_name, split_dict in all_results.items():
         row_str = f"| **{m_name}** |"

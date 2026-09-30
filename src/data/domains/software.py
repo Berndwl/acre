@@ -72,6 +72,10 @@ class SoftwareDomain(BaseDomain):
             "Integration test suite for {target} executed: {val}.",
             "Unit test runner reported {val} for module {target}.",
         ],
+        "multi_hop": [
+            "Distributed tracing span: downstream dependency {target} confirms successful cascade from upstream microservices: {val}.",
+            "End-to-end trace propagation across route {target} confirms complete call chain integrity: {val}.",
+        ],
     }
 
     CANDIDATE_TEMPLATES = [
@@ -152,7 +156,10 @@ class SoftwareDomain(BaseDomain):
 
         for step_idx in range(steps_count):
             to_eliminate = elim_per_step[step_idx]
-            obs_type = rng.choice(["http_status", "latency", "log_level", "test_result"])
+            if unseen_rule_combos and step_idx % 2 == 1:
+                obs_type = "multi_hop"
+            else:
+                obs_type = rng.choice(["http_status", "latency", "log_level", "test_result"])
 
             if to_eliminate:
                 target_svc = to_eliminate[0].attributes["service"]
