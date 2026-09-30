@@ -1,0 +1,3 @@
+competing_pair,explanation_1,explanation_2,explanation_3,selected_discriminating_action,observed_downstream_effect,winning_explanation,falsified_explanations,discrimination_successful
+var_00 vs var_01,var_00 -> var_01,var_01 -> var_00,"latent_Z -> var_00, latent_Z -> var_01 (Confounded)",intervene(do(var_00 = 1)),var_01 changed to 1,var_00 -> var_01,"var_01 -> var_00, latent_Z",True
+talent_a vs luck_b (given celebrity_c),talent_a -> luck_b,luck_b -> talent_a,talent_a -> celebrity_c <- luck_b (Collider),intervene(do(talent_a = 1)),luck_b unchanged (independent under do),Collider (talent_a -> celebrity_c <- luck_b),"talent_a -> luck_b, luck_b -> talent_a",True

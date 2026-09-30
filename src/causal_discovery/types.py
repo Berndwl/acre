@@ -17,6 +17,7 @@ class EpistemicStatus(str, Enum):
     OBSERVED = "OBSERVED"                           # Direct sensory input or user assertion
     HYPOTHESIZED = "HYPOTHESIZED"                   # Proposed by neural model / embedding; unverified
     EMPIRICALLY_SUPPORTED = "EMPIRICALLY_SUPPORTED" # Observed association across historical episodes
+    CAUSALLY_SUPPORTED = "CAUSALLY_SUPPORTED"       # Verified causal invariance under intervention
     LOGICALLY_PROVEN = "LOGICALLY_PROVEN"           # Deductively proven by symbolic forward chaining
     USER_CONFIRMED = "USER_CONFIRMED"               # Explicitly confirmed by human interaction
     EXTERNALLY_VERIFIED = "EXTERNALLY_VERIFIED"     # Verified by intervention / external sensor oracle

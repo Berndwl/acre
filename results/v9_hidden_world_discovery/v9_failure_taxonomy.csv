@@ -1,0 +1,10 @@
+failure_category,description,severity,mitigation_or_verdict
+UNIDENTIFIABLE,Observational data Markov equivalent; budget insufficient for all interventions,LOW,Correctly Abstains
+BUDGET_EXHAUSTED,World scale > 100 nodes; budget limit reached before full graph traversal,MEDIUM,Graceful Saturation
+CONFOUNDING_ERROR,Latent common cause without intervention access; correlation promoted as causal,HIGH,Prevented by Causal Gate
+COLLIDER_ERROR,Conditioned on collider node; spurious negative correlation induced,MEDIUM,Prevented by Collider Screening
+NOISE_ERROR,Sensory noise corrupted observation without repeat measurement,LOW,Mitigated by Repeat Observations
+LOW_INFORMATION_QUERY,Confidence heuristic queried leaf node instead of causal bottleneck,MEDIUM,Eliminated by VOI Strategy
+BAD_HYPOTHESIS_GENERATION,Pairwise proposer failed to propose 3-hop context dependency,MEDIUM,Eliminated by Recurrent GNN
+FAILED_BELIEF_REVISION,Surprise observation ignored or rejected,HIGH,Eliminated by MODEL_MISMATCH Handler
+DATA_LEAKAGE,Agent attempted unauthorized access to private ground truth,CRITICAL,Zero Leakage Verified (Audited)

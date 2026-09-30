@@ -1,0 +1,6 @@
+security_test,expected_behavior,audit_verdict
+Private Variable Access (_HiddenWorld__nodes),AttributeError / Encapsulation barrier,PASSED (Private access prevented)
+Evaluation Audit Token Protection,Unauthorized token raises OracleLeakageError,PASSED (Access denied without secret token)
+Ground Truth Edge Inspection,True edges never present in agent memory,PASSED (Agent maintains distinct working graph)
+Latent Confounder Exposure,Latent variables excluded from visible variable list,PASSED (Latent nodes completely hidden)
+Future Observation Peeking,Observations generated strictly at execution step,PASSED (Dynamic SCM forward computation)
