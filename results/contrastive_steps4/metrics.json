@@ -1,0 +1,287 @@
+{
+  "model": "contrastive",
+  "config": {
+    "model": {
+      "backbone": "sentence-transformers/all-MiniLM-L6-v2",
+      "freeze_backbone": true,
+      "input_dim": 384,
+      "proj_dim": 256,
+      "hidden_dim": 256,
+      "nhead": 4,
+      "num_recurrent_steps": 4,
+      "monotonic_refinement": true,
+      "dropout": 0.1,
+      "temperature": 0.07
+    },
+    "training": {
+      "batch_size": 32,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 3,
+      "grad_clip": 1.0,
+      "patience": 4,
+      "device": "auto",
+      "use_amp": false
+    },
+    "loss": {
+      "contrastive": 1.0,
+      "viability": 1.0,
+      "step": 0.5,
+      "monotonic": 0.1,
+      "contradiction": 0.25
+    },
+    "data": {
+      "data_dir": "data/smoke",
+      "use_cached": true
+    }
+  },
+  "train_summary": {
+    "total_time": 0.8411023616790771,
+    "best_epoch": 1,
+    "best_val_metric": 0.14,
+    "history": [
+      {
+        "epoch": 1,
+        "train_metrics": {
+          "loss": 2.9720858669281007,
+          "loss_viability": 0.6774580287933349,
+          "loss_contrastive": 1.8073751068115234,
+          "loss_step": 0.7236208415031433,
+          "loss_monotonic": 0.0,
+          "loss_contradiction": 0.501769243478775
+        },
+        "val_metrics": {
+          "exact_set_accuracy": 0.14,
+          "candidate_precision": 0.23728813559322035,
+          "candidate_recall": 0.05204460966542751,
+          "candidate_f1": 0.08536585365853659,
+          "singleton_accuracy": 0.027522935779816515,
+          "contradiction_accuracy": 0.855,
+          "brier_score": 0.2427312135696411,
+          "ece": 0.29264355711485623,
+          "num_samples": 200,
+          "depth_breakdown": {
+            "3": {
+              "exact_set_accuracy": 0.15,
+              "count": 40
+            },
+            "4": {
+              "exact_set_accuracy": 0.16666666666666666,
+              "count": 54
+            },
+            "5": {
+              "exact_set_accuracy": 0.12962962962962962,
+              "count": 54
+            },
+            "6": {
+              "exact_set_accuracy": 0.11538461538461539,
+              "count": 52
+            }
+          },
+          "candidate_count_breakdown": {
+            "4": {
+              "exact_set_accuracy": 0.23529411764705882,
+              "count": 34
+            },
+            "5": {
+              "exact_set_accuracy": 0.175,
+              "count": 40
+            },
+            "6": {
+              "exact_set_accuracy": 0.10869565217391304,
+              "count": 46
+            },
+            "7": {
+              "exact_set_accuracy": 0.10810810810810811,
+              "count": 37
+            },
+            "8": {
+              "exact_set_accuracy": 0.09302325581395349,
+              "count": 43
+            }
+          },
+          "val_loss": 2.9871462413242886
+        }
+      },
+      {
+        "epoch": 2,
+        "train_metrics": {
+          "loss": 2.900624227523804,
+          "loss_viability": 0.6702759265899658,
+          "loss_contrastive": 1.7524300909042358,
+          "loss_step": 0.7358338546752929,
+          "loss_monotonic": 0.0,
+          "loss_contradiction": 0.4400051522254944
+        },
+        "val_metrics": {
+          "exact_set_accuracy": 0.12,
+          "candidate_precision": 0.13333333333333333,
+          "candidate_recall": 0.022304832713754646,
+          "candidate_f1": 0.038216560509554146,
+          "singleton_accuracy": 0.009174311926605505,
+          "contradiction_accuracy": 0.855,
+          "brier_score": 0.2407507747411728,
+          "ece": 0.2964330388685313,
+          "num_samples": 200,
+          "depth_breakdown": {
+            "3": {
+              "exact_set_accuracy": 0.125,
+              "count": 40
+            },
+            "4": {
+              "exact_set_accuracy": 0.2037037037037037,
+              "count": 54
+            },
+            "5": {
+              "exact_set_accuracy": 0.09259259259259259,
+              "count": 54
+            },
+            "6": {
+              "exact_set_accuracy": 0.057692307692307696,
+              "count": 52
+            }
+          },
+          "candidate_count_breakdown": {
+            "4": {
+              "exact_set_accuracy": 0.20588235294117646,
+              "count": 34
+            },
+            "5": {
+              "exact_set_accuracy": 0.175,
+              "count": 40
+            },
+            "6": {
+              "exact_set_accuracy": 0.08695652173913043,
+              "count": 46
+            },
+            "7": {
+              "exact_set_accuracy": 0.05405405405405406,
+              "count": 37
+            },
+            "8": {
+              "exact_set_accuracy": 0.09302325581395349,
+              "count": 43
+            }
+          },
+          "val_loss": 2.953937973294939
+        }
+      },
+      {
+        "epoch": 3,
+        "train_metrics": {
+          "loss": 2.858028001785278,
+          "loss_viability": 0.6722333741188049,
+          "loss_contrastive": 1.7129028034210205,
+          "loss_step": 0.7281129455566406,
+          "loss_monotonic": 0.0,
+          "loss_contradiction": 0.43534127831459046
+        },
+        "val_metrics": {
+          "exact_set_accuracy": 0.11,
+          "candidate_precision": 0.24603174603174602,
+          "candidate_recall": 0.11524163568773234,
+          "candidate_f1": 0.1569620253164557,
+          "singleton_accuracy": 0.027522935779816515,
+          "contradiction_accuracy": 0.855,
+          "brier_score": 0.24101734161376953,
+          "ece": 0.29622683846410897,
+          "num_samples": 200,
+          "depth_breakdown": {
+            "3": {
+              "exact_set_accuracy": 0.1,
+              "count": 40
+            },
+            "4": {
+              "exact_set_accuracy": 0.2222222222222222,
+              "count": 54
+            },
+            "5": {
+              "exact_set_accuracy": 0.05555555555555555,
+              "count": 54
+            },
+            "6": {
+              "exact_set_accuracy": 0.057692307692307696,
+              "count": 52
+            }
+          },
+          "candidate_count_breakdown": {
+            "4": {
+              "exact_set_accuracy": 0.17647058823529413,
+              "count": 34
+            },
+            "5": {
+              "exact_set_accuracy": 0.15,
+              "count": 40
+            },
+            "6": {
+              "exact_set_accuracy": 0.06521739130434782,
+              "count": 46
+            },
+            "7": {
+              "exact_set_accuracy": 0.10810810810810811,
+              "count": 37
+            },
+            "8": {
+              "exact_set_accuracy": 0.06976744186046512,
+              "count": 43
+            }
+          },
+          "val_loss": 2.9958043779645647
+        }
+      }
+    ]
+  },
+  "test_id_metrics": {
+    "exact_set_accuracy": 0.13,
+    "candidate_precision": 0.18333333333333332,
+    "candidate_recall": 0.04365079365079365,
+    "candidate_f1": 0.07051282051282051,
+    "singleton_accuracy": 0.018518518518518517,
+    "contradiction_accuracy": 0.835,
+    "brier_score": 0.24309371411800385,
+    "ece": 0.3001463601490283,
+    "num_samples": 200,
+    "depth_breakdown": {
+      "3": {
+        "exact_set_accuracy": 0.20754716981132076,
+        "count": 53
+      },
+      "4": {
+        "exact_set_accuracy": 0.0975609756097561,
+        "count": 41
+      },
+      "5": {
+        "exact_set_accuracy": 0.10344827586206896,
+        "count": 58
+      },
+      "6": {
+        "exact_set_accuracy": 0.10416666666666667,
+        "count": 48
+      }
+    },
+    "candidate_count_breakdown": {
+      "4": {
+        "exact_set_accuracy": 0.21153846153846154,
+        "count": 52
+      },
+      "5": {
+        "exact_set_accuracy": 0.13333333333333333,
+        "count": 30
+      },
+      "6": {
+        "exact_set_accuracy": 0.11904761904761904,
+        "count": 42
+      },
+      "7": {
+        "exact_set_accuracy": 0.10810810810810811,
+        "count": 37
+      },
+      "8": {
+        "exact_set_accuracy": 0.05128205128205128,
+        "count": 39
+      }
+    },
+    "val_loss": 3.0048836639949252
+  },
+  "trainable_parameters": 395521
+}

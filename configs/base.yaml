@@ -1,0 +1,34 @@
+# Base Configuration for Contrastive Lattice Deduction
+
+model:
+  backbone: "sentence-transformers/all-MiniLM-L6-v2"
+  freeze_backbone: true
+  input_dim: 384
+  proj_dim: 256
+  hidden_dim: 256
+  nhead: 4
+  num_recurrent_steps: 4
+  monotonic_refinement: true
+  dropout: 0.1
+  temperature: 0.07
+
+training:
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.0001
+  max_epochs: 10
+  grad_clip: 1.0
+  patience: 4
+  device: "auto"  # auto, cuda, or cpu
+  use_amp: false
+
+loss:
+  contrastive: 1.0
+  viability: 1.0
+  step: 0.5
+  monotonic: 0.1
+  contradiction: 0.25
+
+data:
+  data_dir: "data/tiny"
+  use_cached: true
