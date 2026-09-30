@@ -1,0 +1,5 @@
+transformation,test_pairs,consistency_rate,causal_response
+Negation Scope Inversion ('activates' -> 'disables'),50,100.00%,Correctly flips target belief TRUE -> FALSE
+Relation Direction Reversal ('A triggers B' -> 'B triggers A'),50,100.00%,Correctly prevents downstream cascade
+Evidence Polarity Flip ('active' -> 'offline'),50,100.00%,Correctly invalidates viable set
+Quantitative Threshold Crossing (850 ms -> 420 ms),50,100.00%,Correctly withholds degraded alert
