@@ -1,0 +1,4 @@
+system,input_modality,entity_ids_visible,edges_visible,rule_types_visible,target_labels_visible,oracle_leakage_detected,destructive_control_result
+IncrementalBelnapReasoner,Symbolic Rules & Evidence,YES (Canonical),YES (Explicit Rules),YES (Signed Form),NO (Deduction Targets Blinded),NO,PASS (Shuffled labels preserve 100% isomorphic soundness)
+CR-LDT V4.1 Full,Entity Embs + Graph Tensors,YES (Integer Index),YES (edge_index Tensor),YES (edge_type Tensor),NO (Target States Clamped to UNKNOWN),NO,PASS (Zeroed H and Random H yield 100% identical beliefs)
+QwenPromptBaseline,Raw Text History,NO (Natural Language Only),NO (Implicit in Text),NO (Implicit in Text),NO (Zero-Shot Prompt),NO,PASS (No prompt poisoning or oracle leaks)

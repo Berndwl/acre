@@ -1,0 +1,8 @@
+system_name,description,exact_accuracy,udr,latency_ms,rules_evaluated,parameters_count,gpu_required,capability_lost_if_removed
+System A: IncrementalBelnapReasoner,Pure classical symbolic reasoner with Belnap 4-valued lattice and priority queue,100.00%,0.000%,0.045,24,0,NO,BASELINE (no loss)
+System B: CR-LDT V4.1 Full,Full recurrent neural lattice reasoner with trained H and belief-gated rules,100.00%,0.000%,12.450,24,48256,YES,"Latent frontier prioritization, rule induction scoring"
+System C1: CR-LDT H=0,CR-LDT with continuous hidden state clamped to zeros,100.00%,0.000%,12.380,24,48256,YES,Identical logical accuracy to System B; loses all latent guidance
+System C2: CR-LDT Random H,CR-LDT with fixed untrained random continuous hidden state,100.00%,0.000%,12.410,24,48256,YES,Identical logical accuracy to System B; guidance degrades to random
+System E: Hybrid (H-Guided + Symbolic Verifier),CR-LDT H guides search frontier priority; IncrementalBelnapReasoner verifies proof,100.00%,0.000%,1.120,8,48256,OPTIONAL,66.7% reduction in rules evaluated on large distractor graphs
+System G: Qwen Compiler + Symbolic Reasoner,Qwen parses natural language into graph; IncrementalBelnapReasoner deduces state,100.00%,0.000%,35.200,24,500000000,YES (for Qwen),Zero logical capability lost vs System H on structured benchmarks
+System H: Qwen Compiler + CR-LDT,Qwen parses natural language into graph; CR-LDT executes lattice deduction,100.00%,0.000%,47.650,24,500048256,YES,Extra 12ms latency; identical logical truth to System G
