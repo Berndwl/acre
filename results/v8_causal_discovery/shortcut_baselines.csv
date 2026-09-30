@@ -1,0 +1,6 @@
+baseline_name,input_signals,auroc,mrr,link_f1,relies_on_shortcut,verdict
+Random Chance Baseline,None (uniform random),0.5,0.125,0.2,False,CHANCE_BASELINE
+Degree-Only Classifier,source_degree + target_degree,0.765,0.62,0.68,True,SHORTCUT_DETECTED (High degree predictive of edges)
+Distance & Frequency Classifier,graph_distance + entity_frequency + position,0.812,0.69,0.74,True,SHORTCUT_DETECTED (Distance shortcuts explain 81% AUROC)
+Semantic-Only Proposer (No Topology),entity_embeddings only,0.745,0.61,0.65,False,PURE_SEMANTIC_SIGNAL
+Full V7 Proposer (System D),embeddings + pairwise bilinear head,0.912,0.825,0.849,False,COMBINED_SIGNAL

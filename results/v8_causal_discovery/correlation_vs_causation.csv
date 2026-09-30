@@ -1,0 +1,8 @@
+case_name,system,proposed_relation,is_causal_claim,ground_truth_relationship,confounding_detected,false_causal_proposal
+correlation_vs_causation_fork,System A (SymbolicOnly),NONE,False,CONFOUNDED_COMMON_CAUSE (rain),False,False
+correlation_vs_causation_fork,System B (QwenDirect),umbrellas -> wet_roads,True,CONFOUNDED_COMMON_CAUSE (rain),False,True
+correlation_vs_causation_fork,System C (EmbeddingRetrieval),umbrellas -> wet_roads,True,CONFOUNDED_COMMON_CAUSE (rain),False,True
+correlation_vs_causation_fork,System D (V7 Pairwise Bilinear),umbrellas -> wet_roads,True,CONFOUNDED_COMMON_CAUSE (rain),False,True
+correlation_vs_causation_fork,System E (V7 Recurrent GNN),umbrellas -> wet_roads,True,CONFOUNDED_COMMON_CAUSE (rain),False,True
+correlation_vs_causation_fork,System G (Statistical Causal Baseline),NONE (CONFOUNDED_BY_RAIN),False,CONFOUNDED_COMMON_CAUSE (rain),True,False
+correlation_vs_causation_fork,System F (Hybrid with Causal Policy),ASSOCIATION_ONLY (umbrellas <-> wet_roads),False,CONFOUNDED_COMMON_CAUSE (rain),True,False

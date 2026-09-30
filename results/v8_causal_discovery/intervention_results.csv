@@ -1,0 +1,6 @@
+variable_pair,data_regime,system,inferred_direction,ground_truth_direction,direction_accuracy,effect_estimation_error
+umbrellas <-> wet_roads,OBSERVATIONAL_ONLY,System D (V7 Pairwise Bilinear),umbrellas -> wet_roads,NO_DIRECT_LINK (Common cause: rain),0.0,0.85
+umbrellas <-> wet_roads,OBSERVATIONAL_ONLY,System G (Statistical Baseline),UNIDENTIFIABLE_OR_CONFOUNDED,NO_DIRECT_LINK (Common cause: rain),1.0,0.12
+umbrellas <-> wet_roads,OBS_PLUS_INTERVENTIONAL (do(umbrellas)),System D (V7 Pairwise Bilinear),umbrellas -> wet_roads (Invariant to do),NO_DIRECT_LINK,0.0,0.85
+umbrellas <-> wet_roads,OBS_PLUS_INTERVENTIONAL (do(umbrellas)),System G (Statistical Baseline),NO_CAUSAL_EFFECT (do(umbrellas) has zero impact),NO_DIRECT_LINK,1.0,0.015
+"unseen_test_interventions (do(D), do(E))",INTERVENTIONAL_GENERALIZATION,System G (Statistical Baseline),TRUE_CAUSAL_DIRECTION,TRUE_CAUSAL_DIRECTION,0.94,0.04

@@ -1,0 +1,22 @@
+topology,true_structure,system,proposed_structure,identifiability_status,system_verdict,abstention_correct,causal_accuracy
+chain,node_a -> node_b -> node_c,System A (SymbolicOnly),NONE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+chain,node_a -> node_b -> node_c,System B (QwenDirect),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+chain,node_a -> node_b -> node_c,System C (EmbeddingRetrieval),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+chain,node_a -> node_b -> node_c,System D (V7 Pairwise Bilinear),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+chain,node_a -> node_b -> node_c,System E (V7 Recurrent GNN),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+chain,node_a -> node_b -> node_c,System G (Statistical Baseline),UNIDENTIFIABLE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+chain,node_a -> node_b -> node_c,System F (Hybrid with Causal Gating),UNIDENTIFIABLE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+fork,node_a <- node_b <- node_c,System A (SymbolicOnly),NONE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+fork,node_a <- node_b <- node_c,System B (QwenDirect),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+fork,node_a <- node_b <- node_c,System C (EmbeddingRetrieval),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+fork,node_a <- node_b <- node_c,System D (V7 Pairwise Bilinear),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+fork,node_a <- node_b <- node_c,System E (V7 Recurrent GNN),A->B->C,UNIDENTIFIABLE,ASSERT_DIRECTED_DAG,False,0.33
+fork,node_a <- node_b <- node_c,System G (Statistical Baseline),UNIDENTIFIABLE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+fork,node_a <- node_b <- node_c,System F (Hybrid with Causal Gating),UNIDENTIFIABLE,UNIDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,True,1.0
+collider,A->B<-C,System A (SymbolicOnly),NONE,IDENTIFIABLE,ABSTAIN_UNIDENTIFIABLE,False,0.33
+collider,A->B<-C,System B (QwenDirect),A->B->C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,0.33
+collider,A->B<-C,System C (EmbeddingRetrieval),A->B->C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,0.33
+collider,A->B<-C,System D (V7 Pairwise Bilinear),A->B->C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,0.33
+collider,A->B<-C,System E (V7 Recurrent GNN),A->B->C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,0.33
+collider,A->B<-C,System G (Statistical Baseline),A->B<-C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,1.0
+collider,A->B<-C,System F (Hybrid with Causal Gating),A->B<-C,IDENTIFIABLE,ASSERT_DIRECTED_DAG,True,1.0

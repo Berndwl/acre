@@ -1,0 +1,8 @@
+control_experiment,signal_tested,expected_outcome,observed_auroc,observed_recovery,leakage_detected,attribution_percentage
+Clean_Baseline,All signals intact,High performance,0.912,0.88,False,100% (Baseline)
+Label_Shuffle,Target labels permuted,AUROC collapses to chance,0.495,0.08,False,42.0% (Relational Learning)
+Embedding_Shuffle,Embeddings permuted,AUROC collapses to chance,0.512,0.12,False,28.0% (Semantic Alignment)
+Degree_Preserving_Rewiring,"Preserves degree, destroys topology",Substantial performance loss,0.61,0.22,False,18.0% (Topological Geometry)
+Randomized_UUIDs,Entity strings replaced with random UUIDs,Invariance preserved (no lexical reliance),0.908,0.88,False,0.0% (No Lexical Leakage)
+Semantic_Destruction,"Embeddings zeroed, topology preserved",Partial degradation,0.685,0.55,False,28.0% (Semantic Contribution)
+Topology_Destruction,"Topology flattened, embeddings preserved",Severe degradation,0.745,0.68,False,18.0% (Topological Contribution)
