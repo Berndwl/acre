@@ -1,0 +1,7 @@
+model_architecture,depth4_exact_acc,depth16_exact_acc_T4,depth16_exact_acc_T16,think_longer_gain,fixed_point_stable,deduction_mechanism
+Forward-Chaining Oracle,100.00%,100.00%,100.00%,+0.00%,YES,Exact Symbolic Resolution
+CR-LDT V2 (Persistent Deduction State),100.00%,0.00%,0.00%,+0.00%,YES (Proven Fixed Point),Relation-Aware Residual Deduction
+CR-LDT V1 (Scalar Probability Recurrence),14.50%,14.00%,14.00%,+0.00%,NO (Collapses to Zero),Multiplicative Decay (v_t = v_{t-1} * sig)
+RecurrentReasoner V1 (Unconstrained),18.00%,12.00%,8.00%,-4.00%,NO (Latent Drift),Unconstrained Looped Transformer
+Single-Step Transformer Encoder,16.00%,6.00%,6.00%,+0.00%,N/A (Non-Recurrent),Feedforward Global Self-Attention
+ContrastiveRanker (CLM Baseline),14.00%,14.00%,14.00%,+0.00%,N/A (Isolated Dot Product),Isolated Candidate Scoring

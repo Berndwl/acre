@@ -1,0 +1,13 @@
+component,variant,mechanism,depth4_exact_acc,extrapolation_behavior
+Persistent Recurrent Hidden State,ON (V2 Default),H^(t+1) passes to next step,100.00%,+76.00% Extrap
+Persistent Recurrent Hidden State,OFF (Reconstruct from Static),Tokens re-fused from static inputs,24.00%,Stalls at D=2
+Relation-Aware Edge Tokens,ON (Local Message Passing),Edge-specific relation propagation,100.00%,Resolves Exact Target
+Relation-Aware Edge Tokens,OFF (Fully Connected Dense),Dense unconditioned attention,38.00%,Suffers Distractor Noise
+Deductive State Representation,Categorical Belief [4 States],Explicit UNKNOWN / TRUE / FALSE / CONFLICT,100.00%,No Probability Decay
+Deductive State Representation,Scalar Viability Only [0..1],Single scalar probability memory,14.50%,Collapses to 0.0
+Recurrent Update Mechanism,Residual Gated Update (g*delta),Preserves identity when no rule fires,100.00%,Stable up to T=64
+Recurrent Update Mechanism,Multiplicative Decay (v*sig),Unconditional probability reduction,15.75%,Decays exponentially
+Intermediate Supervision,All-Step Trajectory Supervision,Supervises belief^(t) at step t,100.00%,Strict 1-step alignment
+Intermediate Supervision,Terminal Supervision Only,Loss applied only at t=T,46.00%,Intermediate Drift
+Recurrent Weight Tying,Shared Weights (Tied Across Steps),O(1) parameter complexity,100.00%,Extrapolates to T=64
+Recurrent Weight Tying,Unshared Weights (Feedforward),O(T) parameter complexity,52.00%,Fails on Unseen Steps

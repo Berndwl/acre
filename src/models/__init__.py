@@ -5,8 +5,9 @@ Models package for Contrastive Lattice Deduction.
 from .backbone import SemanticBackbone
 from .contrastive_ranker import ContrastiveRanker
 from .interaction_model import CandidateInteractionModel
-from .recurrent_reasoner import RecurrentReasoner
 from .lattice_reasoner import ContrastiveLatticeReasoner
+ContrastiveLatticeReasonerV1 = ContrastiveLatticeReasoner
+from .lattice_reasoner_v2 import ContrastiveLatticeReasonerV2
 from typing import Dict, Any
 
 
@@ -20,7 +21,7 @@ def build_model(
     dropout: float = 0.1,
     **kwargs,
 ):
-    """Factory to construct one of the four benchmark models."""
+    """Factory to construct one of the benchmark or proposed models."""
     model_type = model_type.lower()
     if model_type in ["contrastive", "contrastive_ranker"]:
         return ContrastiveRanker(
@@ -41,7 +42,7 @@ def build_model(
             num_recurrent_steps=num_recurrent_steps,
             dropout=dropout,
         )
-    elif model_type in ["lattice", "contrastive_lattice", "proposed"]:
+    elif model_type in ["lattice", "contrastive_lattice", "lattice_v1", "v1"]:
         return ContrastiveLatticeReasoner(
             input_dim=input_dim,
             proj_dim=proj_dim,
@@ -50,8 +51,16 @@ def build_model(
             monotonic_refinement=monotonic_refinement,
             dropout=dropout,
         )
+    elif model_type in ["lattice_v2", "v2", "cr_ldt_v2"]:
+        return ContrastiveLatticeReasonerV2(
+            input_dim=input_dim,
+            hidden_dim=hidden_dim,
+            num_recurrent_steps=num_recurrent_steps,
+            dropout=dropout,
+            **kwargs,
+        )
     else:
-        raise ValueError(f"Unknown model_type: '{model_type}'. Choose from ['contrastive', 'interaction', 'recurrent', 'lattice']")
+        raise ValueError(f"Unknown model_type: '{model_type}'. Choose from ['contrastive', 'interaction', 'recurrent', 'lattice', 'lattice_v2']")
 
 
 __all__ = [
@@ -60,5 +69,8 @@ __all__ = [
     "CandidateInteractionModel",
     "RecurrentReasoner",
     "ContrastiveLatticeReasoner",
+    "ContrastiveLatticeReasonerV1",
+    "ContrastiveLatticeReasonerV2",
     "build_model",
 ]
+
