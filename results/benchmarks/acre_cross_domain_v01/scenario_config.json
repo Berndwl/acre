@@ -1,0 +1,6231 @@
+[
+  {
+    "episode_id": "xd_A_1",
+    "family": "A",
+    "seed": 1000,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_A_2",
+    "family": "A",
+    "seed": 1001,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_A_3",
+    "family": "A",
+    "seed": 1002,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_B_1",
+    "family": "B",
+    "seed": 1010,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_B_2",
+    "family": "B",
+    "seed": 1011,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_C_1",
+    "family": "C",
+    "seed": 1020,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_C_2",
+    "family": "C",
+    "seed": 1021,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_D_1",
+    "family": "D",
+    "seed": 1030,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1,
+          3
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_D_2",
+    "family": "D",
+    "seed": 1035,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1,
+          3
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_E_1",
+    "family": "E",
+    "seed": 1040,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "shift_step": 1,
+    "shift_supplier": "supplier_A",
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_E_2",
+    "family": "E",
+    "seed": 1041,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "shift_step": 1,
+    "shift_supplier": "supplier_A",
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_F_1",
+    "family": "F",
+    "seed": 1050,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_F_2",
+    "family": "F",
+    "seed": 1051,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_G_1",
+    "family": "G",
+    "seed": 1060,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_G_2",
+    "family": "G",
+    "seed": 1061,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_H_1",
+    "family": "H",
+    "seed": 1070,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_H_2",
+    "family": "H",
+    "seed": 1071,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_persistence",
+    "family": "PERSISTENCE",
+    "seed": 1099,
+    "holdout": false,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ]
+  },
+  {
+    "episode_id": "xd_holdout_1",
+    "family": "A",
+    "seed": 2000,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_holdout_2",
+    "family": "B",
+    "seed": 2001,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_holdout_3",
+    "family": "C",
+    "seed": 2002,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_holdout_4",
+    "family": "D",
+    "seed": 2005,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {},
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1,
+          3
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  },
+  {
+    "episode_id": "xd_holdout_5",
+    "family": "E",
+    "seed": 2004,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [
+      "inventory"
+    ],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "shift_step": 3,
+    "shift_supplier": "supplier_A",
+    "prefer_observations": false
+  },
+  {
+    "episode_id": "xd_holdout_6",
+    "family": "G",
+    "seed": 2005,
+    "holdout": true,
+    "goal_order": "order_01",
+    "goal_item": "order_01_delivered",
+    "max_steps": 36,
+    "inventory": {
+      "component_A": 2,
+      "component_B": 1
+    },
+    "known_facts": [],
+    "orders": {
+      "order_01": {
+        "components": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "finished_item": "finished_order_01",
+        "production_lead": 1,
+        "shipping_lead": 1
+      }
+    },
+    "suppliers": {
+      "supplier_A": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          1
+        ]
+      },
+      "supplier_B": {
+        "available": true,
+        "components": {
+          "component_A": true
+        },
+        "lead_times": [
+          2
+        ]
+      },
+      "supplier_G": {
+        "available": true,
+        "components": {
+          "component_B": true
+        },
+        "lead_times": [
+          1
+        ]
+      }
+    },
+    "candidate_specs": [
+      {
+        "action_type": "CHECK_INVENTORY",
+        "operation_id": "check_inventory",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "information": "inventory"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "inventory"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "information": "supplier:supplier_A:component_A"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "reveals": "supplier:supplier_A:component_A"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "QUERY_SUPPLIER",
+        "operation_id": "query_supplier_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "information": "supplier:supplier_G:component_B"
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "reveals": "supplier:supplier_G:component_B"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "CHECK_SHIPMENT",
+        "operation_id": "check_shipment",
+        "target": "shipment_01",
+        "expected_effect": {
+          "information": "shipment:shipment_01"
+        },
+        "inputs": {},
+        "parameters": {
+          "shipment_id": "shipment_01",
+          "reveals": "shipment:shipment_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "INSPECT_PRODUCTION",
+        "operation_id": "inspect_production",
+        "target": "line_01",
+        "expected_effect": {
+          "information": "production"
+        },
+        "inputs": {},
+        "parameters": {
+          "reveals": "production"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_A",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {
+          "component_A": 2
+        },
+        "parameters": {
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "RESERVE_STOCK",
+        "operation_id": "reserve_B",
+        "target": "warehouse_01",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {
+          "component_B": 1
+        },
+        "parameters": {
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_A",
+        "target": "supplier_A",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_A",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_B",
+        "target": "supplier_B",
+        "expected_effect": {
+          "component_A": 2
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_B",
+          "component": "component_A",
+          "quantity": 2
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "ORDER",
+        "operation_id": "order_G",
+        "target": "supplier_G",
+        "expected_effect": {
+          "component_B": 1
+        },
+        "inputs": {},
+        "parameters": {
+          "supplier": "supplier_G",
+          "component": "component_B",
+          "quantity": 1
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "START_PRODUCTION",
+        "operation_id": "produce_order_01",
+        "target": "line_01",
+        "expected_effect": {
+          "finished_order_01": 1
+        },
+        "inputs": {
+          "component_A": 2,
+          "component_B": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "DISPATCH_SHIPMENT",
+        "operation_id": "ship_order_01",
+        "target": "customer_01",
+        "expected_effect": {
+          "order_01_delivered": 1
+        },
+        "inputs": {
+          "finished_order_01": 1
+        },
+        "parameters": {
+          "order_id": "order_01"
+        },
+        "cost": 1,
+        "preconditions": {}
+      },
+      {
+        "action_type": "WAIT",
+        "operation_id": "wait",
+        "target": "clock",
+        "expected_effect": {
+          "time_advanced": 1
+        },
+        "inputs": {},
+        "parameters": {},
+        "cost": 1,
+        "preconditions": {}
+      }
+    ],
+    "prefer_observations": true
+  }
+]

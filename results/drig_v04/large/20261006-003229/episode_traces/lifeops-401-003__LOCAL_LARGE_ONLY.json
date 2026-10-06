@@ -1,0 +1,100 @@
+{
+  "episode_id": "lifeops-401-003",
+  "domain": "lifeops",
+  "condition": "LOCAL_LARGE_ONLY",
+  "success": false,
+  "final_decision": null,
+  "correct_decision": "NO_ACTION",
+  "observation_cost": 0.6,
+  "tool_latency": 0.4,
+  "model_calls": 2,
+  "input_tokens": 370,
+  "output_tokens": 96,
+  "total_tokens": 466,
+  "model_latency_ms": 77856.66560003301,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 78256.66560003301,
+  "stopping_correct": false,
+  "premature_stop": true,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 1,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {},
+      "blocking_uncertainty": [
+        "intervention_needed"
+      ],
+      "selected_resource": "LOCAL_LARGE",
+      "selected_action": {
+        "action_id": "check_presence",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "verify_presence_and_state"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.6,
+      "expected_information_value": 0.6,
+      "cost": 0.6,
+      "actual_result": {},
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "check_presence",
+          "requires_more_information": true,
+          "reason_code": "CHEAP_DECISIVE_CHECK",
+          "candidate_hypotheses": [
+            "User is present and intervention may be useful",
+            "User is absent and intervention is not warranted"
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\n  \"selected_action\": \"check_presence\",\n  \"requires_more_information\": true,\n  \"reason_code\": \"CHEAP_DECISIVE_CHECK\",\n  \"candidate_hypotheses\": [\n    \"User is present and intervention may be useful\",\n    \"User is absent and intervention is not warranted\"\n  ],\n  \"environment_claim\": \"NONE\"\n}",
+        "input_tokens": 370,
+        "output_tokens": 96,
+        "total_tokens": 466,
+        "latency_ms": 38889.185500040185,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-large",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_STOPPED_TOO_EARLY",
+      "episode_id": "lifeops-401-003",
+      "step": 1,
+      "first_preventable_decision": "Stopped or returned no executable action before the blocking uncertainty was resolved.",
+      "final_symptom": "No justified final decision."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

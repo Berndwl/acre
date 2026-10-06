@@ -1,0 +1,223 @@
+{
+  "episode_id": "causal-401-003",
+  "domain": "causal",
+  "condition": "AR0_ALWAYS_SMALL",
+  "success": false,
+  "final_decision": null,
+  "correct_decision": "ACTION_A",
+  "observation_cost": 3.8,
+  "tool_latency": 2.6,
+  "model_calls": 4,
+  "input_tokens": 1054,
+  "output_tokens": 283,
+  "total_tokens": 1337,
+  "model_latency_ms": 8680.392499954905,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 11280.392499954905,
+  "stopping_correct": false,
+  "premature_stop": true,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 1,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "target_effect"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "zq_experiment",
+        "action_type": "RUN_TEST",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.8,
+      "actual_result": {
+        "decorative_context": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "zq_experiment",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The broad state provided by zq_experiment will provide the necessary context to identify the optimal intervention among available options."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"zq_experiment\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The broad state provided by zq_experiment will provide the necessary context to identify the optimal intervention among available options.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 391,
+        "output_tokens": 92,
+        "total_tokens": 483,
+        "latency_ms": 2050.924999988638,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "target_effect"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "calibration_test",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "calibrated_intervention"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.6,
+      "expected_information_value": 0.6,
+      "cost": 0.6,
+      "actual_result": {},
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "calibration_test",
+          "requires_more_information": true,
+          "reason_code": "CHEAP_DECISIVE_CHECK",
+          "candidate_hypotheses": [
+            "The target outcome can be determined by identifying the specific location/coordinates of the target via a low-cost calibration test."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"calibration_test\", \"requires_more_information\": true, \"reason_code\": \"CHEAP_DECISIVE_CHECK\", \"candidate_hypotheses\": [\"The target outcome can be determined by identifying the specific location/coordinates of the target via a low-cost calibration test.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 328,
+        "output_tokens": 95,
+        "total_tokens": 423,
+        "latency_ms": 2171.5905999881215,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 2,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "blocking_uncertainty": [
+        "target_effect"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "correlation_probe",
+        "action_type": "RUN_TEST",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.4,
+      "actual_result": {
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "correlation_probe",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The correlation_probe provides a targeted check to identify the most effective intervention without the high cost of a full_graph_sweep."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"correlation_probe\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The correlation_probe provides a targeted check to identify the most effective intervention without the high cost of a full_graph_sweep.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 335,
+        "output_tokens": 96,
+        "total_tokens": 431,
+        "latency_ms": 2303.7062999792397,
+        "time_to_first_token_ms": null,
+        "finish_reason": "length",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_STOPPED_TOO_EARLY",
+      "episode_id": "causal-401-003",
+      "step": 3,
+      "first_preventable_decision": "Stopped or returned no executable action before the blocking uncertainty was resolved.",
+      "final_symptom": "No justified final decision."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ],
+  "routing_policy": "AR0_ALWAYS_SMALL"
+}

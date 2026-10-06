@@ -1,0 +1,8 @@
+parameter,system_a2_tool_using,system_d_downstream,match_status,audit_notes
+Base LLM Model,qwen-2.5-coder,qwen-2.5-coder,EXACT_MATCH,Identical model weights
+Sampling Temperature,0.20,0.20,EXACT_MATCH,Identical decoding temperature
+Max Iterations / Calls,3 iterations (up to 4 calls),2 calls max,SUPERIOR_BASELINE,A2 gets more iterative tries than downstream ACRE agent
+Tool & Test Access,"Read, search, test, trace, edit","Read, edit, test",EQUIVALENT,A2 has full interactive repo access
+Sandbox & Environment,Local temp subprocess sandbox,Local temp subprocess sandbox,EXACT_MATCH,Same execution runtime
+Reproduction Command,failing_test spec from issue,failing_test spec from issue,EXACT_MATCH,Identical pytest/test runner args
+Investigation Handoff,None (unsupervised),ACRE InvestigationPackage,SYSTEM_UNDER_TEST,Isolates value of structured investigation

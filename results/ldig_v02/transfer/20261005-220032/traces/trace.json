@@ -1,0 +1,47 @@
+[
+  {
+    "domain": "ACRE_STRUCTURED_TRACES",
+    "rows": 480,
+    "pipeline": [
+      "adapter_to_7d",
+      "standardize",
+      "KMEANS_K4",
+      "candidate_regime",
+      "acre_verification"
+    ],
+    "silhouette": 0.1848,
+    "max_decision_utility": 0.0641,
+    "useful": false,
+    "clusters": 4
+  },
+  {
+    "domain": "RL_TRAJECTORIES",
+    "rows": 240,
+    "pipeline": [
+      "adapter_to_7d",
+      "standardize",
+      "KMEANS_K4",
+      "candidate_regime",
+      "acre_verification"
+    ],
+    "silhouette": 0.2942,
+    "max_decision_utility": 0.1129,
+    "useful": true,
+    "clusters": 4
+  },
+  {
+    "domain": "PERCEPTION_ERROR_TRACES",
+    "rows": 36,
+    "pipeline": [
+      "adapter_to_7d",
+      "standardize",
+      "KMEANS_K4",
+      "candidate_regime",
+      "acre_verification"
+    ],
+    "silhouette": 0.3232,
+    "max_decision_utility": 0.1151,
+    "useful": true,
+    "clusters": 4
+  }
+]

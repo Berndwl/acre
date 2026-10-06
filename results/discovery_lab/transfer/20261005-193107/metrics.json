@@ -1,0 +1,88 @@
+{
+  "clustering_logic": [
+    "standardize",
+    "K_MEANS",
+    "AGGLOMERATIVE",
+    "HDBSCAN"
+  ],
+  "core_modified": false,
+  "domains": [
+    {
+      "benefit": true,
+      "best_method": {
+        "condition": "HDBSCAN",
+        "representation": "structured"
+      },
+      "domain": "acre_traces",
+      "limitation": "Existing Systems/External artifacts expose aggregate rows rather than raw step traces; the controlled trace generator was used.",
+      "status": "EXECUTED_CONTROLLED_ACRE_STYLE_TRACES"
+    },
+    {
+      "benefit": true,
+      "best_method": {
+        "adjusted_rand_index": 0.212,
+        "method": "K_MEANS",
+        "outlier_fraction": 0.0
+      },
+      "domain": "rl_traces",
+      "evaluator_labels_hidden_during_discovery": true,
+      "methods": [
+        {
+          "adjusted_rand_index": 0.212,
+          "method": "K_MEANS",
+          "outlier_fraction": 0.0
+        },
+        {
+          "adjusted_rand_index": 0.0833,
+          "method": "AGGLOMERATIVE",
+          "outlier_fraction": 0.0
+        },
+        {
+          "adjusted_rand_index": 0.1077,
+          "method": "HDBSCAN",
+          "outlier_fraction": 0.1917
+        }
+      ],
+      "rows": 120,
+      "status": "EXECUTED_REAL_STANDARD_ENVIRONMENT_TRACES"
+    },
+    {
+      "benefit": null,
+      "domain": "cs2_round_traces",
+      "status": "BLOCKED_MISSING_DEMO_DATA"
+    }
+  ],
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "hypothesis_verdict": "INCONCLUSIVE",
+  "pipeline_frozen": true,
+  "playground": "transfer",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "status": "PARTIAL",
+  "transfer_verdict": "PARTIAL_TRANSFER"
+}

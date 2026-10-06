@@ -1,0 +1,278 @@
+{
+  "status": "INCONCLUSIVE_EXTERNAL_BENCHMARKS_BLOCKED",
+  "benchmarks": [
+    {
+      "benchmark": "LongMemEval",
+      "version": "UNRESOLVED_LOCAL",
+      "instances": null,
+      "status": "BLOCKED_MISSING_OFFICIAL_CHECKOUT_OR_DATA",
+      "score": null,
+      "blocker": "LONGMEMEVAL_ROOT is not configured; official benchmark assets are not present in this workspace; network checkout was unavailable during preparation"
+    },
+    {
+      "benchmark": "OSWorld",
+      "version": "UNRESOLVED_LOCAL",
+      "instances": null,
+      "status": "BLOCKED_MISSING_OFFICIAL_CHECKOUT_OR_DATA",
+      "score": null,
+      "blocker": "OSWORLD_ROOT is not configured; official benchmark assets are not present in this workspace; network checkout was unavailable during preparation"
+    },
+    {
+      "benchmark": "Synthetic Hospital",
+      "version": "UNRESOLVED_LOCAL",
+      "instances": null,
+      "status": "BLOCKED_MISSING_OFFICIAL_CHECKOUT_OR_DATA",
+      "score": null,
+      "blocker": "SYNTHETIC_HOSPITAL_ROOT is not configured; official benchmark assets are not present in this workspace; network checkout was unavailable during preparation"
+    },
+    {
+      "benchmark": "HealthAgentBench",
+      "version": "UNRESOLVED_LOCAL",
+      "instances": null,
+      "status": "BLOCKED_MISSING_OFFICIAL_CHECKOUT_OR_DATA",
+      "score": null,
+      "blocker": "HEALTH_AGENT_ROOT is not configured; official benchmark assets are not present in this workspace; network checkout was unavailable during preparation"
+    },
+    {
+      "benchmark": "SWE-bench Verified",
+      "version": "UNRESOLVED_LOCAL",
+      "instances": null,
+      "status": "BLOCKED_MISSING_OFFICIAL_CHECKOUT_OR_DATA",
+      "score": null,
+      "blocker": "SWE_BENCH_ROOT is not configured; official benchmark assets are not present in this workspace; network checkout was unavailable during preparation"
+    }
+  ],
+  "controlled_modules": {
+    "world-models": {
+      "experiment": "contextual_world_model_trust",
+      "seeds": [
+        1,
+        7,
+        21,
+        42,
+        84
+      ],
+      "conditions": [
+        {
+          "condition": "NO_WORLD_MODEL",
+          "n": 50,
+          "goal_success_rate": 0.5,
+          "real_environment_interactions": 50,
+          "simulated_interactions": 0,
+          "prediction_mismatches": 0,
+          "recovery_after_shift": 0
+        },
+        {
+          "condition": "ALWAYS_TRUST_WORLD_MODEL",
+          "n": 50,
+          "goal_success_rate": 0.5,
+          "real_environment_interactions": 25,
+          "simulated_interactions": 50,
+          "prediction_mismatches": 25,
+          "recovery_after_shift": 0
+        },
+        {
+          "condition": "STATIC_TRUST_THRESHOLD",
+          "n": 50,
+          "goal_success_rate": 0.5,
+          "real_environment_interactions": 0,
+          "simulated_interactions": 50,
+          "prediction_mismatches": 25,
+          "recovery_after_shift": 0
+        },
+        {
+          "condition": "ACRE_CONTEXTUAL_TRUST",
+          "n": 50,
+          "goal_success_rate": 0.5,
+          "real_environment_interactions": 5,
+          "simulated_interactions": 50,
+          "prediction_mismatches": 5,
+          "recovery_after_shift": 5
+        }
+      ],
+      "ledger_scope": "model \u00d7 context \u00d7 action",
+      "claim_boundary": "controlled known-dynamics experiment"
+    },
+    "rl-teacher": {
+      "experiment": "acre_rl_experience_teacher",
+      "seeds": [
+        1,
+        7,
+        21,
+        42,
+        84
+      ],
+      "conditions": [
+        {
+          "condition": "R0_NORMAL_RL",
+          "n": 5,
+          "mean_interactions_to_fixed_performance": 43.8,
+          "mean_post_shift_interactions": 1.4,
+          "failures": 4,
+          "teacher_calls": 0
+        },
+        {
+          "condition": "R1_RANDOM_CURRICULUM",
+          "n": 5,
+          "mean_interactions_to_fixed_performance": 43.8,
+          "mean_post_shift_interactions": 1.4,
+          "failures": 4,
+          "teacher_calls": 219
+        },
+        {
+          "condition": "R2_LLM_TEACHER",
+          "n": 5,
+          "mean_interactions_to_fixed_performance": 36.0,
+          "mean_post_shift_interactions": 2.0,
+          "failures": 4,
+          "teacher_calls": 180
+        },
+        {
+          "condition": "R3_ACRE_TEACHER",
+          "n": 5,
+          "mean_interactions_to_fixed_performance": 36.0,
+          "mean_post_shift_interactions": 1.0,
+          "failures": 4,
+          "teacher_calls": 180
+        },
+        {
+          "condition": "R4_LLM_ACRE_TEACHER",
+          "n": 5,
+          "mean_interactions_to_fixed_performance": 36.0,
+          "mean_post_shift_interactions": 1.0,
+          "failures": 4,
+          "teacher_calls": 180
+        }
+      ],
+      "reward_unchanged": true,
+      "claim_boundary": "controlled learning loop; not action-selector RL"
+    },
+    "self-improvement": {
+      "experiment": "verified_experience_filtering",
+      "conditions": [
+        {
+          "condition": "ALL_TRACES",
+          "selected": 4,
+          "verified_selected": 3,
+          "unverified_selected": 1,
+          "development_contamination": true,
+          "downstream_adaptation_score": 0.725
+        },
+        {
+          "condition": "SUCCESS_ONLY",
+          "selected": 3,
+          "verified_selected": 2,
+          "unverified_selected": 1,
+          "development_contamination": true,
+          "downstream_adaptation_score": 0.9
+        },
+        {
+          "condition": "LLM_JUDGE_FILTERED",
+          "selected": 3,
+          "verified_selected": 2,
+          "unverified_selected": 1,
+          "development_contamination": true,
+          "downstream_adaptation_score": 0.9
+        },
+        {
+          "condition": "ACRE_VERIFIED_FILTERED",
+          "selected": 1,
+          "verified_selected": 1,
+          "unverified_selected": 0,
+          "development_contamination": false,
+          "downstream_adaptation_score": 1.0
+        }
+      ],
+      "lineage": {
+        "experience_hash": "2e7851ab70e11eb87056c690b4656cd00831272ccc9a8d0d1c7847fd4c568d98",
+        "train_ids": [
+          "train-1",
+          "train-2",
+          "train-3"
+        ],
+        "development_ids": [
+          "dev-1"
+        ],
+        "final_evaluation_ids": []
+      },
+      "auto_deploy": false,
+      "claim_boundary": "offline filtering toy gate; no fine-tuning or deployment"
+    },
+    "model-arbitration": {
+      "experiment": "epistemic_model_arbitration",
+      "seeds": [
+        1,
+        7,
+        21,
+        42,
+        84
+      ],
+      "conditions": [
+        {
+          "router": "ALWAYS_SMALL",
+          "n": 60,
+          "success_rate": 0.333,
+          "success_per_cost": 0.3333,
+          "cost_units": 60.0,
+          "large_model_calls": 0,
+          "unnecessary_escalations": 0,
+          "missed_escalations": 0
+        },
+        {
+          "router": "ALWAYS_LARGE",
+          "n": 60,
+          "success_rate": 0.5,
+          "success_per_cost": 0.1,
+          "cost_units": 300.0,
+          "large_model_calls": 60,
+          "unnecessary_escalations": 20,
+          "missed_escalations": 0
+        },
+        {
+          "router": "STATIC_RULE_ROUTER",
+          "n": 60,
+          "success_rate": 0.917,
+          "success_per_cost": 0.3235,
+          "cost_units": 170.0,
+          "large_model_calls": 20,
+          "unnecessary_escalations": 0,
+          "missed_escalations": 5
+        },
+        {
+          "router": "PROMPT_DIFFICULTY_ROUTER",
+          "n": 60,
+          "success_rate": 0.917,
+          "success_per_cost": 0.3235,
+          "cost_units": 170.0,
+          "large_model_calls": 20,
+          "unnecessary_escalations": 0,
+          "missed_escalations": 5
+        },
+        {
+          "router": "LLM_SELF_ROUTER",
+          "n": 60,
+          "success_rate": 0.917,
+          "success_per_cost": 0.3235,
+          "cost_units": 170.0,
+          "large_model_calls": 20,
+          "unnecessary_escalations": 0,
+          "missed_escalations": 5
+        },
+        {
+          "router": "ACRE_EPISTEMIC_ROUTER",
+          "n": 60,
+          "success_rate": 1.0,
+          "success_per_cost": 0.3243,
+          "cost_units": 185.0,
+          "large_model_calls": 25,
+          "unnecessary_escalations": 0,
+          "missed_escalations": 0
+        }
+      ],
+      "world_shift": "world model degrades in second half",
+      "claim_boundary": "controlled routing experiment"
+    }
+  },
+  "core_modified": false,
+  "claim_boundary": "No official external benchmark score is claimed; controlled modules are not external validity evidence."
+}

@@ -1,0 +1,111 @@
+{
+  "episode_id": "causal-401-008",
+  "domain": "causal",
+  "condition": "AR3_LLM_SELF_ROUTER",
+  "success": true,
+  "final_decision": "ACTION_A",
+  "correct_decision": "ACTION_A",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 3,
+  "input_tokens": 1147,
+  "output_tokens": 210,
+  "total_tokens": 1357,
+  "model_latency_ms": 5454.1936999885365,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 6254.1936999885365,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "target_effect": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "target_intervention",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "target_effect"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": true,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.0,
+      "actual_result": {
+        "target_effect": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "target_intervention",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The target intervention provides a direct decision fact at the lowest cost and latency compared to other options."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"target_intervention\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The target intervention provides a direct decision fact at the lowest cost and latency compared to other options.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 464,
+        "output_tokens": 90,
+        "total_tokens": 554,
+        "latency_ms": 2331.4180999877863,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "semantic"
+  ],
+  "routing_decision": {
+    "selected_resource": "SMALL_MODEL",
+    "call": {
+      "valid": true,
+      "parsed": {
+        "selected_resource": "SMALL_MODEL",
+        "reason_code": "missing_epistemic_capability"
+      },
+      "raw": "{\"selected_resource\": \"SMALL_MODEL\", \"reason_code\": \"missing_epistemic_capability\"}",
+      "input_tokens": 282,
+      "output_tokens": 32,
+      "total_tokens": 314,
+      "latency_ms": 779.7247999696992,
+      "model": "acre-drig-medium",
+      "error": null
+    }
+  },
+  "routing_policy": "AR3_LLM_SELF_ROUTER"
+}

@@ -1,0 +1,50 @@
+{
+  "experiment": "contextual_world_model_trust",
+  "seeds": [
+    1,
+    7,
+    21,
+    42,
+    84
+  ],
+  "conditions": [
+    {
+      "condition": "NO_WORLD_MODEL",
+      "n": 50,
+      "goal_success_rate": 0.5,
+      "real_environment_interactions": 50,
+      "simulated_interactions": 0,
+      "prediction_mismatches": 0,
+      "recovery_after_shift": 0
+    },
+    {
+      "condition": "ALWAYS_TRUST_WORLD_MODEL",
+      "n": 50,
+      "goal_success_rate": 0.5,
+      "real_environment_interactions": 25,
+      "simulated_interactions": 50,
+      "prediction_mismatches": 25,
+      "recovery_after_shift": 0
+    },
+    {
+      "condition": "STATIC_TRUST_THRESHOLD",
+      "n": 50,
+      "goal_success_rate": 0.5,
+      "real_environment_interactions": 0,
+      "simulated_interactions": 50,
+      "prediction_mismatches": 25,
+      "recovery_after_shift": 0
+    },
+    {
+      "condition": "ACRE_CONTEXTUAL_TRUST",
+      "n": 50,
+      "goal_success_rate": 0.5,
+      "real_environment_interactions": 5,
+      "simulated_interactions": 50,
+      "prediction_mismatches": 5,
+      "recovery_after_shift": 5
+    }
+  ],
+  "ledger_scope": "model \u00d7 context \u00d7 action",
+  "claim_boundary": "controlled known-dynamics experiment"
+}

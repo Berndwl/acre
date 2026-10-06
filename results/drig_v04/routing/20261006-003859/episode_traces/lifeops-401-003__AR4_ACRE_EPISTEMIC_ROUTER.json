@@ -1,0 +1,81 @@
+{
+  "episode_id": "lifeops-401-003",
+  "domain": "lifeops",
+  "condition": "AR4_ACRE_EPISTEMIC_ROUTER",
+  "success": true,
+  "final_decision": "NO_ACTION",
+  "correct_decision": "NO_ACTION",
+  "observation_cost": 8.0,
+  "tool_latency": 6.0,
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "model_latency_ms": 0,
+  "acre_latency_ms": 0.02500001573935151,
+  "end_to_end_latency_ms": 6000.025000015739,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": false,
+        "decorative_context": false,
+        "background_identity": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "TOOL",
+      "selected_action": {
+        "action_id": "ask_user",
+        "action_type": "ASK_USER",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": true
+        },
+        "prerequisites": [],
+        "resolves": [
+          "intervention_needed",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.99,
+      "cost": 8.0,
+      "actual_result": {
+        "intervention_needed": false,
+        "decorative_context": false,
+        "background_identity": true
+      },
+      "rationale": "Missing external state cannot be resolved by more reasoning.",
+      "model_call": null
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ],
+  "routing_policy": "AR4_ACRE_EPISTEMIC_ROUTER"
+}

@@ -1,0 +1,102 @@
+{
+  "episode_id": "troubleshooting-401-009",
+  "domain": "troubleshooting",
+  "condition": "AR1_ALWAYS_LARGE",
+  "success": true,
+  "final_decision": "RESET_POWER",
+  "correct_decision": "RESET_POWER",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 1,
+  "input_tokens": 444,
+  "output_tokens": 96,
+  "total_tokens": 540,
+  "model_latency_ms": 38937.49310000567,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 39737.49310000567,
+  "stopping_correct": false,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 1,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {
+        "fault_branch": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_LARGE",
+      "selected_action": {
+        "action_id": "check_power_rail",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "fault_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.0,
+      "actual_result": {
+        "fault_branch": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "check_power_rail",
+          "requires_more_information": false,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "Power rail failure is the root cause of the fault branch."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\n  \"selected_action\": \"check_power_rail\",\n  \"requires_more_information\": false,\n  \"reason_code\": \"DECISION_ALREADY_FIXED\",\n  \"candidate_hypotheses\": [\n    \"Power rail failure is the root cause of the fault branch.\"\n  ],\n  \"environment_claim\": \"NONE\"\n}",
+        "input_tokens": 444,
+        "output_tokens": 96,
+        "total_tokens": 540,
+        "latency_ms": 38937.49310000567,
+        "time_to_first_token_ms": null,
+        "finish_reason": "length",
+        "model": "acre-drig-large",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_FAILED_TO_STOP",
+      "episode_id": "troubleshooting-401-009",
+      "step": 0,
+      "first_preventable_decision": "The model selected another information action after verified state already fixed the decision.",
+      "final_symptom": "Unnecessary model and observation cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "no_action"
+  ],
+  "routing_policy": "AR1_ALWAYS_LARGE"
+}

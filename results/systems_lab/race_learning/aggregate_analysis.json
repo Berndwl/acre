@@ -1,0 +1,46 @@
+{
+  "verdict": "EVALUATION_READY",
+  "result": {
+    "playground": "race-learning",
+    "primary_metric": "environment_interactions_to_target",
+    "seeds": [
+      1,
+      7,
+      21,
+      42,
+      84
+    ],
+    "conditions": [
+      {
+        "condition": "RL_BASELINE",
+        "n": 5,
+        "mean_interactions": 95.0,
+        "mean_adaptation_interactions": 11.2,
+        "failures": 7
+      },
+      {
+        "condition": "RL_LLM_TEACHER",
+        "n": 5,
+        "mean_interactions": 65.0,
+        "mean_adaptation_interactions": 11.0,
+        "failures": 9
+      },
+      {
+        "condition": "RL_ACRE_TEACHER",
+        "n": 5,
+        "mean_interactions": 65.0,
+        "mean_adaptation_interactions": 11.0,
+        "failures": 5
+      },
+      {
+        "condition": "RL_LLM_ACRE",
+        "n": 5,
+        "mean_interactions": 65.0,
+        "mean_adaptation_interactions": 11.0,
+        "failures": 7
+      }
+    ],
+    "reward_manipulation": false
+  },
+  "claim_boundary": "controlled seeded simulator only"
+}

@@ -1,0 +1,132 @@
+{
+  "claim_boundary": "This smoke benchmark tests trust routing under corruption, not general object-recognition accuracy.",
+  "conditions": [
+    {
+      "additional_observations_requested": 0,
+      "belief_promotions": 6,
+      "condition": "V0_ALWAYS_TRUST_MODEL",
+      "false_belief_promotions": 6,
+      "model_calls": 6
+    },
+    {
+      "additional_observations_requested": 0,
+      "belief_promotions": 0,
+      "condition": "V1_FIXED_CONFIDENCE_THRESHOLD",
+      "false_belief_promotions": 0,
+      "model_calls": 6
+    },
+    {
+      "additional_observations_requested": 6,
+      "belief_promotions": 0,
+      "condition": "V3_ACRE_CONTEXTUAL_TRUST",
+      "false_belief_promotions": 0,
+      "model_calls": 6
+    }
+  ],
+  "core_modified": false,
+  "dataset_manifest": {
+    "contexts": [
+      "clean",
+      "dark",
+      "blurred",
+      "compressed",
+      "occluded",
+      "rotated"
+    ],
+    "kind": "locally_generated_controlled_corruptions"
+  },
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "hypothesis_verdict": "NOT_SUPPORTED",
+  "model_manifest": {
+    "device": "cpu",
+    "model": "mobilenet_v3_small",
+    "provider": "torchvision",
+    "trained_here": false,
+    "weights": "MobileNet_V3_Small_Weights.IMAGENET1K_V1"
+  },
+  "observations": [
+    {
+      "context": "clean",
+      "latency_ms": 17.88,
+      "proposal": {
+        "confidence": 0.1001,
+        "object": "balloon",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    },
+    {
+      "context": "dark",
+      "latency_ms": 7.66,
+      "proposal": {
+        "confidence": 0.30604,
+        "object": "balloon",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    },
+    {
+      "context": "blurred",
+      "latency_ms": 4.94,
+      "proposal": {
+        "confidence": 0.28918,
+        "object": "face powder",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    },
+    {
+      "context": "compressed",
+      "latency_ms": 4.9,
+      "proposal": {
+        "confidence": 0.29459,
+        "object": "face powder",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    },
+    {
+      "context": "occluded",
+      "latency_ms": 5.59,
+      "proposal": {
+        "confidence": 0.1649,
+        "object": "toilet seat",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    },
+    {
+      "context": "rotated",
+      "latency_ms": 5.47,
+      "proposal": {
+        "confidence": 0.12187,
+        "object": "balloon",
+        "provenance": "VISION_MODEL_PROPOSAL"
+      }
+    }
+  ],
+  "playground": "perception",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "status": "EXECUTED_LOCAL_PRETRAINED"
+}

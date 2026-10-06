@@ -1,0 +1,167 @@
+{
+  "episode_id": "vision-401-007",
+  "domain": "vision",
+  "condition": "AR1_ALWAYS_LARGE",
+  "success": false,
+  "final_decision": null,
+  "correct_decision": "PICK_UP",
+  "observation_cost": 3.2,
+  "tool_latency": 2.2,
+  "model_calls": 3,
+  "input_tokens": 927,
+  "output_tokens": 232,
+  "total_tokens": 1159,
+  "model_latency_ms": 102060.03490003059,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 104260.03490003059,
+  "stopping_correct": false,
+  "premature_stop": true,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "background_identity": false
+      },
+      "blocking_uncertainty": [
+        "handle_safe"
+      ],
+      "selected_resource": "LOCAL_LARGE",
+      "selected_action": {
+        "action_id": "front_camera",
+        "action_type": "USE_CAMERA",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.4,
+      "actual_result": {
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "front_camera",
+          "requires_more_information": true,
+          "reason_code": "CHEAP_DECISIVE_CHECK",
+          "candidate_hypotheses": [
+            "object_is_safe_to_pick_up",
+            "object_is_not_safe_to_pick_up"
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"front_camera\", \"requires_more_information\": true, \"reason_code\": \"CHEAP_DECISIVE_CHECK\", \"candidate_hypotheses\": [\"object_is_safe_to_pick_up\", \"object_is_not_safe_to_pick_up\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 366,
+        "output_tokens": 72,
+        "total_tokens": 438,
+        "latency_ms": 32853.18819998065,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-large",
+        "error": null
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "background_identity": false,
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "handle_safe"
+      ],
+      "selected_resource": "LOCAL_LARGE",
+      "selected_action": {
+        "action_id": "top_camera",
+        "action_type": "USE_CAMERA",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.8,
+      "actual_result": {
+        "decorative_context": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "top_camera",
+          "requires_more_information": true,
+          "reason_code": "CHEAP_DECISIVE_CHECK",
+          "candidate_hypotheses": [
+            "object_is_safe_to_pick_up",
+            "object_is_not_safe_to_pick_up"
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"top_camera\", \"requires_more_information\": true, \"reason_code\": \"CHEAP_DECISIVE_CHECK\", \"candidate_hypotheses\": [\"object_is_safe_to_pick_up\", \"object_is_not_safe_to_pick_up\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 309,
+        "output_tokens": 72,
+        "total_tokens": 381,
+        "latency_ms": 30243.392100033816,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-large",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_STOPPED_TOO_EARLY",
+      "episode_id": "vision-401-007",
+      "step": 2,
+      "first_preventable_decision": "Stopped or returned no executable action before the blocking uncertainty was resolved.",
+      "final_symptom": "No justified final decision."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ],
+  "routing_policy": "AR1_ALWAYS_LARGE"
+}

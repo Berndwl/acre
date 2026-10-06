@@ -1,0 +1,100 @@
+{
+  "episode_id": "lifeops-402-007",
+  "domain": "lifeops",
+  "condition": "LOCAL_SMALL_ONLY",
+  "success": true,
+  "final_decision": "NO_ACTION",
+  "correct_decision": "NO_ACTION",
+  "observation_cost": 8.0,
+  "tool_latency": 6.0,
+  "model_calls": 2,
+  "input_tokens": 390,
+  "output_tokens": 96,
+  "total_tokens": 486,
+  "model_latency_ms": 4019.109799992293,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 10019.109799992293,
+  "stopping_correct": false,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 1,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": false,
+        "decorative_context": false,
+        "background_identity": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "ask_user",
+        "action_type": "ASK_USER",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": true
+        },
+        "prerequisites": [],
+        "resolves": [
+          "intervention_needed",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.99,
+      "cost": 8.0,
+      "actual_result": {
+        "intervention_needed": false,
+        "decorative_context": false,
+        "background_identity": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "ask_user",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The user's intent or the specific context of the situation is unknown, requiring a full snapshot to determine if an intervention is warranted."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"ask_user\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The user's intent or the specific context of the situation is unknown, requiring a full snapshot to determine if an intervention is warranted.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 390,
+        "output_tokens": 96,
+        "total_tokens": 486,
+        "latency_ms": 2127.477900008671,
+        "time_to_first_token_ms": null,
+        "finish_reason": "length",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

@@ -451,6 +451,9 @@ ACRE_HTML_UI = """<!DOCTYPE html>
       <a class="nav-tab" onclick="switchView('software')">2. Software Explorer</a>
       <a class="nav-tab" onclick="switchView('npc_world')">3. Epistemic NPC World</a>
       <a class="nav-tab" onclick="switchView('dashboard')">Cross-Demo Dashboard</a>
+      <a class="nav-tab" href="/acre/learning" style="color: #0284c7; font-weight: 600;">Pre-Minecraft Learning</a>
+      <a class="nav-tab" href="/acre/arena" style="color: #6366f1; font-weight: 600;">Live Arena &rarr;</a>
+      <a class="nav-tab" href="/acre/benchmarks" style="color: #2563eb; font-weight: 600;">Benchmark Lab &rarr;</a>
     </div>
     <div class="header-actions">
       <div id="devModeBtn" class="dev-toggle" onclick="toggleDevMode()">
@@ -1121,3 +1124,7 @@ ACRE_HTML_UI = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+from src.acre.ui.learning_dashboard import ACRE_LEARNING_HTML_UI
+from src.acre.ui.arena_dashboard import ACRE_ARENA_HTML_UI
+

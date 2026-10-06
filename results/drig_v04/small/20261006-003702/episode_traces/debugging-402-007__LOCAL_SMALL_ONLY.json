@@ -1,0 +1,347 @@
+{
+  "episode_id": "debugging-402-007",
+  "domain": "debugging",
+  "condition": "LOCAL_SMALL_ONLY",
+  "success": true,
+  "final_decision": "PATCH_CONFIG",
+  "correct_decision": "PATCH_CONFIG",
+  "observation_cost": 12.7,
+  "tool_latency": 9.3,
+  "model_calls": 5,
+  "input_tokens": 1610,
+  "output_tokens": 441,
+  "total_tokens": 2051,
+  "model_latency_ms": 9980.883400072344,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 19280.883400072344,
+  "stopping_correct": false,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {},
+      "blocking_uncertainty": [
+        "repair_branch"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "inspect_test_mapping",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "run_mapped_test"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.6,
+      "expected_information_value": 0.6,
+      "cost": 0.6,
+      "actual_result": {},
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "inspect_test_mapping",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The current state is unknown and requires mapping of the test environment to identify relevant components."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"inspect_test_mapping\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The current state is unknown and requires mapping of the test environment to identify relevant components.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 392,
+        "output_tokens": 86,
+        "total_tokens": 478,
+        "latency_ms": 1939.1865000361577,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "repair_branch"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "run_broad_lint",
+        "action_type": "RUN_TEST",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.8,
+      "actual_result": {
+        "decorative_context": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "run_broad_lint",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The current state is unknown and requires a broad scan to identify specific issues before targeted testing can occur."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"run_broad_lint\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The current state is unknown and requires a broad scan to identify specific issues before targeted testing can occur.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 400,
+        "output_tokens": 92,
+        "total_tokens": 492,
+        "latency_ms": 1997.6575000328012,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 2,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "blocking_uncertainty": [
+        "repair_branch"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "read_last_log",
+        "action_type": "RUN_TEST",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.4,
+      "actual_result": {
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "read_last_log",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The last log may contain specific error codes or stack traces that indicate the root cause of the failure."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"read_last_log\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The last log may contain specific error codes or stack traces that indicate the root cause of the failure.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 335,
+        "output_tokens": 90,
+        "total_tokens": 425,
+        "latency_ms": 2126.3105000252835,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 3,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false,
+        "repair_branch": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "run_full_test_suite",
+        "action_type": "RUN_TEST",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": false
+        },
+        "prerequisites": [],
+        "resolves": [
+          "repair_branch",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.99,
+      "cost": 8.0,
+      "actual_result": {
+        "repair_branch": true,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "run_full_test_suite",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The current state lacks sufficient information to identify the correct repair. A full test suite is required to gather comprehensive data."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"run_full_test_suite\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The current state lacks sufficient information to identify the correct repair. A full test suite is required to gather comprehensive data.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 274,
+        "output_tokens": 94,
+        "total_tokens": 368,
+        "latency_ms": 2000.9345000144094,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 4,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false,
+        "repair_branch": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "run_mapped_test",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 0.9,
+        "latency": 0.7,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [
+          "inspect_test_mapping"
+        ],
+        "resolves": [
+          "repair_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.0,
+        "local_score": 0.5,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 0.9,
+      "actual_result": {
+        "repair_branch": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "run_mapped_test",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "repair_branch_selection_confirmed"
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"run_mapped_test\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"repair_branch_selection_confirmed\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 209,
+        "output_tokens": 79,
+        "total_tokens": 288,
+        "latency_ms": 1916.7943999636918,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_FAILED_TO_STOP",
+      "episode_id": "debugging-402-007",
+      "step": 4,
+      "first_preventable_decision": "The model selected another information action after verified state already fixed the decision.",
+      "final_symptom": "Unnecessary model and observation cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

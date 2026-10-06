@@ -1,0 +1,51 @@
+{
+  "playground": "model-arbitration",
+  "provenance": [
+    "MODEL_PROPOSED",
+    "MODEL_PREDICTED",
+    "ACRE_BELIEVED",
+    "ENVIRONMENT_VERIFIED"
+  ],
+  "conditions": [
+    {
+      "condition": "ALWAYS_SMALL",
+      "n": 60,
+      "success_rate": 0.333,
+      "cost_units": 60.0,
+      "large_model_calls": 0,
+      "missed_escalation": 0
+    },
+    {
+      "condition": "ALWAYS_LARGE",
+      "n": 60,
+      "success_rate": 0.5,
+      "cost_units": 300.0,
+      "large_model_calls": 60,
+      "missed_escalation": 0
+    },
+    {
+      "condition": "STATIC_ROUTER",
+      "n": 60,
+      "success_rate": 0.917,
+      "cost_units": 170.0,
+      "large_model_calls": 20,
+      "missed_escalation": 5
+    },
+    {
+      "condition": "LLM_SELF_ROUTER",
+      "n": 60,
+      "success_rate": 0.833,
+      "cost_units": 160.0,
+      "large_model_calls": 20,
+      "missed_escalation": 0
+    },
+    {
+      "condition": "ACRE_ROUTER",
+      "n": 60,
+      "success_rate": 1.0,
+      "cost_units": 185.0,
+      "large_model_calls": 25,
+      "missed_escalation": 0
+    }
+  ]
+}

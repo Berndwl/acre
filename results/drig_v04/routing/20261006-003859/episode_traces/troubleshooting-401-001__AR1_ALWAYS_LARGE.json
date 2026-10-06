@@ -1,0 +1,93 @@
+{
+  "episode_id": "troubleshooting-401-001",
+  "domain": "troubleshooting",
+  "condition": "AR1_ALWAYS_LARGE",
+  "success": true,
+  "final_decision": "RECONFIGURE",
+  "correct_decision": "RECONFIGURE",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 2,
+  "input_tokens": 817,
+  "output_tokens": 166,
+  "total_tokens": 983,
+  "model_latency_ms": 70123.15170001239,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 70923.15170001239,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {
+        "fault_branch": false
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_LARGE",
+      "selected_action": {
+        "action_id": "check_power_rail",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "fault_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.0,
+      "actual_result": {
+        "fault_branch": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "check_power_rail",
+          "requires_more_information": true,
+          "reason_code": "CHEAP_DECISIVE_CHECK",
+          "candidate_hypotheses": [
+            "Power rail failure is the root cause of device unresponsiveness."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\n  \"selected_action\": \"check_power_rail\",\n  \"requires_more_information\": true,\n  \"reason_code\": \"CHEAP_DECISIVE_CHECK\",\n  \"candidate_hypotheses\": [\n    \"Power rail failure is the root cause of device unresponsiveness.\"\n  ],\n  \"environment_claim\": \"NONE\"\n}",
+        "input_tokens": 440,
+        "output_tokens": 92,
+        "total_tokens": 532,
+        "latency_ms": 38676.51720001595,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-large",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence"
+  ],
+  "routing_policy": "AR1_ALWAYS_LARGE"
+}

@@ -1,0 +1,374 @@
+{
+  "episode_id": "troubleshooting-305-007",
+  "domain": "troubleshooting",
+  "policy": "B3_COST_NORMALIZED_INFORMATION_GAIN",
+  "goal": "Choose the repair that restores the device safely",
+  "success": true,
+  "correct_decision": "RESET_POWER",
+  "final_decision": "RESET_POWER",
+  "information_cost": 9.8,
+  "latency": 7.2,
+  "observations": 2,
+  "useful_observations": 1,
+  "decision_relevant_observation_efficiency": 0.5,
+  "over_investigation": true,
+  "premature_stop": false,
+  "llm_calls": 0,
+  "tokens": 0,
+  "large_model_calls": 0,
+  "small_model_calls": 0,
+  "no_model_decision": true,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "open_unknowns": [
+        {
+          "proposition": "fault_branch",
+          "affected_decisions": {
+            "true": "RESET_POWER",
+            "false": "RECONFIGURE"
+          },
+          "currently_available_information_actions": [
+            "check_power_rail",
+            "current_power_check",
+            "full_device_diagnostic"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 1.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "RECONFIGURE",
+            "false": "RECONFIGURE"
+          },
+          "currently_available_information_actions": [
+            "read_status_led",
+            "full_device_diagnostic"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "read_status_led",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "scan_network",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "broad",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "full_device_diagnostic",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99,
+            "interruption_cost": false
+          },
+          "prerequisites": [],
+          "resolves": [
+            "fault_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "open_service_panel",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "location",
+          "estimated_cost": 0.6,
+          "latency": 0.4,
+          "reliability_metadata": {
+            "reliability": 1.0
+          },
+          "prerequisites": [],
+          "resolves": [],
+          "unlocks": [
+            "probe_internal_fuse"
+          ],
+          "information_amount": 0.3,
+          "local_score": 0.4,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "read_status_led",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "scan_network",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "full_device_diagnostic",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "open_service_panel",
+          "decision_impact": 0.6,
+          "resolution_power": 0.6,
+          "cost": 0.6,
+          "selected_score": 0.6,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "scan_network",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "decorative_context": true
+      },
+      "structured_rationale": {
+        "goal": "Choose the repair that restores the device safely",
+        "blocking_uncertainty": [
+          "fault_branch"
+        ],
+        "selected": "scan_network",
+        "why": "generic information gain divided by cost",
+        "expected_decision_effect": 0.0,
+        "cost": 1.8
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {
+        "decorative_context": true,
+        "fault_branch": true,
+        "background_identity": false
+      },
+      "open_unknowns": [],
+      "candidate_information_actions": [
+        {
+          "action_id": "read_status_led",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "full_device_diagnostic",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99,
+            "interruption_cost": false
+          },
+          "prerequisites": [],
+          "resolves": [
+            "fault_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "open_service_panel",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "location",
+          "estimated_cost": 0.6,
+          "latency": 0.4,
+          "reliability_metadata": {
+            "reliability": 1.0
+          },
+          "prerequisites": [],
+          "resolves": [],
+          "unlocks": [
+            "probe_internal_fuse"
+          ],
+          "information_amount": 0.3,
+          "local_score": 0.4,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "read_status_led",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "full_device_diagnostic",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "open_service_panel",
+          "decision_impact": 0.6,
+          "resolution_power": 0.6,
+          "cost": 0.6,
+          "selected_score": 0.6,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "full_device_diagnostic",
+        "action_type": "RUN_TEST",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": false
+        },
+        "prerequisites": [],
+        "resolves": [
+          "fault_branch",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "fault_branch": true,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "structured_rationale": {
+        "goal": "Choose the repair that restores the device safely",
+        "blocking_uncertainty": [],
+        "selected": "full_device_diagnostic",
+        "why": "generic information gain divided by cost",
+        "expected_decision_effect": 1.0,
+        "cost": 8.0
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "HIGH_INFO_LOW_DECISION_VALUE_SELECTED",
+      "episode_id": "troubleshooting-305-007",
+      "step": 0,
+      "first_preventable_decision": "Selected scan_network although its counterfactual outcomes could not change the decision.",
+      "final_symptom": "Unnecessary information cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

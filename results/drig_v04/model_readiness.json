@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-10-06",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "vram_mib": 16303,
+    "driver": "616.92",
+    "system_ram_gib": 32
+  },
+  "backend": {
+    "provider": "LM Studio OpenAI-compatible localhost endpoint",
+    "cli_commit": "71bd99c",
+    "runtime": "llama.cpp-win-x86_64-nvidia-cuda12-avx2@2.51.0",
+    "endpoint": "http://127.0.0.1:1234/v1",
+    "status": "READY"
+  },
+  "models": [
+    {
+      "tier": "LOCAL_SMALL",
+      "tier_note": "Smaller of the two genuinely distinct available local capability tiers; actual size is 12B.",
+      "model_id": "google/gemma-4-12b",
+      "loaded_identifier": "acre-drig-medium",
+      "parameter_class": "12B",
+      "quantization": "Q4_K_M",
+      "context_limit_used": 1024,
+      "vision_capability": true,
+      "tool_capability": "structured JSON schema",
+      "model_file_sha256": "e4db6f8c1e48f7297069fa23ca3ff34e0b0155f8de5485498ed9a0e59944bc8c",
+      "model_file_bytes": 7381384864,
+      "cold_load_seconds": 7.64,
+      "estimated_gpu_memory_gib": 7.04,
+      "status": "READY"
+    },
+    {
+      "tier": "LOCAL_MEDIUM",
+      "model_id": null,
+      "parameter_class": null,
+      "status": "NOT_CONFIGURED",
+      "reason": "No genuinely distinct intermediate local model was present; the second 12B quantization is not a separate capability tier."
+    },
+    {
+      "tier": "LOCAL_LARGE",
+      "model_id": "qwen / Qwen3.8-27B-IQ4_XS",
+      "loaded_identifier": "acre-drig-large",
+      "parameter_class": "27B",
+      "quantization": "IQ4_XS",
+      "context_limit_used": 1024,
+      "vision_capability": false,
+      "tool_capability": "structured JSON schema with observed compatibility failures",
+      "model_file_sha256": "9fd40d7036f5e0918e20aaeebf11468fafd06bb53d4d980eef6bb7e4e4ace666",
+      "model_file_bytes": 15705861088,
+      "cold_load_seconds": 13.18,
+      "estimated_gpu_memory_gib": 14.63,
+      "status": "READY"
+    },
+    {
+      "tier": "LOCAL_TINY_OPTIONAL",
+      "model_id": "Qwen2.5-0.5B-Instruct",
+      "parameter_class": "0.5B",
+      "status": "BACKEND_UNAVAILABLE",
+      "reason": "Weights are cached as safetensors, but no existing runnable Transformers backend is installed and LM Studio did not expose this checkpoint."
+    },
+    {
+      "tier": "REMOTE_STRONG",
+      "status": "BLOCKED_REMOTE_PROVIDER",
+      "reason": "No verified configured hosted provider was available; remote runs were not fabricated."
+    },
+    {
+      "tier": "REMOTE_FRONTIER",
+      "status": "BLOCKED_REMOTE_PROVIDER",
+      "reason": "No verified configured hosted provider was available; remote runs were not fabricated."
+    }
+  ]
+}

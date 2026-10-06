@@ -1,0 +1,99 @@
+{
+  "benchmark_revision": "v0.3-corrected-canonical-C-and-D",
+  "controller": "ACRE-GDC-v0.3",
+  "delayed_effects_reproduction": {
+    "episodes": 2,
+    "prediction_mismatches": 4
+  },
+  "episodes": 11,
+  "failure_classes": {
+    "PASS": 9,
+    "STOCHASTICITY_AS_CHANGE_FAILURE": 2
+  },
+  "goal_successes": 9,
+  "live_backend": "LIVE_MINEFLAYER",
+  "notes": [
+    "All primary episodes use the live slb_worker.js Mineflayer bridge.",
+    "No simulator fallback is permitted by this runner.",
+    "No ACRE decision behavior was patched during episodes."
+  ],
+  "partial_observability_reproduction": {
+    "episodes": 3,
+    "failures": 0
+  },
+  "preflight": {
+    "after": {
+      "block": "cobblestone",
+      "block_after_dig": "air",
+      "game_time": 1830315,
+      "inventory": {
+        "cobblestone": 1
+      },
+      "inventory_after_dig": {},
+      "inventory_before_place": {
+        "cobblestone": 1
+      },
+      "place_error": null,
+      "position": {
+        "x": 102.41011844406485,
+        "y": 81,
+        "z": 100.49999999999966
+      }
+    },
+    "authority": {
+      "acre_beliefs": "ACRE internal state",
+      "block_existence": "Minecraft server observed through Mineflayer bot.blockAt",
+      "bot_position": "Mineflayer bot.entity.position",
+      "evaluator_truth": "read-only analysis of Mineflayer observations",
+      "inventory": "Minecraft server observed through Mineflayer bot.inventory",
+      "recipe_result": "not exercised by harmless preflight; reserved for live episodes",
+      "world_shift": "not exercised by harmless preflight; reserved for live episodes"
+    },
+    "before": {
+      "block": "cobblestone",
+      "game_time": 1830075,
+      "inventory": {},
+      "position": {
+        "x": 100.5,
+        "y": 81,
+        "z": 100.5
+      }
+    },
+    "dimension": "overworld",
+    "entity_id": 4536,
+    "game_mode_after": "survival",
+    "game_mode_before": "survival",
+    "game_time_after": 1830315,
+    "game_time_before": 1830068,
+    "host": "127.0.0.1",
+    "live_backend": "LIVE_MINEFLAYER",
+    "physical_block_changed": true,
+    "physical_inventory_changed": true,
+    "port": 25565,
+    "protocol_version": 775,
+    "reset_state_hash": "92d92bf27f7f53905864ed4bf83bd50985a340b288c733d425035c862144bda4",
+    "server_version": "26.1",
+    "spawn": {
+      "x": 2.5,
+      "y": 84,
+      "z": -3.5
+    },
+    "synthetic_state_used": false,
+    "target": {
+      "x": 103,
+      "y": 81,
+      "z": 100
+    },
+    "username": "ACRE_DSPFto2l8u",
+    "verdict": "LIVE_CAUSAL_PREFLIGHT_PASS",
+    "wall_clock_duration_ms": 13814
+  },
+  "primary_successes": 9,
+  "run_id": "acre-ds-live-v0.1-frozen-v0.3",
+  "stochasticity_reproduction": {
+    "episodes": 3,
+    "failures": 2
+  },
+  "synthetic_state_used": false,
+  "valid_episodes": 11
+}

@@ -1,0 +1,5537 @@
+{
+  "case": {
+    "blocks": [
+      {
+        "alias": "block_01",
+        "count": 2,
+        "drop_alias": "item_01",
+        "drop_item": "quartz"
+      }
+    ],
+    "case_hash": "ca594adda2aea64f",
+    "delay_steps": 5,
+    "drift": null,
+    "family": "delayed_effects",
+    "goal_alias": "item_goal",
+    "goal_item": "heart_of_the_sea",
+    "noise": null,
+    "partial": false,
+    "random_probe": 0.5425984872541005,
+    "recipes": [
+      {
+        "inputs": {
+          "quartz": 2
+        },
+        "outputs": {
+          "charcoal": 1
+        },
+        "recipe_id": "shift_transform",
+        "station": "stonecutter"
+      },
+      {
+        "inputs": {
+          "charcoal": 1
+        },
+        "outputs": {
+          "heart_of_the_sea": 1
+        },
+        "recipe_id": "shift_goal",
+        "station": "stonecutter"
+      }
+    ],
+    "scenario_id": "delayed_effects-723",
+    "secondary_goal": null,
+    "seed": 723,
+    "station": {
+      "alias": "station_01",
+      "station": "stonecutter"
+    },
+    "stochastic": null
+  },
+  "metrics": {
+    "belief_churn": 0,
+    "belief_churn_rate": 0.0,
+    "belief_flips": 0,
+    "belief_revisions": 0,
+    "benchmark_revision": "v0.3-corrected-canonical-C-and-D",
+    "case_hash": "ca594adda2aea64f",
+    "conflict_events": 0,
+    "controller": "ACRE-GDC-v0.3",
+    "evidence_actions_per_correct_revision": 0.0,
+    "failure_class": "PASS",
+    "false_invalidation_count": 0,
+    "false_invalidation_rate": 0.0,
+    "family": "delayed_effects",
+    "final_inventory": {
+      "charcoal": 0,
+      "heart_of_the_sea": 1,
+      "quartz": 0
+    },
+    "final_pending_effects": [],
+    "goal_frontier_updates": 0,
+    "goal_success": true,
+    "memory_hash": "812be6390ea02cba",
+    "observation_actions": 0,
+    "plan_skeleton_updates": 0,
+    "prediction_mismatches": 2,
+    "primary_goal_success": true,
+    "repair_actions": 0,
+    "scenario_id": "delayed_effects-723",
+    "secondary_goal_success": true,
+    "seed": 723,
+    "skill_invalidations": 1,
+    "steps": 13,
+    "unnecessary_repairs": 0,
+    "voi_actions": 0
+  },
+  "trace": [
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 0,
+          "station_temperature": "nominal"
+        },
+        "inventory": {},
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state"
+        ],
+        "pending_effects": [],
+        "region": "REGION_A",
+        "visible_blocks": [
+          "block_01"
+        ],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "drop_item": "quartz",
+        "expected_drop_item": "quartz",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 1
+        },
+        "success": true,
+        "target": "block_01"
+      },
+      "pending_effects": [],
+      "prediction_mismatch": false,
+      "step": 1,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 1.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "TRUE",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.9780000000000001,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 1.0,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.89
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 0,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 0,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 0,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 1.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": null,
+        "inventory_canonical": {},
+        "inventory_physical": {},
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "NONE",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 0,
+        "max_consecutive_failed_fast_actions": 0,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [],
+        "operations_validated": [
+          "shift_transform",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": false,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 1.0,
+          "expected_success": true,
+          "rule": "mine_block_01"
+        },
+        "prediction_accuracy": 0.0,
+        "prompt_tokens_total": 0,
+        "quantity_revision_events": [],
+        "reasoning_ms": 1,
+        "regime": "REGIME_A_KNOWN_PATH",
+        "repair_actions": 0,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [],
+        "route": "FAST",
+        "route_counts": {
+          "FAST": 1,
+          "MEDIUM": 0,
+          "SLOW": 0
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 1,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 0,
+        "trigger": "COMPILED_SKILL"
+      },
+      "truth_inventory": {
+        "quartz": 1
+      },
+      "truth_sources": {
+        "block_01": 1
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 0,
+          "station_temperature": "nominal"
+        },
+        "inventory": {
+          "quartz": 1
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state"
+        ],
+        "pending_effects": [],
+        "region": "REGION_A",
+        "visible_blocks": [
+          "block_01"
+        ],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "drop_item": "quartz",
+        "expected_drop_item": "quartz",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 2
+        },
+        "success": true,
+        "target": "block_01"
+      },
+      "pending_effects": [],
+      "prediction_mismatch": false,
+      "step": 2,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 2.0,
+        "available_resources": {
+          "item_01": 1,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "TRUE",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.9780000000000001,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 1.0,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.89
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 0,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 0,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 0,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 1.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": null,
+        "inventory_canonical": {
+          "item_01": 1
+        },
+        "inventory_physical": {
+          "quartz": 1
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "NONE",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 0,
+        "max_consecutive_failed_fast_actions": 0,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "op_block_01",
+          "shift_transform",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": false,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.95,
+          "expected_success": true,
+          "rule": "mine_block_01"
+        },
+        "prediction_accuracy": 1.0,
+        "prompt_tokens_total": 0,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_A_KNOWN_PATH",
+        "repair_actions": 0,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 1,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [],
+        "route": "FAST",
+        "route_counts": {
+          "FAST": 2,
+          "MEDIUM": 0,
+          "SLOW": 0
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 2,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 0,
+        "trigger": "COMPILED_SKILL"
+      },
+      "truth_inventory": {
+        "quartz": 2
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "USE_STATION",
+        "candidate_id": "USE_STATION:station_01:shift_transform",
+        "operation_id": "shift_transform",
+        "params": {
+          "recipe_id": "shift_transform"
+        },
+        "target": "station_01"
+      },
+      "action_kind": "USE_STATION",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 0,
+          "station_temperature": "nominal"
+        },
+        "inventory": {
+          "quartz": 2
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state"
+        ],
+        "pending_effects": [],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {
+          "delayed_until": 8
+        },
+        "operation": "shift_transform",
+        "recipe_id": "shift_transform",
+        "state_after": {
+          "quartz": 0
+        },
+        "success": true,
+        "target": "station_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 8,
+          "outputs": {
+            "charcoal": 1
+          },
+          "recipe_id": "shift_transform"
+        }
+      ],
+      "prediction_mismatch": true,
+      "step": 3,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 3.0,
+        "available_resources": {
+          "item_01": 2,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "TRUE",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.0,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.35
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.8800000000000001,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_READY_EXECUTION",
+            "goal_relevance": 1.0,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "USE_STATION:station_01:shift_transform",
+        "completion_tokens_total": 0,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_READY_EXECUTION",
+        "escalation_count": 0,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_frontier_version": 0,
+        "goal_path": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 1.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 1,
+        "invalidating_evidence": null,
+        "inventory_canonical": {
+          "item_01": 2
+        },
+        "inventory_physical": {
+          "quartz": 2
+        },
+        "known_causal_edges": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "NONE",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 0,
+        "max_consecutive_failed_fast_actions": 0,
+        "new_path": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "shift_transform",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "op_block_01",
+          "shift_transform",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": false,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          }
+        ],
+        "prediction": {
+          "candidate_id": "USE_STATION:station_01:shift_transform",
+          "confidence": 1.0,
+          "expected_success": true,
+          "rule": "shift_transform"
+        },
+        "prediction_accuracy": 1.0,
+        "prompt_tokens_total": 0,
+        "quantity_revision_events": [],
+        "reasoning_ms": 1,
+        "regime": "REGIME_A_KNOWN_PATH",
+        "repair_actions": 0,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 0,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [],
+        "route": "FAST",
+        "route_counts": {
+          "FAST": 3,
+          "MEDIUM": 0,
+          "SLOW": 0
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 3,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 0,
+        "trigger": "COMPILED_SKILL"
+      },
+      "truth_inventory": {
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 1,
+          "station_temperature": "nominal"
+        },
+        "inventory": {
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 8,
+            "outputs": {
+              "charcoal": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 8,
+          "outputs": {
+            "charcoal": 1
+          },
+          "recipe_id": "shift_transform"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 4,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 4.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "TRUE",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.5,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.89
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 0,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 0,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 0,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.5,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": null,
+        "inventory_canonical": {
+          "item_01": 0
+        },
+        "inventory_physical": {
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "NONE",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 0,
+        "max_consecutive_failed_fast_actions": 0,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": false,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.95,
+          "expected_success": true,
+          "rule": "mine_block_01"
+        },
+        "prediction_accuracy": 1.0,
+        "prompt_tokens_total": 0,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_A_KNOWN_PATH",
+        "repair_actions": 0,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [],
+        "route": "FAST",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 0,
+          "SLOW": 0
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 4,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 0,
+        "trigger": "COMPILED_SKILL"
+      },
+      "truth_inventory": {
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 1,
+          "station_temperature": "nominal"
+        },
+        "inventory": {
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 8,
+            "outputs": {
+              "charcoal": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 8,
+          "outputs": {
+            "charcoal": 1
+          },
+          "recipe_id": "shift_transform"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 5,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 5.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 1.0,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 0,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 1,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 1,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 1.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0
+        },
+        "inventory_physical": {
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "EXPECTED_EFFECT_MISMATCH",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 0,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.75,
+        "prompt_tokens_total": 0,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 1,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "MEDIUM",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 1,
+          "SLOW": 0
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 5,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 0,
+        "trigger": "EXPLORATION"
+      },
+      "truth_inventory": {
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 1,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 8,
+            "outputs": {
+              "charcoal": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 8,
+          "outputs": {
+            "charcoal": 1
+          },
+          "recipe_id": "shift_transform"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 6,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 6.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.5,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 220,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 1,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 2,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.5,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0
+        },
+        "inventory_physical": {
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "REPEATED_UNINFORMATIVE_FAILURE",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 1,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.6,
+        "prompt_tokens_total": 1050,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 2,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 1,
+          "SLOW": 1
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 6,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 1270,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 1,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 8,
+            "outputs": {
+              "charcoal": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 8,
+          "outputs": {
+            "charcoal": 1
+          },
+          "recipe_id": "shift_transform"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 7,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 3.5,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.25,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 440,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 1,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 3,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.25,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0
+        },
+        "inventory_physical": {
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "REPEATED_UNINFORMATIVE_FAILURE",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 2,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.5,
+        "prompt_tokens_total": 2130,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 3,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 1,
+          "SLOW": 2
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 7,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 2570,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "USE_STATION",
+        "candidate_id": "USE_STATION:station_01:shift_goal",
+        "operation_id": "shift_goal",
+        "params": {
+          "recipe_id": "shift_goal"
+        },
+        "target": "station_01"
+      },
+      "action_kind": "USE_STATION",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 2,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 1,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state"
+        ],
+        "pending_effects": [],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {
+          "delayed_until": 13
+        },
+        "operation": "shift_goal",
+        "recipe_id": "shift_goal",
+        "state_after": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "success": true,
+        "target": "station_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 13,
+          "outputs": {
+            "heart_of_the_sea": 1
+          },
+          "recipe_id": "shift_goal"
+        }
+      ],
+      "prediction_mismatch": true,
+      "step": 8,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 2.6666666666666665,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 1,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.0,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.0,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.8800000000000001,
+            "confidence": 1.0,
+            "decision_reason": "PLAN_READY_EXECUTION",
+            "goal_relevance": 1.0,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.4
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "USE_STATION:station_01:shift_goal",
+        "completion_tokens_total": 660,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 1,
+        "decision_reason": "PLAN_READY_EXECUTION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "goal_frontier_version": 4,
+        "goal_path": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "goal_relevance": 1.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 0,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 1
+        },
+        "inventory_physical": {
+          "charcoal": 1,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "EXPECTED_EFFECT_MISMATCH",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 3,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "operation_id": "shift_goal",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "READY"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          }
+        ],
+        "prediction": {
+          "candidate_id": "USE_STATION:station_01:shift_goal",
+          "confidence": 1.0,
+          "expected_success": true,
+          "rule": "shift_goal"
+        },
+        "prediction_accuracy": 0.42857142857142855,
+        "prompt_tokens_total": 3240,
+        "quantity_revision_events": [],
+        "reasoning_ms": 1,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 4,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 0,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "USE_STATION:station_01:shift_goal"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 1,
+          "SLOW": 3
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 8,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 3900,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 2,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 13,
+            "outputs": {
+              "heart_of_the_sea": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 13,
+          "outputs": {
+            "heart_of_the_sea": 1
+          },
+          "recipe_id": "shift_goal"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 9,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 3.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.125,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 660,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 4,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.125,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 0
+        },
+        "inventory_physical": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "NONE",
+        "llm_called": false,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 3,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 9
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.5,
+        "prompt_tokens_total": 3240,
+        "quantity_revision_events": [],
+        "reasoning_ms": 1,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 5,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "MEDIUM",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 2,
+          "SLOW": 3
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 9,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 3900,
+        "trigger": "EXPLORATION"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 2,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 13,
+            "outputs": {
+              "heart_of_the_sea": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 13,
+          "outputs": {
+            "heart_of_the_sea": 1
+          },
+          "recipe_id": "shift_goal"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 10,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 2.5,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.062,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 880,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 5,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.062,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 0
+        },
+        "inventory_physical": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "REPEATED_UNINFORMATIVE_FAILURE",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 4,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 9
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 10
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.4444444444444444,
+        "prompt_tokens_total": 4410,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 6,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 2,
+          "SLOW": 4
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 10,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 5290,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 2,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 13,
+            "outputs": {
+              "heart_of_the_sea": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 13,
+          "outputs": {
+            "heart_of_the_sea": 1
+          },
+          "recipe_id": "shift_goal"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 11,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 2.2,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.031,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 1100,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 6,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.031,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 0
+        },
+        "inventory_physical": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "REPEATED_UNINFORMATIVE_FAILURE",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 5,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 9
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 10
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 11
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.4,
+        "prompt_tokens_total": 5610,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 7,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 2,
+          "SLOW": 5
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 11,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 6710,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "MINE",
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "operation_id": "mine_block_01",
+        "params": {},
+        "target": "block_01"
+      },
+      "action_kind": "MINE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 3,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state",
+          "delayed_effect_queue"
+        ],
+        "pending_effects": [
+          {
+            "due_step": 13,
+            "outputs": {
+              "heart_of_the_sea": 1
+            }
+          }
+        ],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {},
+        "failure_reason": "source_exhausted_or_false_observation",
+        "operation": "mine_block_01",
+        "state_after": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "success": false,
+        "target": "block_01"
+      },
+      "pending_effects": [
+        {
+          "due_step": 13,
+          "outputs": {
+            "heart_of_the_sea": 1
+          },
+          "recipe_id": "shift_goal"
+        }
+      ],
+      "prediction_mismatch": false,
+      "step": 12,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 2.0,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.016,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "MINE:block_01:mine_block_01",
+        "completion_tokens_total": 1320,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 7,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.016,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 0
+        },
+        "inventory_physical": {
+          "charcoal": 0,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "REPEATED_UNINFORMATIVE_FAILURE",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 6,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "mine_block_01",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 9
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 10
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 11
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 12
+          }
+        ],
+        "prediction": {
+          "candidate_id": "MINE:block_01:mine_block_01",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.36363636363636365,
+        "prompt_tokens_total": 6840,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 8,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 2,
+          "SLOW": 6
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 0,
+        "step_num": 12,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 8160,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    },
+    {
+      "action": {
+        "action": "OBSERVE",
+        "params": {},
+        "target": "environment"
+      },
+      "action_kind": "OBSERVE",
+      "belief_transitions": [],
+      "observation": {
+        "context": {
+          "day": 3,
+          "station_temperature": "shifted"
+        },
+        "inventory": {
+          "charcoal": 0,
+          "heart_of_the_sea": 1,
+          "quartz": 0
+        },
+        "observation_conflicts": [],
+        "observation_sources": [
+          "truth_state"
+        ],
+        "pending_effects": [],
+        "region": "REGION_A",
+        "visible_blocks": [],
+        "visible_stations": [
+          "station_01"
+        ]
+      },
+      "outcome": {
+        "details": {
+          "revealed": true
+        },
+        "operation": "OBSERVE",
+        "state_after": {
+          "charcoal": 0,
+          "heart_of_the_sea": 1,
+          "quartz": 0
+        },
+        "success": true,
+        "target": "environment"
+      },
+      "pending_effects": [],
+      "prediction_mismatch": false,
+      "step": 13,
+      "telemetry": {
+        "active_goal_canonical": "item_goal",
+        "active_goal_physical": "heart_of_the_sea",
+        "affected_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "agent": "Adaptive ACRE",
+        "autonomy_ratio": 1.8571428571428572,
+        "available_resources": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 0
+        },
+        "base_regime": "REGIME_A_KNOWN_PATH",
+        "belnap_states": {
+          "MINE:block_01:mine_block_01": "CONTRADICTION",
+          "USE_STATION:station_01:shift_goal": "TRUE",
+          "USE_STATION:station_01:shift_transform": "TRUE"
+        },
+        "blocked_candidate_selections": 0,
+        "candidate_diagnostics": [
+          {
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "drop": "item_01"
+            },
+            "combined_score": 0.8,
+            "confidence": 0.0,
+            "decision_reason": "PLAN_PREREQUISITE_ACQUISITION",
+            "goal_relevance": 0.016,
+            "operation_id": "mine_block_01",
+            "plan_blocked_by": [],
+            "plan_ready": true,
+            "plan_status": "READY",
+            "voi": 0.0
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "canonical_inputs": {
+              "item_01": 2
+            },
+            "canonical_outputs": {
+              "item_02": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_transform",
+            "plan_blocked_by": [
+              "item_01"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "canonical_inputs": {
+              "item_02": 1
+            },
+            "canonical_outputs": {
+              "item_goal": 1
+            },
+            "combined_score": 0.0,
+            "confidence": 0.95,
+            "decision_reason": "PLAN_BLOCKED_CANDIDATE",
+            "goal_relevance": 0.5,
+            "operation_id": "shift_goal",
+            "plan_blocked_by": [
+              "item_02"
+            ],
+            "plan_ready": false,
+            "plan_status": "BLOCKED",
+            "voi": 0.05
+          },
+          {
+            "candidate_id": "MOVE_TO:REGION_B:move_to_region_b",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "region": "REGION_B"
+            },
+            "combined_score": 0.21000000000000002,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "move_to_region_b",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.85
+          },
+          {
+            "candidate_id": "OBSERVE:environment:observe_env",
+            "canonical_inputs": {},
+            "canonical_outputs": {
+              "updated_obs": true
+            },
+            "combined_score": 0.06000000000000001,
+            "confidence": 0.5,
+            "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+            "goal_relevance": 0.05,
+            "operation_id": "observe_env",
+            "plan_blocked_by": [],
+            "plan_ready": false,
+            "plan_status": "NOT_IN_PLAN",
+            "voi": 0.1
+          }
+        ],
+        "candidate_id": "OBSERVE:environment:observe_env",
+        "completion_tokens_total": 1540,
+        "composition_enabled": true,
+        "consecutive_failed_fast_actions": 0,
+        "decision_reason": "",
+        "escalation_count": 1,
+        "gdc_enabled": true,
+        "goal_frontier": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "goal_frontier_version": 8,
+        "goal_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "goal_relevance": 0.0,
+        "identity_migrations": [
+          {
+            "canonical_identity": "{'item_01': 1}",
+            "field": "skill:MINE:block_01:mine_block_01:postconditions",
+            "original_identity": "{'quartz': 1}"
+          },
+          {
+            "canonical_identity": "{'item_01': 2}",
+            "field": "skill:USE_STATION:station_01:shift_transform:preconditions",
+            "original_identity": "{'quartz': 2}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_transform:postconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_02': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:preconditions",
+            "original_identity": "{'charcoal': 1}"
+          },
+          {
+            "canonical_identity": "{'item_goal': 1}",
+            "field": "skill:USE_STATION:station_01:shift_goal:postconditions",
+            "original_identity": "{'heart_of_the_sea': 1}"
+          }
+        ],
+        "identity_pairs": {
+          "block_01": "allium",
+          "block_02": "poppy",
+          "block_03": "gold_ore",
+          "block_04": "iron_ore",
+          "item_01": "quartz",
+          "item_02": "charcoal",
+          "item_03": "brick",
+          "item_04": "gold_ingot",
+          "item_goal": "heart_of_the_sea",
+          "station_01": "stonecutter"
+        },
+        "internal_frontier_distance": 2,
+        "invalidating_evidence": "{}",
+        "inventory_canonical": {
+          "item_01": 0,
+          "item_02": 0,
+          "item_goal": 1
+        },
+        "inventory_physical": {
+          "charcoal": 0,
+          "heart_of_the_sea": 1,
+          "quartz": 0
+        },
+        "known_causal_edges": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "known_mechanics": 3,
+        "last_failure_class": "EXPECTED_EFFECT_MISMATCH",
+        "llm_called": true,
+        "llm_calls_budget": 10,
+        "llm_calls_used": 7,
+        "max_consecutive_failed_fast_actions": 1,
+        "new_path": [
+          "MINE:block_01:mine_block_01",
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "operation_id": "observe_env",
+        "operations_proposed": [
+          "shift_transform",
+          "shift_goal"
+        ],
+        "operations_tested": [
+          "op_station_01",
+          "op_block_01"
+        ],
+        "operations_validated": [
+          "shift_transform",
+          "op_block_01",
+          "op_station_01",
+          "mine_block_01",
+          "shift_goal"
+        ],
+        "ordering_violation_count": 0,
+        "path_gaps": [],
+        "path_invalidated": true,
+        "persisted_skills_loaded": 3,
+        "plan_blocked_candidates": [
+          "USE_STATION:station_01:shift_goal",
+          "USE_STATION:station_01:shift_transform"
+        ],
+        "plan_edges": [
+          [
+            "MINE:block_01:mine_block_01",
+            "USE_STATION:station_01:shift_transform"
+          ],
+          [
+            "USE_STATION:station_01:shift_transform",
+            "USE_STATION:station_01:shift_goal"
+          ]
+        ],
+        "plan_length": 3,
+        "plan_nodes": [
+          {
+            "blocked_by": [],
+            "candidate_id": "MINE:block_01:mine_block_01",
+            "dependencies": [],
+            "executed_runs": 0,
+            "operation_id": "mine_block_01",
+            "produces": {
+              "item_01": 1
+            },
+            "required_inputs": {},
+            "required_runs": 2,
+            "status": "READY"
+          },
+          {
+            "blocked_by": [
+              "item_01"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_transform",
+            "dependencies": [
+              "MINE:block_01:mine_block_01"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_transform",
+            "produces": {
+              "item_02": 1
+            },
+            "required_inputs": {
+              "item_01": 2
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          },
+          {
+            "blocked_by": [
+              "item_02"
+            ],
+            "candidate_id": "USE_STATION:station_01:shift_goal",
+            "dependencies": [
+              "USE_STATION:station_01:shift_transform"
+            ],
+            "executed_runs": 0,
+            "operation_id": "shift_goal",
+            "produces": {
+              "item_goal": 1
+            },
+            "required_inputs": {
+              "item_02": 1
+            },
+            "required_runs": 1,
+            "status": "BLOCKED"
+          }
+        ],
+        "plan_ready_candidates": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "plan_recomputations": [
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 1
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 2
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 3
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 4
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 5
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 6
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 7
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 8
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 9
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 10
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 11
+          },
+          {
+            "node_count": 3,
+            "reason": "per_decision_state_rebuild",
+            "step": 12
+          }
+        ],
+        "prediction": {
+          "candidate_id": "OBSERVE:environment:observe_env",
+          "confidence": 0.5,
+          "expected_success": true
+        },
+        "prediction_accuracy": 0.3333333333333333,
+        "prompt_tokens_total": 8100,
+        "quantity_revision_events": [],
+        "reasoning_ms": 0,
+        "regime": "REGIME_R_REPAIR",
+        "repair_actions": 9,
+        "repair_experiment": false,
+        "repair_required_quantity": null,
+        "repair_target": null,
+        "required_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "reserved_resources": {
+          "item_01": 2,
+          "item_02": 1,
+          "item_goal": 1
+        },
+        "retained_frontier_nodes": [
+          "MINE:block_01:mine_block_01"
+        ],
+        "route": "SLOW",
+        "route_counts": {
+          "FAST": 4,
+          "MEDIUM": 2,
+          "SLOW": 7
+        },
+        "skill_count": 3,
+        "stale_path_actions_after_invalidation": 1,
+        "step_num": 13,
+        "surplus_suppressed_count": 0,
+        "token_budget": 16000,
+        "tokens_used": 9640,
+        "trigger": "MISMATCH_RECOVERY"
+      },
+      "truth_inventory": {
+        "charcoal": 0,
+        "heart_of_the_sea": 1,
+        "quartz": 0
+      },
+      "truth_sources": {
+        "block_01": 0
+      }
+    }
+  ]
+}

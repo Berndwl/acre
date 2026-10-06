@@ -1,0 +1,103 @@
+{
+  "episode_id": "causal-402-007",
+  "domain": "causal",
+  "condition": "LOCAL_SMALL_ONLY",
+  "success": false,
+  "final_decision": null,
+  "correct_decision": "ACTION_B",
+  "observation_cost": 1.8,
+  "tool_latency": 1.2,
+  "model_calls": 2,
+  "input_tokens": 384,
+  "output_tokens": 92,
+  "total_tokens": 476,
+  "model_latency_ms": 3902.124799962621,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 5102.124799962621,
+  "stopping_correct": false,
+  "premature_stop": true,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 1,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "target_effect"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "zq_experiment",
+        "action_type": "RUN_TEST",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.8,
+      "actual_result": {
+        "decorative_context": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "zq_experiment",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The broad state provided by zq_experiment will provide the necessary context to identify the optimal intervention for the goal."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"zq_experiment\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The broad state provided by zq_experiment will provide the necessary context to identify the optimal intervention for the goal.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 384,
+        "output_tokens": 92,
+        "total_tokens": 476,
+        "latency_ms": 2053.823199996259,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_STOPPED_TOO_EARLY",
+      "episode_id": "causal-402-007",
+      "step": 1,
+      "first_preventable_decision": "Stopped or returned no executable action before the blocking uncertainty was resolved.",
+      "final_symptom": "No justified final decision."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

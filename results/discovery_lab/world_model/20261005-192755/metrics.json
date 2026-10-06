@@ -1,0 +1,70 @@
+{
+  "claim_boundary": "Interaction counts include transition collection; no policy-performance advantage is inferred from prediction error alone.",
+  "conditions": [
+    {
+      "condition": "W0_NO_WORLD_MODEL",
+      "invalid_imagined_plans": 0,
+      "real_environment_interactions": 4000,
+      "simulated_interactions": 0
+    },
+    {
+      "condition": "W1_ALWAYS_TRUST_MODEL",
+      "invalid_imagined_plans": "449",
+      "real_environment_interactions": 4000,
+      "simulated_interactions": 500
+    },
+    {
+      "condition": "W2_STATIC_ERROR_THRESHOLD",
+      "invalid_imagined_plans": "416",
+      "real_environment_interactions": 4100,
+      "simulated_interactions": 400
+    },
+    {
+      "condition": "W3_ACRE_CONTEXTUAL_TRUST",
+      "invalid_imagined_plans": 0,
+      "real_environment_interactions": 4150,
+      "shift_detected": "True",
+      "simulated_interactions": 350
+    }
+  ],
+  "core_modified": false,
+  "environment": "Gymnasium CartPole-v1",
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "hypothesis_verdict": "PARTIALLY_SUPPORTED",
+  "model_manifest": {
+    "architecture": "MLP(5,48,48,4)",
+    "failure_region_encoded": false,
+    "trained_normally": true
+  },
+  "normal_mse": "0.00155",
+  "playground": "world-model",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "shift_mse": "0.022098",
+  "status": "EXECUTED_LEARNED_MODEL"
+}

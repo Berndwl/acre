@@ -1,0 +1,413 @@
+{
+  "failures": [
+    {
+      "episode_id": "pilot",
+      "failure_type": "TEACHER_TARGET_INVALID",
+      "final_symptom": "Pilot strong target was not reached by a majority.",
+      "first_preventable_decision": "Proceed to teacher comparison before demonstrating reachable targets.",
+      "step": 0
+    }
+  ],
+  "hypothesis_verdict": "INVALID_EXPERIMENT",
+  "learning_curves": [
+    {
+      "curve": [
+        {
+          "iid_reward": 10.4,
+          "shift_reward": 9.4,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 9.0,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 8.8,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 12.8,
+          "shift_reward": 10.2,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.8,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 10.8,
+          "steps": 30000
+        }
+      ],
+      "seed": 701
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 10.4,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 100.8,
+          "shift_reward": 68.2,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 8.8,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 13.4,
+          "shift_reward": 15.8,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 10.4,
+          "shift_reward": 10.0,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.4,
+          "steps": 30000
+        }
+      ],
+      "seed": 709
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 10.0,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 8.8,
+          "shift_reward": 9.4,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.4,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.8,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 10.6,
+          "shift_reward": 9.8,
+          "steps": 30000
+        }
+      ],
+      "seed": 719
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.8,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.0,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.6,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.4,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 19.6,
+          "shift_reward": 18.2,
+          "steps": 30000
+        }
+      ],
+      "seed": 727
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.6,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 8.6,
+          "shift_reward": 8.4,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.2,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 12.0,
+          "shift_reward": 12.6,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.6,
+          "steps": 30000
+        }
+      ],
+      "seed": 733
+    }
+  ],
+  "performance_distribution": {
+    "final_rewards": [
+      9.4,
+      10.2,
+      10.6,
+      19.6,
+      9.6
+    ],
+    "mean": 11.88,
+    "stdev": 4.342
+  },
+  "preregistration": {
+    "T_MODERATE": 20.0,
+    "T_STRONG": 25.0,
+    "algorithm": "Stable-Baselines3 DQN",
+    "comparison_budget": 30000,
+    "comparison_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010
+    ],
+    "environment": "Gymnasium CartPole-v1",
+    "evaluation_interval": 5000,
+    "frozen_before_comparison": true,
+    "pilot_budget": 30000,
+    "pilot_seeds": [
+      701,
+      709,
+      719,
+      727,
+      733
+    ],
+    "preregistration_hash": "cc175f00a801bd7b943da0cf59764159494792cc681b0107c694a72b3633d3b8",
+    "strong_reachable_by_majority": false,
+    "target_rule": "70% of pilot P25 and 90% of pilot median, floored at 20 and moderate+5"
+  },
+  "runtime_seconds": 165.37,
+  "status": "PILOT_TARGET_UNREACHABLE",
+  "summary": "Long unconstrained baseline pilot used only to preregister reachable comparison targets.",
+  "traces": [
+    {
+      "curve": [
+        {
+          "iid_reward": 10.4,
+          "shift_reward": 9.4,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 9.0,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 8.8,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 12.8,
+          "shift_reward": 10.2,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.8,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 10.8,
+          "steps": 30000
+        }
+      ],
+      "seed": 701
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 10.4,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 100.8,
+          "shift_reward": 68.2,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 8.8,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 13.4,
+          "shift_reward": 15.8,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 10.4,
+          "shift_reward": 10.0,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.4,
+          "steps": 30000
+        }
+      ],
+      "seed": 709
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 10.0,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 8.8,
+          "shift_reward": 9.4,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.4,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.8,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 10.6,
+          "shift_reward": 9.8,
+          "steps": 30000
+        }
+      ],
+      "seed": 719
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.8,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.0,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.4,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.6,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.4,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 19.6,
+          "shift_reward": 18.2,
+          "steps": 30000
+        }
+      ],
+      "seed": 727
+    },
+    {
+      "curve": [
+        {
+          "iid_reward": 10.2,
+          "shift_reward": 9.6,
+          "steps": 5000
+        },
+        {
+          "iid_reward": 8.6,
+          "shift_reward": 8.4,
+          "steps": 10000
+        },
+        {
+          "iid_reward": 9.2,
+          "shift_reward": 9.6,
+          "steps": 15000
+        },
+        {
+          "iid_reward": 9.8,
+          "shift_reward": 9.2,
+          "steps": 20000
+        },
+        {
+          "iid_reward": 12.0,
+          "shift_reward": 12.6,
+          "steps": 25000
+        },
+        {
+          "iid_reward": 9.6,
+          "shift_reward": 9.6,
+          "steps": 30000
+        }
+      ],
+      "seed": 733
+    }
+  ],
+  "track": "rl_teacher_reachability"
+}

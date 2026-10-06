@@ -1,0 +1,360 @@
+{
+  "episode_id": "lifeops-312-008",
+  "domain": "lifeops",
+  "policy": "B8_ACRE_ALWAYS_INVESTIGATE",
+  "goal": "Decide whether a useful intervention is warranted",
+  "success": true,
+  "correct_decision": "NO_ACTION",
+  "final_decision": "NO_ACTION",
+  "information_cost": 11.2,
+  "latency": 8.2,
+  "observations": 3,
+  "useful_observations": 1,
+  "decision_relevant_observation_efficiency": 0.3333333333333333,
+  "over_investigation": true,
+  "premature_stop": false,
+  "llm_calls": 0,
+  "tokens": 0,
+  "large_model_calls": 0,
+  "small_model_calls": 0,
+  "no_model_decision": true,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": false,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "open_unknowns": [],
+      "candidate_information_actions": [
+        {
+          "action_id": "read_previous_action",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "check_weather",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "broad",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "ask_user",
+          "action_type": "ASK_USER",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99,
+            "interruption_cost": true
+          },
+          "prerequisites": [],
+          "resolves": [
+            "intervention_needed",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "read_previous_action",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "check_weather",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "ask_user",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "ask_user",
+        "action_type": "ASK_USER",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": true
+        },
+        "prerequisites": [],
+        "resolves": [
+          "intervention_needed",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "intervention_needed": false,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "structured_rationale": {
+        "goal": "Decide whether a useful intervention is warranted",
+        "blocking_uncertainty": [],
+        "selected": "ask_user",
+        "why": "max(counterfactual_decision_change) * expected_resolution_power / estimated_cost",
+        "expected_decision_effect": 1.0,
+        "cost": 8.0
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": false,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "open_unknowns": [],
+      "candidate_information_actions": [
+        {
+          "action_id": "read_previous_action",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "check_weather",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "broad",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "read_previous_action",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "check_weather",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "check_weather",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "decorative_context": true
+      },
+      "structured_rationale": {
+        "goal": "Decide whether a useful intervention is warranted",
+        "blocking_uncertainty": [],
+        "selected": "check_weather",
+        "why": "max(counterfactual_decision_change) * expected_resolution_power / estimated_cost",
+        "expected_decision_effect": 0.0,
+        "cost": 1.8
+      }
+    },
+    {
+      "step": 2,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": false,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "open_unknowns": [],
+      "candidate_information_actions": [
+        {
+          "action_id": "read_previous_action",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "read_previous_action",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "read_previous_action",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "background_identity": false
+      },
+      "structured_rationale": {
+        "goal": "Decide whether a useful intervention is warranted",
+        "blocking_uncertainty": [],
+        "selected": "read_previous_action",
+        "why": "max(counterfactual_decision_change) * expected_resolution_power / estimated_cost",
+        "expected_decision_effect": 0.0,
+        "cost": 1.4
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "HIGH_INFO_LOW_DECISION_VALUE_SELECTED",
+      "episode_id": "lifeops-312-008",
+      "step": 1,
+      "first_preventable_decision": "Selected check_weather although its counterfactual outcomes could not change the decision.",
+      "final_symptom": "Unnecessary information cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "semantic"
+  ]
+}

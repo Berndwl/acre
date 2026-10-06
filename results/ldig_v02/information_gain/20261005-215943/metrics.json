@@ -1,0 +1,599 @@
+{
+  "conditions": [
+    {
+      "accuracy": 1,
+      "condition": "P0_RANDOM",
+      "cost_regret_vs_oracle": 3.121,
+      "incorrect_early_commitments": 46,
+      "llm_calls": 0,
+      "mean_information_gain_per_observation": 0.8281,
+      "mean_observations": 2.39,
+      "mean_total_cost": 4.953,
+      "n": 100
+    },
+    {
+      "accuracy": 1,
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "cost_regret_vs_oracle": 4.168,
+      "incorrect_early_commitments": 100,
+      "llm_calls": 0,
+      "mean_information_gain_per_observation": 0.7925,
+      "mean_observations": 2,
+      "mean_total_cost": 6.0,
+      "n": 100
+    },
+    {
+      "accuracy": 1,
+      "condition": "P2_GREEDY_ENTROPY",
+      "cost_regret_vs_oracle": 1.0,
+      "incorrect_early_commitments": 100,
+      "llm_calls": 0,
+      "mean_information_gain_per_observation": 0.6313,
+      "mean_observations": 2.61,
+      "mean_total_cost": 2.832,
+      "n": 100
+    },
+    {
+      "accuracy": 1,
+      "condition": "P3_LLM_SELECTION",
+      "cost_regret_vs_oracle": 2.868,
+      "incorrect_early_commitments": 0,
+      "llm_calls": 170,
+      "mean_information_gain_per_observation": 1.0302,
+      "mean_observations": 1.7,
+      "mean_total_cost": 4.7,
+      "n": 100
+    },
+    {
+      "accuracy": 1,
+      "condition": "P4_ACRE_VOI",
+      "cost_regret_vs_oracle": 0.0,
+      "incorrect_early_commitments": 0,
+      "llm_calls": 0,
+      "mean_information_gain_per_observation": 1.1016,
+      "mean_observations": 1.61,
+      "mean_total_cost": 1.832,
+      "n": 100
+    },
+    {
+      "accuracy": 1,
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "cost_regret_vs_oracle": 0.0,
+      "incorrect_early_commitments": 0,
+      "llm_calls": 0,
+      "mean_information_gain_per_observation": 1.1016,
+      "mean_observations": 1.61,
+      "mean_total_cost": 1.832,
+      "n": 100
+    }
+  ],
+  "failures": [],
+  "hypothesis_verdict": "SUPPORTED",
+  "multi_step": true,
+  "primary_metric": "TOTAL_INFORMATION_ACQUISITION_COST_TO_CORRECT_DECISION",
+  "runtime_seconds": 0.043,
+  "status": "EXECUTED_ANTI_GREEDY",
+  "structures": [
+    "occlusion",
+    "aliasing",
+    "partial_identity",
+    "similar_objects",
+    "viewpoint_dependence",
+    "hidden_features",
+    "negative_evidence",
+    "object_permanence",
+    "conflicting_outputs"
+  ],
+  "summary": "Anti-greedy scenes separate high current confidence and full-latent entropy from goal-relevant information value.",
+  "traces": [
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 201,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 202,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 203,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 204,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 205,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 206,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "C",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 207,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "expensive_direct"
+      ],
+      "condition": "P1_GREEDY_CONFIDENCE",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 208,
+      "total_cost": 6.0
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.5283,
+      "llm_calls": 0,
+      "observations": 3,
+      "seed": 201,
+      "total_cost": 3.3
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 202,
+      "total_cost": 2.1
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.5283,
+      "llm_calls": 0,
+      "observations": 3,
+      "seed": 203,
+      "total_cost": 3.3
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 204,
+      "total_cost": 2.1
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 205,
+      "total_cost": 2.1
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.5283,
+      "llm_calls": 0,
+      "observations": 3,
+      "seed": 206,
+      "total_cost": 3.3
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "C",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.5283,
+      "llm_calls": 0,
+      "observations": 3,
+      "seed": 207,
+      "total_cost": 3.3
+    },
+    {
+      "chosen_views": [
+        "identity_scan",
+        "feature_two"
+      ],
+      "condition": "P2_GREEDY_ENTROPY",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 1,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 208,
+      "total_cost": 2.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 201,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 202,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 203,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 204,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 205,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 206,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "C",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 207,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P4_ACRE_VOI",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 208,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 201,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 202,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 203,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 204,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 205,
+      "total_cost": 1.1
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "A",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 206,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two",
+        "feature_one"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "C",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 0.7925,
+      "llm_calls": 0,
+      "observations": 2,
+      "seed": 207,
+      "total_cost": 2.3
+    },
+    {
+      "chosen_views": [
+        "feature_two"
+      ],
+      "condition": "P5_ORACLE_INFORMATION_GAIN",
+      "correct": true,
+      "hidden_goal_evaluator_only": "B",
+      "incorrect_early_commitment": 0,
+      "information_gain": 1.585,
+      "information_gain_per_observation": 1.585,
+      "llm_calls": 0,
+      "observations": 1,
+      "seed": 208,
+      "total_cost": 1.1
+    }
+  ],
+  "track": "information_gain"
+}

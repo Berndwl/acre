@@ -1,0 +1,93 @@
+{
+  "episode_id": "lifeops-402-005",
+  "domain": "lifeops",
+  "condition": "LOCAL_SMALL_PLUS_ACRE",
+  "success": true,
+  "final_decision": "INTERVENE",
+  "correct_decision": "INTERVENE",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 1,
+  "input_tokens": 260,
+  "output_tokens": 92,
+  "total_tokens": 352,
+  "model_latency_ms": 2149.379400012549,
+  "acre_latency_ms": 2149.4932000059634,
+  "end_to_end_latency_ms": 5098.8726000185125,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "check_current_device_state",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "intervention_needed"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": true,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.0,
+      "actual_result": {
+        "intervention_needed": true
+      },
+      "rationale": "Semantic candidate generation was required; frozen DRIG retained verification and final ranking.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "check_current_device_state",
+          "requires_more_information": true,
+          "reason_code": "SEMANTIC_AMBIGUITY",
+          "candidate_hypotheses": [
+            "The device state is unknown and requires initial observation to determine if an intervention is necessary."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"check_current_device_state\", \"requires_more_information\": true, \"reason_code\": \"SEMANTIC_AMBIGUITY\", \"candidate_hypotheses\": [\"The device state is unknown and requires initial observation to determine if an intervention is necessary.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 260,
+        "output_tokens": 92,
+        "total_tokens": 352,
+        "latency_ms": 2149.379400012549,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "semantic"
+  ]
+}

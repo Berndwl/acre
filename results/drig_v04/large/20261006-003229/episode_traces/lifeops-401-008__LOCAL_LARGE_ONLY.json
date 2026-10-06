@@ -1,0 +1,42 @@
+{
+  "episode_id": "lifeops-401-008",
+  "domain": "lifeops",
+  "condition": "LOCAL_LARGE_ONLY",
+  "success": false,
+  "final_decision": null,
+  "correct_decision": "NO_ACTION",
+  "observation_cost": 0,
+  "tool_latency": 0,
+  "model_calls": 1,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "model_latency_ms": 38898.30990001792,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 38898.30990001792,
+  "stopping_correct": false,
+  "premature_stop": true,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 1,
+  "unnecessary_model_call": 0,
+  "trace": [],
+  "failures": [
+    {
+      "failure_type": "LLM_STOPPED_TOO_EARLY",
+      "episode_id": "lifeops-401-008",
+      "step": 0,
+      "first_preventable_decision": "Stopped or returned no executable action before the blocking uncertainty was resolved.",
+      "final_symptom": "No justified final decision."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "semantic"
+  ]
+}

@@ -1,0 +1,1356 @@
+[
+  {
+    "interaction": 1457,
+    "day": 364,
+    "goal": "order_118",
+    "action": {
+      "action": "ORDER",
+      "target": "supplier_G",
+      "params": {
+        "supplier": "supplier_G",
+        "component": "component_B",
+        "quantity": 1
+      },
+      "operation_id": "order_G",
+      "candidate_id": "ORDER:supplier_G:order_G",
+      "expected_effect": {
+        "component_B": 1
+      }
+    },
+    "outcome": {
+      "success": true,
+      "reason": "",
+      "observed_outcome": "lead_1h",
+      "inventory_after": {
+        "component_A": 2,
+        "component_B": 0
+      },
+      "game_time": 364,
+      "context_fingerprint": "e422068508a8a9ff",
+      "active_order_id": "order_118"
+    },
+    "decision": {
+      "reason": "PLAN_READY_EXECUTION",
+      "goal_frontier": [
+        "ORDER:supplier_G:order_G"
+      ],
+      "goal_path": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "ORDER:supplier_G:order_G",
+        "RESERVE_STOCK:warehouse_01:reserve_B",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "plan_instance_id": "order_118:plan:119",
+      "plan_nodes": [
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "status": "SATISFIED",
+          "satisfaction_basis": "CURRENT_WORLD_STATE",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "status": "READY",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "component_B"
+          ]
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "finished_order_118"
+          ]
+        }
+      ],
+      "plan_ready_candidates": [
+        "ORDER:supplier_G:order_G"
+      ],
+      "plan_blocked_candidates": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "execution_counts": {},
+      "candidate_diagnostics": [
+        {
+          "candidate_id": "CHECK_INVENTORY:warehouse_01:check_inventory",
+          "operation_id": "check_inventory",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "inventory"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_A:query_supplier_A",
+          "operation_id": "query_supplier_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_A:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_B:query_supplier_B",
+          "operation_id": "query_supplier_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_B:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_A",
+          "operation_id": "reserve_A",
+          "canonical_inputs": {
+            "component_A": 2
+          },
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.2802129431479927e-143,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_B",
+          "operation_id": "reserve_B",
+          "canonical_inputs": {
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.25,
+          "combined_score": 0.0,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.308722450212111e-25,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_B:order_B",
+          "operation_id": "order_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.745341083753759e-97,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.8,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_READY_EXECUTION",
+          "plan_status": "READY",
+          "plan_ready": true,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_D:order_D",
+          "operation_id": "order_D",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 2.7755575615628915e-18,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "canonical_inputs": {
+            "component_A": 2,
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "finished_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "component_B"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "canonical_inputs": {
+            "finished_order_118": 1
+          },
+          "canonical_outputs": {
+            "delivered_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "finished_order_118"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "WAIT:clock:wait",
+          "operation_id": "wait",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "time_advanced": 1
+          },
+          "voi": 0.12,
+          "goal_relevance": 0.0125,
+          "combined_score": 0.034,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_C:order_C",
+          "operation_id": "order_C",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 2.7755575615628915e-18,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        }
+      ],
+      "repair_actions": 0,
+      "temporal_refresh_count": 2
+    }
+  },
+  {
+    "interaction": 1458,
+    "day": 364,
+    "goal": "order_118",
+    "action": {
+      "action": "RESERVE_STOCK",
+      "target": "warehouse_01",
+      "params": {
+        "component": "component_A",
+        "quantity": 2
+      },
+      "operation_id": "reserve_A",
+      "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_A",
+      "expected_effect": {
+        "component_A": 2
+      }
+    },
+    "outcome": {
+      "success": true,
+      "reason": "",
+      "observed_outcome": "component_A",
+      "inventory_after": {
+        "component_A": 0,
+        "component_B": 0
+      },
+      "game_time": 364,
+      "context_fingerprint": "18e47a5a174444da",
+      "active_order_id": "order_118"
+    },
+    "decision": {
+      "reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+      "goal_frontier": [
+        "ORDER:supplier_G:order_G"
+      ],
+      "goal_path": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "ORDER:supplier_G:order_G",
+        "RESERVE_STOCK:warehouse_01:reserve_B",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "plan_instance_id": "order_118:plan:119",
+      "plan_nodes": [
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "status": "SATISFIED",
+          "satisfaction_basis": "CURRENT_WORLD_STATE",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "status": "SATISFIED",
+          "satisfaction_basis": "GOAL_LOCAL_EXECUTION",
+          "executed_runs": 1,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "component_B"
+          ]
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "finished_order_118"
+          ]
+        }
+      ],
+      "plan_ready_candidates": [],
+      "plan_blocked_candidates": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "execution_counts": {
+        "order_G": 1
+      },
+      "candidate_diagnostics": [
+        {
+          "candidate_id": "CHECK_INVENTORY:warehouse_01:check_inventory",
+          "operation_id": "check_inventory",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "inventory"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_A:query_supplier_A",
+          "operation_id": "query_supplier_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_A:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_B:query_supplier_B",
+          "operation_id": "query_supplier_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_B:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_A",
+          "operation_id": "reserve_A",
+          "canonical_inputs": {
+            "component_A": 2
+          },
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.2802129431479927e-143,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_B",
+          "operation_id": "reserve_B",
+          "canonical_inputs": {
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.25,
+          "combined_score": 0.0,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.308722450212111e-25,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_B:order_B",
+          "operation_id": "order_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 3.745341083753759e-97,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_D:order_D",
+          "operation_id": "order_D",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 2.7755575615628915e-18,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "canonical_inputs": {
+            "component_A": 2,
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "finished_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "component_B"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "canonical_inputs": {
+            "finished_order_118": 1
+          },
+          "canonical_outputs": {
+            "delivered_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "finished_order_118"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "WAIT:clock:wait",
+          "operation_id": "wait",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "time_advanced": 1
+          },
+          "voi": 0.12,
+          "goal_relevance": 0.0125,
+          "combined_score": 0.034,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_C:order_C",
+          "operation_id": "order_C",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 2.7755575615628915e-18,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        }
+      ],
+      "repair_actions": 0,
+      "temporal_refresh_count": 2
+    }
+  },
+  {
+    "interaction": 1459,
+    "day": 364,
+    "goal": "order_118",
+    "action": {
+      "action": "ORDER",
+      "target": "supplier_A",
+      "params": {
+        "supplier": "supplier_A",
+        "component": "component_A",
+        "quantity": 2
+      },
+      "operation_id": "order_A",
+      "candidate_id": "ORDER:supplier_A:order_A",
+      "expected_effect": {
+        "component_A": 2
+      }
+    },
+    "outcome": {
+      "success": true,
+      "reason": "",
+      "observed_outcome": "lead_3h",
+      "inventory_after": {
+        "component_A": 0,
+        "component_B": 0
+      },
+      "game_time": 364,
+      "context_fingerprint": "ab965d24f2f81531",
+      "active_order_id": "order_118"
+    },
+    "decision": {
+      "reason": "PLAN_READY_EXECUTION",
+      "goal_frontier": [
+        "ORDER:supplier_A:order_A",
+        "ORDER:supplier_B:order_B",
+        "ORDER:supplier_C:order_C",
+        "ORDER:supplier_D:order_D",
+        "ORDER:supplier_G:order_G"
+      ],
+      "goal_path": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "ORDER:supplier_A:order_A",
+        "ORDER:supplier_B:order_B",
+        "ORDER:supplier_C:order_C",
+        "ORDER:supplier_D:order_D",
+        "ORDER:supplier_G:order_G",
+        "RESERVE_STOCK:warehouse_01:reserve_A",
+        "RESERVE_STOCK:warehouse_01:reserve_B",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "plan_instance_id": "order_118:plan:119",
+      "plan_nodes": [
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "status": "READY",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "status": "SATISFIED",
+          "satisfaction_basis": "GOAL_LOCAL_EXECUTION",
+          "executed_runs": 1,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "component_A",
+            "component_B"
+          ]
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "finished_order_118"
+          ]
+        }
+      ],
+      "plan_ready_candidates": [
+        "ORDER:supplier_A:order_A"
+      ],
+      "plan_blocked_candidates": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "execution_counts": {
+        "order_G": 1,
+        "reserve_A": 1
+      },
+      "candidate_diagnostics": [
+        {
+          "candidate_id": "CHECK_INVENTORY:warehouse_01:check_inventory",
+          "operation_id": "check_inventory",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "inventory"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_A:query_supplier_A",
+          "operation_id": "query_supplier_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_A:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_B:query_supplier_B",
+          "operation_id": "query_supplier_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_B:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_A",
+          "operation_id": "reserve_A",
+          "canonical_inputs": {
+            "component_A": 2
+          },
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_B",
+          "operation_id": "reserve_B",
+          "canonical_inputs": {
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.25,
+          "combined_score": 0.0,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.8,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_READY_EXECUTION",
+          "plan_status": "READY",
+          "plan_ready": true,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_B:order_B",
+          "operation_id": "order_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_D:order_D",
+          "operation_id": "order_D",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "canonical_inputs": {
+            "component_A": 2,
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "finished_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "component_A",
+            "component_B"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "canonical_inputs": {
+            "finished_order_118": 1
+          },
+          "canonical_outputs": {
+            "delivered_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "finished_order_118"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "WAIT:clock:wait",
+          "operation_id": "wait",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "time_advanced": 1
+          },
+          "voi": 0.12,
+          "goal_relevance": 0.0125,
+          "combined_score": 0.034,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_C:order_C",
+          "operation_id": "order_C",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        }
+      ],
+      "repair_actions": 0,
+      "temporal_refresh_count": 2
+    }
+  },
+  {
+    "interaction": 1460,
+    "day": 365,
+    "goal": "order_118",
+    "action": {
+      "action": "ORDER",
+      "target": "supplier_B",
+      "params": {
+        "supplier": "supplier_B",
+        "component": "component_A",
+        "quantity": 2
+      },
+      "operation_id": "order_B",
+      "candidate_id": "ORDER:supplier_B:order_B",
+      "expected_effect": {
+        "component_A": 2
+      }
+    },
+    "outcome": {
+      "success": true,
+      "reason": "",
+      "observed_outcome": "lead_2h",
+      "inventory_after": {
+        "component_A": 4,
+        "component_B": 1
+      },
+      "game_time": 365,
+      "context_fingerprint": "bd715f3036a75764",
+      "active_order_id": "order_118"
+    },
+    "decision": {
+      "reason": "GOAL_FRONTIER_EXECUTION",
+      "goal_frontier": [
+        "ORDER:supplier_A:order_A",
+        "ORDER:supplier_B:order_B",
+        "ORDER:supplier_C:order_C",
+        "ORDER:supplier_D:order_D",
+        "ORDER:supplier_G:order_G"
+      ],
+      "goal_path": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "ORDER:supplier_A:order_A",
+        "ORDER:supplier_B:order_B",
+        "ORDER:supplier_C:order_C",
+        "ORDER:supplier_D:order_D",
+        "ORDER:supplier_G:order_G",
+        "RESERVE_STOCK:warehouse_01:reserve_A",
+        "RESERVE_STOCK:warehouse_01:reserve_B",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "plan_instance_id": "order_118:plan:119",
+      "plan_nodes": [
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "status": "SATISFIED",
+          "satisfaction_basis": "GOAL_LOCAL_EXECUTION",
+          "executed_runs": 1,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "status": "SATISFIED",
+          "satisfaction_basis": "GOAL_LOCAL_EXECUTION",
+          "executed_runs": 1,
+          "required_runs": 1,
+          "blocked_by": []
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "component_A",
+            "component_B"
+          ]
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "status": "BLOCKED",
+          "satisfaction_basis": "NOT_SATISFIED",
+          "executed_runs": 0,
+          "required_runs": 1,
+          "blocked_by": [
+            "finished_order_118"
+          ]
+        }
+      ],
+      "plan_ready_candidates": [],
+      "plan_blocked_candidates": [
+        "DISPATCH_SHIPMENT:customer_01:ship_order",
+        "START_PRODUCTION:line_01:produce_order"
+      ],
+      "execution_counts": {
+        "order_G": 1,
+        "reserve_A": 1,
+        "order_A": 1
+      },
+      "candidate_diagnostics": [
+        {
+          "candidate_id": "CHECK_INVENTORY:warehouse_01:check_inventory",
+          "operation_id": "check_inventory",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "inventory"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_A:query_supplier_A",
+          "operation_id": "query_supplier_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_A:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "QUERY_SUPPLIER:supplier_B:query_supplier_B",
+          "operation_id": "query_supplier_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "information": "supplier:supplier_B:component_A"
+          },
+          "voi": 0.01,
+          "goal_relevance": 0.025,
+          "combined_score": 0.022000000000000006,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_A",
+          "operation_id": "reserve_A",
+          "canonical_inputs": {
+            "component_A": 2
+          },
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "RESERVE_STOCK:warehouse_01:reserve_B",
+          "operation_id": "reserve_B",
+          "canonical_inputs": {
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.25,
+          "combined_score": 0.0,
+          "confidence": 0.8999999999999999,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_A:order_A",
+          "operation_id": "order_A",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_B:order_B",
+          "operation_id": "order_B",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_G:order_G",
+          "operation_id": "order_G",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_B": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "PLAN_SATISFIED",
+          "plan_status": "SATISFIED",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_D:order_D",
+          "operation_id": "order_D",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "START_PRODUCTION:line_01:produce_order",
+          "operation_id": "produce_order",
+          "canonical_inputs": {
+            "component_A": 2,
+            "component_B": 1
+          },
+          "canonical_outputs": {
+            "finished_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "component_A",
+            "component_B"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "DISPATCH_SHIPMENT:customer_01:ship_order",
+          "operation_id": "ship_order",
+          "canonical_inputs": {
+            "finished_order_118": 1
+          },
+          "canonical_outputs": {
+            "delivered_order_118": 1
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.5,
+          "combined_score": 0.0,
+          "confidence": 0.95,
+          "decision_reason": "TEMPORALLY_INAPPLICABLE",
+          "plan_status": "BLOCKED",
+          "plan_ready": false,
+          "plan_blocked_by": [
+            "finished_order_118"
+          ],
+          "temporal_applicability": "CURRENTLY_INAPPLICABLE"
+        },
+        {
+          "candidate_id": "WAIT:clock:wait",
+          "operation_id": "wait",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "time_advanced": 1
+          },
+          "voi": 0.12,
+          "goal_relevance": 0.0125,
+          "combined_score": 0.034,
+          "confidence": 0.95,
+          "decision_reason": "GLOBAL_EPISTEMIC_EXPLORATION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        },
+        {
+          "candidate_id": "ORDER:supplier_C:order_C",
+          "operation_id": "order_C",
+          "canonical_inputs": {},
+          "canonical_outputs": {
+            "component_A": 2
+          },
+          "voi": 0.2,
+          "goal_relevance": 0.0,
+          "combined_score": 0.04000000000000001,
+          "confidence": 0.95,
+          "decision_reason": "GOAL_FRONTIER_EXECUTION",
+          "plan_status": "NOT_IN_PLAN",
+          "plan_ready": false,
+          "plan_blocked_by": [],
+          "temporal_applicability": "CURRENTLY_APPLICABLE"
+        }
+      ],
+      "repair_actions": 0,
+      "temporal_refresh_count": 2
+    }
+  }
+]

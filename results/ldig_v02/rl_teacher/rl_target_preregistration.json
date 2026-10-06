@@ -1,0 +1,33 @@
+{
+  "T_MODERATE": 330.0,
+  "T_STRONG": 450.0,
+  "algorithm": "Stable-Baselines3 PPO",
+  "algorithm_change_justification": "DQN failed the v0.1 ten-seed gate and a separate 30k-step five-seed reachability pilot.",
+  "comparison_budget": 30000,
+  "comparison_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "environment": "Gymnasium CartPole-v1",
+  "evaluation_interval": 5000,
+  "frozen_before_comparison": true,
+  "pilot_budget": 30000,
+  "pilot_seeds": [
+    701,
+    709,
+    719,
+    727,
+    733
+  ],
+  "preregistration_hash": "92ed19f022a48901d1a47b990fbad2fd853d0004b252beef68933c0982cf1903",
+  "strong_reachable_by_majority": true,
+  "target_rule": "70% of pilot P25 and 90% of pilot median, floored at 20 and moderate+5"
+}

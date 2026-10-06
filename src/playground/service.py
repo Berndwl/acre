@@ -50,7 +50,14 @@ class PlaygroundService:
     """Singleton service managing model lifecycle and execution."""
 
     def __init__(self):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = "cpu"
+        if torch.cuda.is_available():
+            try:
+                _t = torch.zeros(1, device="cuda")
+                device = "cuda"
+            except Exception:
+                device = "cpu"
+        self.device = device
         self.compiler: Optional[SemanticCompilerV4] = None
         self.reasoner: Optional[QwenV41SemanticReasoner] = None
         self.master_embeddings: Dict[str, torch.Tensor] = {}

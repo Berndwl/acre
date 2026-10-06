@@ -1,0 +1,74 @@
+{
+  "episode_id": "debugging-401-006",
+  "domain": "debugging",
+  "condition": "AR4_ACRE_EPISTEMIC_ROUTER",
+  "success": true,
+  "final_decision": "PATCH_DEPENDENCY",
+  "correct_decision": "PATCH_DEPENDENCY",
+  "observation_cost": 1.3,
+  "tool_latency": 1.0,
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_tokens": 0,
+  "model_latency_ms": 0,
+  "acre_latency_ms": 0.021899992134422064,
+  "end_to_end_latency_ms": 1000.0218999921344,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "repair_branch": false
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "OBSERVATION",
+      "selected_action": {
+        "action_id": "rerun_targeted_test",
+        "action_type": "RUN_TEST",
+        "source": "current",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.3,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "repair_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.0,
+        "local_score": 0.52,
+        "provenance": "VERIFIED_CURRENT_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.3,
+      "actual_result": {
+        "repair_branch": false
+      },
+      "rationale": "A structured decision-relevant check is sufficient; semantic inference is unnecessary.",
+      "model_call": null
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "stale"
+  ],
+  "routing_policy": "AR4_ACRE_EPISTEMIC_ROUTER"
+}

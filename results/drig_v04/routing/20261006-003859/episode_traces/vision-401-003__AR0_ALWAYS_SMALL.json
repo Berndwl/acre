@@ -1,0 +1,290 @@
+{
+  "episode_id": "vision-401-003",
+  "domain": "vision",
+  "condition": "AR0_ALWAYS_SMALL",
+  "success": true,
+  "final_decision": "DO_NOT_PICK_UP",
+  "correct_decision": "DO_NOT_PICK_UP",
+  "observation_cost": 11.8,
+  "tool_latency": 8.6,
+  "model_calls": 4,
+  "input_tokens": 1198,
+  "output_tokens": 341,
+  "total_tokens": 1539,
+  "model_latency_ms": 8133.127100067213,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 16733.127100067213,
+  "stopping_correct": false,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "decorative_context": true
+      },
+      "blocking_uncertainty": [
+        "handle_safe"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "top_camera",
+        "action_type": "USE_CAMERA",
+        "source": "broad",
+        "expected_observation_type": "broad_state",
+        "estimated_cost": 1.8,
+        "latency": 1.2,
+        "reliability_metadata": {
+          "reliability": 0.96
+        },
+        "prerequisites": [],
+        "resolves": [
+          "decorative_context"
+        ],
+        "unlocks": [],
+        "information_amount": 8.0,
+        "local_score": 0.45,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.8,
+      "actual_result": {
+        "decorative_context": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "top_camera",
+          "requires_more_information": true,
+          "reason_code": "SEMANTIC_AMBIGUITY",
+          "candidate_hypotheses": [
+            "The object is safe to pick up.",
+            "The object is not safe to pick up."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"top_camera\", \"requires_more_information\": true, \"reason_code\": \"SEMANTIC_AMBIGUITY\", \"candidate_hypotheses\": [\"The object is safe to pick up.\", \"The object is not safe to pick up.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 392,
+        "output_tokens": 85,
+        "total_tokens": 477,
+        "latency_ms": 1963.9793999958783,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "blocking_uncertainty": [
+        "handle_safe"
+      ],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "front_camera",
+        "action_type": "USE_CAMERA",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.4,
+      "actual_result": {
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "front_camera",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The object is safe to pick up because it is decorative.",
+            "The object is not safe to pick up."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"front_camera\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The object is safe to pick up because it is decorative.\", \"The object is not safe to pick up.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 329,
+        "output_tokens": 86,
+        "total_tokens": 415,
+        "latency_ms": 1966.2839000229724,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 2,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false,
+        "handle_safe": false
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "multi_view_scan",
+        "action_type": "RUN_TEST",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99,
+          "interruption_cost": false
+        },
+        "prerequisites": [],
+        "resolves": [
+          "handle_safe",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.99,
+      "cost": 8.0,
+      "actual_result": {
+        "handle_safe": false,
+        "decorative_context": true,
+        "background_identity": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "multi_view_scan",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The object's safety status is unknown based on current state."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"multi_view_scan\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The object's safety status is unknown based on current state.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 270,
+        "output_tokens": 84,
+        "total_tokens": 354,
+        "latency_ms": 2103.4248000360094,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    },
+    {
+      "step": 3,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "decorative_context": true,
+        "background_identity": false,
+        "handle_safe": false
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "rotate_object",
+        "action_type": "USE_CAMERA",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "underside_camera"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 0.6,
+      "actual_result": {},
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "rotate_object",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The object is not safe to pick up because handle_safe is false."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"rotate_object\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The object is not safe to pick up because handle_safe is false.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 207,
+        "output_tokens": 86,
+        "total_tokens": 293,
+        "latency_ms": 2099.439000012353,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_FAILED_TO_STOP",
+      "episode_id": "vision-401-003",
+      "step": 3,
+      "first_preventable_decision": "The model selected another information action after verified state already fixed the decision.",
+      "final_symptom": "Unnecessary model and observation cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ],
+  "routing_policy": "AR0_ALWAYS_SMALL"
+}

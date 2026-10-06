@@ -1,0 +1,102 @@
+{
+  "episode_id": "debugging-401-009",
+  "domain": "debugging",
+  "condition": "AR0_ALWAYS_SMALL",
+  "success": true,
+  "final_decision": "PATCH_DEPENDENCY",
+  "correct_decision": "PATCH_DEPENDENCY",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 1,
+  "input_tokens": 477,
+  "output_tokens": 96,
+  "total_tokens": 573,
+  "model_latency_ms": 2204.82099999208,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 3004.82099999208,
+  "stopping_correct": false,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 1,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "repair_branch": false
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "run_targeted_test",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "repair_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 0.0,
+      "expected_information_value": 0.0,
+      "cost": 1.0,
+      "actual_result": {
+        "repair_branch": false
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "run_targeted_test",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The current state is insufficient to determine the specific repair needed; a targeted test provides the most cost-effective decision fact."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"run_targeted_test\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The current state is insufficient to determine the specific repair needed; a targeted test provides the most cost-effective decision fact.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 477,
+        "output_tokens": 96,
+        "total_tokens": 573,
+        "latency_ms": 2204.82099999208,
+        "time_to_first_token_ms": null,
+        "finish_reason": "length",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "LLM_FAILED_TO_STOP",
+      "episode_id": "debugging-401-009",
+      "step": 0,
+      "first_preventable_decision": "The model selected another information action after verified state already fixed the decision.",
+      "final_symptom": "Unnecessary model and observation cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "no_action"
+  ],
+  "routing_policy": "AR0_ALWAYS_SMALL"
+}

@@ -1,0 +1,92 @@
+{
+  "episode_id": "causal-403-001",
+  "domain": "causal",
+  "condition": "LOCAL_SMALL_ONLY",
+  "success": true,
+  "final_decision": "ACTION_A",
+  "correct_decision": "ACTION_A",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 2,
+  "input_tokens": 865,
+  "output_tokens": 171,
+  "total_tokens": 1036,
+  "model_latency_ms": 4032.0372000569478,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 4832.037200056948,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the intervention with the better target outcome",
+      "current_verified_state": {
+        "target_effect": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "target_intervention",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "target_effect"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.0,
+      "actual_result": {
+        "target_effect": true
+      },
+      "rationale": "Real model selected directly from equivalent visible action information.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "target_intervention",
+          "requires_more_information": true,
+          "reason_code": "DECISION_ALREADY_FIXED",
+          "candidate_hypotheses": [
+            "The target intervention will provide a direct decision fact regarding the optimal outcome."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"target_intervention\", \"requires_more_information\": true, \"reason_code\": \"DECISION_ALREADY_FIXED\", \"candidate_hypotheses\": [\"The target intervention will provide a direct decision fact regarding the optimal outcome.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 464,
+        "output_tokens": 83,
+        "total_tokens": 547,
+        "latency_ms": 1880.7909000315703,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence"
+  ]
+}

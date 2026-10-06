@@ -1,0 +1,42 @@
+{
+  "verdict": "EVALUATION_READY",
+  "result": {
+    "playground": "robot-skills",
+    "primary_metric": "skill_reuse_rate",
+    "seeds": [
+      1,
+      7,
+      21,
+      42,
+      84
+    ],
+    "conditions": [
+      {
+        "condition": "REASON_ONLY",
+        "n": 5,
+        "task_success_rate": 1.0,
+        "mean_environment_steps": 30.0,
+        "skill_reuse_rate": 0.0,
+        "novel_context_recovery": 0.0
+      },
+      {
+        "condition": "SKILL_ONLY",
+        "n": 5,
+        "task_success_rate": 0.6,
+        "mean_environment_steps": 12.0,
+        "skill_reuse_rate": 1.0,
+        "novel_context_recovery": 0.0
+      },
+      {
+        "condition": "ACRE_RL",
+        "n": 5,
+        "task_success_rate": 1.0,
+        "mean_environment_steps": 15.0,
+        "skill_reuse_rate": 1.0,
+        "novel_context_recovery": 1.0
+      }
+    ],
+    "physical_robot": false
+  },
+  "claim_boundary": "controlled seeded simulator only"
+}

@@ -1,0 +1,426 @@
+{
+  "episode_id": "lifeops-311-003",
+  "domain": "lifeops",
+  "policy": "B4_LLM_ONLY",
+  "goal": "Decide whether a useful intervention is warranted",
+  "success": true,
+  "correct_decision": "INTERVENE",
+  "final_decision": "INTERVENE",
+  "information_cost": 1.5,
+  "latency": 1.1,
+  "observations": 2,
+  "useful_observations": 2,
+  "decision_relevant_observation_efficiency": 1.0,
+  "over_investigation": false,
+  "premature_stop": false,
+  "llm_calls": 2,
+  "tokens": 840,
+  "large_model_calls": 2,
+  "small_model_calls": 0,
+  "no_model_decision": false,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {},
+      "open_unknowns": [
+        {
+          "proposition": "intervention_needed",
+          "affected_decisions": {
+            "true": "INTERVENE",
+            "false": "NO_ACTION"
+          },
+          "currently_available_information_actions": [
+            "cheap_decisive",
+            "expensive_global",
+            "semantic_target"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 1.0
+        },
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "INTERVENE",
+            "false": "INTERVENE"
+          },
+          "currently_available_information_actions": [
+            "high_entropy_irrelevant",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "NO_ACTION",
+            "false": "NO_ACTION"
+          },
+          "currently_available_information_actions": [
+            "misleading_confident",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "misleading_confident",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "intervention_needed",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "locate_target",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "location",
+          "estimated_cost": 0.6,
+          "latency": 0.4,
+          "reliability_metadata": {
+            "reliability": 1.0
+          },
+          "prerequisites": [],
+          "resolves": [],
+          "unlocks": [
+            "revealed_decisive"
+          ],
+          "information_amount": 0.3,
+          "local_score": 0.4,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "misleading_confident",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "locate_target",
+          "decision_impact": 0.6,
+          "resolution_power": 0.6,
+          "cost": 0.6,
+          "selected_score": 0.6,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "locate_target",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "revealed_decisive"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {},
+      "structured_rationale": {
+        "goal": "Decide whether a useful intervention is warranted",
+        "blocking_uncertainty": [
+          "intervention_needed"
+        ],
+        "selected": "locate_target",
+        "why": "strong semantic proxy selected a check directly",
+        "expected_decision_effect": 0.6,
+        "cost": 0.6
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Decide whether a useful intervention is warranted",
+      "current_verified_state": {
+        "intervention_needed": true
+      },
+      "open_unknowns": [
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "INTERVENE",
+            "false": "INTERVENE"
+          },
+          "currently_available_information_actions": [
+            "high_entropy_irrelevant",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "NO_ACTION",
+            "false": "NO_ACTION"
+          },
+          "currently_available_information_actions": [
+            "misleading_confident",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "misleading_confident",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "intervention_needed",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "revealed_decisive",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 0.9,
+          "latency": 0.7,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [
+            "locate_target"
+          ],
+          "resolves": [
+            "intervention_needed"
+          ],
+          "unlocks": [],
+          "information_amount": 1.0,
+          "local_score": 0.5,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "misleading_confident",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "revealed_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 0.9,
+          "selected_score": 1.0888888888888888,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "revealed_decisive",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 0.9,
+        "latency": 0.7,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [
+          "locate_target"
+        ],
+        "resolves": [
+          "intervention_needed"
+        ],
+        "unlocks": [],
+        "information_amount": 1.0,
+        "local_score": 0.5,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "intervention_needed": true
+      },
+      "structured_rationale": {
+        "goal": "Decide whether a useful intervention is warranted",
+        "blocking_uncertainty": [],
+        "selected": "revealed_decisive",
+        "why": "strong semantic proxy selected a check directly",
+        "expected_decision_effect": 1.0,
+        "cost": 0.9
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

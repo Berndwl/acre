@@ -1,0 +1,426 @@
+{
+  "episode_id": "troubleshooting-301-003",
+  "domain": "troubleshooting",
+  "policy": "B0_RANDOM",
+  "goal": "Choose the repair that restores the device safely",
+  "success": true,
+  "correct_decision": "RESET_POWER",
+  "final_decision": "RESET_POWER",
+  "information_cost": 1.5,
+  "latency": 1.1,
+  "observations": 2,
+  "useful_observations": 2,
+  "decision_relevant_observation_efficiency": 1.0,
+  "over_investigation": false,
+  "premature_stop": false,
+  "llm_calls": 0,
+  "tokens": 0,
+  "large_model_calls": 0,
+  "small_model_calls": 0,
+  "no_model_decision": true,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {},
+      "open_unknowns": [
+        {
+          "proposition": "fault_branch",
+          "affected_decisions": {
+            "true": "RESET_POWER",
+            "false": "RECONFIGURE"
+          },
+          "currently_available_information_actions": [
+            "cheap_decisive",
+            "expensive_global",
+            "semantic_target"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 1.0
+        },
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "RESET_POWER",
+            "false": "RESET_POWER"
+          },
+          "currently_available_information_actions": [
+            "high_entropy_irrelevant",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "RECONFIGURE",
+            "false": "RECONFIGURE"
+          },
+          "currently_available_information_actions": [
+            "misleading_confident",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "misleading_confident",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "fault_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "locate_target",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "location",
+          "estimated_cost": 0.6,
+          "latency": 0.4,
+          "reliability_metadata": {
+            "reliability": 1.0
+          },
+          "prerequisites": [],
+          "resolves": [],
+          "unlocks": [
+            "revealed_decisive"
+          ],
+          "information_amount": 0.3,
+          "local_score": 0.4,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "misleading_confident",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "locate_target",
+          "decision_impact": 0.6,
+          "resolution_power": 0.6,
+          "cost": 0.6,
+          "selected_score": 0.6,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "locate_target",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "location",
+        "estimated_cost": 0.6,
+        "latency": 0.4,
+        "reliability_metadata": {
+          "reliability": 1.0
+        },
+        "prerequisites": [],
+        "resolves": [],
+        "unlocks": [
+          "revealed_decisive"
+        ],
+        "information_amount": 0.3,
+        "local_score": 0.4,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {},
+      "structured_rationale": {
+        "goal": "Choose the repair that restores the device safely",
+        "blocking_uncertainty": [
+          "fault_branch"
+        ],
+        "selected": "locate_target",
+        "why": "uniform random available check",
+        "expected_decision_effect": 0.6,
+        "cost": 0.6
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Choose the repair that restores the device safely",
+      "current_verified_state": {
+        "fault_branch": true
+      },
+      "open_unknowns": [
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "RESET_POWER",
+            "false": "RESET_POWER"
+          },
+          "currently_available_information_actions": [
+            "high_entropy_irrelevant",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "RECONFIGURE",
+            "false": "RECONFIGURE"
+          },
+          "currently_available_information_actions": [
+            "misleading_confident",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "misleading_confident",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "fault_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "revealed_decisive",
+          "action_type": "OBSERVE_SENSOR",
+          "source": "targeted",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 0.9,
+          "latency": 0.7,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [
+            "locate_target"
+          ],
+          "resolves": [
+            "fault_branch"
+          ],
+          "unlocks": [],
+          "information_amount": 1.0,
+          "local_score": 0.5,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "misleading_confident",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "revealed_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 0.9,
+          "selected_score": 1.0888888888888888,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "revealed_decisive",
+        "action_type": "OBSERVE_SENSOR",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 0.9,
+        "latency": 0.7,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [
+          "locate_target"
+        ],
+        "resolves": [
+          "fault_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.0,
+        "local_score": 0.5,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "fault_branch": true
+      },
+      "structured_rationale": {
+        "goal": "Choose the repair that restores the device safely",
+        "blocking_uncertainty": [],
+        "selected": "revealed_decisive",
+        "why": "uniform random available check",
+        "expected_decision_effect": 1.0,
+        "cost": 0.9
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "multi_step"
+  ]
+}

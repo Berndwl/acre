@@ -1,0 +1,93 @@
+{
+  "episode_id": "debugging-402-005",
+  "domain": "debugging",
+  "condition": "LOCAL_SMALL_PLUS_ACRE",
+  "success": true,
+  "final_decision": "PATCH_CONFIG",
+  "correct_decision": "PATCH_CONFIG",
+  "observation_cost": 1.0,
+  "tool_latency": 0.8,
+  "model_calls": 1,
+  "input_tokens": 255,
+  "output_tokens": 88,
+  "total_tokens": 343,
+  "model_latency_ms": 1998.3924999833107,
+  "acre_latency_ms": 1998.5419000149705,
+  "end_to_end_latency_ms": 4796.934399998281,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "repair_branch": true
+      },
+      "blocking_uncertainty": [],
+      "selected_resource": "LOCAL_SMALL",
+      "selected_action": {
+        "action_id": "run_targeted_test",
+        "action_type": "RUN_TEST",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "repair_branch"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": true,
+        "temporally_applicable": true
+      },
+      "expected_decision_impact": 1.0,
+      "expected_information_value": 0.98,
+      "cost": 1.0,
+      "actual_result": {
+        "repair_branch": true
+      },
+      "rationale": "Semantic candidate generation was required; frozen DRIG retained verification and final ranking.",
+      "model_call": {
+        "valid": true,
+        "parsed": {
+          "selected_action": "run_targeted_test",
+          "requires_more_information": true,
+          "reason_code": "GLOBAL_CHECK_NEEDED",
+          "candidate_hypotheses": [
+            "The system requires a targeted test to identify the specific failure point before a repair can be selected."
+          ],
+          "environment_claim": "NONE"
+        },
+        "raw": "{\"selected_action\": \"run_targeted_test\", \"requires_more_information\": true, \"reason_code\": \"GLOBAL_CHECK_NEEDED\", \"candidate_hypotheses\": [\"The system requires a targeted test to identify the specific failure point before a repair can be selected.\"], \"environment_claim\": \"NONE\"}",
+        "input_tokens": 255,
+        "output_tokens": 88,
+        "total_tokens": 343,
+        "latency_ms": 1998.3924999833107,
+        "time_to_first_token_ms": null,
+        "finish_reason": "stop",
+        "model": "acre-drig-medium",
+        "error": null
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "semantic"
+  ]
+}

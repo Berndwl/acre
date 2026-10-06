@@ -1,0 +1,231 @@
+{
+  "audit_version": "ACRE-GDC-v0.2a-gate1",
+  "conclusion": "All required operations are represented and proposed; Test C fails downstream when GDC selects assemble_01 before synth_01 and then demotes the repeatedly blocked synth operation.",
+  "description": "L4 Deep Causal Chain Composition (~78% Graph Known)",
+  "memory_hash": "ff19f0a5e23591b3",
+  "operation_coverage": "PASS",
+  "required_chain_proposal_recall": 1.0,
+  "required_chain_steps": [
+    {
+      "action": "MINE",
+      "operation_id": "mine_block_01",
+      "step": 1,
+      "target": "block_01"
+    },
+    {
+      "action": "MINE",
+      "operation_id": "mine_block_01",
+      "step": 2,
+      "target": "block_01"
+    },
+    {
+      "action": "TRANSFORM",
+      "operation_id": "transform_01",
+      "step": 3,
+      "target": "station_01"
+    },
+    {
+      "action": "CRAFT",
+      "operation_id": "craft_tool_01",
+      "step": 4,
+      "target": "station_01"
+    },
+    {
+      "action": "MINE",
+      "operation_id": "mine_block_02",
+      "step": 5,
+      "target": "block_02"
+    },
+    {
+      "action": "SMELT",
+      "operation_id": "smelt_01",
+      "step": 6,
+      "target": "station_03"
+    },
+    {
+      "action": "MOVE_TO",
+      "operation_id": "move_to_region_b",
+      "step": 7,
+      "target": "REGION_B"
+    },
+    {
+      "action": "MINE",
+      "operation_id": "mine_block_03",
+      "step": 8,
+      "target": "block_03"
+    },
+    {
+      "action": "FUSE",
+      "operation_id": "fuse_01",
+      "step": 9,
+      "target": "station_02"
+    },
+    {
+      "action": "FINAL_SYNTHESIS",
+      "operation_id": "synth_01",
+      "step": 10,
+      "target": "station_02"
+    },
+    {
+      "action": "ASSEMBLE",
+      "operation_id": "assemble_01",
+      "step": 11,
+      "target": "station_01"
+    }
+  ],
+  "required_operation_coverage": 1.0,
+  "required_operations": [
+    {
+      "candidate_count": 2,
+      "candidate_ids": [
+        "MINE:block_01:mine_block_01",
+        "MINE:block_01:mine_block_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "mine_block_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_01:transform_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "transform_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_01:craft_tool_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "craft_tool_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "MINE:block_02:mine_block_02"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "mine_block_02",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_03:smelt_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_UNKNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": false,
+      "operation_id": "smelt_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "MOVE_TO:REGION_B:move_to_region_b"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_UNKNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": false,
+      "operation_id": "move_to_region_b",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "MINE:block_03:mine_block_03"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "mine_block_03",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_02:fuse_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "fuse_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_02:synth_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "synth_01",
+      "trace_proposed": true
+    },
+    {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_01:assemble_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "assemble_01",
+      "trace_proposed": true
+    }
+  ],
+  "root_cause_classification": "COMPOSITION_FAILURE",
+  "scenario_hash": "a017347f9fb4ca51",
+  "scenario_id": "persist_L4_s401_ep2_Y",
+  "totem_path": {
+    "final_input_canonical": "item_06",
+    "final_operation": {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_01:assemble_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "assemble_01",
+      "trace_proposed": true
+    },
+    "producer_operation": {
+      "candidate_count": 1,
+      "candidate_ids": [
+        "USE_STATION:station_02:synth_01"
+      ],
+      "candidate_present": true,
+      "coverage_category": "PRESENT_KNOWN",
+      "executable_adapter_path": true,
+      "known_or_hypothesized": true,
+      "operation_id": "synth_01",
+      "trace_proposed": true
+    },
+    "producer_output_canonical": "item_06"
+  }
+}

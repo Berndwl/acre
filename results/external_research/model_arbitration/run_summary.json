@@ -1,0 +1,74 @@
+{
+  "experiment": "epistemic_model_arbitration",
+  "seeds": [
+    1,
+    7,
+    21,
+    42,
+    84
+  ],
+  "conditions": [
+    {
+      "router": "ALWAYS_SMALL",
+      "n": 60,
+      "success_rate": 0.333,
+      "success_per_cost": 0.3333,
+      "cost_units": 60.0,
+      "large_model_calls": 0,
+      "unnecessary_escalations": 0,
+      "missed_escalations": 0
+    },
+    {
+      "router": "ALWAYS_LARGE",
+      "n": 60,
+      "success_rate": 0.5,
+      "success_per_cost": 0.1,
+      "cost_units": 300.0,
+      "large_model_calls": 60,
+      "unnecessary_escalations": 20,
+      "missed_escalations": 0
+    },
+    {
+      "router": "STATIC_RULE_ROUTER",
+      "n": 60,
+      "success_rate": 0.917,
+      "success_per_cost": 0.3235,
+      "cost_units": 170.0,
+      "large_model_calls": 20,
+      "unnecessary_escalations": 0,
+      "missed_escalations": 5
+    },
+    {
+      "router": "PROMPT_DIFFICULTY_ROUTER",
+      "n": 60,
+      "success_rate": 0.917,
+      "success_per_cost": 0.3235,
+      "cost_units": 170.0,
+      "large_model_calls": 20,
+      "unnecessary_escalations": 0,
+      "missed_escalations": 5
+    },
+    {
+      "router": "LLM_SELF_ROUTER",
+      "n": 60,
+      "success_rate": 0.917,
+      "success_per_cost": 0.3235,
+      "cost_units": 170.0,
+      "large_model_calls": 20,
+      "unnecessary_escalations": 0,
+      "missed_escalations": 5
+    },
+    {
+      "router": "ACRE_EPISTEMIC_ROUTER",
+      "n": 60,
+      "success_rate": 1.0,
+      "success_per_cost": 0.3243,
+      "cost_units": 185.0,
+      "large_model_calls": 25,
+      "unnecessary_escalations": 0,
+      "missed_escalations": 0
+    }
+  ],
+  "world_shift": "world model degrades in second half",
+  "claim_boundary": "controlled routing experiment"
+}

@@ -1,0 +1,62 @@
+{
+  "module": "rl-teacher",
+  "source_types": [
+    "WORLD_MODEL_PREDICTION",
+    "ACRE_BELIEVED",
+    "VERIFIED_RESULT"
+  ],
+  "result": {
+    "experiment": "acre_rl_experience_teacher",
+    "seeds": [
+      1,
+      7,
+      21,
+      42,
+      84
+    ],
+    "conditions": [
+      {
+        "condition": "R0_NORMAL_RL",
+        "n": 5,
+        "mean_interactions_to_fixed_performance": 43.8,
+        "mean_post_shift_interactions": 1.4,
+        "failures": 4,
+        "teacher_calls": 0
+      },
+      {
+        "condition": "R1_RANDOM_CURRICULUM",
+        "n": 5,
+        "mean_interactions_to_fixed_performance": 43.8,
+        "mean_post_shift_interactions": 1.4,
+        "failures": 4,
+        "teacher_calls": 219
+      },
+      {
+        "condition": "R2_LLM_TEACHER",
+        "n": 5,
+        "mean_interactions_to_fixed_performance": 36.0,
+        "mean_post_shift_interactions": 2.0,
+        "failures": 4,
+        "teacher_calls": 180
+      },
+      {
+        "condition": "R3_ACRE_TEACHER",
+        "n": 5,
+        "mean_interactions_to_fixed_performance": 36.0,
+        "mean_post_shift_interactions": 1.0,
+        "failures": 4,
+        "teacher_calls": 180
+      },
+      {
+        "condition": "R4_LLM_ACRE_TEACHER",
+        "n": 5,
+        "mean_interactions_to_fixed_performance": 36.0,
+        "mean_post_shift_interactions": 1.0,
+        "failures": 4,
+        "teacher_calls": 180
+      }
+    ],
+    "reward_unchanged": true,
+    "claim_boundary": "controlled learning loop; not action-selector RL"
+  }
+}

@@ -44,13 +44,24 @@ class VoiPlanner:
 
         for act in candidate_actions:
             # Determine relevant hypotheses targeted by this action
-            targeted_hyps = [
-                h for h in unresolved_hyps
-                if h.subject == act.target or h.target == act.target or act.target in h.id
-            ]
+            op_id = getattr(act, "operation_id", None) or act.parameters.get("operation_id") or act.parameters.get("recipe_id")
+            if op_id and op_id != "default":
+                targeted_hyps = [
+                    h for h in unresolved_hyps
+                    if (h.metadata.get("operation_id") == op_id or op_id in h.id or 
+                        ((h.subject == act.target or h.target == act.target) and (not h.metadata.get("operation_id") or h.metadata.get("operation_id") == op_id)))
+                ]
+                cand_key = getattr(act, "candidate_id", f"{act.action_type}:{act.target}:{op_id}")
+                is_unknown_probe = (current_beliefs.get(cand_key, "UNKNOWN") == "UNKNOWN" or 
+                                    current_beliefs.get(op_id, "UNKNOWN") == "UNKNOWN" or
+                                    current_beliefs.get(act.target, "UNKNOWN") == "UNKNOWN")
+            else:
+                targeted_hyps = [
+                    h for h in unresolved_hyps
+                    if h.subject == act.target or h.target == act.target or act.target in h.id
+                ]
+                is_unknown_probe = (current_beliefs.get(act.target, "UNKNOWN") == "UNKNOWN")
 
-            # If no direct match, check if target is an unknown node
-            is_unknown_probe = (current_beliefs.get(act.target, "UNKNOWN") == "UNKNOWN")
             
             # Estimate entropy reduction
             if targeted_hyps:

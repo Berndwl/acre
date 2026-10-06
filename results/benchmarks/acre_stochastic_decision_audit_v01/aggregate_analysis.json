@@ -1,0 +1,65 @@
+{
+  "audit": "ACRE-SDA-v0.1",
+  "counterfactual_exact_rng_replay": false,
+  "decision": "TARGETED_RESAMPLING_POLICY_REVISION_ONLY",
+  "decision_gate": "SDA-C",
+  "legacy_failed_episodes": 2,
+  "primary_classes": {
+    "RESAMPLE_POLICY_FAILURE": 4,
+    "UNMODELLED_OUTCOME_FAILURE": 2
+  },
+  "rationale": "Residual v0.4 failures repeatedly show the operation outcome model is present and resampling is selected, but resampling is closed when one expected outcome arrives before the GoalFrontier quantity is satisfied. The repeated deficit is policy timing/outcome-to-goal linkage, not a need for full stochastic action-value machinery.",
+  "scanned_failed_traces": [
+    {
+      "episode": "gate1_SOE_804",
+      "failed": true,
+      "source": "v0.4",
+      "trace_steps": 48
+    },
+    {
+      "episode": "paired_80_1_ACRE_GDC_v0.4_SOE",
+      "failed": true,
+      "source": "v0.4",
+      "trace_steps": 48
+    },
+    {
+      "episode": "paired_60_1_ACRE_GDC_v0.4_SOE",
+      "failed": true,
+      "source": "v0.4",
+      "trace_steps": 48
+    },
+    {
+      "episode": "paired_60_2_ACRE_GDC_v0.4_SOE",
+      "failed": true,
+      "source": "v0.4",
+      "trace_steps": 48
+    },
+    {
+      "episode": "live_ds_stochastic_causality_804",
+      "failed": true,
+      "source": "live-v0.1",
+      "trace_steps": 32
+    },
+    {
+      "episode": "live_ds_stochastic_causality_805",
+      "failed": true,
+      "source": "live-v0.1",
+      "trace_steps": 32
+    }
+  ],
+  "targeted_policy_validation": {
+    "N": 6,
+    "conditions": [
+      "60/ 40",
+      "80/ 20"
+    ],
+    "exact_rng_replay": false,
+    "interpretation": "mechanism-level repair exercised live; no paired end-to-end improvement claim because this is not a matched controller experiment",
+    "resamples": 3,
+    "successes": 4
+  },
+  "v04_better_candidate_or_resample_available": 4,
+  "v04_failed_episodes": 4,
+  "v04_multi_outcome_known_at_first_bad_decision": 4,
+  "v05_justified": false
+}

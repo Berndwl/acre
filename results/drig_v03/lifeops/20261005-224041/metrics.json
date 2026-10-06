@@ -1,0 +1,393 @@
+{
+  "conditions": [
+    {
+      "condition": "B0_RANDOM",
+      "decision_changes_per_observation": 0.6430868167202572,
+      "decision_relevant_observation_efficiency": 0.5733333333333334,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 4.268598785593315,
+        "ci95_low": 3.4084012144066853,
+        "mean": 3.8385000000000002,
+        "median": 3.2,
+        "variance": 9.630620854271356
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 1.555,
+      "over_investigation_rate": 0.425,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 4.1655,
+      "sensor_checks": 218,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 5.779028342818377,
+        "ci95_low": 4.611971657181622,
+        "mean": 5.195499999999999,
+        "median": 4.5,
+        "variance": 17.72726608040201
+      },
+      "unnecessary_interruptions": 93,
+      "useful_information_rate": 0.6045016077170418,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 93
+    },
+    {
+      "condition": "B1_GREEDY_CONFIDENCE",
+      "decision_changes_per_observation": 0.625,
+      "decision_relevant_observation_efficiency": 0.4,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 5.989034005308574,
+        "ci95_low": 5.210965994691425,
+        "mean": 5.6,
+        "median": 7.0,
+        "variance": 7.8793969849246235
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 1.6,
+      "over_investigation_rate": 0.8,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 6.49,
+      "sensor_checks": 160,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 8.042417092842943,
+        "ci95_low": 6.9975829071570566,
+        "mean": 7.52,
+        "median": 9.4,
+        "variance": 14.208643216080404
+      },
+      "unnecessary_interruptions": 160,
+      "useful_information_rate": 0.5,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 160
+    },
+    {
+      "condition": "B2_MAX_ENTROPY",
+      "decision_changes_per_observation": 1.25,
+      "decision_relevant_observation_efficiency": 0.8,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 5.133457718835921,
+        "ci95_low": 4.466542281164078,
+        "mean": 4.8,
+        "median": 6.0,
+        "variance": 5.788944723618091
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 0.8,
+      "over_investigation_rate": 0.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 5.37,
+      "sensor_checks": 0,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 6.844610291781229,
+        "ci95_low": 5.955389708218772,
+        "mean": 6.4,
+        "median": 8.0,
+        "variance": 10.291457286432161
+      },
+      "unnecessary_interruptions": 160,
+      "useful_information_rate": 1.0,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 160
+    },
+    {
+      "condition": "B3_COST_NORMALIZED_INFORMATION_GAIN",
+      "decision_changes_per_observation": 0.625,
+      "decision_relevant_observation_efficiency": 0.4,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 6.160149262603105,
+        "ci95_low": 5.359850737396894,
+        "mean": 5.76,
+        "median": 7.2,
+        "variance": 8.336080402010051
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 1.6,
+      "over_investigation_rate": 0.8,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 6.810000000000001,
+      "sensor_checks": 160,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 8.384647607432004,
+        "ci95_low": 7.295352392567995,
+        "mean": 7.84,
+        "median": 9.8,
+        "variance": 15.443618090452263
+      },
+      "unnecessary_interruptions": 160,
+      "useful_information_rate": 0.5,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 160
+    },
+    {
+      "condition": "B4_LLM_ONLY",
+      "decision_changes_per_observation": 0.9389671361502347,
+      "decision_relevant_observation_efficiency": 0.8,
+      "episodes": 200,
+      "large_model_calls": 213,
+      "latency": {
+        "ci95_high": 1.7438896038856533,
+        "ci95_low": 1.2181103961143465,
+        "mean": 1.4809999999999999,
+        "median": 0.8,
+        "variance": 3.5980291457286433
+      },
+      "llm_calls_per_success": 1.065,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 40,
+      "observations_per_success": 1.065,
+      "over_investigation_rate": 0.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 0.9145,
+      "sensor_checks": 186,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 447.3,
+      "total_information_cost": {
+        "ci95_high": 2.2964033932043617,
+        "ci95_low": 1.592596606795638,
+        "mean": 1.9445,
+        "median": 1.0,
+        "variance": 6.447105276381909
+      },
+      "unnecessary_interruptions": 27,
+      "useful_information_rate": 1.0,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 27
+    },
+    {
+      "condition": "B5_ACRE_NO_LLM",
+      "decision_changes_per_observation": 1.25,
+      "decision_relevant_observation_efficiency": 0.8,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 3.112412959309027,
+        "ci95_low": 2.3675870406909736,
+        "mean": 2.74,
+        "median": 0.9,
+        "variance": 7.220502512562814
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 0.8,
+      "over_investigation_rate": 0.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 2.6,
+      "sensor_checks": 80,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 4.128874569385832,
+        "ci95_low": 3.131125430614168,
+        "mean": 3.63,
+        "median": 1.15,
+        "variance": 12.956884422110553
+      },
+      "unnecessary_interruptions": 80,
+      "useful_information_rate": 1.0,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 80
+    },
+    {
+      "condition": "B6_LLM_PLUS_ACRE",
+      "decision_changes_per_observation": 1.25,
+      "decision_relevant_observation_efficiency": 0.8,
+      "episodes": 200,
+      "large_model_calls": 40,
+      "latency": {
+        "ci95_high": 2.0021760942890734,
+        "ci95_low": 1.3978239057109265,
+        "mean": 1.7,
+        "median": 0.8,
+        "variance": 4.7537688442211055
+      },
+      "llm_calls_per_success": 0.2,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 160,
+      "observations_per_success": 0.8,
+      "over_investigation_rate": 0.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 1.2,
+      "sensor_checks": 120,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 84.0,
+      "total_information_cost": {
+        "ci95_high": 2.6349853757518464,
+        "ci95_low": 1.8250146242481535,
+        "mean": 2.23,
+        "median": 1.0,
+        "variance": 8.538793969849246
+      },
+      "unnecessary_interruptions": 40,
+      "useful_information_rate": 1.0,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 40
+    },
+    {
+      "condition": "B7_ORACLE",
+      "decision_changes_per_observation": 0.9090909090909091,
+      "decision_relevant_observation_efficiency": 0.8,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 0.8689123542103596,
+        "ci95_low": 0.7310876457896405,
+        "mean": 0.8,
+        "median": 0.8,
+        "variance": 0.24723618090452262
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 1.1,
+      "over_investigation_rate": 0.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 0.0,
+      "sensor_checks": 220,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 1.119839973867553,
+        "ci95_low": 0.940160026132447,
+        "mean": 1.03,
+        "median": 1.0,
+        "variance": 0.4202010050251256
+      },
+      "unnecessary_interruptions": 0,
+      "useful_information_rate": 1.0,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 0
+    },
+    {
+      "condition": "B8_ACRE_ALWAYS_INVESTIGATE",
+      "decision_changes_per_observation": 0.21739130434782608,
+      "decision_relevant_observation_efficiency": 0.18666666666666668,
+      "episodes": 200,
+      "large_model_calls": 0,
+      "latency": {
+        "ci95_high": 9.597852149777511,
+        "ci95_low": 9.402147850222489,
+        "mean": 9.5,
+        "median": 10.0,
+        "variance": 0.4984924623115581
+      },
+      "llm_calls_per_success": 0.0,
+      "missed_useful_interventions": 0,
+      "no_model_decisions": 200,
+      "observations_per_success": 4.6,
+      "over_investigation_rate": 1.0,
+      "premature_stop_rate": 0.0,
+      "regret_to_oracle": 11.85,
+      "sensor_checks": 720,
+      "small_model_calls": 0,
+      "task_success": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "variance": 0.0
+      },
+      "tokens_per_success": 0.0,
+      "total_information_cost": {
+        "ci95_high": 13.004396564770227,
+        "ci95_low": 12.755603435229775,
+        "mean": 12.88,
+        "median": 13.5,
+        "variance": 0.8056281407035181
+      },
+      "unnecessary_interruptions": 200,
+      "useful_information_rate": 0.17391304347826086,
+      "useful_intervention_precision": 1.0,
+      "user_questions": 200
+    }
+  ],
+  "domain_classification": "LLM_SUFFICIENT",
+  "pareto": {
+    "success_vs_information_cost": [
+      "B7_ORACLE"
+    ],
+    "success_vs_latency": [
+      "B7_ORACLE"
+    ]
+  },
+  "status": "EXECUTED",
+  "track": "lifeops"
+}

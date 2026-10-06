@@ -903,9 +903,29 @@ def serve_playground_dashboard():
 
 # Mount ACRE Core & Lab Endpoints
 from src.acre.api.routes import router as acre_router
-from src.acre.ui.dashboard import ACRE_HTML_UI
+from src.acre.ui.dashboard import ACRE_HTML_UI, ACRE_LEARNING_HTML_UI
 
 app.include_router(acre_router)
+
+# Separate API Use-Case Lab: ten domain adapters plus an interactive dashboard.
+from src.acre.api.use_case_routes import router as use_case_lab_router
+
+app.include_router(use_case_lab_router)
+
+# Mount the separate ACRE Systems Lab research surface.
+from src.acre.api.systems_lab_routes import router as systems_lab_router
+
+app.include_router(systems_lab_router)
+
+# Mount the separate external benchmark/research lab.
+from src.acre.api.external_research_routes import router as external_research_router
+
+app.include_router(external_research_router)
+
+# Mount the separate ACRE Discovery & Perception research track.
+from src.acre.api.discovery_lab_routes import router as discovery_lab_router
+
+app.include_router(discovery_lab_router)
 
 
 @app.get("/acre", response_class=HTMLResponse, tags=["ACRE Lab"], include_in_schema=False)
@@ -914,3 +934,75 @@ def serve_acre_lab_dashboard():
     """Serves the ACRE Lab active epistemic discovery research dashboard."""
     return HTMLResponse(content=ACRE_HTML_UI)
 
+
+@app.get("/acre/learning", response_class=HTMLResponse, tags=["ACRE Lab"], include_in_schema=False)
+def serve_acre_learning_dashboard():
+    """Serves the ACRE Pre-Minecraft Learning and Skill Acquisition Hub."""
+    return HTMLResponse(content=ACRE_LEARNING_HTML_UI)
+
+
+# Mount ACRE Live Benchmark Arena Endpoints & UI
+from src.acre.arena.routes import router as arena_router
+from src.acre.ui.dashboard import ACRE_ARENA_HTML_UI
+
+app.include_router(arena_router)
+
+
+@app.get("/acre/arena", response_class=HTMLResponse, tags=["ACRE Arena"], include_in_schema=False)
+def serve_acre_arena_dashboard():
+    """Serves the interactive ACRE Live Benchmark Arena dashboard."""
+    return HTMLResponse(content=ACRE_ARENA_HTML_UI)
+
+
+# Mount ACRE-RW Real-World Software Investigator UI
+from src.acre.ui.investigator_dashboard import ACRE_INVESTIGATOR_HTML_UI
+
+@app.get("/acre/investigator", response_class=HTMLResponse, tags=["ACRE-RW Real-World"], include_in_schema=False)
+def serve_acre_investigator_dashboard():
+    """Serves the interactive ACRE-RW Real-World Software Investigator dashboard."""
+    return HTMLResponse(content=ACRE_INVESTIGATOR_HTML_UI)
+
+
+# Mount ACRE-RW v0.2 External Validation Dashboard UI
+from src.acre.ui.validation_dashboard import ACRE_VALIDATION_HTML_UI
+
+@app.get("/acre/validation", response_class=HTMLResponse, tags=["ACRE-RW External Validation"], include_in_schema=False)
+def serve_acre_validation_dashboard():
+    """Serves the interactive ACRE-RW v0.2 External Validation and Generalization dashboard."""
+    return HTMLResponse(content=ACRE_VALIDATION_HTML_UI)
+
+
+# Mount ACRE-RW v0.3 Adaptive Routing & Pareto Dashboard UI
+from src.acre.ui.adaptive_dashboard import ACRE_ADAPTIVE_HTML_UI
+
+@app.get("/acre/adaptive", response_class=HTMLResponse, tags=["ACRE-RW Adaptive Routing"], include_in_schema=False)
+@app.get("/acre/routing", response_class=HTMLResponse, tags=["ACRE-RW Adaptive Routing"], include_in_schema=False)
+def serve_acre_adaptive_dashboard():
+    """Serves the interactive ACRE-RW v0.3 Adaptive Investigation Routing & Pareto Frontier dashboard."""
+    return HTMLResponse(content=ACRE_ADAPTIVE_HTML_UI)
+
+
+# Mount ACRE Benchmark Lab Generic Environment Framework & Portal
+from src.acre.benchmarks.api.routes import router as benchmark_router
+from src.acre.benchmarks.ui.portal import ACRE_BENCHMARK_LAB_HTML_UI
+from src.acre.benchmarks.ui.parity_dashboard import ACRE_PARITY_HTML_UI
+from src.acre.benchmarks.ui.mineflayer_dashboard import ACRE_MINEFLAYER_HTML_UI
+
+app.include_router(benchmark_router)
+
+@app.get("/acre/benchmarks/mineflayer", response_class=HTMLResponse, tags=["ACRE Benchmark Lab"], include_in_schema=False)
+def serve_acre_mineflayer_dashboard():
+    """Serves the interactive ACRE-MF v0.1 Mineflayer Cross-Domain Scientific Benchmark dashboard."""
+    return HTMLResponse(content=ACRE_MINEFLAYER_HTML_UI)
+
+@app.get("/acre/benchmarks/parity", response_class=HTMLResponse, tags=["ACRE Benchmark Lab"], include_in_schema=False)
+def serve_acre_parity_dashboard():
+    """Serves the interactive ACRE Benchmark Parity, Certification & Metric Consistency dashboard."""
+    return HTMLResponse(content=ACRE_PARITY_HTML_UI)
+
+@app.get("/acre/benchmarks", response_class=HTMLResponse, tags=["ACRE Benchmark Lab"], include_in_schema=False)
+@app.get("/acre/benchmarks/{benchmark_id}", response_class=HTMLResponse, tags=["ACRE Benchmark Lab"], include_in_schema=False)
+@app.get("/acre/benchmark-lab", response_class=HTMLResponse, tags=["ACRE Benchmark Lab"], include_in_schema=False)
+def serve_acre_benchmark_lab_portal(benchmark_id: Optional[str] = None):
+    """Serves the interactive ACRE Benchmark Lab cross-domain evaluation portal."""
+    return HTMLResponse(content=ACRE_BENCHMARK_LAB_HTML_UI)

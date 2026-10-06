@@ -1,0 +1,250 @@
+{
+  "episode_id": "vision-312-001",
+  "domain": "vision",
+  "policy": "B5_ACRE_NO_LLM",
+  "goal": "Determine whether the object is safe to pick up",
+  "success": true,
+  "correct_decision": "DO_NOT_PICK_UP",
+  "final_decision": "DO_NOT_PICK_UP",
+  "information_cost": 1.0,
+  "latency": 0.8,
+  "observations": 1,
+  "useful_observations": 1,
+  "decision_relevant_observation_efficiency": 1.0,
+  "over_investigation": false,
+  "premature_stop": false,
+  "llm_calls": 0,
+  "tokens": 0,
+  "large_model_calls": 0,
+  "small_model_calls": 0,
+  "no_model_decision": true,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Determine whether the object is safe to pick up",
+      "current_verified_state": {
+        "handle_safe": false
+      },
+      "open_unknowns": [
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "PICK_UP",
+            "false": "PICK_UP"
+          },
+          "currently_available_information_actions": [
+            "top_camera",
+            "multi_view_scan"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        },
+        {
+          "proposition": "background_identity",
+          "affected_decisions": {
+            "true": "DO_NOT_PICK_UP",
+            "false": "DO_NOT_PICK_UP"
+          },
+          "currently_available_information_actions": [
+            "front_camera",
+            "multi_view_scan"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "front_camera",
+          "action_type": "USE_CAMERA",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "top_camera",
+          "action_type": "USE_CAMERA",
+          "source": "broad",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "multi_view_scan",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99,
+            "interruption_cost": false
+          },
+          "prerequisites": [],
+          "resolves": [
+            "handle_safe",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "side_camera",
+          "action_type": "USE_CAMERA",
+          "source": "targeted",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.0,
+          "latency": 0.8,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "handle_safe"
+          ],
+          "unlocks": [],
+          "information_amount": 1.2,
+          "local_score": 0.55,
+          "provenance": "SENSOR_OBSERVATION",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "live_side_camera",
+          "action_type": "USE_CAMERA",
+          "source": "current",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.3,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "handle_safe"
+          ],
+          "unlocks": [],
+          "information_amount": 1.0,
+          "local_score": 0.52,
+          "provenance": "VERIFIED_CURRENT_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "front_camera",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "top_camera",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "multi_view_scan",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "side_camera",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.0,
+          "selected_score": 0.98,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "live_side_camera",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.3,
+          "selected_score": 0.7538461538461538,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "side_camera",
+        "action_type": "USE_CAMERA",
+        "source": "targeted",
+        "expected_observation_type": "decision_fact",
+        "estimated_cost": 1.0,
+        "latency": 0.8,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "handle_safe"
+        ],
+        "unlocks": [],
+        "information_amount": 1.2,
+        "local_score": 0.55,
+        "provenance": "SENSOR_OBSERVATION",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "handle_safe": false
+      },
+      "structured_rationale": {
+        "goal": "Determine whether the object is safe to pick up",
+        "blocking_uncertainty": [],
+        "selected": "side_camera",
+        "why": "max(counterfactual_decision_change) * expected_resolution_power / estimated_cost",
+        "expected_decision_effect": 1.0,
+        "cost": 1.0
+      }
+    }
+  ],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence"
+  ]
+}

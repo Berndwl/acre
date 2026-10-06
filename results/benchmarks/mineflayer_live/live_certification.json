@@ -1,0 +1,129 @@
+{
+  "timestamp": "2026-10-02T09:25:46.721Z",
+  "backend": "LIVE_MINEFLAYER",
+  "environment_backend": "LIVE_MINEFLAYER",
+  "host": "127.0.0.1",
+  "port": 25565,
+  "versions": {
+    "minecraft_server": "26.1",
+    "minecraft_protocol": 775,
+    "mineflayer": "4.20.1",
+    "mineflayer_pathfinder": "2.4.5",
+    "node": "v24.14.1",
+    "npm": "11.11.0"
+  },
+  "bot_username": "ACRE_Bot",
+  "bridge_pid": 13928,
+  "connection_timestamp": "2026-10-02T09:25:47.594Z",
+  "spawn_timestamp": "2026-10-02T09:25:47.604Z",
+  "server_details": {
+    "world_name": "bot",
+    "host_player": "Nee",
+    "auth_mode": "LAN/offline-authenticated"
+  },
+  "connection_evidence": {
+    "login_event": true,
+    "entity_id": 6792,
+    "spawn_event": true,
+    "spawn_position": {
+      "x": -8.420876646256644,
+      "y": 75,
+      "z": -2.607501851795194
+    },
+    "game_mode": "survival",
+    "dimension": "overworld",
+    "ground_block_observed": "grass_block",
+    "nearby_blocks_count": 46
+  },
+  "test_sequence": {
+    "LIVE-01_connect_spawn": {
+      "status": "PASS",
+      "login_timestamp": "2026-10-02T09:25:47.594Z",
+      "spawn_timestamp": "2026-10-02T09:25:47.604Z",
+      "entity_id": 6792,
+      "spawn_pos": {
+        "x": -8.420876646256644,
+        "y": 75,
+        "z": -2.607501851795194
+      }
+    },
+    "LIVE-02_observation": {
+      "status": "PASS",
+      "ground_block": "grass_block",
+      "nearby_sample": [
+        {
+          "name": "grass_block",
+          "x": -11,
+          "y": 74,
+          "z": -4
+        },
+        {
+          "name": "grass_block",
+          "x": -11,
+          "y": 74,
+          "z": -3
+        },
+        {
+          "name": "grass_block",
+          "x": -11,
+          "y": 74,
+          "z": -2
+        },
+        {
+          "name": "grass_block",
+          "x": -11,
+          "y": 74,
+          "z": -1
+        },
+        {
+          "name": "grass_block",
+          "x": -10,
+          "y": 74,
+          "z": -5
+        }
+      ],
+      "total_observed_blocks": 46
+    },
+    "LIVE-03_movement": {
+      "status": "PASS",
+      "position_before": {
+        "x": -8.420876646256644,
+        "y": 75,
+        "z": -2.607501851795194
+      },
+      "position_after": {
+        "x": -7.960963027624717,
+        "y": 76.17675927506424,
+        "z": -2.4523634097571327
+      },
+      "distance_traveled": 1.273
+    },
+    "LIVE-04_mining": {
+      "status": "PASS",
+      "block_before": "large_fern",
+      "block_after": "air",
+      "position": {
+        "x": -10,
+        "y": 75,
+        "z": -3
+      }
+    },
+    "LIVE-05_inventory": {
+      "status": "PASS",
+      "inventory_slots_total": 46,
+      "active_items_count": 0,
+      "items": []
+    }
+  },
+  "connect_pass": true,
+  "spawn_pass": true,
+  "observation_pass": true,
+  "movement_pass": true,
+  "mining_pass": true,
+  "inventory_pass": true,
+  "simulator_fallback_used": false,
+  "failure_classification": null,
+  "overall_status": "CERTIFIED",
+  "official_verdict": "ACRE-MF LIVE: MINEFLAYER INTEGRATION CERTIFIED",
+  "secondary_pilot_verdict": "LIVE PILOT: CONSISTENT WITH SIMULATION"
+}

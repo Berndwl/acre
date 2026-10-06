@@ -1,0 +1,45 @@
+{
+  "playground": "lifeops",
+  "primary_metric": "unnecessary_interruption_rate",
+  "seeds": [
+    1,
+    7,
+    21,
+    42,
+    84
+  ],
+  "conditions": [
+    {
+      "condition": "RULES",
+      "n": 600,
+      "useful_intervention_precision": 0.207,
+      "missed_important_event_rate": 0.474,
+      "unnecessary_interruption_rate": 0.383,
+      "attention_load": 0.483
+    },
+    {
+      "condition": "LLM_ONLY",
+      "n": 600,
+      "useful_intervention_precision": 0.519,
+      "missed_important_event_rate": 0.0,
+      "unnecessary_interruption_rate": 0.192,
+      "attention_load": 0.398
+    },
+    {
+      "condition": "ACRE",
+      "n": 600,
+      "useful_intervention_precision": 1.0,
+      "missed_important_event_rate": 0.105,
+      "unnecessary_interruption_rate": 0.0,
+      "attention_load": 0.185
+    },
+    {
+      "condition": "LLM_ACRE",
+      "n": 600,
+      "useful_intervention_precision": 0.832,
+      "missed_important_event_rate": 0.0,
+      "unnecessary_interruption_rate": 0.042,
+      "attention_load": 0.248
+    }
+  ]
+}

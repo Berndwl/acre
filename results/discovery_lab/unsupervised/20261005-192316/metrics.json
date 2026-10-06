@@ -1,0 +1,470 @@
+{
+  "baseline": {
+    "condition": "U0_NO_DISCOVERY",
+    "early_failure_detection": 0.0,
+    "false_regime_promotions": 0,
+    "mean_experiments": 16.6
+  },
+  "best_method": {
+    "condition": "HDBSCAN_STYLE",
+    "representation": "structured"
+  },
+  "candidate_regimes": [
+    {
+      "discovery_method": "HDBSCAN_STYLE",
+      "epistemic_state": "UNKNOWN",
+      "feature_summary": {
+        "f0": -0.242,
+        "f1": 0.189,
+        "f2": -0.3559,
+        "f3": -0.1381,
+        "f4": 0.2424,
+        "f5": -0.3684,
+        "f6": 0.1122
+      },
+      "member_count": 108,
+      "provenance": "CLUSTER_DISCOVERED",
+      "regime_id": "R0",
+      "representative_examples": [
+        "trace-policy_failure-013",
+        "trace-sensor_noise-017",
+        "trace-stale_state-012"
+      ],
+      "semantic_label": null,
+      "stability": 1.0
+    },
+    {
+      "discovery_method": "HDBSCAN_STYLE",
+      "epistemic_state": "UNKNOWN",
+      "feature_summary": {
+        "f0": 1.6424,
+        "f1": -1.5262,
+        "f2": 1.865,
+        "f3": 0.8626,
+        "f4": -0.9336,
+        "f5": 1.811,
+        "f6": -0.7246
+      },
+      "member_count": 18,
+      "provenance": "CLUSTER_DISCOVERED",
+      "regime_id": "R1",
+      "representative_examples": [
+        "trace-normal_operation-017",
+        "trace-normal_operation-014",
+        "trace-normal_operation-013"
+      ],
+      "semantic_label": null,
+      "stability": 1.0
+    }
+  ],
+  "causal_claim": "NONE: clusters are statistical candidates; mechanism identification still requires intervention.",
+  "conditions": [
+    {
+      "condition": "K_MEANS",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.8169,
+      "mean_experiments": 10.0,
+      "mean_outlier_f1": 0.0,
+      "mean_stability": 0.7743,
+      "n": 5,
+      "representation": "structured",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.8324805344394234,
+          "experiments_until_mechanism_identified": 9,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 1,
+          "stability": 0.920057224204574,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.8059217367787703,
+          "experiments_until_mechanism_identified": 7,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 7,
+          "stability": 0.7955596195340316,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.8295298554811539,
+          "experiments_until_mechanism_identified": 9,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 21,
+          "stability": 0.6567355251730442,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.8302054119094162,
+          "experiments_until_mechanism_identified": 14,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 42,
+          "stability": 0.7711200192908665,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.7862312121422012,
+          "experiments_until_mechanism_identified": 11,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 84,
+          "stability": 0.7282022816081936,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    },
+    {
+      "condition": "AGGLOMERATIVE",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.5152,
+      "mean_experiments": 8.6,
+      "mean_outlier_f1": 0.0,
+      "mean_stability": 1.0,
+      "n": 5,
+      "representation": "structured",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.5408942235854176,
+          "experiments_until_mechanism_identified": 7,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 1,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.5408942235854176,
+          "experiments_until_mechanism_identified": 8,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 7,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.5408942235854176,
+          "experiments_until_mechanism_identified": 9,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 21,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.41220529379220194,
+          "experiments_until_mechanism_identified": 8,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 42,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.5408942235854176,
+          "experiments_until_mechanism_identified": 11,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 84,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    },
+    {
+      "condition": "HDBSCAN_STYLE",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.0549,
+      "mean_experiments": 8.2,
+      "mean_outlier_f1": 0.9333,
+      "mean_stability": 1.0,
+      "n": 5,
+      "representation": "structured",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.00811535130833447,
+          "experiments_until_mechanism_identified": 6,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.6666666666666666,
+          "seed": 1,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.018673359254105928,
+          "experiments_until_mechanism_identified": 7,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 7,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 8,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 21,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.018673359254105928,
+          "experiments_until_mechanism_identified": 7,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 42,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 13,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 84,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    },
+    {
+      "condition": "K_MEANS",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.8003,
+      "mean_experiments": 90.8,
+      "mean_outlier_f1": 0.0,
+      "mean_stability": 0.9221,
+      "n": 5,
+      "representation": "frozen_projection",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.7389694389750425,
+          "experiments_until_mechanism_identified": 81,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 1,
+          "stability": 0.9843060008889357,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.832901072836277,
+          "experiments_until_mechanism_identified": 93,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 7,
+          "stability": 0.8951102567339213,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.7784958181639965,
+          "experiments_until_mechanism_identified": 95,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 21,
+          "stability": 0.9050913562221236,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.8598959597337196,
+          "experiments_until_mechanism_identified": 90,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 42,
+          "stability": 0.8783589755284991,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.7912253735301555,
+          "experiments_until_mechanism_identified": 95,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 84,
+          "stability": 0.9477957262513494,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    },
+    {
+      "condition": "AGGLOMERATIVE",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.4575,
+      "mean_experiments": 81.4,
+      "mean_outlier_f1": 0.0,
+      "mean_stability": 0.9763,
+      "n": 5,
+      "representation": "frozen_projection",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.41220529379220194,
+          "experiments_until_mechanism_identified": 93,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 1,
+          "stability": 0.8814350520289556,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.5340014011132351,
+          "experiments_until_mechanism_identified": 56,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 7,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.41220529379220194,
+          "experiments_until_mechanism_identified": 94,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 21,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.5169163489339648,
+          "experiments_until_mechanism_identified": 71,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 42,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.41220529379220194,
+          "experiments_until_mechanism_identified": 93,
+          "false_regime_promotions": 0,
+          "outlier_f1": 0.0,
+          "seed": 84,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    },
+    {
+      "condition": "HDBSCAN_STYLE",
+      "false_regime_promotions": 0,
+      "mean_ari": 0.1146,
+      "mean_experiments": 92.6,
+      "mean_outlier_f1": 1.0,
+      "mean_stability": 1.0,
+      "n": 5,
+      "representation": "frozen_projection",
+      "seed_results": [
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 94,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 1,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 13,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 91,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 7,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 10,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 95,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 21,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 28,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 89,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 42,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 23,
+          "verified_shift_examples": 2
+        },
+        {
+          "adjusted_rand_index": 0.11457025594334376,
+          "experiments_until_mechanism_identified": 94,
+          "false_regime_promotions": 0,
+          "outlier_f1": 1.0,
+          "seed": 84,
+          "stability": 1.0,
+          "u0_experiments_until_mechanism_identified": 9,
+          "verified_shift_examples": 2
+        }
+      ]
+    }
+  ],
+  "core_modified": false,
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "hypothesis_verdict": "SUPPORTED",
+  "implementation_note": "HDBSCAN_STYLE is the lab's transparent mutual-reachability hierarchy, not the third-party hdbscan package.",
+  "playground": "unsupervised",
+  "primary_metric": "experiments_until_mechanism_identified",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "status": "EXECUTED_CONTROLLED",
+  "truth_boundary": "Evaluator labels were excluded from discovery and used only after clustering for ARI/outlier scoring."
+}

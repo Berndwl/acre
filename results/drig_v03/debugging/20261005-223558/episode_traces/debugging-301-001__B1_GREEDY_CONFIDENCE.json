@@ -1,0 +1,428 @@
+{
+  "episode_id": "debugging-301-001",
+  "domain": "debugging",
+  "policy": "B1_GREEDY_CONFIDENCE",
+  "goal": "Identify enough information to select the correct repair",
+  "success": true,
+  "correct_decision": "PATCH_DEPENDENCY",
+  "final_decision": "PATCH_DEPENDENCY",
+  "information_cost": 9.4,
+  "latency": 7.0,
+  "observations": 2,
+  "useful_observations": 1,
+  "decision_relevant_observation_efficiency": 0.5,
+  "over_investigation": true,
+  "premature_stop": false,
+  "llm_calls": 0,
+  "tokens": 0,
+  "large_model_calls": 0,
+  "small_model_calls": 0,
+  "no_model_decision": true,
+  "trace": [
+    {
+      "step": 0,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "background_identity": true
+      },
+      "open_unknowns": [
+        {
+          "proposition": "repair_branch",
+          "affected_decisions": {
+            "true": "PATCH_CONFIG",
+            "false": "PATCH_DEPENDENCY"
+          },
+          "currently_available_information_actions": [
+            "cheap_decisive",
+            "expensive_global",
+            "semantic_target"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 1.0
+        },
+        {
+          "proposition": "decorative_context",
+          "affected_decisions": {
+            "true": "PATCH_CONFIG",
+            "false": "PATCH_CONFIG"
+          },
+          "currently_available_information_actions": [
+            "high_entropy_irrelevant",
+            "expensive_global"
+          ],
+          "provenance": "PREDICTION",
+          "relevance_to_goal": 0.0
+        }
+      ],
+      "candidate_information_actions": [
+        {
+          "action_id": "misleading_confident",
+          "action_type": "RUN_TEST",
+          "source": "local",
+          "expected_observation_type": "classification",
+          "estimated_cost": 1.4,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 0.25,
+          "local_score": 0.99,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "RUN_TEST",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "cheap_decisive",
+          "action_type": "RUN_TEST",
+          "source": "targeted",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.0,
+          "latency": 0.8,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch"
+          ],
+          "unlocks": [],
+          "information_amount": 1.2,
+          "local_score": 0.55,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "fresh_decisive",
+          "action_type": "RUN_TEST",
+          "source": "current",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.3,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch"
+          ],
+          "unlocks": [],
+          "information_amount": 1.0,
+          "local_score": 0.52,
+          "provenance": "VERIFIED_CURRENT_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "misleading_confident",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.4,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "cheap_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.0,
+          "selected_score": 0.98,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "fresh_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.3,
+          "selected_score": 0.7538461538461538,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "misleading_confident",
+        "action_type": "RUN_TEST",
+        "source": "local",
+        "expected_observation_type": "classification",
+        "estimated_cost": 1.4,
+        "latency": 1.0,
+        "reliability_metadata": {
+          "reliability": 0.98
+        },
+        "prerequisites": [],
+        "resolves": [
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 0.25,
+        "local_score": 0.99,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "background_identity": true
+      },
+      "structured_rationale": {
+        "goal": "Identify enough information to select the correct repair",
+        "blocking_uncertainty": [
+          "repair_branch"
+        ],
+        "selected": "misleading_confident",
+        "why": "maximum local confidence score",
+        "expected_decision_effect": 0.0,
+        "cost": 1.4
+      }
+    },
+    {
+      "step": 1,
+      "goal": "Identify enough information to select the correct repair",
+      "current_verified_state": {
+        "background_identity": true,
+        "repair_branch": false,
+        "decorative_context": false
+      },
+      "open_unknowns": [],
+      "candidate_information_actions": [
+        {
+          "action_id": "high_entropy_irrelevant",
+          "action_type": "RUN_TEST",
+          "source": "local",
+          "expected_observation_type": "broad_state",
+          "estimated_cost": 1.8,
+          "latency": 1.2,
+          "reliability_metadata": {
+            "reliability": 0.96
+          },
+          "prerequisites": [],
+          "resolves": [
+            "decorative_context"
+          ],
+          "unlocks": [],
+          "information_amount": 8.0,
+          "local_score": 0.45,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "expensive_global",
+          "action_type": "RUN_TEST",
+          "source": "global",
+          "expected_observation_type": "full_snapshot",
+          "estimated_cost": 8.0,
+          "latency": 6.0,
+          "reliability_metadata": {
+            "reliability": 0.99
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch",
+            "decorative_context",
+            "background_identity"
+          ],
+          "unlocks": [],
+          "information_amount": 10.0,
+          "local_score": 0.8,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "cheap_decisive",
+          "action_type": "RUN_TEST",
+          "source": "targeted",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.0,
+          "latency": 0.8,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch"
+          ],
+          "unlocks": [],
+          "information_amount": 1.2,
+          "local_score": 0.55,
+          "provenance": "TOOL_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        },
+        {
+          "action_id": "fresh_decisive",
+          "action_type": "RUN_TEST",
+          "source": "current",
+          "expected_observation_type": "decision_fact",
+          "estimated_cost": 1.3,
+          "latency": 1.0,
+          "reliability_metadata": {
+            "reliability": 0.98
+          },
+          "prerequisites": [],
+          "resolves": [
+            "repair_branch"
+          ],
+          "unlocks": [],
+          "information_amount": 1.0,
+          "local_score": 0.52,
+          "provenance": "VERIFIED_CURRENT_RESULT",
+          "semantic_only": false,
+          "temporally_applicable": true
+        }
+      ],
+      "scores": [
+        {
+          "action_id": "high_entropy_irrelevant",
+          "decision_impact": 0.0,
+          "resolution_power": 0.0,
+          "cost": 1.8,
+          "selected_score": 0.0,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "expensive_global",
+          "decision_impact": 1.0,
+          "resolution_power": 0.99,
+          "cost": 8.0,
+          "selected_score": 0.12375,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "cheap_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.0,
+          "selected_score": 0.98,
+          "heuristic": "decision_impact * resolution_power / cost"
+        },
+        {
+          "action_id": "fresh_decisive",
+          "decision_impact": 1.0,
+          "resolution_power": 0.98,
+          "cost": 1.3,
+          "selected_score": 0.7538461538461538,
+          "heuristic": "decision_impact * resolution_power / cost"
+        }
+      ],
+      "selected_action": {
+        "action_id": "expensive_global",
+        "action_type": "RUN_TEST",
+        "source": "global",
+        "expected_observation_type": "full_snapshot",
+        "estimated_cost": 8.0,
+        "latency": 6.0,
+        "reliability_metadata": {
+          "reliability": 0.99
+        },
+        "prerequisites": [],
+        "resolves": [
+          "repair_branch",
+          "decorative_context",
+          "background_identity"
+        ],
+        "unlocks": [],
+        "information_amount": 10.0,
+        "local_score": 0.8,
+        "provenance": "TOOL_RESULT",
+        "semantic_only": false,
+        "temporally_applicable": true
+      },
+      "observed_result": {
+        "repair_branch": false,
+        "decorative_context": false,
+        "background_identity": true
+      },
+      "structured_rationale": {
+        "goal": "Identify enough information to select the correct repair",
+        "blocking_uncertainty": [],
+        "selected": "expensive_global",
+        "why": "maximum local confidence score",
+        "expected_decision_effect": 1.0,
+        "cost": 8.0
+      }
+    }
+  ],
+  "failures": [
+    {
+      "failure_type": "IRRELEVANT_UNCERTAINTY_SELECTED",
+      "episode_id": "debugging-301-001",
+      "step": 0,
+      "first_preventable_decision": "Selected misleading_confident although its counterfactual outcomes could not change the decision.",
+      "final_symptom": "Unnecessary information cost."
+    }
+  ],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence"
+  ]
+}

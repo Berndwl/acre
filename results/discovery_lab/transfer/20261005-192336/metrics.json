@@ -1,0 +1,59 @@
+{
+  "clustering_logic": [
+    "standardize",
+    "K_MEANS",
+    "AGGLOMERATIVE",
+    "HDBSCAN_STYLE"
+  ],
+  "core_modified": false,
+  "domains": [
+    {
+      "benefit": true,
+      "domain": "acre_traces",
+      "status": "EXECUTED"
+    },
+    {
+      "benefit": null,
+      "domain": "rl_traces",
+      "status": "BLOCKED_MISSING_RL_TRACES"
+    },
+    {
+      "benefit": null,
+      "domain": "cs2_round_traces",
+      "status": "BLOCKED_MISSING_DEMO_DATA"
+    }
+  ],
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "hypothesis_verdict": "INCONCLUSIVE",
+  "pipeline_frozen": true,
+  "playground": "transfer",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "status": "PARTIAL",
+  "transfer_verdict": "DOMAIN_SPECIFIC"
+}

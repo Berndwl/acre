@@ -1,0 +1,291 @@
+{
+  "conditions": [
+    {
+      "accuracy": 1.0,
+      "condition": "P0_RANDOM_VIEW",
+      "episodes": [
+        {
+          "correct": true,
+          "cost": 5.0,
+          "model_calls": 0,
+          "observations": 4,
+          "views": [
+            "ZOOM",
+            "FRONT",
+            "LEFT",
+            "UP"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "LEFT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 3.4,
+          "model_calls": 0,
+          "observations": 3,
+          "views": [
+            "RIGHT",
+            "FRONT",
+            "UP"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "LEFT"
+          ]
+        }
+      ],
+      "mean_observation_cost": 2.94,
+      "mean_observations": 2.6,
+      "model_calls": 0,
+      "n": 5
+    },
+    {
+      "accuracy": 1.0,
+      "condition": "P1_HIGHEST_CURRENT_CONFIDENCE",
+      "episodes": [
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        }
+      ],
+      "mean_observation_cost": 2.1,
+      "mean_observations": 2.0,
+      "model_calls": 0,
+      "n": 5
+    },
+    {
+      "accuracy": 1.0,
+      "condition": "P2_LLM_VIEW_SELECTION",
+      "episodes": [
+        {
+          "correct": true,
+          "cost": 2.6,
+          "model_calls": 1,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "ZOOM"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.6,
+          "model_calls": 1,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "ZOOM"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.6,
+          "model_calls": 1,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "ZOOM"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.6,
+          "model_calls": 1,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "ZOOM"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.6,
+          "model_calls": 1,
+          "observations": 2,
+          "views": [
+            "FRONT",
+            "ZOOM"
+          ]
+        }
+      ],
+      "mean_observation_cost": 2.6,
+      "mean_observations": 2.0,
+      "model_calls": 5,
+      "n": 5
+    },
+    {
+      "accuracy": 1.0,
+      "condition": "P3_ACRE_VOI_VIEW_SELECTION",
+      "episodes": [
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        },
+        {
+          "correct": true,
+          "cost": 2.1,
+          "model_calls": 0,
+          "observations": 2,
+          "views": [
+            "RIGHT",
+            "FRONT"
+          ]
+        }
+      ],
+      "mean_observation_cost": 2.1,
+      "mean_observations": 2.0,
+      "model_calls": 0,
+      "n": 5
+    }
+  ],
+  "core_modified": false,
+  "failure_taxonomy": [
+    "CLUSTER_NOT_STABLE",
+    "CLUSTER_NOT_DECISION_RELEVANT",
+    "FALSE_REGIME_PROMOTION",
+    "OUTLIER_MISCLASSIFIED",
+    "VISION_FALSE_POSITIVE",
+    "VISION_FALSE_NEGATIVE",
+    "VISION_OVERTRUST",
+    "VISION_UNDERTRUST",
+    "ACTIVE_PERCEPTION_BAD_VIEW",
+    "OPPONENT_REGIME_STALE",
+    "WORLD_SHIFT_MISSED",
+    "RL_TEACHER_BAD_CURRICULUM",
+    "WORLD_MODEL_OVERTRUST",
+    "WORLD_MODEL_UNDERTRUST",
+    "REPRESENTATION_FAILURE",
+    "BENCHMARK_TOO_EASY"
+  ],
+  "failures": [
+    {
+      "episode_id": "aggregate",
+      "failure_type": "BENCHMARK_TOO_EASY",
+      "final_symptom": "Greedy confidence and ACRE VOI both achieved 2.0 observations and 100% accuracy.",
+      "first_preventable_decision": "Use a scene where the highest-visibility view is also always the highest-value view.",
+      "step": 1
+    }
+  ],
+  "hypothesis_verdict": "PARTIALLY_SUPPORTED",
+  "playground": "active-perception",
+  "primary_metric": "OBSERVATIONS_TO_CORRECT_IDENTIFICATION",
+  "provenance_legend": [
+    "CLUSTER_DISCOVERED",
+    "VISION_MODEL_PROPOSAL",
+    "VISION_MODEL_OBSERVATION",
+    "WORLD_MODEL_PREDICTION",
+    "FOUNDATION_MODEL_PROPOSAL",
+    "ACRE_HYPOTHESIS",
+    "ENVIRONMENT_OBSERVATION",
+    "VERIFIED_RESULT"
+  ],
+  "scene_type": "generated_2d_evidence_scene",
+  "status": "EXECUTED_CONTROLLED",
+  "truth_boundary": "Object identity is read only by the evaluator."
+}

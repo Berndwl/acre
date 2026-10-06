@@ -8,7 +8,7 @@ import time
 from typing import Dict, List, Any, Optional, Set
 from dataclasses import dataclass, field
 
-from src.acre.core.statuses import EpistemicStatus, ProposalPriority, ProvenanceType
+from src.acre.core.statuses import EpistemicStatus, ProposalPriority, ProvenanceType, FailureClass
 
 
 @dataclass
@@ -120,6 +120,53 @@ class Belief:
 
 
 @dataclass
+class ActionCandidate:
+    """Generic structured representation of a causal action candidate.
+    
+    Preserves operation-level epistemic identity so multiple operations on the
+    same physical target remain independently representable, testable, and scoreable.
+    """
+    action_type: str
+    target: str
+    operation_id: str = "default"
+    proposed_inputs: Dict[str, Any] = field(default_factory=dict)
+    expected_effect: Dict[str, Any] = field(default_factory=dict)
+    expected_effects: List[Dict[str, Any]] = field(default_factory=list)
+    known_preconditions: Dict[str, Any] = field(default_factory=dict)
+    parameters: Dict[str, Any] = field(default_factory=dict)
+    cost: int = 1
+    expected_voi: float = 0.0
+    goal_relevance: float = 0.0
+    decision_reason: str = ""
+    rationale: str = ""
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def candidate_id(self) -> str:
+        """Stable epistemic identity string distinguishing operations on the same target."""
+        if self.operation_id and self.operation_id != "default":
+            return f"{self.action_type}:{self.target}:{self.operation_id}"
+        return f"{self.action_type}:{self.target}"
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "action_type": self.action_type,
+            "target": self.target,
+            "operation_id": self.operation_id,
+            "proposed_inputs": self.proposed_inputs,
+            "expected_effect": self.expected_effect,
+            "known_preconditions": self.known_preconditions,
+            "parameters": self.parameters,
+            "cost": self.cost,
+            "expected_voi": round(self.expected_voi, 3),
+            "goal_relevance": round(self.goal_relevance, 3),
+            "decision_reason": self.decision_reason,
+            "rationale": self.rationale,
+            "metadata": self.metadata,
+        }
+
+
+@dataclass
 class Action:
     """Something capable of producing new information in the world."""
     id: str
@@ -131,9 +178,21 @@ class Action:
     entropy_reduction: float = 0.0          # Estimated reduction in hypothesis entropy
     rationale: str = ""
     distinguishes_hypotheses: List[str] = field(default_factory=list)
+    operation_id: str = "default"
+    proposed_inputs: Dict[str, Any] = field(default_factory=dict)
+    expected_effect: Dict[str, Any] = field(default_factory=dict)
+    known_preconditions: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def candidate_id(self) -> str:
+        """Stable epistemic identity string distinguishing operations on the same target."""
+        op = self.parameters.get("recipe_id") or self.parameters.get("operation_id") or self.operation_id
+        if op and op != "default":
+            return f"{self.action_type}:{self.target}:{op}"
+        return f"{self.action_type}:{self.target}"
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        d = {
             "id": self.id,
             "action_type": self.action_type,
             "target": self.target,
@@ -144,6 +203,16 @@ class Action:
             "rationale": self.rationale,
             "distinguishes_hypotheses": self.distinguishes_hypotheses,
         }
+        if self.operation_id != "default":
+            d["operation_id"] = self.operation_id
+        if self.proposed_inputs:
+            d["proposed_inputs"] = self.proposed_inputs
+        if self.expected_effect:
+            d["expected_effect"] = self.expected_effect
+        if self.known_preconditions:
+            d["known_preconditions"] = self.known_preconditions
+        return d
+
 
 
 @dataclass

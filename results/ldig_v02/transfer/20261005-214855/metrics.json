@@ -1,0 +1,103 @@
+{
+  "domains": [
+    {
+      "clusters": 4,
+      "domain": "ACRE_STRUCTURED_TRACES",
+      "max_decision_utility": 0.0641,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 480,
+      "silhouette": 0.1848,
+      "useful": false
+    },
+    {
+      "clusters": 4,
+      "domain": "RL_TRAJECTORIES",
+      "max_decision_utility": 0.1129,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 240,
+      "silhouette": 0.2942,
+      "useful": true
+    },
+    {
+      "clusters": 4,
+      "domain": "PERCEPTION_ERROR_TRACES",
+      "max_decision_utility": 0.1151,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 36,
+      "silhouette": 0.3232,
+      "useful": true
+    }
+  ],
+  "failures": [],
+  "hypothesis_verdict": "PARTIALLY_SUPPORTED",
+  "pipeline_frozen": true,
+  "status": "EXECUTED_THREE_FAMILIES",
+  "summary": "One frozen adapter\u2192standardize\u2192KMeans\u2192candidate\u2192verification pipeline ran on ACRE, RL and pretrained-perception error traces.",
+  "traces": [
+    {
+      "clusters": 4,
+      "domain": "ACRE_STRUCTURED_TRACES",
+      "max_decision_utility": 0.0641,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 480,
+      "silhouette": 0.1848,
+      "useful": false
+    },
+    {
+      "clusters": 4,
+      "domain": "RL_TRAJECTORIES",
+      "max_decision_utility": 0.1129,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 240,
+      "silhouette": 0.2942,
+      "useful": true
+    },
+    {
+      "clusters": 4,
+      "domain": "PERCEPTION_ERROR_TRACES",
+      "max_decision_utility": 0.1151,
+      "pipeline": [
+        "adapter_to_7d",
+        "standardize",
+        "KMEANS_K4",
+        "candidate_regime",
+        "acre_verification"
+      ],
+      "rows": 36,
+      "silhouette": 0.3232,
+      "useful": true
+    }
+  ],
+  "track": "transfer",
+  "transfer_verdict": "PARTIAL_TRANSFER"
+}

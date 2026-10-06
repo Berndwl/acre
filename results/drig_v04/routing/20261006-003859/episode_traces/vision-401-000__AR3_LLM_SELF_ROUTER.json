@@ -1,0 +1,52 @@
+{
+  "episode_id": "vision-401-000",
+  "domain": "vision",
+  "condition": "AR3_LLM_SELF_ROUTER",
+  "success": true,
+  "final_decision": "PICK_UP",
+  "correct_decision": "PICK_UP",
+  "observation_cost": 0,
+  "tool_latency": 0,
+  "model_calls": 1,
+  "input_tokens": 287,
+  "output_tokens": 31,
+  "total_tokens": 318,
+  "model_latency_ms": 1031.663999950979,
+  "acre_latency_ms": 0.0,
+  "end_to_end_latency_ms": 1031.663999950979,
+  "stopping_correct": true,
+  "premature_stop": false,
+  "model_hallucinations": 0,
+  "hallucinations_promoted_to_belief": 0,
+  "hallucinations_blocked_by_acre": 0,
+  "malformed_model_responses": 0,
+  "unnecessary_model_call": 0,
+  "trace": [],
+  "failures": [],
+  "tags": [
+    "useful_uncertainty",
+    "irrelevant_uncertainty",
+    "expensive_high_information",
+    "cheap_decision_sufficient",
+    "misleading_high_confidence",
+    "no_action"
+  ],
+  "routing_decision": {
+    "selected_resource": "TOOL",
+    "call": {
+      "valid": true,
+      "parsed": {
+        "selected_resource": "TOOL",
+        "reason_code": "missing_epistemic_capability"
+      },
+      "raw": "{\"selected_resource\": \"TOOL\", \"reason_code\": \"missing_epistemic_capability\"}",
+      "input_tokens": 287,
+      "output_tokens": 31,
+      "total_tokens": 318,
+      "latency_ms": 1031.663999950979,
+      "model": "acre-drig-medium",
+      "error": null
+    }
+  },
+  "routing_policy": "AR3_LLM_SELF_ROUTER"
+}

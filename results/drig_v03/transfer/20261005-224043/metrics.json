@@ -1,0 +1,80 @@
+{
+  "aggregate_conditions": {
+    "B0_RANDOM": {
+      "information_cost": 5.4252,
+      "latency": 4.0179,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B1_GREEDY_CONFIDENCE": {
+      "information_cost": 7.519999999999999,
+      "latency": 5.6,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B2_MAX_ENTROPY": {
+      "information_cost": 6.4,
+      "latency": 4.8,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B3_COST_NORMALIZED_INFORMATION_GAIN": {
+      "information_cost": 7.840000000000001,
+      "latency": 5.76,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B4_LLM_ONLY": {
+      "information_cost": 1.7642,
+      "latency": 1.3469,
+      "llm_calls_per_success": 1.074,
+      "success": 1.0
+    },
+    "B5_ACRE_NO_LLM": {
+      "information_cost": 3.63,
+      "latency": 2.74,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B6_LLM_PLUS_ACRE": {
+      "information_cost": 2.23,
+      "latency": 1.7,
+      "llm_calls_per_success": 0.2,
+      "success": 1.0
+    },
+    "B7_ORACLE": {
+      "information_cost": 1.03,
+      "latency": 0.8,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    },
+    "B8_ACRE_ALWAYS_INVESTIGATE": {
+      "information_cost": 12.88,
+      "latency": 9.5,
+      "llm_calls_per_success": 0.0,
+      "success": 1.0
+    }
+  },
+  "development_domains": [
+    "vision",
+    "causal"
+  ],
+  "domain_results": {
+    "causal": "LLM_SUFFICIENT",
+    "debugging": "LLM_SUFFICIENT",
+    "lifeops": "LLM_SUFFICIENT",
+    "troubleshooting": "LLM_SUFFICIENT",
+    "vision": "LLM_SUFFICIENT"
+  },
+  "held_out_domains": [
+    "debugging",
+    "troubleshooting",
+    "lifeops"
+  ],
+  "hypothesis_verdict": "SUPPORTED",
+  "selector_hash": "8f24ffd53c0753c38924dcb551503d494c59ff892295b1f6a51132a468b4f779",
+  "status": "EXECUTED_ZERO_TUNING",
+  "summary": "One byte-frozen selector was developed on vision/causal and evaluated without selector tuning on debugging/troubleshooting/LifeOps.",
+  "track": "transfer",
+  "transfer_verdict": "PARTIAL_TRANSFER"
+}

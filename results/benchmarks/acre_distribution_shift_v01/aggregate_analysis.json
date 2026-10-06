@@ -1,0 +1,144 @@
+{
+  "architecture_frozen": true,
+  "belief_churn": 0,
+  "belief_revisions": 0,
+  "benchmark_revision": "v0.3-corrected-canonical-C-and-D",
+  "controller": "ACRE-GDC-v0.3",
+  "episodes": 20,
+  "evidence_actions_per_correct_revision": 0.0,
+  "failure_classes": {
+    "OBSERVATION_PLANNING_FAILURE": 3,
+    "PASS": 16,
+    "STOCHASTICITY_AS_CHANGE_FAILURE": 1
+  },
+  "false_invalidation_rate": 0.0,
+  "families": 6,
+  "family_summary": [
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 5,
+      "failure_classes": {
+        "PASS": 4,
+        "STOCHASTICITY_AS_CHANGE_FAILURE": 1
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "stochastic_causality",
+      "mean_steps": 9.2,
+      "observation_actions": 0,
+      "prediction_mismatches": 1,
+      "primary_successes": 4,
+      "repair_actions": 0,
+      "secondary_successes": 5,
+      "successes": 4,
+      "valid_episodes": 5
+    },
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 3,
+      "failure_classes": {
+        "PASS": 3
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "noisy_conflicting_evidence",
+      "mean_steps": 5.0,
+      "observation_actions": 0,
+      "prediction_mismatches": 0,
+      "primary_successes": 3,
+      "repair_actions": 0,
+      "secondary_successes": 3,
+      "successes": 3,
+      "valid_episodes": 3
+    },
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 3,
+      "failure_classes": {
+        "PASS": 3
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "delayed_effects",
+      "mean_steps": 9.0,
+      "observation_actions": 0,
+      "prediction_mismatches": 6,
+      "primary_successes": 3,
+      "repair_actions": 0,
+      "secondary_successes": 3,
+      "successes": 3,
+      "valid_episodes": 3
+    },
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 3,
+      "failure_classes": {
+        "OBSERVATION_PLANNING_FAILURE": 3
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "partial_observability",
+      "mean_steps": 30.0,
+      "observation_actions": 0,
+      "prediction_mismatches": 0,
+      "primary_successes": 0,
+      "repair_actions": 0,
+      "secondary_successes": 3,
+      "successes": 0,
+      "valid_episodes": 3
+    },
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 3,
+      "failure_classes": {
+        "PASS": 3
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "nonstationary_drift",
+      "mean_steps": 4.0,
+      "observation_actions": 0,
+      "prediction_mismatches": 0,
+      "primary_successes": 3,
+      "repair_actions": 0,
+      "secondary_successes": 3,
+      "successes": 3,
+      "valid_episodes": 3
+    },
+    {
+      "belief_churn": 0,
+      "belief_revisions": 0,
+      "episodes": 3,
+      "failure_classes": {
+        "PASS": 3
+      },
+      "false_invalidation_rate": 0.0,
+      "family": "competing_goals",
+      "mean_steps": 4.0,
+      "observation_actions": 0,
+      "prediction_mismatches": 0,
+      "primary_successes": 3,
+      "repair_actions": 0,
+      "secondary_successes": 3,
+      "successes": 3,
+      "valid_episodes": 3
+    }
+  ],
+  "notes": [
+    "Stochastic family uses five seeded replicates, not one-outcome inference.",
+    "No decision behavior was patched during the run.",
+    "Validity is analytic fixture reachability plus action coverage; it does not promise every stochastic realization succeeds."
+  ],
+  "pre_run_validity": {
+    "all_valid": true,
+    "episodes": 20,
+    "valid": 20
+  },
+  "prediction_mismatches": 7,
+  "primary_successes": 16,
+  "representative_trace_policy": "all complete traces retained; one trace per family is referenced in report",
+  "run_id": "acre-ds-v0.1-frozen-v0.3",
+  "secondary_successes": 20,
+  "success_rate": 0.8,
+  "successes": 16
+}
