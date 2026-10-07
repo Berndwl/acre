@@ -1,0 +1,2163 @@
+{
+  "request_id": "req_a563268fdb374a678766815f0a41cf55",
+  "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_5978510a358745759b0ed75617c5d841",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:42:03.772809+00:00",
+      "data": {
+        "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6df303a196374f0eaf50004b3a718168",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:03.772809+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6699d98edcf440c3b21e00cff7adde5a",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:07.271810+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 4,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_4e76a7fd5d524b56a9b9e5d3e5d4e01d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:42:07.274761+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "C programming language.first_appearance_year",
+            "Python programming language.first_appearance_year",
+            "Rust programming language.first_appearance_year",
+            "Go programming language.first_appearance_year"
+          ],
+          "recommended_next_requirement": "C programming language.first_appearance_year",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_556ef159c9a44f55ad6c664430e453a8",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:07.274761+00:00",
+      "data": {
+        "action_id": "act_a830e8f8965947a980a561fda2b0e456",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4c7c7cb8710b47e18cdab278df878dd9",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:07.274761+00:00",
+      "data": {
+        "action_id": "act_a830e8f8965947a980a561fda2b0e456",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_908d233ea6314b1ab259e6f09172c383",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "action_id": "act_a830e8f8965947a980a561fda2b0e456",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_077a3795678146e0a4f408872447eaf4",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4e0df2f7dbe348ad9965ab0a1a0d5625",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a12439c0853f42a7a23577e85cbb69c0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "action_id": "act_a830e8f8965947a980a561fda2b0e456",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_48c33867992e4473882117ff5bee8581",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "action_id": "act_378198cc903b4253a453621cb7bf8680",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "C programming language"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_fedce8ec58b04642880f5c58ce203f4d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:08.794367+00:00",
+      "data": {
+        "action_id": "act_378198cc903b4253a453621cb7bf8680",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_673225c2846b488397ca99226ad77cb8",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "action_id": "act_378198cc903b4253a453621cb7bf8680",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_6d58aea1c4d148d784215cf0268966c2",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_91f781c0947542629b9508299f7ba1e0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia",
+          "main_heading": "C (programming language)",
+          "content_hash": "508336a51dca34b8fb42"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ab61ac05e4ab4d6a8c3fec3cda96c7ce",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "action_id": "act_378198cc903b4253a453621cb7bf8680",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_05f914cb1f6c4d25882eefaa833cd198",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "action_id": "act_b8a1498641734ff29b0e69e2906a643a",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5c2f1cd8d1884e57a88dd81aba22e7cc",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:09.777364+00:00",
+      "data": {
+        "action_id": "act_b8a1498641734ff29b0e69e2906a643a",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_c2e64421c282401d88f8121dc374b9c6",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "action_id": "act_b8a1498641734ff29b0e69e2906a643a",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c3f60fcbe9594b57b8c0d950e4d4f468",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_f891eff93c9d4c8c84baea80ab598b2f",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia",
+          "main_heading": "C (programming language)",
+          "content_hash": "508336a51dca34b8fb42"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_2d223d24df1a4b2ab7d01ff77efcccf6",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 998704,
+          "normalized_text_size": 75363,
+          "total_links": 1853,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "C (programming language)",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9daf10f666f44218bcb1f02e89ff2a96",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_220",
+          "link_224",
+          "link_229",
+          "link_310",
+          "link_572",
+          "link_574",
+          "link_582",
+          "link_601",
+          "link_606",
+          "link_714",
+          "link_716",
+          "link_764",
+          "link_922",
+          "link_1214",
+          "link_1264",
+          "link_1267",
+          "link_1637",
+          "link_1941",
+          "link_2011",
+          "link_2014"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ede0f42f035a4734b55a10f1b5da5723",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "action_id": "act_b8a1498641734ff29b0e69e2906a643a",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+          "title": "C (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8d77196a9b104133a2c4769297fece7e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "entity": "C programming language",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "C programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ee06a587a0544ecb804ca0f3479dd0ed",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "target": "C programming language",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2d9b4c430c4d4e3b8f0b9a03786d815d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:10.004036+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "C programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_79e5a16c1c0b4bb5a0d63124a5192502",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:12.094312+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_12",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e7d32b1459da4602ba25aa24697a4183",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:12.094312+00:00",
+      "data": {
+        "selected_candidate_id": "link_12",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_b2571f2693f94a9bb96c4f80ff684845",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:12.094312+00:00",
+      "data": {
+        "target": "C programming language.first_appearance_year",
+        "fragment_ids": [
+          "fragment_0",
+          "fragment_1",
+          "fragment_39",
+          "fragment_40",
+          "fragment_47",
+          "fragment_177",
+          "fragment_41",
+          "fragment_42",
+          "fragment_173",
+          "fragment_174",
+          "fragment_7",
+          "fragment_45"
+        ],
+        "excerpt_chars": 4470
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_91645a3a25a8440cb8ba63dfb3ef40d8",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:12.094312+00:00",
+      "data": {
+        "target": "C programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5af50379ba3a487fa6703e864a36a923",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:12.094312+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "C programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_685c4c9a09db4a7aa038cf2b0388bab7",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:13.703922+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "C programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_7",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_9f059c6ca8a045d39d608dca9784fb03",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:13.703922+00:00",
+      "data": {
+        "target": "C programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_7"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_3660d6e69c9c463f9b1a99ea13b69f04",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:13.703922+00:00",
+      "data": {
+        "evidence_id": "ev_de69c7b00372423789f5198c9179af44",
+        "subject": "C programming language",
+        "predicate": "first_appearance_year",
+        "source_url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_07a5a314ca3a48fdaffc786a518c92d0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:13.703922+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Python programming language.first_appearance_year",
+          "Rust programming language.first_appearance_year",
+          "Go programming language.first_appearance_year"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_efe509c0e9fa4f76ac4679063e634a65",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 37,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:13.711719+00:00",
+      "data": {
+        "action_id": "act_3dbbb40cf6884fa98ddbb721078d8e1f",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Python programming language"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_68c69008e749400a8ee3d64f57f51499",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 38,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:13.711719+00:00",
+      "data": {
+        "action_id": "act_3dbbb40cf6884fa98ddbb721078d8e1f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2c34f931d5414f06883ba80612396e2d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "action_id": "act_3dbbb40cf6884fa98ddbb721078d8e1f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8a8b0adf96004dd2a8b0899d2e818d85",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 40,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_5ffd0d12088a4c7d8964a72c7a1f1182",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 41,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia",
+          "main_heading": "Python (programming language)",
+          "content_hash": "1bf85162095be6602f8d"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a532498e63d54a2289f8eae42a757efc",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 42,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "action_id": "act_3dbbb40cf6884fa98ddbb721078d8e1f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c28ef070a68043fe8c2a1d910fd21db6",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 43,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "action_id": "act_f465a778af7644038c9275faee68b5ac",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_909d3f0a60174b2b9cb2221de570ef7e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 44,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:14.792734+00:00",
+      "data": {
+        "action_id": "act_f465a778af7644038c9275faee68b5ac",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_04444f0ac4b1440385ce255562c6360c",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 45,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "action_id": "act_f465a778af7644038c9275faee68b5ac",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f0916052db84483f8f87d35a6dc2f510",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 46,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_98c824c35d954f30924c33930e1fb5af",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 47,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia",
+          "main_heading": "Python (programming language)",
+          "content_hash": "1bf85162095be6602f8d"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_f3b6767579ef468ba7f23151cce3f7ce",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 48,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1304508,
+          "normalized_text_size": 82597,
+          "total_links": 2060,
+          "main_content_fragments": 112,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Python (programming language)",
+        "fragment_count": 112
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_0fa964fb194644b09306a4e83b2cbcfb",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 49,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_200",
+          "link_470",
+          "link_2186",
+          "link_482",
+          "link_550",
+          "link_1063",
+          "link_1496",
+          "link_1834",
+          "link_2190",
+          "link_2193",
+          "link_2197",
+          "link_2198",
+          "link_2199",
+          "link_2201",
+          "link_2202",
+          "link_2203",
+          "link_2204",
+          "link_2205",
+          "link_2207",
+          "link_214"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8a51f8bdf3cd4a92a571e3e37475dac6",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 50,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "action_id": "act_f465a778af7644038c9275faee68b5ac",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+          "title": "Python (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1125d35383b446b78a2118f5aef56a58",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 51,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "entity": "Python programming language",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Python programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_59b6ac1ae64e4f5e8e560737350d745a",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 52,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "target": "Python programming language",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c59a770d7cb348a99a764ff06c2463b5",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:15.132741+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Python programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cd4e2d9feb354452b75bd9477d45c85e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 54,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:18.095642+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_1496",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_70f1d4a4bf1947bcb5584c4af62e30ba",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 55,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:18.095642+00:00",
+      "data": {
+        "selected_candidate_id": "link_1496",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_f641b82897ac411a94fb7d13d759b029",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 56,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:18.095642+00:00",
+      "data": {
+        "target": "Python programming language.first_appearance_year",
+        "fragment_ids": [
+          "fragment_2",
+          "fragment_5",
+          "fragment_3",
+          "fragment_0",
+          "fragment_4",
+          "fragment_6",
+          "fragment_9",
+          "fragment_94",
+          "fragment_96",
+          "fragment_101",
+          "fragment_102",
+          "fragment_103"
+        ],
+        "excerpt_chars": 5325
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f81105274aca424c87d274208544d0d8",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 57,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:18.095642+00:00",
+      "data": {
+        "target": "Python programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_36609a8fa66e4d56aabcbb32392a42e8",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 58,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:18.095642+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Python programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f7389ad42705429a9fc9fa47586be391",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 59,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:19.506086+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Python programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d470701d1e594d1f84062e6a682a2c01",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 60,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:19.506086+00:00",
+      "data": {
+        "target": "Python programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_425847e5013642a08eaee2eeb86d822d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 61,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:19.506086+00:00",
+      "data": {
+        "evidence_id": "ev_7b63464475ab40b881520e125a406e0f",
+        "subject": "Python programming language",
+        "predicate": "first_appearance_year",
+        "source_url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_294eb46eec514ae9ab6fd7de06e25732",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 62,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:19.506086+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Rust programming language.first_appearance_year",
+          "Go programming language.first_appearance_year"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_c5d23b09cd954e9cb7392c2aabeb2962",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 63,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:19.509097+00:00",
+      "data": {
+        "action_id": "act_54e6971ee2d242848c9c9dfb22166fdc",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Rust programming language"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d6558ffb1543488fa7798dcce6b10612",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 64,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:19.509097+00:00",
+      "data": {
+        "action_id": "act_54e6971ee2d242848c9c9dfb22166fdc",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ee9c0f0c8e004f5f940f3d27b56159a4",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 65,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "action_id": "act_54e6971ee2d242848c9c9dfb22166fdc",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_5bc293adfbd1474a83280b5859bd9a8e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 66,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4b6bf06a0277478db6e7a6c9571491df",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 67,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia",
+          "main_heading": "Rust (programming language)",
+          "content_hash": "e75e93054d5791b9f560"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8e41ece474b349e8b9896ed1939a9e9d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 68,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "action_id": "act_54e6971ee2d242848c9c9dfb22166fdc",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4115e086ab8e4b32aaad59e2e468c718",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 69,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "action_id": "act_635292d88b624a7992695c446dfe108f",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_043485a84fc3451cafdbf6447d12f516",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 70,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:20.555511+00:00",
+      "data": {
+        "action_id": "act_635292d88b624a7992695c446dfe108f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2221ca7a1cf04635bcb16cbabbbd88f0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 71,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:20.814730+00:00",
+      "data": {
+        "action_id": "act_635292d88b624a7992695c446dfe108f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7abf08d67c6745dd997465a9b06d061b",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 72,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_5cd9e106fe6b4c7db2797efc77009443",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 73,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia",
+          "main_heading": "Rust (programming language)",
+          "content_hash": "e75e93054d5791b9f560"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ae23b8e4f2a343b7bc486f908f06c725",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 74,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1373432,
+          "normalized_text_size": 75063,
+          "total_links": 1839,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Rust (programming language)",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7fdb2693371b4028b0f4b34407c6dc65",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 75,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_160",
+          "link_866",
+          "link_1746",
+          "link_1761",
+          "link_1953",
+          "link_239",
+          "link_864",
+          "link_865",
+          "link_1771",
+          "link_1954",
+          "link_1955",
+          "link_1960",
+          "link_1961",
+          "link_1962",
+          "link_1963",
+          "link_1966",
+          "link_1967",
+          "link_194",
+          "link_244",
+          "link_245"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_548ed15f33f54cb780c232c98a86f8ab",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 76,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "action_id": "act_635292d88b624a7992695c446dfe108f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+          "title": "Rust (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b579c8754228403cb6e76cdc881ad5ce",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 77,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "entity": "Rust programming language",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Rust programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ba621fefa3b34b85a02c3f845501b118",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 78,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "target": "Rust programming language",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f36ac8ee377b4bce85759000400a365e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 79,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:20.819196+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Rust programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_195f1f3c76c140e387d7b25f0e1a27cd",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 80,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:23.427081+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_160",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_9f7d5a1f767943eeb2f43b6439c74806",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 81,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:23.427081+00:00",
+      "data": {
+        "selected_candidate_id": "link_160",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_257c8bfd1608422581742560d7f93caa",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 82,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:23.427469+00:00",
+      "data": {
+        "target": "Rust programming language.first_appearance_year",
+        "fragment_ids": [
+          "fragment_2",
+          "fragment_5",
+          "fragment_0",
+          "fragment_3",
+          "fragment_4",
+          "fragment_6",
+          "fragment_9",
+          "fragment_11",
+          "fragment_199",
+          "fragment_10",
+          "fragment_27",
+          "fragment_169"
+        ],
+        "excerpt_chars": 4665
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9ace7f1c5bce4aa8b6213a5fb4d7f5a6",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 83,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:23.427469+00:00",
+      "data": {
+        "target": "Rust programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4b08594ba9ea4e18bd32d1cf0ec93c9c",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 84,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:23.427469+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Rust programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_fad030663f424cdd82cee55360e64587",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 85,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:24.781303+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Rust programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_124a7289276442f887ff6cdc4344f922",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 86,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:24.781303+00:00",
+      "data": {
+        "target": "Rust programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c3d404d47ed040adaf099962e55ad310",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 87,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:24.782308+00:00",
+      "data": {
+        "evidence_id": "ev_7ae2527f12cc4eb69d951fe44eb4f0db",
+        "subject": "Rust programming language",
+        "predicate": "first_appearance_year",
+        "source_url": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_a912b9d9447b4dd6a8c36ec19ea5a569",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 88,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:24.782308+00:00",
+      "data": {
+        "before": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Go programming language.first_appearance_year"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5db2cbccdf99459193aed26b3c6e0e7b",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 89,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:24.785815+00:00",
+      "data": {
+        "action_id": "act_456e81bfec6d4496901e19512a7421b2",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Go programming language"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7b9b80b47b1f4b3e8fac81597878dca2",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 90,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:24.785815+00:00",
+      "data": {
+        "action_id": "act_456e81bfec6d4496901e19512a7421b2",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_12337696cd114be8b352516b89909744",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 91,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "action_id": "act_456e81bfec6d4496901e19512a7421b2",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1dee55d70fd842918a6f3fdaca3a9fe0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 92,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_d5b4a4f0042147ce9944c32fc1200602",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 93,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia",
+          "main_heading": "Go (programming language)",
+          "content_hash": "91c24238be0d84492b6a"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f06f037f659c4061bb5ac2b0466b4e10",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 94,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "action_id": "act_456e81bfec6d4496901e19512a7421b2",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_bbb660a06a954d25bd2fde2e56df2358",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 95,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "action_id": "act_a6c50df13704432da63d96214e391a40",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e4140774626e4d44b24fc25fa07b17f5",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 96,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:25.856548+00:00",
+      "data": {
+        "action_id": "act_a6c50df13704432da63d96214e391a40",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_79f05f89415b486c8ce45f84a3fcef2a",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 97,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "action_id": "act_a6c50df13704432da63d96214e391a40",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4fc6091ba89c4880873420d340c6ab47",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 98,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_82bdf248ef6246f689ea0097235abe11",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 99,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia",
+          "main_heading": "Go (programming language)",
+          "content_hash": "91c24238be0d84492b6a"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_2093433c1e144fec889cb81c308d0176",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 100,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1000844,
+          "normalized_text_size": 58100,
+          "total_links": 1182,
+          "main_content_fragments": 131,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Go (programming language)",
+        "fragment_count": 131
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2bdfe8a98953462994f7f48fd10c6064",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 101,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_142",
+          "link_143",
+          "link_231",
+          "link_638",
+          "link_650",
+          "link_1099",
+          "link_1257",
+          "link_1259",
+          "link_1260",
+          "link_1261",
+          "link_1266",
+          "link_1267",
+          "link_1268",
+          "link_1269",
+          "link_1271",
+          "link_1272",
+          "link_188",
+          "link_265",
+          "link_348",
+          "link_360"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_062ebe7f7e7447e493b0b4a2b7f3df6d",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 102,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "action_id": "act_a6c50df13704432da63d96214e391a40",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+          "title": "Go (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_33a14937f4244fffb9e5c5f8bb5f6ae0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 103,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "entity": "Go programming language",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Go programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_06d6ec23da764b4eb4117043c8bc9475",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 104,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "target": "Go programming language",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_69b4ba91357d4351be4586543c16b3a1",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 105,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:26.014159+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Go programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b87ac182f1d24eaa900df997129b5a4e",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 106,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:28.434181+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": null,
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_93e4ae0c91c8477d84cc3ae6376a1667",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 107,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:28.434181+00:00",
+      "data": {
+        "selected_candidate_id": null,
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e6e95df4a6584a80a6c13206f2208068",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 108,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:28.434181+00:00",
+      "data": {
+        "target": "Go programming language.first_appearance_year",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_2",
+          "fragment_0",
+          "fragment_1",
+          "fragment_5",
+          "fragment_6",
+          "fragment_83",
+          "fragment_85",
+          "fragment_126",
+          "fragment_77",
+          "fragment_78",
+          "fragment_81"
+        ],
+        "excerpt_chars": 5997
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_608d1d18d5d347afb12ccbeae4dc19a0",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 109,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:28.434181+00:00",
+      "data": {
+        "target": "Go programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_af993240ea514b31a532876530c68857",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 110,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:28.434181+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Go programming language.first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cd8f9f3d2c0c4c57bfc5f49522ca703c",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 111,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:29.933102+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Go programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_5302df18c3b74eee847057fa851ad082",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 112,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:29.933102+00:00",
+      "data": {
+        "target": "Go programming language.first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c66748f296cb41ac8762d7440f3e23c2",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 113,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:29.933102+00:00",
+      "data": {
+        "evidence_id": "ev_aba891a6c5f04a498a69f647f7941df6",
+        "subject": "Go programming language",
+        "predicate": "first_appearance_year",
+        "source_url": "https://en.wikipedia.org/wiki/Go_(programming_language)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_283b39b77a84469eb63081f6bddafc36",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 114,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:29.933102+00:00",
+      "data": {
+        "before": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5a7fe0e040d84774ae973ccd6284a17b",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 115,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:42:29.940671+00:00",
+      "data": {
+        "result": {
+          "answer": {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "value": "2012",
+            "unit": null
+          },
+          "evidence_ids": [
+            "ev_de69c7b00372423789f5198c9179af44",
+            "ev_7b63464475ab40b881520e125a406e0f",
+            "ev_7ae2527f12cc4eb69d951fe44eb4f0db",
+            "ev_aba891a6c5f04a498a69f647f7941df6"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+            "https://en.wikipedia.org/wiki/Go_(programming_language)"
+          ],
+          "evidence_coverage": {
+            "satisfied": 4,
+            "total": 4
+          },
+          "aggregation": "MAX"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_fefc088b81824d69af881b5b911f39b4",
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "sequence": 116,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:42:29.940671+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

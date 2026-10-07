@@ -1,0 +1,98 @@
+{
+  "investigation_id": "inv_ba3a86dc78ed41099e6e3da7866ffc26",
+  "goal": "Using MDN only, compare localStorage and sessionStorage with respect to how long their data persists. Return the relevant MDN source URL or URLs.",
+  "requirements": [
+    {
+      "subject": "localStorage",
+      "predicate": "persistence_duration",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "sessionStorage",
+      "predicate": "persistence_duration",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "localStorage",
+    "sessionStorage"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using MDN only, compare localStorage and sessionStorage with respect to how long their data persists. Return the relevant MDN source URL or URLs.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://developer.mozilla.org/en-US/",
+      "allowed_hosts": [
+        "developer.mozilla.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "localStorage",
+            "predicate": "persistence_duration",
+            "attribute": "data persistence duration",
+            "query": "site:developer.mozilla.org localStorage persistence"
+          },
+          {
+            "subject": "sessionStorage",
+            "predicate": "persistence_duration",
+            "attribute": "data persistence duration",
+            "query": "site:developer.mozilla.org sessionStorage persistence"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T11:06:29.170040+00:00",
+  "updated_at": "2026-10-07T11:06:29.170040+00:00"
+}

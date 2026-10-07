@@ -1,0 +1,204 @@
+[
+  {
+    "at_ms": 1531,
+    "state": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "status": "RUNNING",
+      "goal": "Using the official Python documentation only, determine in which Python version asyncio.TaskGroup was added. Return the source URL.",
+      "investigation": {
+        "investigation_id": "inv_7fa2758f3e474664af3398fae134863d",
+        "requirements": [
+          {
+            "subject": "asyncio.TaskGroup",
+            "predicate": "introduced_in_version",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "asyncio.TaskGroup.introduced_in_version"
+          }
+        ],
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "asyncio.TaskGroup.introduced_in_version"
+          ],
+          "recommended_next_requirement": "asyncio.TaskGroup.introduced_in_version",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 0,
+          "progress_steps": 0,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 0,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "items": []
+    },
+    "frontier": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "requirements": {
+        "total": 1,
+        "satisfied": 0
+      },
+      "required": 1,
+      "satisfied": 0,
+      "missing": [
+        "asyncio.TaskGroup.introduced_in_version"
+      ],
+      "recommended_next_requirement": "asyncio.TaskGroup.introduced_in_version",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "asyncio",
+          "predicate": "TaskGroup.introduced_in_version"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 8203,
+    "state": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "status": "RUNNING",
+      "goal": "Using the official Python documentation only, determine in which Python version asyncio.TaskGroup was added. Return the source URL.",
+      "investigation": {
+        "investigation_id": "inv_7fa2758f3e474664af3398fae134863d",
+        "requirements": [
+          {
+            "subject": "asyncio.TaskGroup",
+            "predicate": "introduced_in_version",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_c47a0cb7f96f4529a3f3b98b97e336c8"
+            ],
+            "key": "asyncio.TaskGroup.introduced_in_version"
+          }
+        ],
+        "coverage": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 1,
+          "satisfied": 1,
+          "missing": [],
+          "recommended_next_requirement": null,
+          "complete": true
+        },
+        "progress": {
+          "frontier_updates": 1,
+          "progress_steps": 1,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 2,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": true,
+          "reason": "EVIDENCE_COMPLETE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://docs.python.org/3/whatsnew/3.11.html",
+            "entity": "asyncio.TaskGroup",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_c47a0cb7f96f4529a3f3b98b97e336c8"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "items": [
+        {
+          "evidence_id": "ev_c47a0cb7f96f4529a3f3b98b97e336c8",
+          "subject": "asyncio.TaskGroup",
+          "predicate": "introduced_in_version",
+          "value": "3.11",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "3.11",
+            "unit": null
+          },
+          "canonical": {
+            "value": 3.11,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://docs.python.org/3/whatsnew/3.11.html",
+            "page_title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+            "observation_id": "obs_e75148b81e5944e79e930dde9ee955f0",
+            "retrieved_at": "2026-10-07T12:44:05.740932+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "asyncio :: Added the TaskGroup class",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://docs.python.org/3/whatsnew/3.11.html",
+            "page_title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+            "observation_id": "obs_e75148b81e5944e79e930dde9ee955f0",
+            "retrieved_at": "2026-10-07T12:44:05.740932+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "requirements": {
+        "total": 1,
+        "satisfied": 1
+      },
+      "required": 1,
+      "satisfied": 1,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true,
+      "missing_requirements": []
+    }
+  }
+]

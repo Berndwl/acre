@@ -1,0 +1,146 @@
+"""Canonical ACRE Public API v1 application."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Iterable, Set, Tuple
+
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.routing import APIRoute
+
+from src.acre.api.developer_platform_routes import router as platform_router
+from src.acre.api.public_decision_routes import router as decision_router
+from src.acre.ui.developer_platform_playground import DEVELOPER_PLATFORM_PLAYGROUND
+from src.acre.ui.examples_gallery import examples_gallery
+
+
+PUBLIC_OPERATIONS: Set[Tuple[str, str]] = {
+    ("POST", "/v1/runs"), ("GET", "/v1/runs/{run_id}"), ("POST", "/v1/runs/{run_id}/cancel"),
+    ("POST", "/v1/runs/{run_id}/input"), ("POST", "/v1/runs/{run_id}/resume"), ("GET", "/v1/runs/{run_id}/trace"),
+    ("GET", "/v1/runs/{run_id}/events"), ("GET", "/v1/runs/{run_id}/state"),
+    ("GET", "/v1/runs/{run_id}/evidence"), ("GET", "/v1/runs/{run_id}/frontier"),
+    ("POST", "/v1/actions/prepare"), ("GET", "/v1/actions/{action_id}"),
+    ("POST", "/v1/actions/{action_id}/execute"), ("POST", "/v1/actions/{action_id}/result"),
+    ("POST", "/v1/actions/{action_id}/verify"), ("POST", "/v1/actions/{action_id}/repair"),
+    ("POST", "/v1/actions/{action_id}/authorize"),
+    ("GET", "/v1/capabilities"), ("POST", "/v1/capabilities"),
+    ("GET", "/v1/capabilities/{capability_id}"), ("PUT", "/v1/capabilities/{capability_id}"),
+    ("DELETE", "/v1/capabilities/{capability_id}"),
+    ("GET", "/v1/executors"), ("POST", "/v1/executors"),
+    ("GET", "/v1/executors/{executor_id}"), ("PUT", "/v1/executors/{executor_id}"),
+    ("DELETE", "/v1/executors/{executor_id}"), ("POST", "/v1/next"),
+}
+
+TAGS = [
+    {"name":"Runs","description":"Start and manage verified ACRE goal execution."},
+    {"name":"Trace","description":"Inspect structured execution provenance and subscribe to live events."},
+    {"name":"Investigation","description":"Inspect state, evidence and unresolved information requirements."},
+    {"name":"Actions","description":"Prepare, execute, verify and repair individual actions."},
+    {"name":"Capabilities","description":"Register the operations available to ACRE."},
+    {"name":"Executors","description":"Configure how managed capabilities interact with external systems."},
+    {"name":"Advanced","description":"Low-level ACRE control primitives."},
+    {"name":"System","description":"Service health and metadata."},
+]
+
+
+def _selected(source: APIRouter, allowed: Iterable[Tuple[str, str]]) -> APIRouter:
+    selected = APIRouter(); allowed_set = set(allowed)
+    for route in source.routes:
+        if isinstance(route, APIRoute) and any((method, route.path) in allowed_set for method in route.methods):
+            selected.routes.append(route)
+    return selected
+
+
+def _research_app() -> FastAPI:
+    research = FastAPI(title="ACRE Research API", version="1")
+
+    def legacy_app(component: str):
+        try:
+            from src.playground.app import app as legacy
+            return legacy
+        except Exception as exc:
+            raise HTTPException(503, detail={"error":{"code":"RESEARCH_RUNTIME_UNAVAILABLE","message":f"{component} dependencies are unavailable.","details":{"type":type(exc).__name__}}})
+
+    def call_legacy(path: str, method: str, payload: dict | None = None):
+        legacy = legacy_app(path)
+        endpoint = next(x.endpoint for x in legacy.routes if getattr(x, "path", None) == path and method in getattr(x, "methods", set()))
+        return endpoint(payload) if payload is not None else endpoint()
+
+    @research.post("/v4/compile", tags=["Research V4"])
+    def research_compile(payload: dict): return call_legacy("/compile", "POST", payload)
+
+    @research.post("/v4/reason", tags=["Research V4"])
+    def research_reason(payload: dict): return call_legacy("/reason", "POST", payload)
+
+    @research.post("/v4/solve", tags=["Research V4"])
+    def research_solve(payload: dict): return call_legacy("/solve", "POST", payload)
+
+    @research.get("/v5/world", tags=["Research V5"])
+    def research_world(): return call_legacy("/world", "GET")
+
+    @research.get("/benchmarks", tags=["Research Benchmarks"])
+    def research_benchmarks(): return {"status":"AVAILABLE_IN_REPOSITORY","public_contract":False}
+    return research
+
+
+def create_app(enable_research: bool | None = None) -> FastAPI:
+    research_enabled = enable_research if enable_research is not None else os.environ.get("ACRE_ENABLE_RESEARCH_API", "false").lower() == "true"
+    app = FastAPI(title="ACRE Public API", version="1.0.0", openapi_version="3.1.0", openapi_tags=TAGS,
+        description="ACRE is a verified control runtime for AI applications. Start with POST /v1/runs.")
+    product = _selected(platform_router, PUBLIC_OPERATIONS)
+    advanced = _selected(decision_router, {("POST", "/v1/next")})
+    for route in advanced.routes: route.tags = ["Advanced"]
+    product.routes.extend(advanced.routes)
+    app.include_router(product)
+
+    @app.exception_handler(HTTPException)
+    async def stable_http_error(_request: Request, exc: HTTPException):
+        if isinstance(exc.detail, dict) and "error" in exc.detail:
+            return JSONResponse(status_code=exc.status_code, content=exc.detail)
+        if isinstance(exc.detail, dict) and "code" in exc.detail:
+            detail = exc.detail
+            return JSONResponse(status_code=exc.status_code, content={"error":{
+                "code":detail.get("code", "INVALID_REQUEST"),
+                "message":detail.get("message", "Request failed."),
+                "details":detail.get("details", {}),
+                "request_id":detail.get("request_id", "unavailable"),
+            }})
+        return JSONResponse(status_code=exc.status_code, content={"error":{"code":"INVALID_REQUEST","message":str(exc.detail),"details":{},"request_id":"unavailable"}})
+
+    @app.exception_handler(RequestValidationError)
+    async def stable_validation_error(_request: Request, exc: RequestValidationError):
+        first = exc.errors()[0] if exc.errors() else {}; location = ".".join(str(x) for x in first.get("loc",[]) if x != "body")
+        message = first.get("msg","Request validation failed"); message = f"{location}: {message}" if location else message
+        return JSONResponse(status_code=422, content={"error":{"code":"INVALID_REQUEST","message":message,"details":{},"request_id":"unavailable"}})
+
+    @app.get("/health", tags=["System"])
+    def health():
+        return {"status":"online","service":"ACRE Public API","api_version":"v1","runtime_version":"acre-developer-platform-v0.1",
+            "execution_modes":["MANAGED","BYO_EXECUTOR"],"research_api_enabled":research_enabled}
+
+    @app.get("/playground", response_class=HTMLResponse, include_in_schema=False)
+    def playground(): return HTMLResponse(DEVELOPER_PLATFORM_PLAYGROUND)
+
+    @app.get("/examples", response_class=HTMLResponse, include_in_schema=False)
+    def examples(): return HTMLResponse(examples_gallery())
+
+    @app.get("/examples/{slug}", response_class=HTMLResponse, include_in_schema=False)
+    def example_detail(slug: str):
+        from src.acre.developer_platform.examples_registry import EXAMPLES_BY_SLUG
+        if slug not in EXAMPLES_BY_SLUG:
+            raise HTTPException(404, detail={"error":{"code":"EXAMPLE_NOT_FOUND","message":"Example was not found."}})
+        return HTMLResponse(examples_gallery(slug))
+
+    @app.get("/sdk/acre-browser.js", include_in_schema=False)
+    def browser_sdk():
+        path = Path(__file__).resolve().parents[3] / "sdk" / "typescript" / "browser" / "index.js"
+        return FileResponse(path, media_type="application/javascript", headers={"Cache-Control":"no-cache"})
+
+    if research_enabled: app.mount("/research", _research_app())
+    return app
+
+
+app = create_app()

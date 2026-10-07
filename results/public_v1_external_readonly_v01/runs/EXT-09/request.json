@@ -1,0 +1,25 @@
+{
+  "goal": "Using the official Python documentation only, determine what dict.get(key) returns when the key is absent and no default argument is provided. Return the documentation URL used.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "context": {
+    "start_url": "https://docs.python.org/3/",
+    "allowed_hosts": [
+      "docs.python.org"
+    ],
+    "investigation_mode": true,
+    "async_run": true,
+    "headed": true,
+    "model": "gemma-native"
+  },
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "policy": {
+    "max_model_calls": 24,
+    "max_steps": 30
+  }
+}

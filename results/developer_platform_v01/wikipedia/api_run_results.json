@@ -1,0 +1,37 @@
+{
+  "executed_at": "2026-10-07",
+  "transport": "POST /v1/runs over HTTP",
+  "executor": "managed-edge",
+  "model": "gemma-native via LM Studio",
+  "computer_use_product_used": false,
+  "test_1": {
+    "run_id": "run_f07e4f7c045643379bf96cb4073db6e8",
+    "status": "VERIFIED_SUCCESS",
+    "answer": "Mercury (planet)",
+    "article_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "model_calls": 1,
+    "observations": 4,
+    "total_ms": 2442.5898999943456,
+    "click_navigation_verified": true
+  },
+  "test_2_exact_request": {
+    "http_status": 422,
+    "code": "INVALID_REQUEST",
+    "message": "capabilities: Field required"
+  },
+  "test_2_with_explicit_browser_capabilities": {
+    "run_id": "run_4bf942c0a19b4a1482a1dcaa40152fec",
+    "status": "VERIFIED_SUCCESS",
+    "answer": "Overijssel",
+    "article_url": "https://en.wikipedia.org/wiki/Deventer",
+    "model_calls": 2,
+    "observations": 4,
+    "total_ms": 3695.953099999315
+  },
+  "trace_invariants": {
+    "chain_of_thought_exposed": false,
+    "page_content_provenance": "ENVIRONMENT_OBSERVATION",
+    "model_decision_provenance": "MODEL_PROPOSAL",
+    "final_result_provenance": "VERIFIED_CURRENT_RESULT"
+  }
+}

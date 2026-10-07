@@ -1,0 +1,297 @@
+{
+  "investigation_id": "inv_df11cccf87a448bf920605ceb209725f",
+  "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used.",
+  "requirements": [
+    {
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_b17be65a55714e8984065620d424aa65"
+      ]
+    },
+    {
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_a4516f077bec4cffb93b658319636ef0"
+      ]
+    },
+    {
+      "subject": "Earth",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_4746860764a745538540a6403793e2ad"
+      ]
+    },
+    {
+      "subject": "Mars",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_47e223fa8c964ea8b630d8522d0f15f9"
+      ]
+    }
+  ],
+  "aggregation": "MAX",
+  "attribute": "sidereal_rotation_period",
+  "evidence": [
+    {
+      "evidence_id": "ev_b17be65a55714e8984065620d424aa65",
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "value": 58.646,
+      "unit": "d",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "page_title": "Mercury (planet) - Wikipedia",
+        "observation_id": "obs_a0de6edeb0544fcf85b7bc630a9a523f",
+        "retrieved_at": "2026-10-07T12:41:06.594359+00:00",
+        "authority": "same-domain-reference"
+      },
+      "raw": {
+        "value": 58.646,
+        "unit": "d"
+      },
+      "canonical": {
+        "value": 5067014.4,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Sidereal rotation period 58.646 d",
+      "created_at": "2026-10-07T12:41:06.594359+00:00"
+    },
+    {
+      "evidence_id": "ev_a4516f077bec4cffb93b658319636ef0",
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "value": 243.0226,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "page_title": "Venus - Wikipedia",
+        "observation_id": "obs_d98858486fc742459d087a6ee96c92d9",
+        "retrieved_at": "2026-10-07T12:41:09.664133+00:00",
+        "authority": "same-domain-reference"
+      },
+      "raw": {
+        "value": 243.0226,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 20997152.64,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Sidereal rotation period −243.0226 d (retrograde)",
+      "created_at": "2026-10-07T12:41:09.664133+00:00"
+    },
+    {
+      "evidence_id": "ev_4746860764a745538540a6403793e2ad",
+      "subject": "Earth",
+      "predicate": "sidereal_rotation_period",
+      "value": 0.99726968,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "page_title": "Earth - Wikipedia",
+        "observation_id": "obs_aaf62dddd9d04b39ac80b31d754aa494",
+        "retrieved_at": "2026-10-07T12:41:12.818809+00:00",
+        "authority": "same-domain-reference"
+      },
+      "raw": {
+        "value": 0.99726968,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 86164.10035200001,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Sidereal rotation period 0.99726968 d",
+      "created_at": "2026-10-07T12:41:12.818809+00:00"
+    },
+    {
+      "evidence_id": "ev_47e223fa8c964ea8b630d8522d0f15f9",
+      "subject": "Mars",
+      "predicate": "sidereal_rotation_period",
+      "value": 1.025957,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "page_title": "Mars - Wikipedia",
+        "observation_id": "obs_c1b6c2e7031240efac2d63b8a2cfe79d",
+        "retrieved_at": "2026-10-07T12:41:16.139978+00:00",
+        "authority": "same-domain-reference"
+      },
+      "raw": {
+        "value": 1.025957,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 88642.6848,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Sidereal rotation period 1.025957 d",
+      "created_at": "2026-10-07T12:41:16.139978+00:00"
+    }
+  ],
+  "entities": [
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Solar_System",
+      "entity": null,
+      "source_class": "SEED_PAGE",
+      "visit_count": 1,
+      "evidence_added": [],
+      "last_frontier_delta": 0,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "entity": "Mercury",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_b17be65a55714e8984065620d424aa65"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "entity": "Venus",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_a4516f077bec4cffb93b658319636ef0"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Earth",
+      "entity": "Earth",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_4746860764a745538540a6403793e2ad"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mars",
+      "entity": "Mars",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_47e223fa8c964ea8b630d8522d0f15f9"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 4,
+    "progress_steps": 4,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 5,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {
+      "-->Mercury|4223db4f08c5|INSPECT_SOURCE": 1,
+      "Mercury->Venus|ce2559a864f5|INSPECT_SOURCE": 1,
+      "Venus->Earth|2c8e528085fd|INSPECT_SOURCE": 1,
+      "Earth->Mars|9e46ca4dc2c0|INSPECT_SOURCE": 1
+    },
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": true,
+    "reason": "EVIDENCE_COMPLETE"
+  },
+  "resume_config": {
+    "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://en.wikipedia.org/wiki/Solar_System",
+      "allowed_hosts": [
+        "en.wikipedia.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_browser_metrics": {
+        "raw_dom_size": 10397207,
+        "normalized_text_size": 670264,
+        "total_links": 18012,
+        "main_content_fragments": 795,
+        "candidate_links": 120,
+        "model_visible_fragments": 65
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T12:40:59.757905+00:00",
+  "updated_at": "2026-10-07T12:41:16.139978+00:00"
+}

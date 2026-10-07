@@ -1,0 +1,85 @@
+{
+  "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using MDN only, compare localStorage and sessionStorage with respect to how long their data persists. Return the relevant MDN source URL or URLs.",
+  "investigation": {
+    "investigation_id": "inv_95d9b970d4ed46ea8ad7241f9572fcfb",
+    "requirements": [
+      {
+        "subject": "localStorage",
+        "predicate": "persistence_duration",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_a5f6737c2e9048fdabfca49d560fed74"
+        ],
+        "key": "localStorage.persistence_duration"
+      },
+      {
+        "subject": "sessionStorage",
+        "predicate": "persistence_duration",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_34c058f544f7451c83c38535f3287e64"
+        ],
+        "key": "sessionStorage.persistence_duration"
+      }
+    ],
+    "coverage": {
+      "satisfied": 2,
+      "total": 2
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 2,
+      "satisfied": 2,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 2,
+      "progress_steps": 2,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 4,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+        "entity": "localStorage",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_a5f6737c2e9048fdabfca49d560fed74"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+        "entity": "sessionStorage",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_34c058f544f7451c83c38535f3287e64"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  }
+}

@@ -8,7 +8,8 @@ import sys
 from contextlib import asynccontextmanager
 from typing import Dict, Any, Optional, List
 
-from fastapi import FastAPI, Body, HTTPException, Query
+from fastapi import FastAPI, Body, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import torch
@@ -64,6 +65,24 @@ Local API and Graphical Dashboard for:
     version="5.0.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def public_validation_error(_request: Request, exc: RequestValidationError):
+    """Return a stable validation envelope without echoing untrusted input."""
+    first = exc.errors()[0] if exc.errors() else {}
+    location = ".".join(str(item) for item in first.get("loc", []) if item != "body")
+    message = first.get("msg", "Request validation failed")
+    if location:
+        message = f"{location}: {message}"
+    return JSONResponse(status_code=422, content={"error": {"code": "INVALID_REQUEST", "message": message}})
+
+
+@app.exception_handler(HTTPException)
+async def stable_acre_http_error(_request: Request, exc: HTTPException):
+    if isinstance(exc.detail, dict) and "error" in exc.detail:
+        return JSONResponse(status_code=exc.status_code, content=exc.detail)
+    return JSONResponse(status_code=exc.status_code, content={"error":{"code":"INVALID_REQUEST","message":str(exc.detail)}})
 
 app.add_middleware(
     CORSMiddleware,
@@ -906,6 +925,53 @@ from src.acre.api.routes import router as acre_router
 from src.acre.ui.dashboard import ACRE_HTML_UI, ACRE_LEARNING_HTML_UI
 
 app.include_router(acre_router)
+
+# Developer-facing ACRE product API. It is intentionally mounted separately
+# from the DRIG/research routes and delegates all decisions to one service.
+from src.acre.api.public_decision_routes import router as public_decision_router
+from src.acre.ui.public_api_playground import PUBLIC_API_PLAYGROUND_HTML
+
+app.include_router(public_decision_router)
+
+# ACRE Adaptive Intelligence Lab: local discovery, retrieval and learning.
+from src.acre.api.adaptive_lab_routes import router as adaptive_lab_router
+
+app.include_router(adaptive_lab_router)
+
+# Read-only surface for preserved browser/computer-use experiments.
+from src.acre.api.browser_lab_routes import router as browser_lab_router
+
+app.include_router(browser_lab_router)
+
+# Provider-neutral capability decomposition and control allocation.
+from src.acre.api.capability_routes import router as capability_router
+
+app.include_router(capability_router)
+
+# Coherent high-level run lifecycle, BYO/managed execution, trace and SSE.
+# Mounted before the legacy low-level action routes so the v0.1 platform
+# owns the canonical /v1/actions surface while preserving the legacy module.
+from src.acre.api.developer_platform_routes import router as developer_platform_router
+
+app.include_router(developer_platform_router)
+
+# Explicit execution lifecycle: prepare, execute, observe, verify and repair.
+from src.acre.api.verified_action_routes import router as verified_action_router, lab_router as verified_action_lab_router
+
+app.include_router(verified_action_router)
+app.include_router(verified_action_lab_router)
+
+# Repository-controlled native Windows runtime. This surface never delegates
+# desktop operation to the Codex/ChatGPT Computer Use product.
+from src.acre.api.native_computer_routes import router as native_computer_router, lab_router as native_computer_lab_router
+
+app.include_router(native_computer_router)
+app.include_router(native_computer_lab_router)
+
+
+@app.get("/acre/api-playground", response_class=HTMLResponse, tags=["ACRE Public Decision API"], include_in_schema=False)
+def serve_public_api_playground():
+    return HTMLResponse(PUBLIC_API_PLAYGROUND_HTML)
 
 # Separate API Use-Case Lab: ten domain adapters plus an interactive dashboard.
 from src.acre.api.use_case_routes import router as use_case_lab_router

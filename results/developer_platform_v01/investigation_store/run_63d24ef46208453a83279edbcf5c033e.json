@@ -1,0 +1,136 @@
+{
+  "investigation_id": "inv_c2592390f2204d39ba2541935092ced5",
+  "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+  "requirements": [
+    {
+      "subject": "C",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Python",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Rust",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Go",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "C",
+    "Python",
+    "Rust",
+    "Go"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Site:en.wikipedia.org_C_(programming_language)_first_appearance#bodyContent",
+      "entity": "C",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [],
+      "last_frontier_delta": 0,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 1,
+    "model_calls_without_progress": 2
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+      "allowed_hosts": [
+        "en.wikipedia.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "C",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "site:en.wikipedia.org C (programming language) first appearance"
+          },
+          {
+            "subject": "Python",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "site:en.wikipedia.org Python (programming language) first appearance"
+          },
+          {
+            "subject": "Rust",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "site:en.wikipedia.org Rust (programming language) first appearance"
+          },
+          {
+            "subject": "Go",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "site:en.wikipedia.org Go (programming language) first appearance"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T11:04:13.572487+00:00",
+  "updated_at": "2026-10-07T11:04:21.372888+00:00"
+}

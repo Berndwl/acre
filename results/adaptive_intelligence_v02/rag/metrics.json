@@ -1,0 +1,126 @@
+{
+  "holdout": false,
+  "metrics": {
+    "ACRE_RAG": {
+      "abstention_accuracy": 1.0,
+      "accuracy": 1.0,
+      "documents": 400,
+      "latency_ms": 14000,
+      "source_queries": 400,
+      "stale_evidence_errors": 0,
+      "tokens": 72000,
+      "unresolved_conflicts": 0
+    },
+    "EMBEDDING": {
+      "abstention_accuracy": 0.0,
+      "accuracy": 0.276,
+      "documents": 750,
+      "latency_ms": 26250,
+      "source_queries": 250,
+      "stale_evidence_errors": 50,
+      "tokens": 135000,
+      "unresolved_conflicts": 50
+    },
+    "HYBRID": {
+      "abstention_accuracy": 0.0,
+      "accuracy": 0.308,
+      "documents": 750,
+      "latency_ms": 26250,
+      "source_queries": 250,
+      "stale_evidence_errors": 50,
+      "tokens": 135000,
+      "unresolved_conflicts": 50
+    },
+    "KEYWORD": {
+      "abstention_accuracy": 0.0,
+      "accuracy": 0.276,
+      "documents": 750,
+      "latency_ms": 26250,
+      "source_queries": 250,
+      "stale_evidence_errors": 50,
+      "tokens": 135000,
+      "unresolved_conflicts": 50
+    },
+    "RERANK_LLM": {
+      "abstention_accuracy": 0.0,
+      "accuracy": 0.308,
+      "documents": 1250,
+      "latency_ms": 73750,
+      "source_queries": 250,
+      "stale_evidence_errors": 50,
+      "tokens": 225000,
+      "unresolved_conflicts": 50
+    },
+    "TOP_K_LLM": {
+      "abstention_accuracy": 0.0,
+      "accuracy": 0.3,
+      "documents": 1250,
+      "latency_ms": 73750,
+      "source_queries": 250,
+      "stale_evidence_errors": 50,
+      "tokens": 225000,
+      "unresolved_conflicts": 50
+    }
+  },
+  "pareto_candidates": [
+    {
+      "accuracy": 1.0,
+      "documents": 400,
+      "latency_ms": 14000,
+      "method": "ACRE_RAG",
+      "tokens": 72000
+    },
+    {
+      "accuracy": 0.308,
+      "documents": 750,
+      "latency_ms": 26250,
+      "method": "HYBRID",
+      "tokens": 135000
+    },
+    {
+      "accuracy": 0.276,
+      "documents": 750,
+      "latency_ms": 26250,
+      "method": "KEYWORD",
+      "tokens": 135000
+    },
+    {
+      "accuracy": 0.276,
+      "documents": 750,
+      "latency_ms": 26250,
+      "method": "EMBEDDING",
+      "tokens": 135000
+    },
+    {
+      "accuracy": 0.308,
+      "documents": 1250,
+      "latency_ms": 73750,
+      "method": "RERANK_LLM",
+      "tokens": 225000
+    },
+    {
+      "accuracy": 0.3,
+      "documents": 1250,
+      "latency_ms": 73750,
+      "method": "TOP_K_LLM",
+      "tokens": 225000
+    }
+  ],
+  "traces": [
+    {
+      "acre_action": "ANSWER",
+      "case": "current",
+      "expected_status": "ANSWERABLE"
+    },
+    {
+      "acre_action": "ABSTAIN",
+      "case": "stale",
+      "expected_status": "STALE_ONLY"
+    },
+    {
+      "acre_action": "ABSTAIN",
+      "case": "conflict",
+      "expected_status": "CONFLICT"
+    }
+  ]
+}

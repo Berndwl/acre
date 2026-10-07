@@ -1,0 +1,473 @@
+{
+  "holdout": false,
+  "llm_baseline": "LOCAL_SEMANTIC_SELECTION_PROXY; no generative provider was available",
+  "metrics": {
+    "ACRE_ACTIVE": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 0.14,
+      "cost": 1771.7999999999995,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 971.0,
+      "early_stop_rate": 0.86,
+      "latency_ms": 104700.0,
+      "mean_sources_queried": 3.3833333333333333,
+      "missed_needed_source": 0.14,
+      "model_calls": 0.0,
+      "source_failures": 0.14666666666666667,
+      "sources_queried": 1015.0,
+      "stale_evidence_used": 0.0,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 116520.0,
+      "unnecessary_queries": 176.0,
+      "unresolved_conflict": 0.0
+    },
+    "ACRE_ACTIVE_COST_AWARE": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 0.14,
+      "cost": 1771.7999999999995,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 971.0,
+      "early_stop_rate": 0.86,
+      "latency_ms": 104700.0,
+      "mean_sources_queried": 3.3833333333333333,
+      "missed_needed_source": 0.14,
+      "model_calls": 0.0,
+      "source_failures": 0.14666666666666667,
+      "sources_queried": 1015.0,
+      "stale_evidence_used": 0.0,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 116520.0,
+      "unnecessary_queries": 176.0,
+      "unresolved_conflict": 0.0
+    },
+    "FETCH_ALL": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 1.0,
+      "cost": 3891.5,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 2804.0,
+      "early_stop_rate": 0.0,
+      "latency_ms": 408320.0,
+      "mean_sources_queried": 9.5,
+      "missed_needed_source": 0.14,
+      "model_calls": 0.0,
+      "source_failures": 0.15333333333333332,
+      "sources_queried": 2850.0,
+      "stale_evidence_used": 0.65,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 336480.0,
+      "unnecessary_queries": 1266.0,
+      "unresolved_conflict": 0.0
+    },
+    "FIXED_ORDER": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 1.0,
+      "cost": 3891.5,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 2804.0,
+      "early_stop_rate": 0.0,
+      "latency_ms": 408320.0,
+      "mean_sources_queried": 9.5,
+      "missed_needed_source": 0.14,
+      "model_calls": 0.0,
+      "source_failures": 0.15333333333333332,
+      "sources_queried": 2850.0,
+      "stale_evidence_used": 0.61,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 336480.0,
+      "unnecessary_queries": 1266.0,
+      "unresolved_conflict": 0.0
+    },
+    "LLM_SELECT": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 1.0,
+      "cost": 3891.5,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 2804.0,
+      "early_stop_rate": 0.0,
+      "latency_ms": 408320.0,
+      "mean_sources_queried": 9.5,
+      "missed_needed_source": 0.14,
+      "model_calls": 300.0,
+      "source_failures": 0.15333333333333332,
+      "sources_queried": 2850.0,
+      "stale_evidence_used": 0.006666666666666667,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 336480.0,
+      "unnecessary_queries": 1266.0,
+      "unresolved_conflict": 0.0
+    },
+    "TOP_K_RAG": {
+      "abstained": 0.14,
+      "answerable": 0.86,
+      "conflict_detected": 0.95,
+      "cost": 1702.1000000000088,
+      "decision_accuracy": 0.86,
+      "documents_retrieved": 1154.0,
+      "early_stop_rate": 1.0,
+      "latency_ms": 74880.0,
+      "mean_sources_queried": 4.0,
+      "missed_needed_source": 0.14,
+      "model_calls": 0.0,
+      "source_failures": 0.15333333333333332,
+      "sources_queried": 1200.0,
+      "stale_evidence_used": 0.0,
+      "task_accuracy": 0.86,
+      "task_count": 300,
+      "tokens_retrieved": 138480.0,
+      "unnecessary_queries": 0.0,
+      "unresolved_conflict": 0.0
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "trace_examples": {
+    "ACRE_ACTIVE": [
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      }
+    ],
+    "ACRE_ACTIVE_COST_AWARE": [
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      }
+    ],
+    "FETCH_ALL": [
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_payment"
+      },
+      {
+        "authority": 0.2,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 600,
+        "source": "calendar_noise"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_inventory"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "historical_notes"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_fraud"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "product_manual"
+      },
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      },
+      {
+        "authority": 0.2,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "unrelated_project"
+      },
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      }
+    ],
+    "FIXED_ORDER": [
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_fraud"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_inventory"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_payment"
+      },
+      {
+        "authority": 0.2,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 600,
+        "source": "calendar_noise"
+      },
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "historical_notes"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "product_manual"
+      },
+      {
+        "authority": 0.2,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "unrelated_project"
+      }
+    ],
+    "LLM_SELECT": [
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_fraud"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_inventory"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_payment"
+      },
+      {
+        "authority": 0.2,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 600,
+        "source": "calendar_noise"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "historical_notes"
+      },
+      {
+        "authority": 0.2,
+        "cost": 4,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "product_manual"
+      },
+      {
+        "authority": 0.2,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 20,
+        "source": "unrelated_project"
+      }
+    ],
+    "TOP_K_RAG": [
+      {
+        "authority": 0.98,
+        "cost": 3,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "fraud_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 2,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "inventory_authoritative"
+      },
+      {
+        "authority": 0.98,
+        "cost": 1,
+        "failed": false,
+        "freshness": "CURRENT",
+        "latency_ms": 80,
+        "source": "payment_authoritative"
+      },
+      {
+        "authority": 0.45,
+        "cost": 0.2,
+        "failed": false,
+        "freshness": "STALE",
+        "latency_ms": 10,
+        "source": "cached_fraud"
+      }
+    ]
+  }
+}

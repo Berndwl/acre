@@ -1,0 +1,723 @@
+{
+  "request_id": "req_2012c4d43e0d41a6a21345215c1d6c82",
+  "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_72558865ffc3498dbd156ddec1f8543f",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:44:24.128125+00:00",
+      "data": {
+        "goal": "Using MDN only, determine whether fetch() rejects its promise merely because an HTTP response has status 404. Return the MDN URL used.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b9338d27c0924373b0c8e7fc4f541810",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:24.128125+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_69168b7beeda45efa79c983cf20ffd64",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:25.462277+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 1,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_0efd45b9c28c42ef8a9dbe736c7a1567",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:44:25.466118+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "fetch().rejection_condition"
+          ],
+          "recommended_next_requirement": "fetch().rejection_condition",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_d64cef060c70466783b57bcf4d61a24c",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:25.466118+00:00",
+      "data": {
+        "action_id": "act_e0e5bbfa2f9941dea26082bb0ef22416",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://developer.mozilla.org/en-US/"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8a58840cfef640de8f54938aebd50517",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:25.466118+00:00",
+      "data": {
+        "action_id": "act_e0e5bbfa2f9941dea26082bb0ef22416",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_867e0fd3ba9c4e618da2bf21a67fea23",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "action_id": "act_e0e5bbfa2f9941dea26082bb0ef22416",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_22c2aa091197438d9d28377ad4196365",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_82d10535453449c29fd533fdeb7df1e1",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_5318323735ee48a7880b629b78e2ed1f",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "action_id": "act_e0e5bbfa2f9941dea26082bb0ef22416",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a581199afea84ec8a15d26044ef6fc3d",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "action_id": "act_1caedde3eea741e180e582ca89d8a1ad",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "fetch()"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d1c22fb0456a463885fcf65e83f5202a",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:27.071400+00:00",
+      "data": {
+        "action_id": "act_1caedde3eea741e180e582ca89d8a1ad",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_d3715e701f6249f99897b73efe49a268",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "action_id": "act_1caedde3eea741e180e582ca89d8a1ad",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ecee387e8d1a46f6838ea3913887c033",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_49e44d80aa7c499cabe34cb3de3e4a21",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN",
+          "main_heading": "Window: fetch() method",
+          "content_hash": "6140c087e7d6481f839a"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d17c28430d1c447aad9bef45e21eff97",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "action_id": "act_1caedde3eea741e180e582ca89d8a1ad",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_60cd7a8abb7c49ad8c0fe22e2eaca92c",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "action_id": "act_d4d0ba0ece5a43fc97bcc4062b91c32d",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_bfb8205106934e1e90a1ee647e194834",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:28.472069+00:00",
+      "data": {
+        "action_id": "act_d4d0ba0ece5a43fc97bcc4062b91c32d",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_61ad5d7f10c540cc88c78069af23865e",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "action_id": "act_d4d0ba0ece5a43fc97bcc4062b91c32d",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e67545a617e846539f2a2ac9157aae85",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_de04590d167949d4b7ae812e35c48d34",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN",
+          "main_heading": "Window: fetch() method",
+          "content_hash": "6140c087e7d6481f839a"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_240191eafaff486e8f1d19d77c8adf28",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 96457,
+          "normalized_text_size": 3857,
+          "total_links": 268,
+          "main_content_fragments": 33,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Window: fetch() method",
+        "fragment_count": 33
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_73fb3772b9c2434190acf155532183a2",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_142",
+          "link_147",
+          "link_148",
+          "link_93",
+          "link_94",
+          "link_95",
+          "link_96",
+          "link_97",
+          "link_98",
+          "link_99",
+          "link_100",
+          "link_101",
+          "link_102",
+          "link_103",
+          "link_104",
+          "link_105",
+          "link_106",
+          "link_107",
+          "link_108",
+          "link_109"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5307d47a3ef645f99a9f0a78544ac655",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "action_id": "act_d4d0ba0ece5a43fc97bcc4062b91c32d",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+          "title": "Window: fetch() method - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_3c58b953c8854e3babcfce38a3f6ed62",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "entity": "fetch()",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "fetch().rejection_condition"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4438d2c490664bea87b444b4a40ddc51",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "target": "fetch()",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a2e8e2808b2b4f78a7260bb0c325fb5c",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:28.514233+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "fetch().rejection_condition"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3be0c770bf844b739880fbafd0f6030e",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:30.799277+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_98",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c87d340506924dc2939cd425516c09c2",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:30.799277+00:00",
+      "data": {
+        "selected_candidate_id": "link_98",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_cfc9a2d77bf34dc49e1a6c82f7c6b6ee",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:30.799277+00:00",
+      "data": {
+        "target": "fetch().rejection_condition",
+        "fragment_ids": [
+          "fragment_5",
+          "fragment_3",
+          "fragment_4",
+          "fragment_0",
+          "fragment_1",
+          "fragment_2",
+          "fragment_6",
+          "fragment_7",
+          "fragment_8",
+          "fragment_12",
+          "fragment_27",
+          "fragment_36"
+        ],
+        "excerpt_chars": 2514
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_42b6b8497647468987d2b28179809a08",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:30.799277+00:00",
+      "data": {
+        "target": "fetch().rejection_condition"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_47425e2bdef94eb7bc2b2eb42dd335ed",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:30.799277+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "fetch().rejection_condition"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c6378fa11684463c8a2acc6167c46ba4",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:32.583315+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "fetch().rejection_condition",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_5",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_94ae15348f4c49f3a14e48f2612436ab",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:32.583315+00:00",
+      "data": {
+        "target": "fetch().rejection_condition",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_5"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_73538f1e2f4747b092267466df18be2a",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:32.583315+00:00",
+      "data": {
+        "evidence_id": "ev_7d7eec9763834b9bb110672f9053cd27",
+        "subject": "fetch()",
+        "predicate": "rejection_condition",
+        "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_8fe2aecfd7a04326afacbf70fc953acf",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:32.583315+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b29572c2cd324f329a319fa1bcf47386",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 37,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:32.586019+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_684e5bd058344aa292097cee26946ba2",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 38,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:44:33.743594+00:00",
+      "data": {
+        "result": {
+          "answer": "No, a fetch() promise does not reject if the server responds with HTTP status codes that indicate errors (404, 504, etc.).",
+          "evidence_ids": [
+            "ev_7d7eec9763834b9bb110672f9053cd27"
+          ],
+          "sources": [
+            "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch"
+          ],
+          "evidence_coverage": {
+            "satisfied": 1,
+            "total": 1
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d4381a5d714a4bb29b8fe7c125a2d516",
+      "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+      "sequence": 39,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:44:33.743594+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

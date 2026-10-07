@@ -1,10 +1,51 @@
-# Contrastive + Recurrent Lattice Deduction (CR-LDT)
+# ACRE — Verified control runtime for AI applications
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.5+](https://img.shields.io/badge/pytorch-2.5+-ee4c2c.svg)](https://pytorch.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-A research prototype investigating whether semantic contrastive representations (CLM) combined with recurrent lattice-style deduction (LDT) can learn a more general process of iterative hypothesis elimination than contrastive rankers alone.
+Give ACRE a goal and the capabilities available to your application. ACRE observes what is needed, uses semantic AI only when necessary, executes through managed or customer-owned executors, verifies the real effect, repairs failed effects, and returns an auditable trace.
+
+The primary API is `POST /v1/runs`. See the [Public API v1 quickstart](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), the [.NET SDK](docs/sdk/dotnet.md), the local `/playground`, and the executable `/examples` gallery.
+
+## Give ACRE your existing functions
+
+```ts
+import { AcreClient } from "@acre/sdk";
+
+const acre = new AcreClient({baseUrl:"http://localhost:8000"});
+let order = {id:"ORD-381", status:"PROCESSING"};
+
+acre.local.register({
+  capability:{id:"orders.get", sideEffect:"READ_ONLY",
+    arguments:{type:"object",properties:{orderId:{type:"string"}},required:["orderId"]}},
+  handler:({orderId}) => ({id:orderId,status:order.status})
+});
+
+acre.local.register({
+  capability:{id:"orders.mark_ready",sideEffect:"SIDE_EFFECT",
+    arguments:{type:"object",properties:{orderId:{type:"string"}},required:["orderId"]},
+    expectedEffects:[{path:"order.status",equals:"READY"}],verificationCapability:"orders.get"},
+  handler:({orderId},ctx) => { order={id:orderId,status:"READY"}; return {dispatched:true,idempotencyKey:ctx.idempotencyKey}; }
+});
+
+await acre.runs.run({goal:"Make order ORD-381 ready.",executionMode:"byo_executor",
+  capabilities:["orders.get","orders.mark_ready"]});
+```
+
+The callbacks, credentials and private service clients stay in your process. ACRE chooses the justified capability and independently requests the read-back needed to verify a write.
+
+## Try ACRE
+
+Start the Public v1 app and open `http://localhost:8000/examples`. The gallery contains 25 real `POST /v1/runs` workflows, including a verified CRM update that catches false success, multi-source web research with an evidence frontier, and an interactive Bring Your Own Executor flow. Every detail page shows the live trace and the exact cURL, TypeScript, and .NET request.
+
+## Verified execution in one run
+
+ACRE is also exposed as a local-first verified control layer for AI applications. Give it a goal and capabilities; it decides what must be observed, uses semantic inference only when needed, executes through a Managed or Bring Your Own Executor lifecycle, and verifies the real outcome before returning success.
+
+Example goal: **“Attach the approved quote for next week's Rome trip.”** ACRE checks structured sources, asks Gemma only to resolve the semantic match, attaches the selected file, reads the draft back, and returns `VERIFIED_SUCCESS` only when the attachment is present.
+
+Historical CR-LDT, world-model, benchmark, and laboratory code remains available as research tooling. It is not part of the frozen Public API v1 and is disabled by default.
 
 ---
 

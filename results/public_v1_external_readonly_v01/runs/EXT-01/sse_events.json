@@ -1,0 +1,2462 @@
+[
+  {
+    "event_id": "evt_ac5271cd6fa54ecba5ed593d0ea87804",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 1,
+    "type": "RUN_CREATED",
+    "timestamp": "2026-10-07T12:40:59.756402+00:00",
+    "data": {
+      "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used.",
+      "execution_mode": "MANAGED",
+      "capabilities": [
+        "browser.navigate",
+        "browser.read_page",
+        "browser.click",
+        "browser.search"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_3a08649bf32b41b4bac81cc79b577808",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 2,
+    "type": "INVESTIGATION_STARTED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "investigation_id": "inv_df11cccf87a448bf920605ceb209725f",
+      "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used."
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_6b9be64a2fa744be89d1712fff37b052",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 3,
+    "type": "REQUIREMENTS_DERIVED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "entities": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars"
+      ],
+      "predicate": "sidereal_rotation_period",
+      "aggregation": "MAX",
+      "required": 4
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_c6625e7bce444035bfca4af809e0a609",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 4,
+    "type": "EVIDENCE_REQUIRED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "requirement": "Mercury.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_667a900b96f74b0ca5c03a8fedef0bef",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 5,
+    "type": "EVIDENCE_REQUIRED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "requirement": "Venus.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_5a32c558e53d48c1a719059e698d5b45",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 6,
+    "type": "EVIDENCE_REQUIRED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "requirement": "Earth.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_48c713a5fbfe42fba0984c6b3f17502f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 7,
+    "type": "EVIDENCE_REQUIRED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "requirement": "Mars.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_a7185544e03c49daa8e3b0f6823a1b89",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 8,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "action_id": "act_7a6b01c3ca304fa9b6af128e92be0f06",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_087f643676fb43abb82bdf1f1e79a38b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 9,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:40:59.759432+00:00",
+    "data": {
+      "action_id": "act_7a6b01c3ca304fa9b6af128e92be0f06",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_0763aa141f7d4bf5b4e22b12c24684ca",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 10,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "action_id": "act_7a6b01c3ca304fa9b6af128e92be0f06",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_ba230297ca6d4420ac03846585f601bd",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 11,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "capability": "browser.navigate",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_dfdbd09811574218b55271d05734e9cc",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 12,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "canonical_url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia",
+        "main_heading": "Solar System",
+        "content_hash": "274d21e326c4e5f0ff7a"
+      },
+      "selected_candidate_id": null,
+      "prepared_candidate_id": null,
+      "executor_target_candidate_id": null
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_099b9e6164bd468ca628e0e6d38bcf4f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 13,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "action_id": "act_7a6b01c3ca304fa9b6af128e92be0f06",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_592185cc190e49718f96a30023efef54",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 14,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "action_id": "act_59d73cf0cafe415e91c9fea0353da97a",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_942c33dac4524df9bc4f9c6f17c90d51",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 15,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:01.354368+00:00",
+    "data": {
+      "action_id": "act_59d73cf0cafe415e91c9fea0353da97a",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_a3dad181cc034ef19d057746094cbecd",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 16,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "action_id": "act_59d73cf0cafe415e91c9fea0353da97a",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_1ccf3a78c50d4904baa7244b0c368fbc",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 17,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_a3845edf1c0c411ebcd0a5dc0c78821b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 18,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "canonical_url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia",
+        "main_heading": "Solar System",
+        "content_hash": "274d21e326c4e5f0ff7a"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_7cc909cd52424933bac75048b78ebf93",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 19,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 2318724,
+        "normalized_text_size": 155687,
+        "total_links": 4149,
+        "main_content_fragments": 157,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      },
+      "main_heading": "Solar System",
+      "fragment_count": 157
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_aff9d46f663a447fbc61924490b9b995",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 20,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_307",
+        "link_308",
+        "link_309",
+        "link_310",
+        "link_311",
+        "link_315",
+        "link_316",
+        "link_318",
+        "link_319",
+        "link_320",
+        "link_321",
+        "link_322",
+        "link_323",
+        "link_325",
+        "link_326",
+        "link_336",
+        "link_338",
+        "link_339",
+        "link_340",
+        "link_341"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_7bfa0f54c2cd4ed88544aba92b24e376",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 21,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "action_id": "act_59d73cf0cafe415e91c9fea0353da97a",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "title": "Solar System - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_6007f4397b7843a0b159bce27216a8ae",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 22,
+    "type": "SOURCE_VISITED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "url": "https://en.wikipedia.org/wiki/Solar_System",
+      "entity": null,
+      "source_class": "SEED_PAGE",
+      "frontier_delta": 0
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_cddab6bd41494f1294da4bba0cd0149f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 23,
+    "type": "SOURCE_SELECTED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "requirement": "Mercury.sidereal_rotation_period",
+      "url": "https://en.wikipedia.org/wiki/Mercury",
+      "reason_code": "MISSING_REQUIRED_EVIDENCE"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_c4d91235870a40f1b373fe161db392b4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 24,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "action_id": "act_14e9d78aead14fc3a2a914e55e201f1a",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/Mercury"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_f653fe98a095492885c3c7798b2069bd",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 25,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:02.232002+00:00",
+    "data": {
+      "action_id": "act_14e9d78aead14fc3a2a914e55e201f1a",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_95b0813ed2b84551bc0977c054ded3d6",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 26,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "action_id": "act_14e9d78aead14fc3a2a914e55e201f1a",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_92673d9bd6e642a5bef0d2b23ef041e3",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 27,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "capability": "browser.navigate",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_2c7faa819a664d4d9aac8492253d8603",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 28,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia",
+        "main_heading": "Mercury",
+        "content_hash": "031d5e4889c34b345747"
+      },
+      "selected_candidate_id": null,
+      "prepared_candidate_id": null,
+      "executor_target_candidate_id": null
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_9fed59837c1f40639471c87c47f7c9a0",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 29,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "action_id": "act_14e9d78aead14fc3a2a914e55e201f1a",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_7c8c7ac384534eebb0f4564ccd4e0382",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 30,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "action_id": "act_41645cf46adc48db8d021516423098be",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_629c659f8da540ab8cf22c5a29f1a17d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 31,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:02.964763+00:00",
+    "data": {
+      "action_id": "act_41645cf46adc48db8d021516423098be",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_2805be2927b04dd99909ede722011c6b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 32,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "action_id": "act_41645cf46adc48db8d021516423098be",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_fbe08d10e0014d73bd83cfaab0388b65",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 33,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_74a544fcf2f94527af160279b8df450b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 34,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia",
+        "main_heading": "Mercury",
+        "content_hash": "031d5e4889c34b345747"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_eb922169162641108fe21fcd15241212",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 35,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 288466,
+        "normalized_text_size": 7384,
+        "total_links": 232,
+        "main_content_fragments": 5,
+        "candidate_links": 20,
+        "model_visible_fragments": 5
+      },
+      "main_heading": "Mercury",
+      "fragment_count": 5
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_40a749f3873342528e1ebf63cdc5ff3c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 36,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_89",
+        "link_90",
+        "link_91",
+        "link_92",
+        "link_93",
+        "link_97",
+        "link_98",
+        "link_100",
+        "link_101",
+        "link_102",
+        "link_103",
+        "link_104",
+        "link_106",
+        "link_107",
+        "link_113",
+        "link_114",
+        "link_115",
+        "link_116",
+        "link_117",
+        "link_118"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_cff7df627be04671a0b72c0cf98d127e",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 37,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:02.992357+00:00",
+    "data": {
+      "action_id": "act_41645cf46adc48db8d021516423098be",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mercury",
+        "title": "Mercury - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_f6f2fdd27f2c4784be7f1c4ab3d4e24c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 38,
+    "type": "SEMANTIC_RESOLUTION_REQUESTED",
+    "timestamp": "2026-10-07T12:41:02.993356+00:00",
+    "data": {
+      "task": "ENTITY_RESOLUTION",
+      "target": "Mercury.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_428f3a8e58d34b66ab7d82a1b9765b40",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 39,
+    "type": "SEMANTIC_RESOLUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:04.007891+00:00",
+    "data": {
+      "task": "ENTITY_RESOLUTION",
+      "target": "Mercury.sidereal_rotation_period",
+      "selected_candidate": "link_113",
+      "model": "gemma-native",
+      "evidence_added": false
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_8bdf335ff322494e9d3e555dde4bd848",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 40,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:04.007891+00:00",
+    "data": {
+      "action_id": "act_26bacb98989340bbbb05abcedbc93ac6",
+      "capability": "browser.click",
+      "arguments": {
+        "target": "link_113"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_97dd9273d8af4f2ea6ab22cfa0e69aeb",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 41,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:04.007891+00:00",
+    "data": {
+      "action_id": "act_26bacb98989340bbbb05abcedbc93ac6",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_c0f78b7510cb44dd86a5c6ad8d091bfb",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 42,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "action_id": "act_26bacb98989340bbbb05abcedbc93ac6",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_230cbd316340426e8cd0357b9d07f49b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 43,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "capability": "browser.click",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_1dcc859ae012433588075d2b08916d48",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 44,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia",
+        "main_heading": "Mercury (planet)",
+        "content_hash": "d48ddf024ea0c5c166db"
+      },
+      "selected_candidate_id": "link_113",
+      "prepared_candidate_id": "link_113",
+      "executor_target_candidate_id": "link_113"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_02668a0ead46430fa875017b4b908a62",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 45,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "action_id": "act_26bacb98989340bbbb05abcedbc93ac6",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_b277c369785c436786469007d719e86f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 46,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "action_id": "act_45d9b29bb2aa416fabac7396ccce02e8",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_9db40d71f80245afb38863597882a074",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 47,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:04.884854+00:00",
+    "data": {
+      "action_id": "act_45d9b29bb2aa416fabac7396ccce02e8",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_9d01d0766aee498d8a8d0c6437f8b83a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 48,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "action_id": "act_45d9b29bb2aa416fabac7396ccce02e8",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_ea666ca511f14c1f9cc6a84b72465065",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 49,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_e8e58c6bfbb1437eae36dfe14f61485e",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 50,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia",
+        "main_heading": "Mercury (planet)",
+        "content_hash": "d48ddf024ea0c5c166db"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_0134f057b1c24d99898b9e1ce51834b5",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 51,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 1574859,
+        "normalized_text_size": 110688,
+        "total_links": 2678,
+        "main_content_fragments": 114,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      },
+      "main_heading": "Mercury (planet)",
+      "fragment_count": 114
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_18e18100083c4e588bd637ac669e2790",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 52,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_299",
+        "link_301",
+        "link_302",
+        "link_306",
+        "link_307",
+        "link_309",
+        "link_310",
+        "link_311",
+        "link_312",
+        "link_313",
+        "link_314",
+        "link_316",
+        "link_317",
+        "link_326",
+        "link_327",
+        "link_328",
+        "link_329",
+        "link_330",
+        "link_332",
+        "link_333"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_472f5159d6264ba39a691502b92fbd0f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 53,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:05.358529+00:00",
+    "data": {
+      "action_id": "act_45d9b29bb2aa416fabac7396ccce02e8",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "title": "Mercury (planet) - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_13183b797abc4d2babd5362699210a83",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 54,
+    "type": "SEMANTIC_RESOLUTION_REQUESTED",
+    "timestamp": "2026-10-07T12:41:05.359534+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Mercury.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_f20ed29002a5477880aab38a4a06e49a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 55,
+    "type": "SEMANTIC_RESOLUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Mercury.sidereal_rotation_period",
+      "found": true,
+      "attribute": "sidereal rotation period",
+      "model": "gemma-native",
+      "evidence_added": false
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_f4bfaac9508449f3b5a00178c2fef342",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 56,
+    "type": "EVIDENCE_EXTRACTED",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "target": "Mercury.sidereal_rotation_period",
+      "value": 58.646,
+      "unit": "d",
+      "model": "gemma-native",
+      "evidence_added": true
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_22e4f3e48bca4af3b3d768a06db370be",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 57,
+    "type": "EVIDENCE_RECORDED",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "evidence_id": "ev_b17be65a55714e8984065620d424aa65",
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "status": "OBSERVED",
+      "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_573b2ef35c6841609febca547b957ceb",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 58,
+    "type": "FRONTIER_UPDATED",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "before": {
+        "satisfied": 0,
+        "total": 4
+      },
+      "after": {
+        "satisfied": 1,
+        "total": 4
+      },
+      "delta": 1,
+      "missing": [
+        "Venus.sidereal_rotation_period",
+        "Earth.sidereal_rotation_period",
+        "Mars.sidereal_rotation_period"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_e891ba78b47743fc92a7774c6f786b6a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 59,
+    "type": "PROGRESS_MADE",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "kind": "REQUIREMENT_SATISFIED",
+      "requirement": "Mercury.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_7a9b5e1afba14cfb9005651c0533fd41",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 60,
+    "type": "SOURCE_VISITED",
+    "timestamp": "2026-10-07T12:41:06.594359+00:00",
+    "data": {
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+      "entity": "Mercury",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_b17be65a55714e8984065620d424aa65"
+      ],
+      "frontier_delta": 1
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_e70c30b9331c47de941ac3e8673c1ea4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 61,
+    "type": "SOURCE_SELECTED",
+    "timestamp": "2026-10-07T12:41:06.596514+00:00",
+    "data": {
+      "requirement": "Venus.sidereal_rotation_period",
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "reason_code": "MISSING_REQUIRED_EVIDENCE"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_3768bafe39284cd2a92a7fcfd1dbdd5c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 62,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:06.596514+00:00",
+    "data": {
+      "action_id": "act_f5c73847f0704993a8c81371dabf9ac1",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/Venus"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_937103d352244ac1bafc48390d0f5fc2",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 63,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:06.596514+00:00",
+    "data": {
+      "action_id": "act_f5c73847f0704993a8c81371dabf9ac1",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_07cdd8eed118431e8b0bc40e1cbc8e35",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 64,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:07.472625+00:00",
+    "data": {
+      "action_id": "act_f5c73847f0704993a8c81371dabf9ac1",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_09ec53ef627e45b69590e548bdb88528",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 65,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:07.472625+00:00",
+    "data": {
+      "capability": "browser.navigate",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_4c617f74855540f293b558f7d8cf047f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 66,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:07.472625+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "canonical_url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia",
+        "main_heading": "Venus",
+        "content_hash": "a61b8d4b24138126e727"
+      },
+      "selected_candidate_id": null,
+      "prepared_candidate_id": null,
+      "executor_target_candidate_id": null
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_e209bcbd73b7433ab8a1ab327004633b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 67,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:07.472625+00:00",
+    "data": {
+      "action_id": "act_f5c73847f0704993a8c81371dabf9ac1",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_602ad93f203742979e4a8396bc9760ed",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 68,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:07.474129+00:00",
+    "data": {
+      "action_id": "act_2961edcf1782416e874effdf08707604",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_4c0bb244b64a4cf6b8eef2ca2c5fd0a4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 69,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:07.474129+00:00",
+    "data": {
+      "action_id": "act_2961edcf1782416e874effdf08707604",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_3b5c34c920414d26919fb9ddbab39936",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 70,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "action_id": "act_2961edcf1782416e874effdf08707604",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_c3bea86c850b42b29f118e1daa5e0017",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 71,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_7c2ff80250674c2cb6b3e31766faf893",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 72,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "canonical_url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia",
+        "main_heading": "Venus",
+        "content_hash": "a61b8d4b24138126e727"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_b472cdc08d80437b994e36c7859fe668",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 73,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 1761628,
+        "normalized_text_size": 130444,
+        "total_links": 3174,
+        "main_content_fragments": 176,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      },
+      "main_heading": "Venus",
+      "fragment_count": 176
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_468df33f84b54378af84367332bc1183",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 74,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_316",
+        "link_317",
+        "link_318",
+        "link_319",
+        "link_320",
+        "link_324",
+        "link_325",
+        "link_327",
+        "link_328",
+        "link_329",
+        "link_330",
+        "link_331",
+        "link_332",
+        "link_334",
+        "link_335",
+        "link_344",
+        "link_345",
+        "link_346",
+        "link_347",
+        "link_348"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_704d0d61a56145389b6e6542ccd75e0f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 75,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "action_id": "act_2961edcf1782416e874effdf08707604",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "title": "Venus - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_03c74c627f5547caa82bf5ff087531ae",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 76,
+    "type": "SEMANTIC_RESOLUTION_REQUESTED",
+    "timestamp": "2026-10-07T12:41:08.084484+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Venus.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_cb5a87d79de0477b987448f20dc60a44",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 77,
+    "type": "SEMANTIC_RESOLUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Venus.sidereal_rotation_period",
+      "found": true,
+      "attribute": "sidereal rotation period",
+      "model": "gemma-native",
+      "evidence_added": false
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_8dd9cfdb22474a6e954e2cf3ffdd792d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 78,
+    "type": "EVIDENCE_EXTRACTED",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "target": "Venus.sidereal_rotation_period",
+      "value": 243.0226,
+      "unit": "days",
+      "model": "gemma-native",
+      "evidence_added": true
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_a9e5e23c295b4a31806820cd6528decc",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 79,
+    "type": "EVIDENCE_RECORDED",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "evidence_id": "ev_a4516f077bec4cffb93b658319636ef0",
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "status": "OBSERVED",
+      "source_url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_e2754b410ad3457597298210f42a9b88",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 80,
+    "type": "FRONTIER_UPDATED",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "before": {
+        "satisfied": 1,
+        "total": 4
+      },
+      "after": {
+        "satisfied": 2,
+        "total": 4
+      },
+      "delta": 1,
+      "missing": [
+        "Earth.sidereal_rotation_period",
+        "Mars.sidereal_rotation_period"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_96fe5c49bc3043b898c8905ea47554f2",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 81,
+    "type": "PROGRESS_MADE",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "kind": "REQUIREMENT_SATISFIED",
+      "requirement": "Venus.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_5421bce2aa784b56ab81ec6a59513101",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 82,
+    "type": "SOURCE_VISITED",
+    "timestamp": "2026-10-07T12:41:09.664133+00:00",
+    "data": {
+      "url": "https://en.wikipedia.org/wiki/Venus",
+      "entity": "Venus",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_a4516f077bec4cffb93b658319636ef0"
+      ],
+      "frontier_delta": 1
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_aaa3ca4c8f5247b0acf011ad685c4914",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 83,
+    "type": "SOURCE_SELECTED",
+    "timestamp": "2026-10-07T12:41:09.666128+00:00",
+    "data": {
+      "requirement": "Earth.sidereal_rotation_period",
+      "url": "https://en.wikipedia.org/wiki/Earth",
+      "reason_code": "MISSING_REQUIRED_EVIDENCE"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_a4d7bc3cdbe04ff6a8325bb2fcff1d04",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 84,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:09.666128+00:00",
+    "data": {
+      "action_id": "act_02ac1c38d03d4864a976495b07f8d1b1",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/Earth"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_4885d571f02d4421ad5606a44a3375a4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 85,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:09.666128+00:00",
+    "data": {
+      "action_id": "act_02ac1c38d03d4864a976495b07f8d1b1",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_9468ddf724b74989bb236078d177b32a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 86,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "action_id": "act_02ac1c38d03d4864a976495b07f8d1b1",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_6e0d69759d6a4d47a4c4c3ac6de5f17c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 87,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "capability": "browser.navigate",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_98dfa93cc9034ada93b3731556660c27",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 88,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "canonical_url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia",
+        "main_heading": "Earth",
+        "content_hash": "dc0aee8c32ba3675bd70"
+      },
+      "selected_candidate_id": null,
+      "prepared_candidate_id": null,
+      "executor_target_candidate_id": null
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_b6c8c74c2a2b47c48b4c243eec0a424b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 89,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "action_id": "act_02ac1c38d03d4864a976495b07f8d1b1",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_fa75dbb328e34e3b98aae9a652c96c79",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 90,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "action_id": "act_ae635eacdbe644459fd3ac14bf767741",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_fb5421bcd82a4ffb8911845d5c7fda69",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 91,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:10.558106+00:00",
+    "data": {
+      "action_id": "act_ae635eacdbe644459fd3ac14bf767741",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_f3a98d6c74f840408918d919820dee9a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 92,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "action_id": "act_ae635eacdbe644459fd3ac14bf767741",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_d16b35ff663048e3b33661c9cd3cbdac",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 93,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_20ebae616d3d429cb881cd3a463904b5",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 94,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "canonical_url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia",
+        "main_heading": "Earth",
+        "content_hash": "dc0aee8c32ba3675bd70"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_336867f9c2c14c1f846cc9d1a7fcd05a",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 95,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 2191851,
+        "normalized_text_size": 135756,
+        "total_links": 3573,
+        "main_content_fragments": 171,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      },
+      "main_heading": "Earth",
+      "fragment_count": 171
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_0700a2b89f104284aa9a2d7f5709e92b",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 96,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_381",
+        "link_382",
+        "link_383",
+        "link_384",
+        "link_385",
+        "link_389",
+        "link_390",
+        "link_392",
+        "link_393",
+        "link_394",
+        "link_395",
+        "link_396",
+        "link_397",
+        "link_399",
+        "link_400",
+        "link_411",
+        "link_412",
+        "link_414",
+        "link_415",
+        "link_416"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_0b5e6c8c5a6d47e8b34cdfa28eb690be",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 97,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "action_id": "act_ae635eacdbe644459fd3ac14bf767741",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "title": "Earth - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_423be83ce4384a4ca5cca7b3f2c08327",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 98,
+    "type": "SEMANTIC_RESOLUTION_REQUESTED",
+    "timestamp": "2026-10-07T12:41:11.212756+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Earth.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_6d1ce936ab2e4f53bd15a2fce4e14695",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 99,
+    "type": "SEMANTIC_RESOLUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Earth.sidereal_rotation_period",
+      "found": true,
+      "attribute": "sidereal rotation period",
+      "model": "gemma-native",
+      "evidence_added": false
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_9d142bb3083d4dacb8f45b264c8693b2",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 100,
+    "type": "EVIDENCE_EXTRACTED",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "target": "Earth.sidereal_rotation_period",
+      "value": 0.99726968,
+      "unit": "days",
+      "model": "gemma-native",
+      "evidence_added": true
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_0f1bd661cd614b04bb0d7d779a18838f",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 101,
+    "type": "EVIDENCE_RECORDED",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "evidence_id": "ev_4746860764a745538540a6403793e2ad",
+      "subject": "Earth",
+      "predicate": "sidereal_rotation_period",
+      "status": "OBSERVED",
+      "source_url": "https://en.wikipedia.org/wiki/Earth"
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_049c9f528f3f4156a244aafcb6ccddd7",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 102,
+    "type": "FRONTIER_UPDATED",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "before": {
+        "satisfied": 2,
+        "total": 4
+      },
+      "after": {
+        "satisfied": 3,
+        "total": 4
+      },
+      "delta": 1,
+      "missing": [
+        "Mars.sidereal_rotation_period"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_869bdbc75cfe4cbf9f8603ad7a66dadc",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 103,
+    "type": "PROGRESS_MADE",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "kind": "REQUIREMENT_SATISFIED",
+      "requirement": "Earth.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_ae795c98b78a415c90c21f3a76f68cb8",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 104,
+    "type": "SOURCE_VISITED",
+    "timestamp": "2026-10-07T12:41:12.818809+00:00",
+    "data": {
+      "url": "https://en.wikipedia.org/wiki/Earth",
+      "entity": "Earth",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_4746860764a745538540a6403793e2ad"
+      ],
+      "frontier_delta": 1
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_f92d4e06a66b43798f7b80e32752a623",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 105,
+    "type": "SOURCE_SELECTED",
+    "timestamp": "2026-10-07T12:41:12.822321+00:00",
+    "data": {
+      "requirement": "Mars.sidereal_rotation_period",
+      "url": "https://en.wikipedia.org/wiki/Mars",
+      "reason_code": "MISSING_REQUIRED_EVIDENCE"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_1587a5168a69402fa311e2a0659508ed",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 106,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:12.822321+00:00",
+    "data": {
+      "action_id": "act_9b4827c166834bdca1be17a40af01b08",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://en.wikipedia.org/wiki/Mars"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_0036473625ad4d3bb68e71a510465d8e",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 107,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:12.822321+00:00",
+    "data": {
+      "action_id": "act_9b4827c166834bdca1be17a40af01b08",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_f61b4ebaef614b99b11e06e98fd16ac6",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 108,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "action_id": "act_9b4827c166834bdca1be17a40af01b08",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_f1f40fbf5b3141c5a7b3bb8aa90aa517",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 109,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "capability": "browser.navigate",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia",
+        "link_count": 0
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_f44ef805a662442481174dde8690cb8d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 110,
+    "type": "PAGE_TRANSITION_VERIFIED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "transition_status": "TRANSITION_CONFIRMED",
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia",
+        "main_heading": "Mars",
+        "content_hash": "e2f3d50d63a8bf7f46fe"
+      },
+      "selected_candidate_id": null,
+      "prepared_candidate_id": null,
+      "executor_target_candidate_id": null
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_6148b7c4ae754c7faeb61a3b53c025e7",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 111,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "action_id": "act_9b4827c166834bdca1be17a40af01b08",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_94ac9768bd5349ce9cc9434285b95b79",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 112,
+    "type": "ACTION_PREPARED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "action_id": "act_dde7579a4a9648d39376af3ffa82a150",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "purpose": "EXECUTE"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_2a10d47345de47618ebdab860afe83ff",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 113,
+    "type": "ACTION_EXECUTION_STARTED",
+    "timestamp": "2026-10-07T12:41:13.720460+00:00",
+    "data": {
+      "action_id": "act_dde7579a4a9648d39376af3ffa82a150",
+      "executor_id": "managed-edge"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_ada342c942304558b7bea5ab4761c19d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 114,
+    "type": "ACTION_EXECUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "action_id": "act_dde7579a4a9648d39376af3ffa82a150",
+      "executor_id": "managed-edge",
+      "status": "EXECUTED_UNVERIFIED"
+    },
+    "provenance": {
+      "source": "TOOL_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_731a6f845a1643c69620293e81613e0d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 115,
+    "type": "STATE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "capability": "browser.read_page",
+      "state": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia",
+        "link_count": 20
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_a3f53c5e5ed8433ca15c700a59eacbb4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 116,
+    "type": "PAGE_OBSERVED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "page_identity": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "canonical_url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia",
+        "main_heading": "Mars",
+        "content_hash": "e2f3d50d63a8bf7f46fe"
+      }
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_625b2d8855ba4d1eb45445d0653a34d4",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 117,
+    "type": "PAGE_NORMALIZED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "metrics": {
+        "raw_dom_size": 2261679,
+        "normalized_text_size": 130305,
+        "total_links": 4206,
+        "main_content_fragments": 172,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      },
+      "main_heading": "Mars",
+      "fragment_count": 172
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_b4a0d292e12e48d89cb76186952e4f55",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 118,
+    "type": "LINK_CANDIDATES_GENERATED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "candidate_count": 20,
+      "candidate_ids": [
+        "link_318",
+        "link_319",
+        "link_320",
+        "link_321",
+        "link_322",
+        "link_326",
+        "link_327",
+        "link_329",
+        "link_330",
+        "link_331",
+        "link_332",
+        "link_333",
+        "link_334",
+        "link_336",
+        "link_337",
+        "link_347",
+        "link_348",
+        "link_350",
+        "link_351",
+        "link_352"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_e8e2fb27d1674817ab9bb24e354a9c6d",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 119,
+    "type": "EFFECT_VERIFIED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "action_id": "act_dde7579a4a9648d39376af3ffa82a150",
+      "effect": {
+        "browser_state": "observed_after_operation"
+      },
+      "actual": {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "title": "Mars - Wikipedia"
+      },
+      "result": "VERIFIED"
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_986af9c2f3f5413fa402e07e717948bd",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 120,
+    "type": "SEMANTIC_RESOLUTION_REQUESTED",
+    "timestamp": "2026-10-07T12:41:14.577646+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Mars.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_DECISION"
+    }
+  },
+  {
+    "event_id": "evt_04e9036e83bd46a8bf8c58c0d16a2608",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 121,
+    "type": "SEMANTIC_RESOLUTION_COMPLETED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "task": "EXTRACT_ATTRIBUTE",
+      "target": "Mars.sidereal_rotation_period",
+      "found": true,
+      "attribute": "sidereal rotation period",
+      "model": "gemma-native",
+      "evidence_added": false
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_af9a86d6ebfc4a509f3ec856312c3604",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 122,
+    "type": "EVIDENCE_EXTRACTED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "target": "Mars.sidereal_rotation_period",
+      "value": 1.025957,
+      "unit": "days",
+      "model": "gemma-native",
+      "evidence_added": true
+    },
+    "provenance": {
+      "source": "MODEL_PROPOSAL"
+    }
+  },
+  {
+    "event_id": "evt_66317727342d44e8a6d33beb231ed494",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 123,
+    "type": "EVIDENCE_RECORDED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "evidence_id": "ev_47e223fa8c964ea8b630d8522d0f15f9",
+      "subject": "Mars",
+      "predicate": "sidereal_rotation_period",
+      "status": "OBSERVED",
+      "source_url": "https://en.wikipedia.org/wiki/Mars"
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_03e8d38dfb26481aaf66954c33aa2f5e",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 124,
+    "type": "FRONTIER_UPDATED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "before": {
+        "satisfied": 3,
+        "total": 4
+      },
+      "after": {
+        "satisfied": 4,
+        "total": 4
+      },
+      "delta": 1,
+      "missing": []
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_c10aeaa21f51449d8e9edaaa3c1fc48c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 125,
+    "type": "PROGRESS_MADE",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "kind": "REQUIREMENT_SATISFIED",
+      "requirement": "Mars.sidereal_rotation_period"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_37de931c99f043c3baf53c79b41a4a4e",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 126,
+    "type": "SOURCE_VISITED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "url": "https://en.wikipedia.org/wiki/Mars",
+      "entity": "Mars",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_47e223fa8c964ea8b630d8522d0f15f9"
+      ],
+      "frontier_delta": 1
+    },
+    "provenance": {
+      "source": "ENVIRONMENT_OBSERVATION"
+    }
+  },
+  {
+    "event_id": "evt_2510eceb8585473cb21ce83395642e26",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 127,
+    "type": "EVIDENCE_COMPLETE",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "coverage": {
+        "satisfied": 4,
+        "total": 4
+      },
+      "evidence_ids": [
+        "ev_b17be65a55714e8984065620d424aa65",
+        "ev_a4516f077bec4cffb93b658319636ef0",
+        "ev_4746860764a745538540a6403793e2ad",
+        "ev_47e223fa8c964ea8b630d8522d0f15f9"
+      ]
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_2d879bcf8b14420caadfb2ef9feab102",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 128,
+    "type": "COMPARISON_PERFORMED",
+    "timestamp": "2026-10-07T12:41:16.139978+00:00",
+    "data": {
+      "aggregation": "MAX",
+      "canonical_unit": "seconds",
+      "subjects": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars"
+      ],
+      "winner": "Venus"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  },
+  {
+    "event_id": "evt_9092982fd96b4d38bd6614d06b69632c",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 129,
+    "type": "GOAL_VERIFIED",
+    "timestamp": "2026-10-07T12:41:16.144121+00:00",
+    "data": {
+      "result": {
+        "answer": {
+          "subject": "Venus",
+          "attribute": "sidereal_rotation_period",
+          "value": {
+            "value": 243.0226,
+            "unit": "days"
+          },
+          "canonical": {
+            "value": 20997152.64,
+            "unit": "seconds"
+          }
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "https://en.wikipedia.org/wiki/Venus",
+          "https://en.wikipedia.org/wiki/Earth",
+          "https://en.wikipedia.org/wiki/Mars"
+        ],
+        "evidence_ids": [
+          "ev_b17be65a55714e8984065620d424aa65",
+          "ev_a4516f077bec4cffb93b658319636ef0",
+          "ev_4746860764a745538540a6403793e2ad",
+          "ev_47e223fa8c964ea8b630d8522d0f15f9"
+        ],
+        "evidence_coverage": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "comparison": "DETERMINISTIC_MAX"
+      }
+    },
+    "provenance": {
+      "source": "VERIFIED_CURRENT_RESULT"
+    }
+  },
+  {
+    "event_id": "evt_83ec9e82aa3c484fb70eadfaee5195c2",
+    "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+    "sequence": 130,
+    "type": "RUN_COMPLETED",
+    "timestamp": "2026-10-07T12:41:16.144121+00:00",
+    "data": {
+      "status": "VERIFIED_SUCCESS"
+    },
+    "provenance": {
+      "source": "ACRE_RUNTIME"
+    }
+  }
+]

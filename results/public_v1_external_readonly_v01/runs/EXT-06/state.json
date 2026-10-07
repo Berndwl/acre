@@ -1,0 +1,127 @@
+{
+  "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using Wikipedia only, determine the capitals of the Netherlands, Belgium, Germany, and France, then return the four country-to-capital mappings with the source URLs used.",
+  "investigation": {
+    "investigation_id": "inv_ca3283a708204c3caac4bdd787aabf8d",
+    "requirements": [
+      {
+        "subject": "Netherlands",
+        "predicate": "capital_city",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_9a62629333f6460eb366015fa33cf2bc"
+        ],
+        "key": "Netherlands.capital_city"
+      },
+      {
+        "subject": "Belgium",
+        "predicate": "capital_city",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_9fd62a47d1944c3182017dd181b4e0fd"
+        ],
+        "key": "Belgium.capital_city"
+      },
+      {
+        "subject": "Germany",
+        "predicate": "capital_city",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_4d639a2aa80f4962b1a055fc12346bb0"
+        ],
+        "key": "Germany.capital_city"
+      },
+      {
+        "subject": "France",
+        "predicate": "capital_city",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_2162b83c29d54651b46953516b49bc1f"
+        ],
+        "key": "France.capital_city"
+      }
+    ],
+    "coverage": {
+      "satisfied": 4,
+      "total": 4
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 4,
+      "satisfied": 4,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 4,
+      "progress_steps": 4,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 8,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Netherlands",
+        "entity": "Netherlands",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_9a62629333f6460eb366015fa33cf2bc"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Belgium",
+        "entity": "Belgium",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_9fd62a47d1944c3182017dd181b4e0fd"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Germany",
+        "entity": "Germany",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_4d639a2aa80f4962b1a055fc12346bb0"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/France",
+        "entity": "France",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_2162b83c29d54651b46953516b49bc1f"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  }
+}

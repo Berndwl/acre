@@ -1,0 +1,1 @@
+using Acre.Client;var acre=new AcreClient(new(new Uri("http://127.0.0.1:8000")));var result=await acre.Runs.RunAsync(new("Mark order 1842 as shipped.",["orders.get","orders.mark_shipped"]));Console.WriteLine(result.Status);

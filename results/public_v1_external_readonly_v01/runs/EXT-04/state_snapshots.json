@@ -1,0 +1,1062 @@
+[
+  {
+    "at_ms": 3187,
+    "state": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+      "investigation": {
+        "investigation_id": "inv_d64527a60aa445ca8fde95c4ff8d6705",
+        "requirements": [
+          {
+            "subject": "Mount Everest",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Mount Everest.elevation_meters"
+          },
+          {
+            "subject": "K2",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "K2.elevation_meters"
+          },
+          {
+            "subject": "Kangchenjunga",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Kangchenjunga.elevation_meters"
+          },
+          {
+            "subject": "Lhotse",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Lhotse.elevation_meters"
+          }
+        ],
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "Mount Everest.elevation_meters",
+            "K2.elevation_meters",
+            "Kangchenjunga.elevation_meters",
+            "Lhotse.elevation_meters"
+          ],
+          "recommended_next_requirement": "Mount Everest.elevation_meters",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 0,
+          "progress_steps": 0,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 0,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "items": []
+    },
+    "frontier": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "requirements": {
+        "total": 4,
+        "satisfied": 0
+      },
+      "required": 4,
+      "satisfied": 0,
+      "missing": [
+        "Mount Everest.elevation_meters",
+        "K2.elevation_meters",
+        "Kangchenjunga.elevation_meters",
+        "Lhotse.elevation_meters"
+      ],
+      "recommended_next_requirement": "Mount Everest.elevation_meters",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Mount Everest",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "K2",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "Kangchenjunga",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "Lhotse",
+          "predicate": "elevation_meters"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 11218,
+    "state": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+      "investigation": {
+        "investigation_id": "inv_d64527a60aa445ca8fde95c4ff8d6705",
+        "requirements": [
+          {
+            "subject": "Mount Everest",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "key": "Mount Everest.elevation_meters"
+          },
+          {
+            "subject": "K2",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "K2.elevation_meters"
+          },
+          {
+            "subject": "Kangchenjunga",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Kangchenjunga.elevation_meters"
+          },
+          {
+            "subject": "Lhotse",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Lhotse.elevation_meters"
+          }
+        ],
+        "coverage": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 1,
+          "missing": [
+            "K2.elevation_meters",
+            "Kangchenjunga.elevation_meters",
+            "Lhotse.elevation_meters"
+          ],
+          "recommended_next_requirement": "K2.elevation_meters",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 1,
+          "progress_steps": 1,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 2,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "entity": "Mount Everest",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "items": [
+        {
+          "evidence_id": "ev_37b66471258a40ffbd546e6b9cdfa38d",
+          "subject": "Mount Everest",
+          "predicate": "elevation_meters",
+          "value": "8,848.86",
+          "unit": "m",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "canonical": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,848.86 m (29,031.7 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "requirements": {
+        "total": 4,
+        "satisfied": 1
+      },
+      "required": 4,
+      "satisfied": 1,
+      "missing": [
+        "K2.elevation_meters",
+        "Kangchenjunga.elevation_meters",
+        "Lhotse.elevation_meters"
+      ],
+      "recommended_next_requirement": "K2.elevation_meters",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "K2",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "Kangchenjunga",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "Lhotse",
+          "predicate": "elevation_meters"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 16984,
+    "state": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+      "investigation": {
+        "investigation_id": "inv_d64527a60aa445ca8fde95c4ff8d6705",
+        "requirements": [
+          {
+            "subject": "Mount Everest",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "key": "Mount Everest.elevation_meters"
+          },
+          {
+            "subject": "K2",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "key": "K2.elevation_meters"
+          },
+          {
+            "subject": "Kangchenjunga",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Kangchenjunga.elevation_meters"
+          },
+          {
+            "subject": "Lhotse",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Lhotse.elevation_meters"
+          }
+        ],
+        "coverage": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 2,
+          "missing": [
+            "Kangchenjunga.elevation_meters",
+            "Lhotse.elevation_meters"
+          ],
+          "recommended_next_requirement": "Kangchenjunga.elevation_meters",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 2,
+          "progress_steps": 2,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 4,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "entity": "Mount Everest",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "entity": "K2",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "items": [
+        {
+          "evidence_id": "ev_37b66471258a40ffbd546e6b9cdfa38d",
+          "subject": "Mount Everest",
+          "predicate": "elevation_meters",
+          "value": "8,848.86",
+          "unit": "m",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "canonical": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,848.86 m (29,031.7 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_e1d274fb938940e7b369392eaad8758f",
+          "subject": "K2",
+          "predicate": "elevation_meters",
+          "value": "8,611",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,611[a] m",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "requirements": {
+        "total": 4,
+        "satisfied": 2
+      },
+      "required": 4,
+      "satisfied": 2,
+      "missing": [
+        "Kangchenjunga.elevation_meters",
+        "Lhotse.elevation_meters"
+      ],
+      "recommended_next_requirement": "Kangchenjunga.elevation_meters",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Kangchenjunga",
+          "predicate": "elevation_meters"
+        },
+        {
+          "subject": "Lhotse",
+          "predicate": "elevation_meters"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 22359,
+    "state": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+      "investigation": {
+        "investigation_id": "inv_d64527a60aa445ca8fde95c4ff8d6705",
+        "requirements": [
+          {
+            "subject": "Mount Everest",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "key": "Mount Everest.elevation_meters"
+          },
+          {
+            "subject": "K2",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "key": "K2.elevation_meters"
+          },
+          {
+            "subject": "Kangchenjunga",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_295c1a57bc85452f946c12254840869c"
+            ],
+            "key": "Kangchenjunga.elevation_meters"
+          },
+          {
+            "subject": "Lhotse",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Lhotse.elevation_meters"
+          }
+        ],
+        "coverage": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 3,
+          "missing": [
+            "Lhotse.elevation_meters"
+          ],
+          "recommended_next_requirement": "Lhotse.elevation_meters",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 3,
+          "progress_steps": 3,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 6,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "entity": "Mount Everest",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "entity": "K2",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "entity": "Kangchenjunga",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_295c1a57bc85452f946c12254840869c"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "items": [
+        {
+          "evidence_id": "ev_37b66471258a40ffbd546e6b9cdfa38d",
+          "subject": "Mount Everest",
+          "predicate": "elevation_meters",
+          "value": "8,848.86",
+          "unit": "m",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "canonical": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,848.86 m (29,031.7 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_e1d274fb938940e7b369392eaad8758f",
+          "subject": "K2",
+          "predicate": "elevation_meters",
+          "value": "8,611",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,611[a] m",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_295c1a57bc85452f946c12254840869c",
+          "subject": "Kangchenjunga",
+          "predicate": "elevation_meters",
+          "value": "8,586",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,586",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,586",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "page_title": "Kangchenjunga - Wikipedia",
+            "observation_id": "obs_6f4649ef86734566be2fc438f579026f",
+            "retrieved_at": "2026-10-07T12:41:56.357711+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Its summit lies at 8,586 m (28,169 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "page_title": "Kangchenjunga - Wikipedia",
+            "observation_id": "obs_6f4649ef86734566be2fc438f579026f",
+            "retrieved_at": "2026-10-07T12:41:56.357711+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "requirements": {
+        "total": 4,
+        "satisfied": 3
+      },
+      "required": 4,
+      "satisfied": 3,
+      "missing": [
+        "Lhotse.elevation_meters"
+      ],
+      "recommended_next_requirement": "Lhotse.elevation_meters",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Lhotse",
+          "predicate": "elevation_meters"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 27578,
+    "state": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+      "investigation": {
+        "investigation_id": "inv_d64527a60aa445ca8fde95c4ff8d6705",
+        "requirements": [
+          {
+            "subject": "Mount Everest",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "key": "Mount Everest.elevation_meters"
+          },
+          {
+            "subject": "K2",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "key": "K2.elevation_meters"
+          },
+          {
+            "subject": "Kangchenjunga",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_295c1a57bc85452f946c12254840869c"
+            ],
+            "key": "Kangchenjunga.elevation_meters"
+          },
+          {
+            "subject": "Lhotse",
+            "predicate": "elevation_meters",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_5d06e3169ae0473dbcece1bc9bb866d1"
+            ],
+            "key": "Lhotse.elevation_meters"
+          }
+        ],
+        "coverage": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 4,
+          "missing": [],
+          "recommended_next_requirement": null,
+          "complete": true
+        },
+        "progress": {
+          "frontier_updates": 4,
+          "progress_steps": 4,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 8,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": true,
+          "reason": "EVIDENCE_COMPLETE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "entity": "Mount Everest",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_37b66471258a40ffbd546e6b9cdfa38d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "entity": "K2",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_e1d274fb938940e7b369392eaad8758f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "entity": "Kangchenjunga",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_295c1a57bc85452f946c12254840869c"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Lhotse",
+            "entity": "Lhotse",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_5d06e3169ae0473dbcece1bc9bb866d1"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "items": [
+        {
+          "evidence_id": "ev_37b66471258a40ffbd546e6b9cdfa38d",
+          "subject": "Mount Everest",
+          "predicate": "elevation_meters",
+          "value": "8,848.86",
+          "unit": "m",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "canonical": {
+            "value": "8,848.86",
+            "unit": "m"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,848.86 m (29,031.7 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+            "page_title": "Mount Everest - Wikipedia",
+            "observation_id": "obs_63d323deb2bc48628c78f8ecc27f1352",
+            "retrieved_at": "2026-10-07T12:41:45.234604+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_e1d274fb938940e7b369392eaad8758f",
+          "subject": "K2",
+          "predicate": "elevation_meters",
+          "value": "8,611",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,611",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,611[a] m",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/K2",
+            "page_title": "K2 - Wikipedia",
+            "observation_id": "obs_d321d399f49842b9a5c79bcee2757538",
+            "retrieved_at": "2026-10-07T12:41:51.019622+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_295c1a57bc85452f946c12254840869c",
+          "subject": "Kangchenjunga",
+          "predicate": "elevation_meters",
+          "value": "8,586",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,586",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,586",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "page_title": "Kangchenjunga - Wikipedia",
+            "observation_id": "obs_6f4649ef86734566be2fc438f579026f",
+            "retrieved_at": "2026-10-07T12:41:56.357711+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Its summit lies at 8,586 m (28,169 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "page_title": "Kangchenjunga - Wikipedia",
+            "observation_id": "obs_6f4649ef86734566be2fc438f579026f",
+            "retrieved_at": "2026-10-07T12:41:56.357711+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_5d06e3169ae0473dbcece1bc9bb866d1",
+          "subject": "Lhotse",
+          "predicate": "elevation_meters",
+          "value": "8,516",
+          "unit": "meters",
+          "status": "OBSERVED",
+          "raw": {
+            "value": "8,516",
+            "unit": "meters"
+          },
+          "canonical": {
+            "value": "8,516",
+            "unit": "meters"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Lhotse",
+            "page_title": "Lhotse - Wikipedia",
+            "observation_id": "obs_d55c1b64719b4d49aaa0a137b71303f5",
+            "retrieved_at": "2026-10-07T12:42:01.650459+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Elevation 8,516 m (27,940 ft)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Lhotse",
+            "page_title": "Lhotse - Wikipedia",
+            "observation_id": "obs_d55c1b64719b4d49aaa0a137b71303f5",
+            "retrieved_at": "2026-10-07T12:42:01.650459+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "requirements": {
+        "total": 4,
+        "satisfied": 4
+      },
+      "required": 4,
+      "satisfied": 4,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true,
+      "missing_requirements": []
+    }
+  }
+]

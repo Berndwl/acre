@@ -1,0 +1,64 @@
+{
+  "run_id": "run_32fa5a3f81474f42ab1fd980cab86d3d",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using MDN only, determine whether fetch() rejects its promise merely because an HTTP response has status 404. Return the MDN URL used.",
+  "investigation": {
+    "investigation_id": "inv_2f67113162cf4c6081a7947c3913851b",
+    "requirements": [
+      {
+        "subject": "fetch()",
+        "predicate": "rejection_condition",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_7d7eec9763834b9bb110672f9053cd27"
+        ],
+        "key": "fetch().rejection_condition"
+      }
+    ],
+    "coverage": {
+      "satisfied": 1,
+      "total": 1
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 1,
+      "satisfied": 1,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 1,
+      "progress_steps": 1,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 2,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch",
+        "entity": "fetch()",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_7d7eec9763834b9bb110672f9053cd27"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  }
+}

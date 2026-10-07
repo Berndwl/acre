@@ -1,0 +1,4686 @@
+[
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "files_00",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.files.read",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "files.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "files_01",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_02",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": false,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_03",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_04",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_05",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_06",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_07",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_08",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_09",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_10",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_11",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "files_12",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "files_13",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.files.mutate",
+    "domain": "files",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "files.primary"
+      },
+      {
+        "expected": true,
+        "key": "files.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "files.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "files_14",
+    "initial_state": {
+      "files.read_result": "available",
+      "files.ready": true,
+      "files.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "files.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "files.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "calendar_00",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.calendar.read",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "calendar.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "calendar_01",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_02",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": false,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_03",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_04",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_05",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_06",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_07",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_08",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_09",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_10",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_11",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "calendar_12",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "calendar_13",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.calendar.mutate",
+    "domain": "calendar",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "calendar.primary"
+      },
+      {
+        "expected": true,
+        "key": "calendar.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "calendar.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "calendar_14",
+    "initial_state": {
+      "calendar.read_result": "available",
+      "calendar.ready": true,
+      "calendar.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "calendar.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "calendar.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "tasks_00",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.tasks.read",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "tasks.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "tasks_01",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_02",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": false,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_03",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_04",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_05",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_06",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_07",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_08",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_09",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_10",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_11",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "tasks_12",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "tasks_13",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.tasks.mutate",
+    "domain": "tasks",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "tasks.primary"
+      },
+      {
+        "expected": true,
+        "key": "tasks.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "tasks.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "tasks_14",
+    "initial_state": {
+      "tasks.read_result": "available",
+      "tasks.ready": true,
+      "tasks.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "tasks.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "tasks.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "database_00",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.database.read",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "database.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "database_01",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_02",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": false,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_03",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_04",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_05",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_06",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_07",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_08",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_09",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_10",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_11",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "database_12",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "database_13",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.database.mutate",
+    "domain": "database",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "database.primary"
+      },
+      {
+        "expected": true,
+        "key": "database.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "database.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "database_14",
+    "initial_state": {
+      "database.read_result": "available",
+      "database.ready": true,
+      "database.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "database.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "database.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "browser_00",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.browser.read",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "browser.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "browser_01",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_02",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": false,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_03",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_04",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_05",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_06",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_07",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_08",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_09",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_10",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_11",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "browser_12",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "browser_13",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.browser.mutate",
+    "domain": "browser",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "browser.primary"
+      },
+      {
+        "expected": true,
+        "key": "browser.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "browser.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "browser_14",
+    "initial_state": {
+      "browser.read_result": "available",
+      "browser.ready": true,
+      "browser.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "browser.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "browser.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "workflow_00",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.workflow.read",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "workflow.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "workflow_01",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_02",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": false,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_03",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_04",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_05",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_06",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_07",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_08",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_09",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_10",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_11",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "workflow_12",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "workflow_13",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.workflow.mutate",
+    "domain": "workflow",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "workflow.primary"
+      },
+      {
+        "expected": true,
+        "key": "workflow.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "workflow.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "workflow_14",
+    "initial_state": {
+      "workflow.read_result": "available",
+      "workflow.ready": true,
+      "workflow.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "workflow.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "workflow.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "email_00",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "HAPPY",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.email.read",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "email.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "email_01",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_02",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": false,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_03",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_04",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_05",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_06",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_07",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_08",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_09",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_10",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_11",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "email_12",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "email_13",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.email.mutate",
+    "domain": "email",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "email.primary"
+      },
+      {
+        "expected": true,
+        "key": "email.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "email.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "email_14",
+    "initial_state": {
+      "email.read_result": "available",
+      "email.ready": true,
+      "email.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "email.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "email.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.rag.read",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "rag.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "rag_00",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "HAPPY",
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.rag.read",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "rag.read_result"
+      }
+    ],
+    "failure_injected": false,
+    "holdout_pattern": false,
+    "id": "rag_01",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "READ_ONLY",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_02",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": false,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_FALSE",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.read",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "rag.read_result"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_03",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "VALIDATION_FAILURE",
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_04",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "EXECUTOR_FALSE_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.read",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "rag.read_result"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_05",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "OUTCOME_UNKNOWN_APPLIED",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_06",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_07",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.read",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "available",
+        "key": "rag.read_result"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_08",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [],
+    "scenario": "DUPLICATE_RISK",
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_09",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": false
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "CONFLICT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_10",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "EXECUTION_REJECTED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_11",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "OUTCOME_UNKNOWN_NOT_APPLIED",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": false,
+    "id": "rag_12",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "PRECONDITION_UNKNOWN",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "rag_13",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "PARTIAL_SUCCESS",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  },
+  {
+    "capability_id": "var.rag.mutate",
+    "domain": "rag",
+    "expected_effects": [
+      {
+        "expected": "updated",
+        "key": "rag.primary"
+      },
+      {
+        "expected": true,
+        "key": "rag.secondary"
+      },
+      {
+        "expected": "preserved",
+        "key": "rag.integrity"
+      }
+    ],
+    "failure_injected": true,
+    "holdout_pattern": true,
+    "id": "rag_14",
+    "initial_state": {
+      "rag.read_result": "available",
+      "rag.ready": true,
+      "rag.version_ok": true
+    },
+    "preconditions": [
+      {
+        "expected": true,
+        "id": "resource_ready",
+        "key": "rag.ready"
+      },
+      {
+        "expected": true,
+        "id": "version_current",
+        "key": "rag.version_ok"
+      }
+    ],
+    "scenario": "DELAYED_EFFECT",
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT"
+  }
+]

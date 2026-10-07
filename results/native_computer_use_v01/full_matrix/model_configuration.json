@@ -1,0 +1,25 @@
+{
+  "provider": "LM_STUDIO",
+  "api_contract": "OpenAI-compatible /v1/chat/completions",
+  "requested_model": "gemma-native",
+  "model_key": "google/gemma-4-12b",
+  "selected_variant": "google/gemma-4-12b@q4_k_m",
+  "format": "gguf",
+  "architecture": "gemma4",
+  "parameters": "12B",
+  "quantization": {
+    "name": "Q4_K_M",
+    "bits": 4
+  },
+  "context_length": 8192,
+  "max_context_length": 262144,
+  "temperature": 0,
+  "max_output_tokens": {
+    "full_model": 192,
+    "argument_binding": 192
+  },
+  "reasoning_effort": "none",
+  "structured_output_mode": "prompted JSON with strict/raw validity recorded; deterministic fence repair only in repaired conditions",
+  "trained_for_tool_use": true,
+  "vision": true
+}

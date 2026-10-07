@@ -1,0 +1,213 @@
+{
+  "events": [
+    {
+      "event_id": "evt_7c67e715f2174e069c633569ccf5f863",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "goal": "Mark order 1842 as shipped.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "orders.get",
+          "orders.mark_shipped"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_fd3f7ee3e40243d199ae207c2638abb6",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 2,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_a4be04dd9e4941d39e25a759a5b5475a",
+        "capability": "orders.get",
+        "arguments": {
+          "order_id": 1842
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d8c01f7d718b49f09a35bca10412aca6",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 3,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_a4be04dd9e4941d39e25a759a5b5475a",
+        "executor_id": "controlled-local"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_fdf9c6f6909443139e5a111ac53ea8b2",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 4,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_a4be04dd9e4941d39e25a759a5b5475a",
+        "executor_id": "controlled-local",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_66e883584dbe4432a7a174638ecf2caf",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 5,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "capability": "orders.get",
+        "state": {
+          "order.id": 1842,
+          "order.status": "PROCESSING",
+          "customer.shipping_address.city": "Deventer",
+          "customer.shipping_address.postcode": "5610AA",
+          "draft.attachments": []
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_da51f70727774e7cb7f5de512d0cca4d",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 6,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_5e6b53ff256a4301a3c8de1b1d3253ca",
+        "capability": "orders.mark_shipped",
+        "arguments": {
+          "order_id": 1842
+        },
+        "expected_effects": [
+          {
+            "key": "order.status",
+            "expected": "SHIPPED",
+            "required": true
+          }
+        ],
+        "side_effect": "SIDE_EFFECT",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2686f0b8dad5489dbc13866bebc98d26",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_5e6b53ff256a4301a3c8de1b1d3253ca",
+        "executor_id": "controlled-local"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7732f3e78c3f4584a4a8700cd9f805c7",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 8,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_5e6b53ff256a4301a3c8de1b1d3253ca",
+        "executor_id": "controlled-local",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_9742f453dcca4a9cace8278292cdfbb4",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 9,
+      "type": "VERIFICATION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_5e6b53ff256a4301a3c8de1b1d3253ca",
+        "capability": "orders.get"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_28ebd85f8981490b816a863a0b3af26b",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_5e6b53ff256a4301a3c8de1b1d3253ca",
+        "effect": {
+          "path": "order.status",
+          "equals": "SHIPPED"
+        },
+        "actual": "SHIPPED",
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_0f5139d22ec84f2781316be7c2e4606c",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 11,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "result": {
+          "order.id": 1842,
+          "order.status": "SHIPPED",
+          "customer.shipping_address.city": "Deventer",
+          "customer.shipping_address.postcode": "5610AA",
+          "draft.attachments": []
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_41f7a56d1f064abe9224abe59c735a41",
+      "run_id": "run_100c0f64afee44109de04eaf0ab2b425",
+      "sequence": 12,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ]
+}

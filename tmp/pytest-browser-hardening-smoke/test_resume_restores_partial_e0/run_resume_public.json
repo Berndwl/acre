@@ -1,0 +1,140 @@
+{
+  "investigation_id": "inv_6de585a679d1472ba72e143f7e77c666",
+  "goal": "Which of Mercury, Venus, Earth and Mars has the longest sidereal rotation period?",
+  "requirements": [
+    {
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_d8cebf2b9a49460fafd2231081947c1c"
+      ]
+    },
+    {
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_256be756dfeb46679963b98545e60e94"
+      ]
+    },
+    {
+      "subject": "Earth",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Mars",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "MAX",
+  "attribute": "sidereal_rotation_period",
+  "evidence": [
+    {
+      "evidence_id": "ev_d8cebf2b9a49460fafd2231081947c1c",
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "value": 58.646,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+      },
+      "raw": {
+        "value": 58.646,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 5067014.4,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": false,
+        "model": null,
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": null,
+      "created_at": "2026-10-07T12:20:18.020317+00:00"
+    },
+    {
+      "evidence_id": "ev_256be756dfeb46679963b98545e60e94",
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "value": 243.0226,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Venus"
+      },
+      "raw": {
+        "value": 243.0226,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 20997152.64,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": false,
+        "model": null,
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": null,
+      "created_at": "2026-10-07T12:20:18.021395+00:00"
+    }
+  ],
+  "entities": [
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 2,
+    "progress_steps": 2,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Which of Mercury, Venus, Earth and Mars has the longest sidereal rotation period?",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page"
+    ],
+    "context": {
+      "start_url": "https://en.wikipedia.org/wiki/Solar_System"
+    },
+    "semantic_policy": "AUTO",
+    "policy": {}
+  },
+  "created_at": "2026-10-07T12:20:18.020317+00:00",
+  "updated_at": "2026-10-07T12:20:18.021395+00:00"
+}

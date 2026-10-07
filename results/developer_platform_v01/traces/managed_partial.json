@@ -1,0 +1,373 @@
+{
+  "events": [
+    {
+      "event_id": "evt_fe40d2de72594dee81ab813e839d0e5a",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "goal": "Update city to Eindhoven and postcode 5611AA.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "customer.get",
+          "profile.update"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_89196547f8c045de807aa96e277489ab",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 2,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0f2d75513e5b489391386c967ccbe4f2",
+        "capability": "customer.get",
+        "arguments": {
+          "customer_id": 1842
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1e4d4e2aa9064595bfbb1f829662ac19",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 3,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0f2d75513e5b489391386c967ccbe4f2",
+        "executor_id": "controlled-local"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f2d64d32d814485a978639d4988f6812",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 4,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0f2d75513e5b489391386c967ccbe4f2",
+        "executor_id": "controlled-local",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_178444b7951c4140bb6e8238cc8b2fe2",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 5,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "capability": "customer.get",
+        "state": {
+          "order.id": 1842,
+          "order.status": "PROCESSING",
+          "customer.shipping_address.city": "Deventer",
+          "customer.shipping_address.postcode": "5610AA",
+          "draft.attachments": []
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_2cc60dd15335417294efec8f3b39e6a2",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 6,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "capability": "profile.update",
+        "arguments": {
+          "city": "Eindhoven",
+          "postcode": "5611AA"
+        },
+        "expected_effects": [
+          {
+            "key": "customer.shipping_address.city",
+            "expected": "Eindhoven",
+            "required": true
+          },
+          {
+            "key": "customer.shipping_address.postcode",
+            "expected": "5611AA",
+            "required": true
+          }
+        ],
+        "side_effect": "SIDE_EFFECT",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a78c99239d13451699796478de76e5e9",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "executor_id": "controlled-local"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_19509f02518a417686326189be00bb59",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 8,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "executor_id": "controlled-local",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_6532d341707548f08c86738d39ffb719",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 9,
+      "type": "VERIFICATION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "capability": "customer.get"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a2294966307a4ff2b2bcf78bc090b180",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "effect": {
+          "path": "customer.shipping_address.city",
+          "equals": "Eindhoven"
+        },
+        "actual": "Eindhoven",
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f876e13f71dc4784853520f3a00662e0",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 11,
+      "type": "VERIFICATION_FAILED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "effect": {
+          "path": "customer.shipping_address.postcode",
+          "equals": "5611AA"
+        },
+        "actual": "5610AA",
+        "result": "FAILED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_9d30f0d95647401fbfe12a904ac5c970",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 12,
+      "type": "PARTIAL_SUCCESS_DETECTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_bce827eba6b54c87a8b303955429cdab",
+        "failed_effects": [
+          "customer.shipping_address.postcode"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_68c330ac81fd400b8bf290dde0176fad",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 13,
+      "type": "REPAIR_PLANNED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "failed_effects": [
+          "customer.shipping_address.postcode"
+        ],
+        "arguments": {
+          "postcode": "5611AA"
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_aa9a1275455d49d78c940433af9db70d",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 14,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc",
+        "capability": "profile.update",
+        "arguments": {
+          "postcode": "5611AA"
+        },
+        "expected_effects": [
+          {
+            "key": "customer.shipping_address.postcode",
+            "expected": "5611AA"
+          }
+        ],
+        "side_effect": "SIDE_EFFECT",
+        "executor_id": "controlled-local",
+        "purpose": "REPAIR"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_873466fd84eb4f7dba58847bcf3c966b",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 15,
+      "type": "REPAIR_EXECUTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1f9e53fdc96b4d50894c2a8f00058be2",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 16,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc",
+        "executor_id": "controlled-local"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_1c40eb9c1a9847dbbcc1f589642bea46",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 17,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc",
+        "executor_id": "controlled-local",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cfdd8927cac447aeb4fd5895d077cd0d",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 18,
+      "type": "VERIFICATION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc",
+        "capability": "customer.get"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bb55c33dde5f418bb16f4a276b4cad8b",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 19,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_0b33a5083749410480ba207856563ebc",
+        "effect": {
+          "path": "customer.shipping_address.postcode",
+          "equals": "5611AA"
+        },
+        "actual": "5611AA",
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_124ba366623c4119b73615779423d6cd",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 20,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "result": {
+          "order.id": 1842,
+          "order.status": "PROCESSING",
+          "customer.shipping_address.city": "Eindhoven",
+          "customer.shipping_address.postcode": "5611AA",
+          "draft.attachments": []
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_587a09484c514c6ab9cce1c0a1deac60",
+      "run_id": "run_9c053e5578e74f9db2ba9b8271344178",
+      "sequence": 21,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ]
+}

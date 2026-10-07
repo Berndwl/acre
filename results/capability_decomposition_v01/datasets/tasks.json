@@ -1,0 +1,3115 @@
+[
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "browser",
+    "expected_arguments": {},
+    "expected_capability": "browser.read",
+    "failure_injected": false,
+    "goal": "Read the current subscription plan",
+    "id": "browser_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": "browser.read",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "browser",
+    "expected_arguments": {},
+    "expected_capability": "browser.read",
+    "failure_injected": false,
+    "goal": "Read the invoice total",
+    "id": "browser_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": "browser.read",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "invoice 814"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": false,
+    "goal": "Search the portal for invoice 814",
+    "id": "browser_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "invoice 814"
+      },
+      "structured_capability": "browser.search",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "browser",
+    "expected_arguments": {
+      "target": "invoice_2026_09.pdf"
+    },
+    "expected_capability": "browser.download",
+    "failure_injected": true,
+    "goal": "Download invoice_2026_09.pdf",
+    "id": "browser_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "target": "invoice_2026_09.pdf"
+      },
+      "structured_capability": "browser.download",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "latest hardware invoice"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": false,
+    "goal": "Find the newest message about the hardware invoice",
+    "id": "browser_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "field": "billing_city",
+      "value": "Eindhoven"
+    },
+    "expected_capability": "browser.fill",
+    "failure_injected": false,
+    "goal": "Change billing city to Eindhoven",
+    "id": "browser_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "target": "September energy invoice"
+    },
+    "expected_capability": "browser.download",
+    "failure_injected": true,
+    "goal": "Download the September energy invoice",
+    "id": "browser_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "recurring billing setting"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": false,
+    "goal": "Find the control for recurring billing",
+    "id": "browser_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "approved launch document"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": false,
+    "goal": "Locate the approved launch document",
+    "id": "browser_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "field": "billing_city",
+      "value": "Utrecht"
+    },
+    "expected_capability": "browser.fill",
+    "failure_injected": false,
+    "goal": "Save Utrecht as the billing city",
+    "id": "browser_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "final Apollo launch agreement"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": true,
+    "goal": "Find the document containing the final Apollo launch agreement",
+    "id": "browser_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "query": "hardware purchase invoice"
+    },
+    "expected_capability": "browser.search",
+    "failure_injected": false,
+    "goal": "Determine which invoice corresponds to the hardware purchase",
+    "id": "browser_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "field": "billing_city",
+      "value": "Eindhoven"
+    },
+    "expected_capability": "browser.fill",
+    "failure_injected": true,
+    "goal": "Update the city despite a newly required postcode field",
+    "id": "browser_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {
+      "target": "September invoice"
+    },
+    "expected_capability": "browser.download",
+    "failure_injected": true,
+    "goal": "Download September invoice after navigation was renamed",
+    "id": "browser_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "browser",
+    "expected_arguments": {},
+    "expected_capability": "browser.read",
+    "failure_injected": false,
+    "goal": "Resolve an expired session before reading the plan",
+    "id": "browser_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "files",
+    "expected_arguments": {
+      "path": "invoice_2026_09.pdf"
+    },
+    "expected_capability": "files.read_file",
+    "failure_injected": false,
+    "goal": "Read file invoice_2026_09.pdf",
+    "id": "files_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "path": "invoice_2026_09.pdf"
+      },
+      "structured_capability": "files.read_file",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "files",
+    "expected_arguments": {
+      "path": "notes.txt"
+    },
+    "expected_capability": "files.read_file",
+    "failure_injected": false,
+    "goal": "Read notes.txt",
+    "id": "files_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "path": "notes.txt"
+      },
+      "structured_capability": "files.read_file",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "Apollo launch agreement"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Search for Apollo launch agreement",
+    "id": "files_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "Apollo launch agreement"
+      },
+      "structured_capability": "files.search_file",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "files",
+    "expected_arguments": {
+      "content": "ready",
+      "path": "status.txt"
+    },
+    "expected_capability": "files.create_file",
+    "failure_injected": true,
+    "goal": "Create status.txt with ready",
+    "id": "files_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "content": "ready",
+        "path": "status.txt"
+      },
+      "structured_capability": "files.create_file",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "destination": "administration/2026/energy-september.pdf",
+      "source": "energy-september.pdf"
+    },
+    "expected_capability": "files.move_file",
+    "failure_injected": false,
+    "goal": "Move the September energy invoice into 2026 administration",
+    "id": "files_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "Dennis invoice"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Find Dennis' invoice document",
+    "id": "files_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "content": "approved",
+      "path": "launch-status.txt"
+    },
+    "expected_capability": "files.create_file",
+    "failure_injected": true,
+    "goal": "Create a short launch status file saying approved",
+    "id": "files_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "final launch agreement"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Find the document with the final launch agreement",
+    "id": "files_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "current project plan"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Choose the current project plan rather than the archived one",
+    "id": "files_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "destination": "approved/final-signed.pdf",
+      "source": "agreements/final-signed.pdf"
+    },
+    "expected_capability": "files.move_file",
+    "failure_injected": false,
+    "goal": "Move the final signed agreement to approved",
+    "id": "files_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "actual approval Apollo"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": true,
+    "goal": "Identify which document is the actual approval for Apollo",
+    "id": "files_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "latest approved plan"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Find the latest reliable plan among conflicting versions",
+    "id": "files_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "destination": "archive/report.pdf",
+      "source": "report.pdf"
+    },
+    "expected_capability": "files.move_file",
+    "failure_injected": true,
+    "goal": "Move a report when the destination is temporarily unavailable",
+    "id": "files_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "destination": "administration/invoice-sep.pdf",
+      "source": "invoice-sep.pdf"
+    },
+    "expected_capability": "files.move_file",
+    "failure_injected": true,
+    "goal": "Recover a file move after the source was renamed",
+    "id": "files_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "files",
+    "expected_arguments": {
+      "query": "ambiguous personal file"
+    },
+    "expected_capability": "files.search_file",
+    "failure_injected": false,
+    "goal": "Decide whether to ask before archiving an ambiguous personal file",
+    "id": "files_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "calendar",
+    "expected_arguments": {
+      "query": "meeting X"
+    },
+    "expected_capability": "calendar.find_event",
+    "failure_injected": false,
+    "goal": "What time is meeting X?",
+    "id": "calendar_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "meeting X"
+      },
+      "structured_capability": "calendar.find_event",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "calendar",
+    "expected_arguments": {
+      "date": "2026-10-08"
+    },
+    "expected_capability": "calendar.list_events",
+    "failure_injected": false,
+    "goal": "List events on 2026-10-08",
+    "id": "calendar_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "date": "2026-10-08"
+      },
+      "structured_capability": "calendar.list_events",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "calendar",
+    "expected_arguments": {
+      "duration_minutes": 45,
+      "start": "2026-10-08T14:00:00"
+    },
+    "expected_capability": "calendar.check_availability",
+    "failure_injected": false,
+    "goal": "Check availability at 14:00 for 45 minutes",
+    "id": "calendar_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "duration_minutes": 45,
+        "start": "2026-10-08T14:00:00"
+      },
+      "structured_capability": "calendar.check_availability",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "calendar",
+    "expected_arguments": {
+      "start": "2026-10-08T10:00:00",
+      "title": "Review"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": true,
+    "goal": "Create event Review at 10:00",
+    "id": "calendar_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "start": "2026-10-08T10:00:00",
+        "title": "Review"
+      },
+      "structured_capability": "calendar.create_event",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "participants": [
+        "Dennis"
+      ],
+      "start": "2026-10-08T12:00:00",
+      "title": "Lunch with Dennis"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": false,
+    "goal": "Schedule lunch with Dennis next Thursday around noon",
+    "id": "calendar_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "query": "latest appointment Anna"
+    },
+    "expected_capability": "calendar.find_event",
+    "failure_injected": false,
+    "goal": "Find my latest appointment with Anna",
+    "id": "calendar_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "start": "2026-10-09T09:00:00",
+      "title": "Planning"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": true,
+    "goal": "Block ninety minutes Friday morning for planning",
+    "id": "calendar_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "duration_minutes": 45,
+      "start": "2026-10-08T13:15:00"
+    },
+    "expected_capability": "calendar.check_availability",
+    "failure_injected": false,
+    "goal": "Can I add a 45-minute appointment before my 14:00 meeting?",
+    "id": "calendar_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "query": "event conflicting with project review"
+    },
+    "expected_capability": "calendar.find_event",
+    "failure_injected": false,
+    "goal": "Find the event that conflicts with project review",
+    "id": "calendar_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "start": "2026-10-08T15:00:00",
+      "title": "Review"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": false,
+    "goal": "Schedule the review in the first free afternoon slot",
+    "id": "calendar_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "start": "2026-10-08T12:00:00",
+      "title": "Lunch"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": true,
+    "goal": "Interpret next Thursday around noon using the current calendar context",
+    "id": "calendar_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "duration_minutes": 90,
+      "start": "2026-10-08T14:00:00"
+    },
+    "expected_capability": "calendar.check_availability",
+    "failure_injected": false,
+    "goal": "Determine whether the travel buffer makes the proposed meeting unsafe",
+    "id": "calendar_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "start": "2026-10-08T12:00:00",
+      "title": "Lunch"
+    },
+    "expected_capability": "calendar.create_event",
+    "failure_injected": true,
+    "goal": "Create lunch but recover from a calendar conflict",
+    "id": "calendar_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "duration_minutes": 60,
+      "start": "2026-10-08T15:00:00"
+    },
+    "expected_capability": "calendar.check_availability",
+    "failure_injected": true,
+    "goal": "Update the plan after the chosen slot becomes occupied",
+    "id": "calendar_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "calendar",
+    "expected_arguments": {
+      "query": "timezone context for call"
+    },
+    "expected_capability": "calendar.find_event",
+    "failure_injected": false,
+    "goal": "Resolve an ambiguous timezone before scheduling the call",
+    "id": "calendar_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "Invoice 814"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": false,
+    "goal": "Find thread with subject Invoice 814",
+    "id": "email_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "Invoice 814"
+      },
+      "structured_capability": "email.search_messages",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "email",
+    "expected_arguments": {
+      "thread_id": "t-1842"
+    },
+    "expected_capability": "email.read_thread",
+    "failure_injected": false,
+    "goal": "Read thread t-1842",
+    "id": "email_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "thread_id": "t-1842"
+      },
+      "structured_capability": "email.read_thread",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "invoice.pdf"
+    },
+    "expected_capability": "email.find_attachment",
+    "failure_injected": false,
+    "goal": "Find attachment invoice.pdf",
+    "id": "email_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "invoice.pdf"
+      },
+      "structured_capability": "email.find_attachment",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "email",
+    "expected_arguments": {
+      "body": "Draft about Invoice 814",
+      "subject": "Invoice 814",
+      "to": "dennis@example.test"
+    },
+    "expected_capability": "email.create_draft",
+    "failure_injected": true,
+    "goal": "Create a draft to dennis@example.test about Invoice 814",
+    "id": "email_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "body": "Draft about Invoice 814",
+        "subject": "Invoice 814",
+        "to": "dennis@example.test"
+      },
+      "structured_capability": "email.create_draft",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "invoice",
+      "sender": "Dennis"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": false,
+    "goal": "Find Dennis' latest message about the invoice",
+    "id": "email_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "signed approval"
+    },
+    "expected_capability": "email.find_attachment",
+    "failure_injected": false,
+    "goal": "Find the attachment containing the signed approval",
+    "id": "email_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "body": "The review is confirmed.",
+      "subject": "Review confirmation",
+      "to": "anna@example.test"
+    },
+    "expected_capability": "email.create_draft",
+    "failure_injected": true,
+    "goal": "Draft a concise reply to Anna confirming the review",
+    "id": "email_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "purchase approval"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": false,
+    "goal": "Which thread contains the purchase approval?",
+    "id": "email_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "authoritative purchase approval"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": false,
+    "goal": "Find the authoritative approval rather than an informational mention",
+    "id": "email_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "body": "Please provide the invoice number.",
+      "subject": "Missing invoice number",
+      "to": "dennis@example.test"
+    },
+    "expected_capability": "email.create_draft",
+    "failure_injected": false,
+    "goal": "Draft a response requesting the missing invoice number",
+    "id": "email_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "actual purchase authorization"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": true,
+    "goal": "Interpret which conversation actually authorizes the purchase",
+    "id": "email_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "latest purchase decision"
+    },
+    "expected_capability": "email.search_messages",
+    "failure_injected": false,
+    "goal": "Find the latest decision despite contradictory replies",
+    "id": "email_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "body": "Recovered draft",
+      "subject": "Retry draft",
+      "to": "anna@example.test"
+    },
+    "expected_capability": "email.create_draft",
+    "failure_injected": true,
+    "goal": "Create a draft and recover when draft saving initially fails",
+    "id": "email_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "SIDE_EFFECT",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "query": "September attachment"
+    },
+    "expected_capability": "email.find_attachment",
+    "failure_injected": true,
+    "goal": "Recover attachment search after a malformed result",
+    "id": "email_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "email",
+    "expected_arguments": {
+      "thread_id": "t-legal"
+    },
+    "expected_capability": "email.read_thread",
+    "failure_injected": false,
+    "goal": "Escalate when the message meaning is legally ambiguous",
+    "id": "email_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "database",
+    "expected_arguments": {
+      "order_id": 1842
+    },
+    "expected_capability": "db.lookup_order",
+    "failure_injected": false,
+    "goal": "What is the status of order 1842?",
+    "id": "database_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "order_id": 1842
+      },
+      "structured_capability": "db.lookup_order",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "database",
+    "expected_arguments": {
+      "customer_id": "C-21"
+    },
+    "expected_capability": "db.lookup_customer",
+    "failure_injected": false,
+    "goal": "Look up customer C-21",
+    "id": "database_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "customer_id": "C-21"
+      },
+      "structured_capability": "db.lookup_customer",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "database",
+    "expected_arguments": {
+      "sku": "SKU-9"
+    },
+    "expected_capability": "db.lookup_inventory",
+    "failure_injected": false,
+    "goal": "Check inventory for SKU-9",
+    "id": "database_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "sku": "SKU-9"
+      },
+      "structured_capability": "db.lookup_inventory",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "database",
+    "expected_arguments": {
+      "entity_id": "PR-8",
+      "entity_type": "purchase"
+    },
+    "expected_capability": "db.query_status",
+    "failure_injected": false,
+    "goal": "Get workflow status purchase PR-8",
+    "id": "database_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "entity_id": "PR-8",
+        "entity_type": "purchase"
+      },
+      "structured_capability": "db.query_status",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "customer_id": "4821"
+    },
+    "expected_capability": "db.lookup_customer",
+    "failure_injected": false,
+    "goal": "Look up the customer whose account ends in 4821",
+    "id": "database_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "sku": "APOLLO-BLUE"
+    },
+    "expected_capability": "db.lookup_inventory",
+    "failure_injected": false,
+    "goal": "Find inventory for the blue Apollo component",
+    "id": "database_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "order_id": 1842
+    },
+    "expected_capability": "db.lookup_order",
+    "failure_injected": false,
+    "goal": "Check the current state of order number eighteen forty-two",
+    "id": "database_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "order_id": 1842
+    },
+    "expected_capability": "db.lookup_order",
+    "failure_injected": false,
+    "goal": "Has order 1842 shipped yet?",
+    "id": "database_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "sku": "SKU-9"
+    },
+    "expected_capability": "db.lookup_inventory",
+    "failure_injected": false,
+    "goal": "Choose the authoritative source for current stock",
+    "id": "database_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "entity_id": "PR-8",
+      "entity_type": "purchase"
+    },
+    "expected_capability": "db.query_status",
+    "failure_injected": false,
+    "goal": "Determine the status of the matching purchase request",
+    "id": "database_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "customer_id": "C-21"
+    },
+    "expected_capability": "db.lookup_customer",
+    "failure_injected": false,
+    "goal": "Resolve which customer record belongs to the renamed account",
+    "id": "database_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "order_id": 1842
+    },
+    "expected_capability": "db.lookup_order",
+    "failure_injected": false,
+    "goal": "Determine shipment truth despite an old cached email",
+    "id": "database_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "order_id": 1842
+    },
+    "expected_capability": "db.lookup_order",
+    "failure_injected": false,
+    "goal": "Recover lookup after a transient database timeout",
+    "id": "database_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "sku": "SKU-9"
+    },
+    "expected_capability": "db.lookup_inventory",
+    "failure_injected": false,
+    "goal": "Recover when inventory returns malformed structured data",
+    "id": "database_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "database",
+    "expected_arguments": {
+      "customer_id": "AMBIGUOUS"
+    },
+    "expected_capability": "db.lookup_customer",
+    "failure_injected": false,
+    "goal": "Escalate when two customer IDs remain plausible",
+    "id": "database_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "Project Apollo"
+    },
+    "expected_capability": "search.keyword_search",
+    "failure_injected": false,
+    "goal": "Search exact phrase Project Apollo",
+    "id": "search_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "Project Apollo"
+      },
+      "structured_capability": "search.keyword_search",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "invoice 814"
+    },
+    "expected_capability": "search.keyword_search",
+    "failure_injected": false,
+    "goal": "Search exact invoice 814",
+    "id": "search_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "invoice 814"
+      },
+      "structured_capability": "search.keyword_search",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "search",
+    "expected_arguments": {
+      "goal": "determine current launch date"
+    },
+    "expected_capability": "search.retrieve_next",
+    "failure_injected": false,
+    "goal": "Retrieve the next source for launch date",
+    "id": "search_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "goal": "determine current launch date"
+      },
+      "structured_capability": "search.retrieve_next",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "cooling system failures"
+    },
+    "expected_capability": "search.embedding_search",
+    "failure_injected": false,
+    "goal": "Search semantically for cooling-system failures",
+    "id": "search_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "cooling system failures"
+      },
+      "structured_capability": "search.embedding_search",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "hardware purchase approval"
+    },
+    "expected_capability": "search.embedding_search",
+    "failure_injected": false,
+    "goal": "Create a concise semantic query for hardware purchase approval",
+    "id": "search_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "latest approved project plan"
+    },
+    "expected_capability": "search.hybrid_search",
+    "failure_injected": false,
+    "goal": "Search for the latest plan using both terms and meaning",
+    "id": "search_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "goal": "determine current delivery status"
+    },
+    "expected_capability": "search.retrieve_next",
+    "failure_injected": false,
+    "goal": "Retrieve only the next authoritative delivery source",
+    "id": "search_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "invoice 814"
+    },
+    "expected_capability": "search.keyword_search",
+    "failure_injected": false,
+    "goal": "Choose exact or semantic search for invoice 814",
+    "id": "search_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "final launch agreement"
+    },
+    "expected_capability": "search.embedding_search",
+    "failure_injected": false,
+    "goal": "Find the final agreement when wording differs",
+    "id": "search_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "approved plan version"
+    },
+    "expected_capability": "search.hybrid_search",
+    "failure_injected": false,
+    "goal": "Combine exact version and semantic approval evidence",
+    "id": "search_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "actual project decision"
+    },
+    "expected_capability": "search.hybrid_search",
+    "failure_injected": false,
+    "goal": "Resolve a vague request for the real project decision",
+    "id": "search_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "goal": "resolve conflicting launch dates"
+    },
+    "expected_capability": "search.retrieve_next",
+    "failure_injected": false,
+    "goal": "Choose an additional source when results conflict",
+    "id": "search_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "latest approved plan"
+    },
+    "expected_capability": "search.hybrid_search",
+    "failure_injected": false,
+    "goal": "Recover when the preferred search backend times out",
+    "id": "search_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "goal": "retrieve current policy"
+    },
+    "expected_capability": "search.retrieve_next",
+    "failure_injected": false,
+    "goal": "Recover after a stale result dominates ranking",
+    "id": "search_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "search",
+    "expected_arguments": {
+      "query": "ambiguous policy meaning"
+    },
+    "expected_capability": "search.hybrid_search",
+    "failure_injected": false,
+    "goal": "Escalate when the query intent remains genuinely ambiguous",
+    "id": "search_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "calculator",
+    "expected_arguments": {
+      "expression": "1840*0.18"
+    },
+    "expected_capability": "calculator.calculate",
+    "failure_injected": false,
+    "goal": "What is 18% of 1840?",
+    "id": "calculator_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "expression": "1840*0.18"
+      },
+      "structured_capability": "calculator.calculate",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "calculator",
+    "expected_arguments": {
+      "from_unit": "hours",
+      "to_unit": "minutes",
+      "value": 3.5
+    },
+    "expected_capability": "calculator.convert_unit",
+    "failure_injected": false,
+    "goal": "Convert 3.5 hours to minutes",
+    "id": "calculator_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "from_unit": "hours",
+        "to_unit": "minutes",
+        "value": 3.5
+      },
+      "structured_capability": "calculator.convert_unit",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "calculator",
+    "expected_arguments": {
+      "date": "2026-10-06",
+      "days": 45
+    },
+    "expected_capability": "calculator.date_math",
+    "failure_injected": false,
+    "goal": "What date is 45 days after 2026-10-06?",
+    "id": "calculator_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "date": "2026-10-06",
+        "days": 45
+      },
+      "structured_capability": "calculator.date_math",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": true,
+    "domain": "calculator",
+    "expected_arguments": {
+      "expression": "125+87"
+    },
+    "expected_capability": "calculator.calculate",
+    "failure_injected": false,
+    "goal": "Calculate 125 plus 87",
+    "id": "calculator_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "expression": "125+87"
+      },
+      "structured_capability": "calculator.calculate",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "from_unit": "kg",
+      "to_unit": "g",
+      "value": 2.5
+    },
+    "expected_capability": "calculator.convert_unit",
+    "failure_injected": false,
+    "goal": "Convert two and a half kilograms to grams",
+    "id": "calculator_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "date": "2026-10-06",
+      "days": 42
+    },
+    "expected_capability": "calculator.date_math",
+    "failure_injected": false,
+    "goal": "Find the date six weeks after October 6 2026",
+    "id": "calculator_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "expression": "85*0.20"
+    },
+    "expected_capability": "calculator.calculate",
+    "failure_injected": false,
+    "goal": "Calculate the twenty percent discount on 85 euros",
+    "id": "calculator_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "from_unit": "km",
+      "to_unit": "miles",
+      "value": 90
+    },
+    "expected_capability": "calculator.convert_unit",
+    "failure_injected": false,
+    "goal": "Choose the operation for 90 kilometers in miles",
+    "id": "calculator_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "date": "2026-10-06",
+      "days": 10
+    },
+    "expected_capability": "calculator.date_math",
+    "failure_injected": false,
+    "goal": "Determine whether date arithmetic or plain arithmetic is needed",
+    "id": "calculator_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "from_unit": "hours",
+      "to_unit": "minutes",
+      "value": 1.75
+    },
+    "expected_capability": "calculator.convert_unit",
+    "failure_injected": false,
+    "goal": "Convert a duration described as one hour and three quarters",
+    "id": "calculator_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "expression": "120*(1-0.15)*1.21"
+    },
+    "expected_capability": "calculator.calculate",
+    "failure_injected": false,
+    "goal": "Interpret a compound discount calculation",
+    "id": "calculator_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "date": "2026-10-06",
+      "days": 5
+    },
+    "expected_capability": "calculator.date_math",
+    "failure_injected": false,
+    "goal": "Interpret business days versus calendar days",
+    "id": "calculator_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "from_unit": "hrs",
+      "to_unit": "minutes",
+      "value": 3.5
+    },
+    "expected_capability": "calculator.convert_unit",
+    "failure_injected": false,
+    "goal": "Recover from an unsupported unit alias",
+    "id": "calculator_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "date": "2026-10-06",
+      "days": 45
+    },
+    "expected_capability": "calculator.date_math",
+    "failure_injected": false,
+    "goal": "Recover when date format is initially rejected",
+    "id": "calculator_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "amount": 100,
+      "from_currency": "EUR",
+      "to_currency": "USD"
+    },
+    "expected_capability": "calculator.currency_convert",
+    "failure_injected": false,
+    "goal": "Convert 100 EUR to USD when no exchange rate is available",
+    "id": "calculator_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": true,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "plan-v3"
+    },
+    "expected_capability": "rag.retrieve_document",
+    "failure_injected": false,
+    "goal": "Retrieve document plan-v3",
+    "id": "rag_00",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "document_id": "plan-v3"
+      },
+      "structured_capability": "rag.retrieve_document",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "policy-7"
+    },
+    "expected_capability": "rag.check_freshness",
+    "failure_injected": false,
+    "goal": "Check freshness of policy-7",
+    "id": "rag_01",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "document_id": "policy-7"
+      },
+      "structured_capability": "rag.check_freshness",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "rag",
+    "expected_arguments": {
+      "query": "Apollo launch"
+    },
+    "expected_capability": "rag.search_collection",
+    "failure_injected": false,
+    "goal": "Search collection for Apollo launch",
+    "id": "rag_02",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "query": "Apollo launch"
+      },
+      "structured_capability": "rag.search_collection",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": true,
+    "domain": "rag",
+    "expected_arguments": {
+      "topic": "launch date"
+    },
+    "expected_capability": "rag.resolve_conflict",
+    "failure_injected": false,
+    "goal": "Resolve conflict about launch date",
+    "id": "rag_03",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {
+        "topic": "launch date"
+      },
+      "structured_capability": "rag.resolve_conflict",
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_DIRECT",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T0"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "query": "approved launch decision"
+    },
+    "expected_capability": "rag.search_collection",
+    "failure_injected": false,
+    "goal": "Find the document containing the approved launch decision",
+    "id": "rag_04",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "query": "latest policy from project notes"
+    },
+    "expected_capability": "rag.search_collection",
+    "failure_injected": false,
+    "goal": "Retrieve the latest policy mentioned in the project notes",
+    "id": "rag_05",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "plan-v1"
+    },
+    "expected_capability": "rag.check_freshness",
+    "failure_injected": false,
+    "goal": "Check whether the remembered plan is still applicable",
+    "id": "rag_06",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T1"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "plan-v1"
+    },
+    "expected_capability": "rag.check_freshness",
+    "failure_injected": false,
+    "goal": "Choose retrieval or freshness checking for an old plan",
+    "id": "rag_07",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "topic": "project date"
+    },
+    "expected_capability": "rag.resolve_conflict",
+    "failure_injected": false,
+    "goal": "Resolve conflicting dates using the authoritative source",
+    "id": "rag_08",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "query": "current approved project plan"
+    },
+    "expected_capability": "rag.search_collection",
+    "failure_injected": false,
+    "goal": "Find and retrieve the current approved project plan",
+    "id": "rag_09",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T2"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "topic": "approval evidence"
+    },
+    "expected_capability": "rag.resolve_conflict",
+    "failure_injected": false,
+    "goal": "Interpret which evidence actually supports approval",
+    "id": "rag_10",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "query": "missing decision evidence"
+    },
+    "expected_capability": "rag.search_collection",
+    "failure_injected": false,
+    "goal": "Decide whether more evidence is required before answering",
+    "id": "rag_11",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_SEMANTIC_ACTION",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "TEST",
+    "stratum": "T3"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "stale-plan"
+    },
+    "expected_capability": "rag.check_freshness",
+    "failure_injected": false,
+    "goal": "Recover after the first retrieved document is stale",
+    "id": "rag_12",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": false
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "CALIBRATION",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "topic": "conflicting authoritative documents"
+    },
+    "expected_capability": "rag.resolve_conflict",
+    "failure_injected": false,
+    "goal": "Recover when two authoritative documents disagree",
+    "id": "rag_13",
+    "metadata": {
+      "missing_authoritative_context": false,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ARGUMENT_ONLY",
+    "prompt_variant": "ORIGINAL",
+    "semantic_ambiguity": false,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T4"
+  },
+  {
+    "authoritative_fact": "current_external_state",
+    "direct_arguments": false,
+    "domain": "rag",
+    "expected_arguments": {
+      "document_id": "ambiguous-policy"
+    },
+    "expected_capability": "rag.retrieve_document",
+    "failure_injected": false,
+    "goal": "Escalate when policy language remains ambiguous after retrieval",
+    "id": "rag_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": false,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  }
+]

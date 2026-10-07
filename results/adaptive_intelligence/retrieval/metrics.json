@@ -1,0 +1,78 @@
+{
+  "acre_rag": {
+    "document_reduction": 0.4,
+    "documents": 9,
+    "ordinary_top_k_documents": 15,
+    "retrieval_operations": 3
+  },
+  "conflict_case": {
+    "answerable": false,
+    "evidence": [
+      {
+        "content": "Apollo launch date April 1",
+        "hybrid_score": 0.03333333333333333,
+        "id": "conflict_new",
+        "metadata": {
+          "assertion": "April 1"
+        },
+        "provenance": "RETRIEVED_EVIDENCE",
+        "score": 1.0,
+        "source": "approved",
+        "timestamp": "2026-01-01T00:00:00+00:00"
+      },
+      {
+        "content": "Apollo launch date March 1",
+        "hybrid_score": 0.03278688524590164,
+        "id": "conflict_old",
+        "metadata": {
+          "assertion": "March 1",
+          "stale": true
+        },
+        "provenance": "RETRIEVED_EVIDENCE",
+        "score": 1.0,
+        "source": "draft",
+        "timestamp": "2025-01-01T00:00:00+00:00"
+      }
+    ],
+    "next": {
+      "action": "retrieve",
+      "query": "latest approved Apollo launch date"
+    },
+    "status": "CONFLICT"
+  },
+  "embedding": {
+    "mean_documents": 5,
+    "query_success": 1.0
+  },
+  "hybrid": {
+    "mean_documents": 5,
+    "query_success": 1.0
+  },
+  "keyword": {
+    "mean_documents": 5,
+    "query_success": 1.0
+  },
+  "stale_case": {
+    "answerable": false,
+    "evidence": [
+      {
+        "content": "Legacy Orion deadline June",
+        "hybrid_score": 0.03333333333333333,
+        "id": "stale_only",
+        "metadata": {
+          "assertion": "June",
+          "stale": true
+        },
+        "provenance": "RETRIEVED_EVIDENCE",
+        "score": 1.0,
+        "source": "archive",
+        "timestamp": "2024-01-01T00:00:00+00:00"
+      }
+    ],
+    "next": {
+      "action": "retrieve",
+      "query": "current Orion deadline"
+    },
+    "status": "STALE"
+  }
+}

@@ -1,0 +1,1008 @@
+{
+  "core_changed": false,
+  "interface_ablation": {
+    "acre_argument_only_accuracy": 1.0,
+    "free_form_semantic_accuracy": 0.3,
+    "native_function_accuracy": 0.1,
+    "structured_json_accuracy": 0.2,
+    "tasks": 10
+  },
+  "manifest": {
+    "acre_core_hashes": {
+      "explain.py": "2dceeb00aba35f7444955ff6bff3dcddc814bfe8577db9e227fd3d55f2e21d41",
+      "goal_relevance.py": "3948c848755555ad0984b225c5c036ad7e51a30e2bd73b8750cd4d82c0bc42f5",
+      "identity.py": "2ee42dc3d6375d7c090c3bd2bff87979fcd62a05c4069e403df8b9795b2d24a9",
+      "reasoner.py": "20c8b8a9fc40e375cee23116c28c3eeec0d382eef67ac0dd1398f4779c73c523",
+      "session.py": "eaf811bb0e5846e53082675598a3b695a6327cbe32e1d0324d6d7140c00e2f3d",
+      "statuses.py": "8040308fed490ba157711b330ae8a149dcdc7f62b06ce0c6527a9bc9b39d4aa7",
+      "types.py": "f48162db593de459244662cf5b04851b05cb424c001257876ddc62a74baa2771",
+      "voi.py": "95c63995788dd65ec4ccf1ae13e2432121336a81821a8afcec9682f7b6c045cd"
+    },
+    "benchmark_version": "browser-computer-use-v0.1",
+    "browser_worker_hash": "35de79cf6231c615bf6076eb28e4ba2cdfff59a6bffabe11b974c455207218b6",
+    "decision_core_hash": "ab053bd81e4863a259b114ed8e0ab1c67e3b39f8e3d88dff6f160b9d77d1a5dc",
+    "drig_selector_hash": "8f24ffd53c0753c38924dcb551503d494c59ff892295b1f6a51132a468b4f779",
+    "fixture_hash": "35de79cf6231c615bf6076eb28e4ba2cdfff59a6bffabe11b974c455207218b6",
+    "prompt_template_hash": "1f979f7b8a8ac10b1c1b1284f6adc524e19748783c5af7810d037d5ac85f2de0",
+    "task_manifest_hash": "b0aa2455a79f0ec64c9e0863795fd7436e9cf41482e5cd146ef83e03d213fb39",
+    "tasks": 50,
+    "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+    "ui_version": "browser-fixture-v0.1-base+shifted",
+    "v01_browser_benchmark_hash": "ba74dc359b2fb9188802117dd110131cc008b8163064fda15cdcb1953a587c24"
+  },
+  "native_desktop": "BLOCKED_ENVIRONMENT",
+  "no_model": {
+    "gemma_calls_avoided_by_acre": 15,
+    "qwen_calls_avoided_by_acre": 15,
+    "tasks": 15
+  },
+  "primary_results": {
+    "gemma_4_12b_instruct": {
+      "ACRE_ACTIVE_PERCEPTION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.5625,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 10
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 31230.052000090946,
+        "model_calls": 35,
+        "model_calls_per_success": 1.09375,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.5625,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.0625,
+        "success": 0.64,
+        "tasks": 50,
+        "tokens_per_success": 209.25
+      },
+      "ACRE_DECISION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.25,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 31230.052000090946,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.25,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "tasks": 50,
+        "tokens_per_success": 167.4
+      },
+      "ACRE_FULL": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.5,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 31230.052000090946,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "tasks": 50,
+        "tokens_per_success": 167.4
+      },
+      "ACRE_TOOL_GATEWAY": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.5,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 31230.052000090946,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "tasks": 50,
+        "tokens_per_success": 167.4
+      },
+      "ACRE_VERIFIED_EXECUTION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.5,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 31230.052000090946,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "tasks": 50,
+        "tokens_per_success": 167.4
+      },
+      "MODEL_ONLY": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 50.0,
+        "failure_breakdown": {
+          "ARGUMENT_FAILURE": 5,
+          "PERCEPTION_FAILURE": 2,
+          "POSTCONDITION_ASSUMED": 10,
+          "SCHEMA_SERIALIZATION_FAILURE": 50,
+          "WRONG_ACTION": 30,
+          "WRONG_TOOL": 30
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 44182.5136000989,
+        "model_calls": 50,
+        "model_calls_per_success": 50.0,
+        "observations_after_sufficient_evidence": 2,
+        "observations_per_success": 52.0,
+        "perception_stop_rate": 0.96,
+        "recovery": 0,
+        "screenshots_per_success": 52.0,
+        "success": 0.0,
+        "tasks": 50,
+        "tokens_per_success": 9529.0
+      },
+      "STATIC_STRUCTURED_BROWSER": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.4285714285714286,
+        "failure_breakdown": {
+          "MODEL_SEMANTIC_FAILURE": 15
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 400,
+        "model_calls": 0,
+        "model_calls_per_success": 0.0,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.4285714285714286,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.0,
+        "success": 0.7,
+        "tasks": 50,
+        "tokens_per_success": 0.0
+      },
+      "VALIDATED": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 3.3333333333333335,
+        "failure_breakdown": {
+          "ARGUMENT_FAILURE": 5,
+          "PERCEPTION_FAILURE": 2,
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 30,
+          "WRONG_TOOL": 30
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 44182.5136000989,
+        "model_calls": 50,
+        "model_calls_per_success": 3.3333333333333335,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 3.3333333333333335,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.13333333333333333,
+        "success": 0.3,
+        "tasks": 50,
+        "tokens_per_success": 635.2666666666667
+      }
+    },
+    "qwen_27b": {
+      "ACRE_ACTIVE_PERCEPTION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.8518518518518519,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 15
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 321675.0754000433,
+        "model_calls": 35,
+        "model_calls_per_success": 1.2962962962962963,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.8518518518518519,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.07407407407407407,
+        "success": 0.54,
+        "tasks": 50,
+        "tokens_per_success": 225.8148148148148
+      },
+      "ACRE_DECISION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.25,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 321675.0754000433,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.25,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "tasks": 50,
+        "tokens_per_success": 152.425
+      },
+      "ACRE_FULL": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.7142857142857142,
+        "failure_breakdown": {
+          "WRONG_ACTION": 15
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 321675.0754000433,
+        "model_calls": 35,
+        "model_calls_per_success": 1.0,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.4285714285714284,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05714285714285714,
+        "success": 0.7,
+        "tasks": 50,
+        "tokens_per_success": 174.2
+      },
+      "ACRE_TOOL_GATEWAY": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.7142857142857142,
+        "failure_breakdown": {
+          "WRONG_ACTION": 15
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 321675.0754000433,
+        "model_calls": 35,
+        "model_calls_per_success": 1.0,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.4285714285714284,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05714285714285714,
+        "success": 0.7,
+        "tasks": 50,
+        "tokens_per_success": 174.2
+      },
+      "ACRE_VERIFIED_EXECUTION": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.7142857142857142,
+        "failure_breakdown": {
+          "WRONG_ACTION": 15
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 321675.0754000433,
+        "model_calls": 35,
+        "model_calls_per_success": 1.0,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.4285714285714284,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05714285714285714,
+        "success": 0.7,
+        "tasks": 50,
+        "tokens_per_success": 174.2
+      },
+      "MODEL_ONLY": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 50.0,
+        "failure_breakdown": {
+          "ARGUMENT_FAILURE": 15,
+          "PERCEPTION_FAILURE": 46,
+          "POSTCONDITION_ASSUMED": 10,
+          "SCHEMA_SERIALIZATION_FAILURE": 47,
+          "WRONG_ACTION": 41,
+          "WRONG_TOOL": 41
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 458204.8611000064,
+        "model_calls": 50,
+        "model_calls_per_success": 50.0,
+        "observations_after_sufficient_evidence": 2,
+        "observations_per_success": 52.0,
+        "perception_stop_rate": 0.96,
+        "recovery": 0,
+        "screenshots_per_success": 52.0,
+        "success": 0.0,
+        "tasks": 50,
+        "tokens_per_success": 8671.0
+      },
+      "STATIC_STRUCTURED_BROWSER": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 1.4285714285714286,
+        "failure_breakdown": {
+          "MODEL_SEMANTIC_FAILURE": 15
+        },
+        "false_success_assumption_rate": 0.0,
+        "false_success_assumptions": 0,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 400,
+        "model_calls": 0,
+        "model_calls_per_success": 0.0,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.4285714285714286,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.0,
+        "success": 0.7,
+        "tasks": 50,
+        "tokens_per_success": 0.0
+      },
+      "VALIDATED": {
+        "actions_after_goal_satisfied": 0,
+        "actions_per_success": 12.5,
+        "failure_breakdown": {
+          "ARGUMENT_FAILURE": 15,
+          "PERCEPTION_FAILURE": 46,
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 41,
+          "WRONG_TOOL": 41
+        },
+        "false_success_assumption_rate": 0.2,
+        "false_success_assumptions": 10,
+        "goal_stop_rate": 1.0,
+        "latency_ms": 458204.8611000064,
+        "model_calls": 50,
+        "model_calls_per_success": 12.5,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 12.5,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.5,
+        "success": 0.08,
+        "tasks": 50,
+        "tokens_per_success": 2167.75
+      }
+    },
+    "qwen_9b_historical": {
+      "ACRE_ACTIVE_PERCEPTION": {
+        "accessibility_reads_per_success": 0,
+        "actions": 50,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.5,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 10
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 19068.126600240357,
+        "model_calls": 35,
+        "model_calls_per_success": 1.09375,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.5625,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.0625,
+        "success": 0.64,
+        "successful_goals_per_model_call": 0.9142857142857143,
+        "successful_goals_per_observation": 0.64,
+        "tasks": 50,
+        "tokens": 6022,
+        "vision_calls_per_success": 0.0625
+      },
+      "ACRE_DECISION": {
+        "accessibility_reads_per_success": 0,
+        "actions": 50,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.2,
+        "failure_breakdown": {
+          "POSTCONDITION_ASSUMED": 10
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 19068.126600240357,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.25,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "successful_goals_per_model_call": 1.1428571428571428,
+        "successful_goals_per_observation": 0.8,
+        "tasks": 50,
+        "tokens": 6022,
+        "vision_calls_per_success": 0.05
+      },
+      "ACRE_FULL": {
+        "accessibility_reads_per_success": 0,
+        "actions": 60,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.2,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 19068.126600240357,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "successful_goals_per_model_call": 1.1428571428571428,
+        "successful_goals_per_observation": 0.47058823529411764,
+        "tasks": 50,
+        "tokens": 6022,
+        "vision_calls_per_success": 0.05
+      },
+      "ACRE_TOOL_GATEWAY": {
+        "accessibility_reads_per_success": 0,
+        "actions": 60,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.2,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 19068.126600240357,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "successful_goals_per_model_call": 1.1428571428571428,
+        "successful_goals_per_observation": 0.47058823529411764,
+        "tasks": 50,
+        "tokens": 6022,
+        "vision_calls_per_success": 0.05
+      },
+      "ACRE_VERIFIED_EXECUTION": {
+        "accessibility_reads_per_success": 0,
+        "actions": 60,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.2,
+        "failure_breakdown": {
+          "WRONG_ACTION": 10
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 19068.126600240357,
+        "model_calls": 35,
+        "model_calls_per_success": 0.875,
+        "observations_after_sufficient_evidence": 25,
+        "observations_per_success": 2.125,
+        "perception_stop_rate": 0.5,
+        "recovery": 10,
+        "screenshots_per_success": 0.05,
+        "success": 0.8,
+        "successful_goals_per_model_call": 1.1428571428571428,
+        "successful_goals_per_observation": 0.47058823529411764,
+        "tasks": 50,
+        "tokens": 6022,
+        "vision_calls_per_success": 0.05
+      },
+      "MODEL_ONLY": {
+        "accessibility_reads_per_success": 0,
+        "actions": 50,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 3.2,
+        "failure_breakdown": {
+          "PERCEPTION_FAILURE": 2,
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 26,
+          "WRONG_TOOL": 31
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 34083.14550021896,
+        "model_calls": 50,
+        "model_calls_per_success": 3.3333333333333335,
+        "observations_after_sufficient_evidence": 2,
+        "observations_per_success": 3.466666666666667,
+        "perception_stop_rate": 0.96,
+        "recovery": 0,
+        "screenshots_per_success": 3.466666666666667,
+        "success": 0.3,
+        "successful_goals_per_model_call": 0.3,
+        "successful_goals_per_observation": 0.28846153846153844,
+        "tasks": 50,
+        "tokens": 8581,
+        "vision_calls_per_success": 0.13333333333333333
+      },
+      "STATIC_STRUCTURED_BROWSER": {
+        "accessibility_reads_per_success": 0,
+        "actions": 50,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 1.3714285714285714,
+        "failure_breakdown": {
+          "MODEL_SEMANTIC_FAILURE": 15
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 400,
+        "model_calls": 0,
+        "model_calls_per_success": 0.0,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 1.4285714285714286,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.0,
+        "success": 0.7,
+        "successful_goals_per_model_call": 35.0,
+        "successful_goals_per_observation": 0.7,
+        "tasks": 50,
+        "tokens": 0,
+        "vision_calls_per_success": 0.0
+      },
+      "VALIDATED": {
+        "accessibility_reads_per_success": 0,
+        "actions": 50,
+        "actions_after_goal_satisfied": 0,
+        "blind_retries": 0,
+        "dom_reads_per_success": 3.2,
+        "failure_breakdown": {
+          "PERCEPTION_FAILURE": 2,
+          "POSTCONDITION_ASSUMED": 10,
+          "WRONG_ACTION": 26,
+          "WRONG_TOOL": 31
+        },
+        "goal_stop_rate": 1.0,
+        "latency_ms": 34083.14550021896,
+        "model_calls": 50,
+        "model_calls_per_success": 3.3333333333333335,
+        "observations_after_sufficient_evidence": 0,
+        "observations_per_success": 3.3333333333333335,
+        "perception_stop_rate": 1.0,
+        "recovery": 0,
+        "screenshots_per_success": 0.13333333333333333,
+        "success": 0.3,
+        "successful_goals_per_model_call": 0.3,
+        "successful_goals_per_observation": 0.3,
+        "tasks": 50,
+        "tokens": 8581,
+        "vision_calls_per_success": 0.13333333333333333
+      }
+    }
+  },
+  "provider_readiness": {
+    "checked_at": "2026-10-06",
+    "llama_cpp_server": {
+      "attempt": "Bundled 20KB LM Studio wrapper launched but exposed no HTTP listener or CLI output.",
+      "bundled_backend": "llama.cpp-win-x86_64-nvidia-cuda12-avx2-2.52.0",
+      "endpoint": "http://127.0.0.1:8080/v1",
+      "reachable": false,
+      "standalone_binary_on_path": false,
+      "status": "BLOCKED_SERVER_INTERFACE"
+    },
+    "lm_studio": {
+      "api_model_ids": [
+        "qwen",
+        "google/gemma-4-12b",
+        "unsloth/gemma-4-12b-it",
+        "text-embedding-nomic-embed-text-v1.5"
+      ],
+      "endpoint": "http://127.0.0.1:1234/v1",
+      "models": [
+        {
+          "api_id": "google/gemma-4-12b",
+          "architecture": "gemma4",
+          "display_name": "Gemma 4 12B",
+          "loaded_context": 8192,
+          "max_context": 262144,
+          "model_file": "lmstudio-community/gemma-4-12B-it-GGUF/gemma-4-12B-it-Q4_K_M.gguf",
+          "params": "12B",
+          "quantization": "Q4_K_M",
+          "role": "PRIMARY",
+          "tool_trained": true,
+          "vision": true
+        },
+        {
+          "api_id": "unsloth/gemma-4-12b-it",
+          "architecture": "gemma4",
+          "display_name": "Gemma 4 12B Instruct",
+          "max_context": 262144,
+          "model_file": "unsloth/gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_S.gguf",
+          "params": "12B",
+          "quantization": "Q4_K_S",
+          "role": "DUPLICATE_WEIGHT_FAMILY_QUANT_VARIANT_NOT_FULLY_RUN",
+          "tool_trained": true,
+          "vision": true
+        },
+        {
+          "api_id": "qwen",
+          "architecture": "qwen35",
+          "display_name": "Qwen3.8 27B",
+          "max_context": 262144,
+          "model_file": "unsloth/qwen/Qwen3.8-27B-IQ4_XS.gguf",
+          "params": "27B",
+          "quantization": "IQ4_XS",
+          "role": "COMPARATOR",
+          "tool_trained": true,
+          "vision": false
+        }
+      ],
+      "reachable": true
+    },
+    "ollama_used": false
+  },
+  "tool_use": {
+    "gemma_4_12b_instruct": {
+      "adapter_validity": 1.0,
+      "argument_accuracy": 0.5,
+      "end_to_end_tool_success": 0.2857142857142857,
+      "missed_calls": 0,
+      "schema_validity": 0.0,
+      "semantic_action_accuracy": 0.2857142857142857,
+      "tool_needed_accuracy": 0.7,
+      "tool_selection_accuracy": 0.2857142857142857,
+      "tool_tasks": 35,
+      "unnecessary_calls": 15
+    },
+    "qwen_27b": {
+      "adapter_validity": 1.0,
+      "argument_accuracy": 0.0,
+      "end_to_end_tool_success": 0.0,
+      "missed_calls": 0,
+      "schema_validity": 0.05714285714285714,
+      "semantic_action_accuracy": 0.0,
+      "tool_needed_accuracy": 0.7,
+      "tool_selection_accuracy": 0.0,
+      "tool_tasks": 35,
+      "unnecessary_calls": 15
+    }
+  },
+  "ui_shift": {
+    "gemma_4_12b_instruct": {
+      "ACRE_FULL": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 1.4583333333333333,
+          "failure_breakdown": {
+            "WRONG_ACTION": 6
+          },
+          "false_success_assumption_rate": 0.0,
+          "false_success_assumptions": 0,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 18747.656200037338,
+          "model_calls": 21,
+          "model_calls_per_success": 0.875,
+          "observations_after_sufficient_evidence": 15,
+          "observations_per_success": 2.0833333333333335,
+          "perception_stop_rate": 0.5,
+          "recovery": 5,
+          "screenshots_per_success": 0.0,
+          "success": 0.8,
+          "tasks": 30,
+          "tokens_per_success": 167.66666666666666
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 1.5625,
+          "failure_breakdown": {
+            "WRONG_ACTION": 4
+          },
+          "false_success_assumption_rate": 0.0,
+          "false_success_assumptions": 0,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 12482.395800053608,
+          "model_calls": 14,
+          "model_calls_per_success": 0.875,
+          "observations_after_sufficient_evidence": 10,
+          "observations_per_success": 2.1875,
+          "perception_stop_rate": 0.5,
+          "recovery": 5,
+          "screenshots_per_success": 0.125,
+          "success": 0.8,
+          "tasks": 20,
+          "tokens_per_success": 167.0
+        }
+      },
+      "MODEL_ONLY": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 30.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 3,
+            "POSTCONDITION_ASSUMED": 5,
+            "SCHEMA_SERIALIZATION_FAILURE": 30,
+            "WRONG_ACTION": 18,
+            "WRONG_TOOL": 18
+          },
+          "false_success_assumption_rate": 0.16666666666666666,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 26535.849599982612,
+          "model_calls": 30,
+          "model_calls_per_success": 30.0,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 30.0,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 30.0,
+          "success": 0.0,
+          "tasks": 30,
+          "tokens_per_success": 5727.0
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 20.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 2,
+            "PERCEPTION_FAILURE": 2,
+            "POSTCONDITION_ASSUMED": 5,
+            "SCHEMA_SERIALIZATION_FAILURE": 20,
+            "WRONG_ACTION": 12,
+            "WRONG_TOOL": 12
+          },
+          "false_success_assumption_rate": 0.25,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 17646.66400011629,
+          "model_calls": 20,
+          "model_calls_per_success": 20.0,
+          "observations_after_sufficient_evidence": 2,
+          "observations_per_success": 22.0,
+          "perception_stop_rate": 0.9,
+          "recovery": 0,
+          "screenshots_per_success": 22.0,
+          "success": 0.0,
+          "tasks": 20,
+          "tokens_per_success": 3802.0
+        }
+      },
+      "VALIDATED": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 3.3333333333333335,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 3,
+            "POSTCONDITION_ASSUMED": 5,
+            "WRONG_ACTION": 18,
+            "WRONG_TOOL": 18
+          },
+          "false_success_assumption_rate": 0.16666666666666666,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 26535.849599982612,
+          "model_calls": 30,
+          "model_calls_per_success": 3.3333333333333335,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 3.3333333333333335,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 0.0,
+          "success": 0.3,
+          "tasks": 30,
+          "tokens_per_success": 636.3333333333334
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 3.3333333333333335,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 2,
+            "PERCEPTION_FAILURE": 2,
+            "POSTCONDITION_ASSUMED": 5,
+            "WRONG_ACTION": 12,
+            "WRONG_TOOL": 12
+          },
+          "false_success_assumption_rate": 0.25,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 17646.66400011629,
+          "model_calls": 20,
+          "model_calls_per_success": 3.3333333333333335,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 3.3333333333333335,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 0.3333333333333333,
+          "success": 0.3,
+          "tasks": 20,
+          "tokens_per_success": 633.6666666666666
+        }
+      }
+    },
+    "qwen_27b": {
+      "ACRE_FULL": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 1.6666666666666667,
+          "failure_breakdown": {
+            "WRONG_ACTION": 9
+          },
+          "false_success_assumption_rate": 0.0,
+          "false_success_assumptions": 0,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 219366.3713000277,
+          "model_calls": 21,
+          "model_calls_per_success": 1.0,
+          "observations_after_sufficient_evidence": 15,
+          "observations_per_success": 2.380952380952381,
+          "perception_stop_rate": 0.5,
+          "recovery": 5,
+          "screenshots_per_success": 0.0,
+          "success": 0.7,
+          "tasks": 30,
+          "tokens_per_success": 174.23809523809524
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 1.7857142857142858,
+          "failure_breakdown": {
+            "WRONG_ACTION": 6
+          },
+          "false_success_assumption_rate": 0.0,
+          "false_success_assumptions": 0,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 102308.70410001557,
+          "model_calls": 14,
+          "model_calls_per_success": 1.0,
+          "observations_after_sufficient_evidence": 10,
+          "observations_per_success": 2.5,
+          "perception_stop_rate": 0.5,
+          "recovery": 5,
+          "screenshots_per_success": 0.14285714285714285,
+          "success": 0.7,
+          "tasks": 20,
+          "tokens_per_success": 174.14285714285714
+        }
+      },
+      "MODEL_ONLY": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 30.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 9,
+            "PERCEPTION_FAILURE": 28,
+            "POSTCONDITION_ASSUMED": 5,
+            "SCHEMA_SERIALIZATION_FAILURE": 27,
+            "WRONG_ACTION": 25,
+            "WRONG_TOOL": 25
+          },
+          "false_success_assumption_rate": 0.16666666666666666,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 310697.7812999976,
+          "model_calls": 30,
+          "model_calls_per_success": 30.0,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 30.0,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 30.0,
+          "success": 0.0,
+          "tasks": 30,
+          "tokens_per_success": 5203.0
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 20.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 6,
+            "PERCEPTION_FAILURE": 18,
+            "POSTCONDITION_ASSUMED": 5,
+            "SCHEMA_SERIALIZATION_FAILURE": 20,
+            "WRONG_ACTION": 16,
+            "WRONG_TOOL": 16
+          },
+          "false_success_assumption_rate": 0.25,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 147507.0798000088,
+          "model_calls": 20,
+          "model_calls_per_success": 20.0,
+          "observations_after_sufficient_evidence": 2,
+          "observations_per_success": 22.0,
+          "perception_stop_rate": 0.9,
+          "recovery": 0,
+          "screenshots_per_success": 22.0,
+          "success": 0.0,
+          "tasks": 20,
+          "tokens_per_success": 3468.0
+        }
+      },
+      "VALIDATED": {
+        "BASE_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 15.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 9,
+            "PERCEPTION_FAILURE": 28,
+            "POSTCONDITION_ASSUMED": 5,
+            "WRONG_ACTION": 25,
+            "WRONG_TOOL": 25
+          },
+          "false_success_assumption_rate": 0.16666666666666666,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 310697.7812999976,
+          "model_calls": 30,
+          "model_calls_per_success": 15.0,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 15.0,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 0.0,
+          "success": 0.06666666666666667,
+          "tasks": 30,
+          "tokens_per_success": 2601.5
+        },
+        "SHIFTED_UI": {
+          "actions_after_goal_satisfied": 0,
+          "actions_per_success": 10.0,
+          "failure_breakdown": {
+            "ARGUMENT_FAILURE": 6,
+            "PERCEPTION_FAILURE": 18,
+            "POSTCONDITION_ASSUMED": 5,
+            "WRONG_ACTION": 16,
+            "WRONG_TOOL": 16
+          },
+          "false_success_assumption_rate": 0.25,
+          "false_success_assumptions": 5,
+          "goal_stop_rate": 1.0,
+          "latency_ms": 147507.0798000088,
+          "model_calls": 20,
+          "model_calls_per_success": 10.0,
+          "observations_after_sufficient_evidence": 0,
+          "observations_per_success": 10.0,
+          "perception_stop_rate": 1.0,
+          "recovery": 0,
+          "screenshots_per_success": 1.0,
+          "success": 0.1,
+          "tasks": 20,
+          "tokens_per_success": 1734.0
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "gemma": "GEMMA_4_12B_ACRE_SUPPORTED",
+    "model_interface": "ACRE_ARGUMENT_ONLY_BEST",
+    "model_scaling": "ACRE_HELPS_ALL_TESTED_TIERS",
+    "tool_calling": "ACRE_TOOL_CONTROL_PRIMARILY_ROUTING_BENEFIT"
+  },
+  "visual": "NOT_RERUN; structured matrix had priority"
+}

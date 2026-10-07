@@ -1,0 +1,2172 @@
+{
+  "request_id": "req_97313932e9c349ff8d60a88ff234632e",
+  "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_d8dcad7a1d8d4c1693d58755e302b21d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:41:34.086984+00:00",
+      "data": {
+        "goal": "Using Wikipedia only, compare the elevations of Mount Everest, K2, Kangchenjunga, and Lhotse and determine which is highest. Return one elevation for each mountain and the article URLs used.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4cbd63469f8341d89513bddcd787e413",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:34.086984+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7fc5850485164b20a2e52a1aafaa890e",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:37.225096+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 4,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_513924d31cf74e2f82bb66e29862d16c",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:41:37.227601+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "Mount Everest.elevation_meters",
+            "K2.elevation_meters",
+            "Kangchenjunga.elevation_meters",
+            "Lhotse.elevation_meters"
+          ],
+          "recommended_next_requirement": "Mount Everest.elevation_meters",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bb8d38e2ebe649818eaca6eb03623a0a",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:37.227601+00:00",
+      "data": {
+        "action_id": "act_6e329b934fc847a29916f507a63bf478",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6719d3b3148d4f4d9cd36163350b68d8",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:37.227601+00:00",
+      "data": {
+        "action_id": "act_6e329b934fc847a29916f507a63bf478",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_31b2ed1649c64d9282b5930739fbc30f",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "action_id": "act_6e329b934fc847a29916f507a63bf478",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_eb5c3983cc7a415eba2f71f3acd7d272",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_d03c3c18d1b84e3b944b3c7daa598a91",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_de1df4319df24246bd16230404411941",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "action_id": "act_6e329b934fc847a29916f507a63bf478",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d13a551eae0c4b38b39b957b7067abc3",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "action_id": "act_6b4011680005480dbbe72a49ba16acb5",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Mount Everest"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b35dd73b403a4b7f8269d2390de28bbc",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:38.693913+00:00",
+      "data": {
+        "action_id": "act_6b4011680005480dbbe72a49ba16acb5",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_06f963ba6f834cdf91308eea31fef2d0",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "action_id": "act_6b4011680005480dbbe72a49ba16acb5",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_78c1a7805b6f4cd285c5a08804a01a51",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4bb63414889c4e26a1c088e4c31e6fc1",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia",
+          "main_heading": "Mount Everest",
+          "content_hash": "788d1959ec336e4ed658"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1486c8d8f93a4dff91f94535d607ddbf",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "action_id": "act_6b4011680005480dbbe72a49ba16acb5",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_41bc3758d13c4751bef66d6ce517bcbc",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "action_id": "act_c39659706beb4dbfb39d4a4db8d533c4",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_934d10ebd4104233a327cc6948f1065d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:39.844781+00:00",
+      "data": {
+        "action_id": "act_c39659706beb4dbfb39d4a4db8d533c4",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_52ad18cabaf94899ae24f7c9d5e99d51",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "action_id": "act_c39659706beb4dbfb39d4a4db8d533c4",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_657ba070465d41f78dfde738010fcf90",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_423064d174df49fbb0d5b521fc3d7553",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia",
+          "main_heading": "Mount Everest",
+          "content_hash": "788d1959ec336e4ed658"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_61c9d28425174f5e90cc113141bcfaf1",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 2457780,
+          "normalized_text_size": 158272,
+          "total_links": 3311,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Mount Everest",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_247f944d59774aff8fd32ca1cb708e30",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_506",
+          "link_918",
+          "link_936",
+          "link_990",
+          "link_997",
+          "link_1018",
+          "link_1025",
+          "link_1036",
+          "link_1067",
+          "link_1068",
+          "link_1149",
+          "link_1156",
+          "link_1157",
+          "link_1162",
+          "link_1168",
+          "link_1191",
+          "link_1192",
+          "link_1224",
+          "link_1298",
+          "link_1535"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_114cf6a17f5a409f8a6b0e57a3bd212a",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "action_id": "act_c39659706beb4dbfb39d4a4db8d533c4",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+          "title": "Mount Everest - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_684c746bcecc48b29aa80921d47b87b1",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:41:40.492766+00:00",
+      "data": {
+        "entity": "Mount Everest",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Mount Everest.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_69ebd4af11d34d9dbfcb57ba534acdfd",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:40.493770+00:00",
+      "data": {
+        "target": "Mount Everest",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_116017dc5dba44a4bf5275e3b23d416e",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:40.493770+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Mount Everest.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e2219dbf29e7411786a7d2a36a0e238d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:43.179466+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_506",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_b6c3dc000e95418482b22fdce64158d3",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:43.179466+00:00",
+      "data": {
+        "selected_candidate_id": "link_506",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_3c55c1d4104644eca9d90be4ef081829",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:41:43.179466+00:00",
+      "data": {
+        "target": "Mount Everest.elevation_meters",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_7",
+          "fragment_5",
+          "fragment_6",
+          "fragment_8",
+          "fragment_0",
+          "fragment_1",
+          "fragment_2",
+          "fragment_79",
+          "fragment_143",
+          "fragment_144",
+          "fragment_146"
+        ],
+        "excerpt_chars": 7014
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_63f71d7c3f1044b89137a2b61554dad2",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:43.179466+00:00",
+      "data": {
+        "target": "Mount Everest.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f8bbbba4427845a3a231dd578296bbd3",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:43.179466+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mount Everest.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_36f55acdc9734a90a6948bf324c49d41",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:45.234604+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mount Everest.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c345c3ea21eb471f9cdf058e63ead5d8",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:45.234604+00:00",
+      "data": {
+        "target": "Mount Everest.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_f709fcb334f244ee8bdffa3e3b44e542",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:41:45.234604+00:00",
+      "data": {
+        "evidence_id": "ev_37b66471258a40ffbd546e6b9cdfa38d",
+        "subject": "Mount Everest",
+        "predicate": "elevation_meters",
+        "source_url": "https://en.wikipedia.org/wiki/Mount_Everest"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_107c96727fdb415eba8559ff805eb883",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:41:45.234604+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "K2.elevation_meters",
+          "Kangchenjunga.elevation_meters",
+          "Lhotse.elevation_meters"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4c1661b27d904293ba1464c50fb660f7",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 37,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:45.238609+00:00",
+      "data": {
+        "action_id": "act_07a5a0526fba400194cc5d21dc3f0414",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "K2 mountain"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5d7d7894d0f44b0c892b2aa10a5f7dc8",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 38,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:45.238609+00:00",
+      "data": {
+        "action_id": "act_07a5a0526fba400194cc5d21dc3f0414",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_aaca48cf9bc147348afdce4c5aa8a2f5",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "action_id": "act_07a5a0526fba400194cc5d21dc3f0414",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_0eb7b07ab6d440d0b54551a0fba6379f",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 40,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_b2473df7480c4ca68970717741be1c82",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 41,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "canonical_url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia",
+          "main_heading": "K2",
+          "content_hash": "5e781148c6181598ef40"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f8add99758544dcc9ce788f1dc361764",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 42,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "action_id": "act_07a5a0526fba400194cc5d21dc3f0414",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f33fa8d26796462aa78ba3e89a63dcd6",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 43,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "action_id": "act_a8b04b034c3548c3845a4372317edb0b",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b769bcbb343a40b3a4da80b0fc2ae6c8",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 44,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:46.328047+00:00",
+      "data": {
+        "action_id": "act_a8b04b034c3548c3845a4372317edb0b",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e6f1a9feea944178bbec2f5926de5723",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 45,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "action_id": "act_a8b04b034c3548c3845a4372317edb0b",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_db559fc23a18433ba09d29ffa4c52547",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 46,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_1352dece43304a9fb583a82822d127c2",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 47,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "canonical_url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia",
+          "main_heading": "K2",
+          "content_hash": "5e781148c6181598ef40"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_b802e5868b10451ca32dd78684e74421",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 48,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1221952,
+          "normalized_text_size": 53653,
+          "total_links": 1264,
+          "main_content_fragments": 95,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "K2",
+        "fragment_count": 95
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f2d5276b7b6f481f928def02fee8b976",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 49,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_176",
+          "link_418",
+          "link_637",
+          "link_821",
+          "link_848",
+          "link_850",
+          "link_853",
+          "link_857",
+          "link_1248",
+          "link_1249",
+          "link_1251",
+          "link_1253",
+          "link_1254",
+          "link_1256",
+          "link_1484",
+          "link_1486",
+          "link_182",
+          "link_185",
+          "link_186",
+          "link_222"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_617343d5402d4a50955d11376e01ddec",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 50,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "action_id": "act_a8b04b034c3548c3845a4372317edb0b",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/K2",
+          "title": "K2 - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_bc8f92927a8749d7a035f585b2fb3c4b",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 51,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "entity": "K2",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "K2.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_14cc5b3025e547048dd956a9f81e0273",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 52,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "target": "K2",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c7020c625e6b4067b555c1d4f8e6ce99",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:46.576984+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "K2.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cf2aa28b851c4b8484cb6ad8fd643400",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 54,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:49.549598+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_418",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d7d7ac76ec2444fab9d3d6d260c33a04",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 55,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:49.549598+00:00",
+      "data": {
+        "selected_candidate_id": "link_418",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_05f1572e49944acaacc4e13568e2c633",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 56,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:41:49.549598+00:00",
+      "data": {
+        "target": "K2.elevation_meters",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_6",
+          "fragment_7",
+          "fragment_8",
+          "fragment_9",
+          "fragment_10",
+          "fragment_20",
+          "fragment_21",
+          "fragment_22",
+          "fragment_23",
+          "fragment_79",
+          "fragment_115"
+        ],
+        "excerpt_chars": 6128
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_c65dba6af1cd407e9428c6f012f95744",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 57,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:49.549598+00:00",
+      "data": {
+        "target": "K2.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_841895759c1a4607ba4d53d1e0f63e72",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 58,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:49.549598+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "K2.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_aaff543466584b45a3446e768cf27158",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 59,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:51.019622+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "K2.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_526d4008ccf5403f9f29cf3ef447ff3a",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 60,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:51.019622+00:00",
+      "data": {
+        "target": "K2.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_8b2a4744ed4e4893b409d89dc0cfb328",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 61,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:41:51.019622+00:00",
+      "data": {
+        "evidence_id": "ev_e1d274fb938940e7b369392eaad8758f",
+        "subject": "K2",
+        "predicate": "elevation_meters",
+        "source_url": "https://en.wikipedia.org/wiki/K2"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_3d04a8603a2d420bac78c92e4a3d8720",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 62,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:41:51.019622+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Kangchenjunga.elevation_meters",
+          "Lhotse.elevation_meters"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f51b195a650c49faa4e55c664f3019a0",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 63,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:51.023800+00:00",
+      "data": {
+        "action_id": "act_a96575adb50647d7b0cb5355afb8a814",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Kangchenjunga"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d65236db1ac14fe98871b7f770088c1a",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 64,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:51.023800+00:00",
+      "data": {
+        "action_id": "act_a96575adb50647d7b0cb5355afb8a814",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f1c8689c1dec4ffa953157d4ccbf4a5e",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 65,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:52.043514+00:00",
+      "data": {
+        "action_id": "act_a96575adb50647d7b0cb5355afb8a814",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_315d40ad89d24dbf930ab057512b6851",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 66,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:52.045018+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_cb733d10ba7b45d089d46935151384f1",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 67,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:52.045018+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "canonical_url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia",
+          "main_heading": "Kangchenjunga",
+          "content_hash": "55a9e119657bce54c68f"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_421e4c34096e4fb98fd951f09e6d5f77",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 68,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:52.045018+00:00",
+      "data": {
+        "action_id": "act_a96575adb50647d7b0cb5355afb8a814",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8962ec83a2384263b50b2aa5fe9e80c1",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 69,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:52.045018+00:00",
+      "data": {
+        "action_id": "act_c8d5975dbdab48898484473352f7fc1c",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_39df0d741ec34036bc89fbd916653b70",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 70,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:52.045018+00:00",
+      "data": {
+        "action_id": "act_c8d5975dbdab48898484473352f7fc1c",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_3687e10b698848108c8e4e4651412aac",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 71,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "action_id": "act_c8d5975dbdab48898484473352f7fc1c",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e38961423f184690ae6de3253f0d5964",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 72,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_dc4950ca012c497daf0fa801aeb92344",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 73,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "canonical_url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia",
+          "main_heading": "Kangchenjunga",
+          "content_hash": "55a9e119657bce54c68f"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_5fb47ae56f584dae912fda8df48949eb",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 74,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1058769,
+          "normalized_text_size": 41136,
+          "total_links": 1185,
+          "main_content_fragments": 43,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Kangchenjunga",
+        "fragment_count": 43
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_384c1977531a4d6d90ab5a64177d8413",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 75,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_161",
+          "link_325",
+          "link_329",
+          "link_330",
+          "link_380",
+          "link_405",
+          "link_509",
+          "link_604",
+          "link_630",
+          "link_715",
+          "link_972",
+          "link_974",
+          "link_998",
+          "link_1141",
+          "link_1260",
+          "link_1374",
+          "link_136",
+          "link_137",
+          "link_138",
+          "link_139"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_607667a83391496bb87cc5261a2e0df6",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 76,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "action_id": "act_c8d5975dbdab48898484473352f7fc1c",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Kangchenjunga",
+          "title": "Kangchenjunga - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_791e29d1aac14c9f91d09c3eafdf40de",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 77,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "entity": "Kangchenjunga",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Kangchenjunga.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_522f855d19d04edb9dd03a3810a5df1d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 78,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "target": "Kangchenjunga",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8045fda71c0d4e55806ee8baa07e71e2",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 79,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:52.230440+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Kangchenjunga.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ff10ab2bab7b4a14a069465741841445",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 80,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:54.766255+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_325",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c2c5fd096f844301a5f7d770089abbb3",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 81,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:54.766255+00:00",
+      "data": {
+        "selected_candidate_id": "link_325",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_aa98c483822f4f3ebb56647db23309e2",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 82,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:41:54.766255+00:00",
+      "data": {
+        "target": "Kangchenjunga.elevation_meters",
+        "fragment_ids": [
+          "fragment_3",
+          "fragment_4",
+          "fragment_5",
+          "fragment_6",
+          "fragment_23",
+          "fragment_33",
+          "fragment_39",
+          "fragment_18",
+          "fragment_41",
+          "fragment_42",
+          "fragment_43",
+          "fragment_44"
+        ],
+        "excerpt_chars": 4913
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_81dc82cec2ae4d26ac7f9a03303d7665",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 83,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:54.766255+00:00",
+      "data": {
+        "target": "Kangchenjunga.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_73825e13ce554da690db7279d622e63f",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 84,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:54.766255+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Kangchenjunga.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3f13a673b4bc4956be59f7ac46ad3b9b",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 85,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:56.357711+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Kangchenjunga.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_aa7f3dcf3cef4851a15d44b9796a9fcd",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 86,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:56.357711+00:00",
+      "data": {
+        "target": "Kangchenjunga.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_0ef6221b7fe24fceb6bdbf22662e1e28",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 87,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:41:56.357711+00:00",
+      "data": {
+        "evidence_id": "ev_295c1a57bc85452f946c12254840869c",
+        "subject": "Kangchenjunga",
+        "predicate": "elevation_meters",
+        "source_url": "https://en.wikipedia.org/wiki/Kangchenjunga"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_641151f471a04c288c8ebbc152034c6f",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 88,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:41:56.357711+00:00",
+      "data": {
+        "before": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Lhotse.elevation_meters"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_57ec63082d5940c28246f38e3eefb3e6",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 89,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:56.362060+00:00",
+      "data": {
+        "action_id": "act_67f754daf26340b5802e0e59be8f8091",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Lhotse"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_558e84f5fe994a6485e0d84e7a01e410",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 90,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:56.362060+00:00",
+      "data": {
+        "action_id": "act_67f754daf26340b5802e0e59be8f8091",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9cbad16958ce4859ab1b368a126f1c2f",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 91,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "action_id": "act_67f754daf26340b5802e0e59be8f8091",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_caf5d2243999420e8140cbecc7f1aa36",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 92,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_58b80eb8255c49c8945050ff08810574",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 93,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "canonical_url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia",
+          "main_heading": "Lhotse",
+          "content_hash": "2a57340d64813681b705"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7681ce50769647f39a58bb1ea875ed2d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 94,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "action_id": "act_67f754daf26340b5802e0e59be8f8091",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1ed54f54fd004b62b8a0e39833f2b424",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 95,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "action_id": "act_be3a7cb474b045ce8f549cdd8b5dab71",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a0e14a39b20b4e489e184e9ede0c0a19",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 96,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:57.477907+00:00",
+      "data": {
+        "action_id": "act_be3a7cb474b045ce8f549cdd8b5dab71",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_23d46cc5d6ad4504bb856a13e2527ead",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 97,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "action_id": "act_be3a7cb474b045ce8f549cdd8b5dab71",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_368929fe55144851bbf747de4c398efe",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 98,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_36f1c7cbfa194dd4b1c1bd41165815db",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 99,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "canonical_url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia",
+          "main_heading": "Lhotse",
+          "content_hash": "2a57340d64813681b705"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_33740b3d3a934d2eb975a5e2153081dd",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 100,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 854655,
+          "normalized_text_size": 21086,
+          "total_links": 653,
+          "main_content_fragments": 26,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Lhotse",
+        "fragment_count": 26
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b488763ac7904c93847f6a2a93427353",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 101,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_143",
+          "link_302",
+          "link_388",
+          "link_389",
+          "link_528",
+          "link_529",
+          "link_701",
+          "link_702",
+          "link_703",
+          "link_817",
+          "link_119",
+          "link_120",
+          "link_121",
+          "link_122",
+          "link_123",
+          "link_127",
+          "link_128",
+          "link_130",
+          "link_131",
+          "link_132"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_196cb9d4cb384e25bf834f7daa47fc2e",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 102,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "action_id": "act_be3a7cb474b045ce8f549cdd8b5dab71",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Lhotse",
+          "title": "Lhotse - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f5fe00e64f25494b8156e7aa38ecd4e4",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 103,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "entity": "Lhotse",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Lhotse.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_103dbad8af4e43babaec74fb8c2cb4e2",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 104,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "target": "Lhotse",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e6891ae0b2a54b68b00773dac7316ebc",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 105,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:57.590249+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Lhotse.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8c0026dc4cee43eb9cf278ef0530eb8c",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 106,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:00.208443+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_302",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_afe2edef64524631a1195da978305eb9",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 107,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:00.208443+00:00",
+      "data": {
+        "selected_candidate_id": "link_302",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_204a3a4793ef4fb1a7e9aac43bec7a6e",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 108,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:00.208443+00:00",
+      "data": {
+        "target": "Lhotse.elevation_meters",
+        "fragment_ids": [
+          "fragment_3",
+          "fragment_6",
+          "fragment_4",
+          "fragment_1",
+          "fragment_7",
+          "fragment_8",
+          "fragment_9",
+          "fragment_10",
+          "fragment_11",
+          "fragment_13",
+          "fragment_5",
+          "fragment_31"
+        ],
+        "excerpt_chars": 4125
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_706aff307504416187a86b3e66d1c932",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 109,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:00.208443+00:00",
+      "data": {
+        "target": "Lhotse.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8b4f445a01a14ac38cc03070a8a354da",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 110,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:00.208443+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Lhotse.elevation_meters"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_90860e0e21ff406c9ea3d4b294cbc62d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 111,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:01.650459+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Lhotse.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_42453068df974940a346c9a4a271ddac",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 112,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:01.650459+00:00",
+      "data": {
+        "target": "Lhotse.elevation_meters",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_950da0ac076845ef8874c30540d67a5d",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 113,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:01.650459+00:00",
+      "data": {
+        "evidence_id": "ev_5d06e3169ae0473dbcece1bc9bb866d1",
+        "subject": "Lhotse",
+        "predicate": "elevation_meters",
+        "source_url": "https://en.wikipedia.org/wiki/Lhotse"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_faacbfd6991847c1b9f9c324cfa1b9d0",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 114,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:01.650459+00:00",
+      "data": {
+        "before": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_74b3c4aa02e04a7ab0415033fc866886",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 115,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:01.655881+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1ccb872212634773a9625dafed7e2cb4",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 116,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:42:03.569452+00:00",
+      "data": {
+        "result": {
+          "answer": "Mount Everest is the highest at 8,848.86 m, followed by K2 (8,611 m), Kangchenjunga (8,586 m), and Lhotse (8,516 m). Sources: https://en.wikipedia.org/wiki/Mount_Everest, https://en.wikipedia.org/wiki/K2, https://en.wikipedia.org/wiki/Kangchenjunga, https://en.wikipedia.org/wiki/Lhotse",
+          "evidence_ids": [
+            "ev_37b66471258a40ffbd546e6b9cdfa38d",
+            "ev_e1d274fb938940e7b369392eaad8758f",
+            "ev_295c1a57bc85452f946c12254840869c",
+            "ev_5d06e3169ae0473dbcece1bc9bb866d1"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mount_Everest",
+            "https://en.wikipedia.org/wiki/K2",
+            "https://en.wikipedia.org/wiki/Kangchenjunga",
+            "https://en.wikipedia.org/wiki/Lhotse"
+          ],
+          "evidence_coverage": {
+            "satisfied": 4,
+            "total": 4
+          },
+          "aggregation": "MAX"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1cd39ede66f343b8974f448d00591ea6",
+      "run_id": "run_92450a3832a14148bb6ca1f8c9c1f142",
+      "sequence": 117,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:42:03.569452+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

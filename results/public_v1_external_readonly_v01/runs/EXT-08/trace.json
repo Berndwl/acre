@@ -1,0 +1,723 @@
+{
+  "request_id": "req_f452bffcf3be434488baef64f5a09068",
+  "run_id": "run_11b35c17127b44b383074d185381b1fe",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_88aef7bf91c0421988e6f8558fcc8a2d",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:43:30.395009+00:00",
+      "data": {
+        "goal": "Using Wikipedia, find the article for Java the programming language rather than the Indonesian island, and determine the year it first appeared. Return the article URL used.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ec26f51fcfa74ef5bc90f70ec1441d1e",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:30.395009+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e82401fd1c884318981dc62b02139b0b",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:31.853530+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 1,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_7264a17afb864a98bde2ed45d7d24641",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:43:31.854530+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "Java (programming language).first_appearance_year"
+          ],
+          "recommended_next_requirement": "Java (programming language).first_appearance_year",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9a764e59a88f4275b313905ffb2ba663",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:31.854530+00:00",
+      "data": {
+        "action_id": "act_26194027306340f6ab6fc2a35303adc7",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_aaa7267f511342dfbc940fbabfad1167",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:31.854530+00:00",
+      "data": {
+        "action_id": "act_26194027306340f6ab6fc2a35303adc7",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_02620d19fb52429491665cdc48f8bce7",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "action_id": "act_26194027306340f6ab6fc2a35303adc7",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f56f75aaf253466bbf50886586d02c2d",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_a943b9c106c642d7b377473641146d9f",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_9c419b7be9c0485da8e2d7ce62362246",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "action_id": "act_26194027306340f6ab6fc2a35303adc7",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_44a5bb391e744efa920d8f029607f6f3",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "action_id": "act_a9ebf43a846d4fccbe1ed55a1c8ae9c7",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Java (programming language)"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7654fe094d994f79878780150cdcd459",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:33.338375+00:00",
+      "data": {
+        "action_id": "act_a9ebf43a846d4fccbe1ed55a1c8ae9c7",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_89510676a31248ad869b64b617b04d54",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "action_id": "act_a9ebf43a846d4fccbe1ed55a1c8ae9c7",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_09c7ea4943de4d4d9d88b9c59c22011f",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_bd047abb0f9f4bcb8ac4966ba54eb5a8",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia",
+          "main_heading": "Java (programming language)",
+          "content_hash": "4cd582dfd154485dc591"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e91bf95b95d74cd4a020ac6861083588",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "action_id": "act_a9ebf43a846d4fccbe1ed55a1c8ae9c7",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_aee87d187881431f9d4770dcffd61545",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "action_id": "act_9719322d98ba4ea48af2b9264cd79c55",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5d0696e4dd40479e857ccecf9ce80cf5",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:34.305723+00:00",
+      "data": {
+        "action_id": "act_9719322d98ba4ea48af2b9264cd79c55",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_82cd1cad968a4ff8997215026e5564e6",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "action_id": "act_9719322d98ba4ea48af2b9264cd79c55",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c8b030119ae640cfa7c76aa87ec24b0a",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_400cd09b50924c889814ba99f07cccbe",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia",
+          "main_heading": "Java (programming language)",
+          "content_hash": "4cd582dfd154485dc591"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c6b632d7af964cc8885b05260cc6ab2b",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 881125,
+          "normalized_text_size": 48149,
+          "total_links": 1525,
+          "main_content_fragments": 111,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Java (programming language)",
+        "fragment_count": 111
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_c07b291bc55645df9faaa72e25431260",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_292",
+          "link_499",
+          "link_933",
+          "link_1672",
+          "link_203",
+          "link_510",
+          "link_930",
+          "link_936",
+          "link_1603",
+          "link_1673",
+          "link_1674",
+          "link_1675",
+          "link_1678",
+          "link_1679",
+          "link_1680",
+          "link_1681",
+          "link_1682",
+          "link_1683",
+          "link_1685",
+          "link_201"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7f62b99e42d3410781890bbd6e8711f3",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "action_id": "act_9719322d98ba4ea48af2b9264cd79c55",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "title": "Java (programming language) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_168149fde52b4d3d84dc32941f0e325f",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "entity": "Java (programming language)",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Java (programming language).first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_82da872bed0f4f15860622ea719e38b9",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "target": "Java (programming language)",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f60c473ac4af49a7834b27d3f7394375",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:34.511214+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Java (programming language).first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_979811ab618f4aab871a47086b7aba0e",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:37.038281+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d8ec9f76347841fb80edef8e521d4acb",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:37.038281+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_835fe917fb3b41d290b14484cb676599",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:43:37.038281+00:00",
+      "data": {
+        "target": "Java (programming language).first_appearance_year",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_7",
+          "fragment_5",
+          "fragment_0",
+          "fragment_1",
+          "fragment_2",
+          "fragment_6",
+          "fragment_8",
+          "fragment_9",
+          "fragment_105",
+          "fragment_38",
+          "fragment_40"
+        ],
+        "excerpt_chars": 5140
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_004ca45e04834192a8a6f9700af6d976",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:37.038281+00:00",
+      "data": {
+        "target": "Java (programming language).first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_04241ffcc51c4db0aded8e9227604090",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:37.038281+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Java (programming language).first_appearance_year"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6bbececfc63d46d7828b21f1a8b125c4",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:38.433810+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Java (programming language).first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_df8204fdb5974b928220ff1cf2a59b45",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:38.433810+00:00",
+      "data": {
+        "target": "Java (programming language).first_appearance_year",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e57b50979bf544bf9b74bab7b14da7f3",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:43:38.433810+00:00",
+      "data": {
+        "evidence_id": "ev_307cb6964b9349449c9ac525c53846c6",
+        "subject": "Java (programming language)",
+        "predicate": "first_appearance_year",
+        "source_url": "https://en.wikipedia.org/wiki/Java_(programming_language)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_95f09282077942d2baeb47cbd69e179c",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:43:38.433810+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ee714c456eca4fbd887176ce4e885507",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 37,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:38.438108+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b2c2c25b01174923b1063d5c305d82b9",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 38,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:43:39.101090+00:00",
+      "data": {
+        "result": {
+          "answer": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+          "evidence_ids": [
+            "ev_307cb6964b9349449c9ac525c53846c6"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Java_(programming_language)"
+          ],
+          "evidence_coverage": {
+            "satisfied": 1,
+            "total": 1
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_32e4bf7b748947c8b05fdb30c1c12a43",
+      "run_id": "run_11b35c17127b44b383074d185381b1fe",
+      "sequence": 39,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:43:39.101090+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

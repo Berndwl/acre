@@ -10,6 +10,8 @@ from fastapi.responses import HTMLResponse, Response
 from src.acre.use_cases.session import LAB_MANAGER
 from src.acre.use_cases.simulators import simulator_catalog
 from src.acre.ui.use_case_lab_dashboard import render_use_case_lab
+from src.acre.public_api.engine import PUBLIC_DECISION_ENGINE, PublicAPIError
+from src.acre.public_api.contracts import DecisionResultRequest, ERROR_RESPONSES
 
 router = APIRouter(tags=["ACRE Use-Case Lab"])
 
@@ -116,8 +118,18 @@ def decide(payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
     return session.decide(payload.get("requested_action"))
 
 
-@router.post("/v1/decisions/{decision_id}/result")
-def decision_result(decision_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+@router.post("/v1/decisions/{decision_id}/result", responses=ERROR_RESPONSES,
+             summary="Report the observed result of a decision")
+def decision_result(decision_id: str, request: DecisionResultRequest) -> Dict[str, Any]:
+    """Compare expected and observed effects without treating dispatch as proof."""
+    payload = request.model_dump(exclude_none=True)
+    # The route predates the public API. Public decisions share the endpoint,
+    # while legacy use-case decisions retain their original behavior.
+    if PUBLIC_DECISION_ENGINE.has_decision(decision_id):
+        try:
+            return PUBLIC_DECISION_ENGINE.record_result(decision_id, payload)
+        except PublicAPIError as exc:
+            raise HTTPException(exc.status_code, detail={"code": exc.code, "message": exc.message}) from exc
     session = _session(payload.get("session_id"))
     action = payload.get("action") or (session.last_decision or {}).get("action", {}).get("id")
     if not action:

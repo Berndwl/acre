@@ -1,0 +1,1184 @@
+{
+  "model": "gemma-capability",
+  "native_function_schema_valid": 0.75,
+  "native_function_success": 0.125,
+  "original_full_model_success": 0.0,
+  "paraphrased_description_success": 0.25,
+  "provider": "LM_STUDIO",
+  "rows": [
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": null,
+          "latency_ms": 379.45120001677424,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 169
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 379.45120001677424,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 17,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "270a1f40d8de1772b4e10bbf9e98a51d0be9d7290af81797543e647012159de6",
+          "prompt_tokens": 152,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"query\":\"approved launch document\"}",
+                  "name": "browser_search"
+                },
+                "id": "FiVif4SrMRD7AMrfqpTUl1hPaUALeci2",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "approved launch document"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 740.7178000430577,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.search_collection",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1153
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": null,
+          "latency_ms": 685.2241000160575,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 245
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 685.2241000160575,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 25,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "browser.search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "5979a87000a718a3631d448056d32521e708c51fb347aba3278aefdb888c0721",
+          "prompt_tokens": 220,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.search\",\"arguments\":{\"query\":\"approved launch document\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "query": "approved launch document"
+        },
+        "expected_capability": "browser.search",
+        "failure_injected": false,
+        "goal": "Locate the approved launch document",
+        "id": "browser_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 2017.8982999641448,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": null,
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 353
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 2017.8982999641448,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 150,
+          "parsed": {
+            "arguments": {},
+            "capability": null
+          },
+          "prompt_hash": "f6eb8e424ec130491645ab2119f4eec99f0c20d2ac401f0ae207c2298451caae",
+          "prompt_tokens": 203,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "To determine whether date arithmetic or plain arithmetic is needed, please provide the specific calculation or problem you are trying to solve.\n\n*   **Date Arithmetic** is required if your question involves dates, months, years, or time durations (e.g., \"What is the date 45 days after March 12th?\" or \"How many days are between June and December?\").\n*   **Plain Arithmetic** is required for standard mathematical calculations involving numbers, percentages, currency, or measurements (e.g., \"What is 15% of 200?\" or \"What is 45 + 32?\").\n\nPlease provide the problem, and I will use the appropriate tool to solve it.",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": []
+          },
+          "raw_schema_valid": false,
+          "valid": false
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "expression": "Determine if the calculation involves dates or plain numbers"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 822.7292000083253,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.calculate",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1189
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 377.88830004865304,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": null,
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 0
+        },
+        "output": {
+          "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "latency_ms": 377.88830004865304,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 0,
+          "parsed": {},
+          "prompt_hash": "ef3239dc855c00e52e8d2a19b5dcc6ddbf4f539699afba5a819aa31c3ee0645d",
+          "prompt_tokens": 0,
+          "provider": "LM_STUDIO",
+          "raw": "Please provide the user's query so I can determine which capability is needed.",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": false
+        }
+      },
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "calculator",
+        "expected_arguments": {
+          "date": "2026-10-06",
+          "days": 10
+        },
+        "expected_capability": "calculator.date_math",
+        "failure_injected": false,
+        "goal": "Determine whether date arithmetic or plain arithmetic is needed",
+        "id": "calculator_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 379.15700004668906,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 190
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 379.15700004668906,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 18,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event"
+          },
+          "prompt_hash": "4a90246aa6416be07a4963411ec3b3bd9e6f290aefce943bcb32220d5b14cae7",
+          "prompt_tokens": 172,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"query\":\"project review\"}",
+                  "name": "calendar_find_event"
+                },
+                "id": "VjO5I0aekNZyNtj9jZaJdoeV2ACVEIrG",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "project review"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 747.1991000347771,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calendar.find_event",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1181
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 496.48899998283014,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 273
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 496.48899998283014,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "f18632c19f9761cf5df13998a2d24301307192c95e4f748503a8f84598e8565c",
+          "prompt_tokens": 247,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"project review\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "query": "event conflicting with project review"
+        },
+        "expected_capability": "calendar.find_event",
+        "failure_injected": false,
+        "goal": "Find the event that conflicts with project review",
+        "id": "calendar_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 648.3411999652162,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": null,
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 210
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 648.3411999652162,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 40,
+          "parsed": {
+            "arguments": {},
+            "capability": null
+          },
+          "prompt_hash": "b1556faa29800a2e02129fa911f46377b2c45c0eff0ef7a6c8beeca6a2fca40b",
+          "prompt_tokens": 170,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "To determine the authoritative source for current stock, I would need to know which specific product or SKU you are inquiring about. Please provide a **SKU** so I can access the inventory database.",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": []
+          },
+          "raw_schema_valid": false,
+          "valid": false
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "sku"
+          ]
+        },
+        "arguments": {
+          "sku": "stock"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 727.1190999890678,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "db.lookup_inventory",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1202
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "sku"
+            ]
+          },
+          "arguments": {
+            "sku": null
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 470.5963999731466,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "db.lookup_inventory",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 258
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 470.5963999731466,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 24,
+          "parsed": {
+            "arguments": {
+              "sku": null
+            },
+            "capability": "db.lookup_inventory",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "9d5776172a13d110b0a9e2dee2a40336da21cf61fb2bc4901f738f1ce334d9fe",
+          "prompt_tokens": 234,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"db.lookup_inventory\",\"arguments\":{\"sku\":null},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "database",
+        "expected_arguments": {
+          "sku": "SKU-9"
+        },
+        "expected_capability": "db.lookup_inventory",
+        "failure_injected": false,
+        "goal": "Choose the authoritative source for current stock",
+        "id": "database_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "approval \"official\" OR \"approved\" OR \"authorized\""
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 508.5386999999173,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 205
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 508.5386999999173,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 28,
+          "parsed": {
+            "arguments": {
+              "query": "approval \"official\" OR \"approved\" OR \"authorized\""
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "3fecb7bddaae41fe7818647bb8ae0e8e9a9034a7f292621a60a0dafd61783a30",
+          "prompt_tokens": 177,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"query\":\"approval \\\"official\\\" OR \\\"approved\\\" OR \\\"authorized\\\"\"}",
+                  "name": "email_search_messages"
+                },
+                "id": "Ujq4wW8VGRUk1a1DXaSi3b5f6CeShERC",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "goal": "Find the authoritative approval"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 795.8980000112206,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.retrieve_next",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1192
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "authoritative approval"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 523.2801000238396,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 277
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 523.2801000238396,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "authoritative approval"
+            },
+            "capability": "email.search_messages",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "595e4939ff6b5a62fdede7f803fb3bb627de979f91e1b5ec00a8344758bbf2d7",
+          "prompt_tokens": 250,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"email.search_messages\",\"arguments\":{\"query\":\"authoritative approval\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "query": "authoritative purchase approval"
+        },
+        "expected_capability": "email.search_messages",
+        "failure_injected": false,
+        "goal": "Find the authoritative approval rather than an informational mention",
+        "id": "email_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project plan"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 394.7335999691859,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 200
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 394.7335999691859,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 18,
+          "parsed": {
+            "arguments": {
+              "query": "project plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "7286bc5c5033d3cc519967abb1a50df92761ddfb353a83dae734e90831855389",
+          "prompt_tokens": 182,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"query\":\"project plan\"}",
+                  "name": "files_search_file"
+                },
+                "id": "bsxPSc66AWd7lNLaAaocq7HwlLmbp4H6",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "current project plan"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 763.830500014592,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.search_collection",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1198
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": null,
+          "latency_ms": 517.5349999917671,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 278
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 517.5349999917671,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "files.search_file",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "b0d0dc1ee7c9e79f21b582e46de7542ba40fe39eaa99e29758e1cec16eccd60d",
+          "prompt_tokens": 251,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"files.search_file\",\"arguments\":{\"query\":\"current project plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "query": "current project plan"
+        },
+        "expected_capability": "files.search_file",
+        "failure_injected": false,
+        "goal": "Choose the current project plan rather than the archived one",
+        "id": "files_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "topic"
+            ]
+          },
+          "arguments": {
+            "topic": "dates"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 370.1947000226937,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.resolve_conflict",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 188
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 370.1947000226937,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 17,
+          "parsed": {
+            "arguments": {
+              "topic": "dates"
+            },
+            "capability": "rag.resolve_conflict"
+          },
+          "prompt_hash": "6c261def7c087a4d9e27a49379ad5e67cb053fafb33029d54288b0e5adc6a0e9",
+          "prompt_tokens": 171,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"topic\":\"dates\"}",
+                  "name": "rag_resolve_conflict"
+                },
+                "id": "u2Ixw4WClLkaVJIGj2jPsSEEHcY4ojkq",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "topic"
+          ]
+        },
+        "arguments": {
+          "topic": "Resolve conflicting dates using the authoritative source"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 808.576199982781,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.resolve_conflict",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1206
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "topic"
+            ]
+          },
+          "arguments": {
+            "topic": "Resolve conflicting dates using the authoritative source"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 555.301500018686,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.resolve_conflict",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 263
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 555.301500018686,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "topic": "Resolve conflicting dates using the authoritative source"
+            },
+            "capability": "rag.resolve_conflict",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "6b6c4bee95d1dea768988d6984fee394a4ff651dc65bcd0339e95d1132b79c5d",
+          "prompt_tokens": 232,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.resolve_conflict\",\"arguments\":{\"topic\":\"Resolve conflicting dates using the authoritative source\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "rag",
+        "expected_arguments": {
+          "topic": "project date"
+        },
+        "expected_capability": "rag.resolve_conflict",
+        "failure_injected": false,
+        "goal": "Resolve conflicting dates using the authoritative source",
+        "id": "rag_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    },
+    {
+      "native_function": {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "final agreement when wording differs legal contract interpretation"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 462.07870001671836,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.hybrid_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 186
+        },
+        "output": {
+          "error": null,
+          "latency_ms": 462.07870001671836,
+          "mode": "NATIVE_FUNCTION",
+          "model": "gemma-capability",
+          "output_tokens": 24,
+          "parsed": {
+            "arguments": {
+              "query": "final agreement when wording differs legal contract interpretation"
+            },
+            "capability": "search.hybrid_search"
+          },
+          "prompt_hash": "5106ef93d79a1403a547321723894be7b7304c0a4930ddac79f1b0076b6c2c8d",
+          "prompt_tokens": 162,
+          "provider": "LM_STUDIO",
+          "raw": {
+            "content": "",
+            "reasoning_content": "",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "function": {
+                  "arguments": "{\"query\":\"final agreement when wording differs legal contract interpretation\"}",
+                  "name": "search_hybrid_search"
+                },
+                "id": "Hw9mMSY8l04KWBL8YUGTWmsYGENkcX73",
+                "type": "function"
+              }
+            ]
+          },
+          "raw_schema_valid": true,
+          "valid": true
+        }
+      },
+      "original_full_model": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "topic": "Find the final agreement when wording differs"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 825.7724999566562,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.resolve_conflict",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1161
+      },
+      "paraphrased_descriptions": {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "Find the final agreement when wording differs"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 560.1138999918476,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.hybrid_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 265
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 560.1138999918476,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "gemma-capability",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "query": "Find the final agreement when wording differs"
+            },
+            "capability": "search.hybrid_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "d5f7ee332fd228520eec031fcb2a2dd18f612f905d985fcf1197b02c20481adc",
+          "prompt_tokens": 234,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.hybrid_search\",\"arguments\":{\"query\":\"Find the final agreement when wording differs\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        }
+      },
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "search",
+        "expected_arguments": {
+          "query": "final launch agreement"
+        },
+        "expected_capability": "search.embedding_search",
+        "failure_injected": false,
+        "goal": "Find the final agreement when wording differs",
+        "id": "search_08",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "TEST",
+        "stratum": "T2"
+      }
+    }
+  ],
+  "scope": "8 predeclared TEST/T2 tasks; one per domain"
+}

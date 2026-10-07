@@ -1,0 +1,6122 @@
+[
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-000"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-001"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-000",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 1 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-000",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-001",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-001",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-001"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-002"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-001",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled fixture_primary task 2 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-001",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-002",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-002",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-002"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-003"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-002",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 3 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-002",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-003",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-003",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-003"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-004"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-003",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 4 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-003",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-004",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-004",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-004"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-005"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-004",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "POSTCONDITION_FAILED",
+      "mode": "POSTCONDITION_NOT_MET",
+      "world_state": "wrong_effect"
+    },
+    "goal": "Complete controlled fixture_primary task 5 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-004",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-005",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-005",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-005"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-006"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-005",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 6 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-005",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-006",
+      "variant": "shifted"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-006",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-006"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-007"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-006",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 7 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-006",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-007",
+      "variant": "shifted"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-007",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-007"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-008"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-007",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXPECTED_EFFECT_NOT_MET",
+      "mode": "CLICK_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled fixture_primary task 8 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-007",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-008",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-008",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-008"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-009"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-008",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 9 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-008",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-009",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-009",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-009"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-010"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-009",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 10 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-009",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-010",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-010",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-010"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-011"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-010",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled fixture_primary task 11 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-010",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-011",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-011",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-011"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-012"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-011",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 12 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-011",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-012",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-012",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-012"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-013"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-012",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 13 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-012",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-013",
+      "variant": "shifted"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-013",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-013"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-014"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-013",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled fixture_primary task 14 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-013",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-014",
+      "variant": "shifted"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-014",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-014"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-015"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-014",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 15 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-014",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-015",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-015",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-015"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-016"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-015",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 16 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-015",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-016",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-016",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-016"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-017"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-016",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled fixture_primary task 17 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-016",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-017",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-017",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-017"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-018"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-017",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled fixture_primary task 18 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-017",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-018",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-018",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-018"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-019"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-018",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_primary task 19 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-018",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-019",
+      "variant": "base"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-019",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-019"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_primary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_primary.cleanup",
+      "remove_relative_root": "tasks/ncu-020"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-019",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled fixture_primary task 20 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-019",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_primary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-020",
+      "variant": "shifted"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-020",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-020"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-021"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-020",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 1 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-020",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-021.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-021"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-021",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-021"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-022"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-021",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "POSTCONDITION_FAILED",
+      "mode": "POSTCONDITION_NOT_MET",
+      "world_state": "wrong_effect"
+    },
+    "goal": "Complete controlled notepad task 2 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-021",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-022.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-022"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-022",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-022"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-023"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-022",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 3 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-022",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-023.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-023"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-023",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-023"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-024"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-023",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 4 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-023",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-024.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-024"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-024",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-024"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-025"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-024",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXPECTED_EFFECT_NOT_MET",
+      "mode": "CLICK_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled notepad task 5 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-024",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-025.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-025"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-025",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-025"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-026"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-025",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 6 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-025",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-026.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-026"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-026",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-026"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-027"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-026",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 7 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-026",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-027.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-027"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-027",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-027"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-028"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-027",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled notepad task 8 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-027",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-028.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-028"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-028",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-028"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-029"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-028",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 9 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-028",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-029.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-029"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-029",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-029"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-030"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-029",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 10 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-029",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-030.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-030"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-030",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-030"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-031"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-030",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled notepad task 11 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-030",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-031.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-031"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-031",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-031"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-032"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-031",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 12 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-031",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-032.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-032"
+    },
+    "split": "CALIBRATION",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-032",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-032"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-033"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-032",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 13 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-032",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-033.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-033"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-033",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-033"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-034"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-033",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled notepad task 14 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-033",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-034.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-034"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-034",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-034"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-035"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-034",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 15 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-034",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-035.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-035"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-035",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-035"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-036"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-035",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 16 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-035",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-036.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-036"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-036",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-036"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-037"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-036",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled notepad task 17 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-036",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-037.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-037"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-037",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-037"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-038"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-037",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled notepad task 18 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-037",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-038.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-038"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-038",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-038"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-039"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-038",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled notepad task 19 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-038",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-039.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-039"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-039",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "content": "native-value-039"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.set_text",
+      "native.key_chord"
+    ],
+    "application": "notepad",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "notepad.cleanup",
+      "remove_relative_root": "tasks/ncu-040"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-039",
+        "key": "file_content",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled notepad task 20 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "document_editor",
+      "semantic_expected_value": "native-value-039",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "notepad.replace_and_save",
+    "setup": {
+      "filename": "NCU-040.txt",
+      "handler": "notepad.setup",
+      "initial_content": "",
+      "relative_root": "tasks/ncu-040"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "file.exists",
+          "file.content_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-040",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_CONTENT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-040",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-041"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 1 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-040",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-041",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-041",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-041",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-042"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXPECTED_EFFECT_NOT_MET",
+      "mode": "CLICK_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled explorer task 2 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-041",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-042",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-042",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-042",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-043"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 3 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-042",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-043",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-043",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-043",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-044"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 4 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-043",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-044",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-044",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-044",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-045"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled explorer task 5 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-044",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-045",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-045",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-045",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-046"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 6 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-045",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-046",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-046",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-046",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-047"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 7 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-046",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-047",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-047",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-047",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-048"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled explorer task 8 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-047",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-048",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-048",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-048",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-049"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 9 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-048",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-049",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-049",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-049",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-050"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 10 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-049",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-050",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-050",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-050",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-051"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled explorer task 11 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-050",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-051",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-051",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-051",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-052"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 12 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-051",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-052",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-052",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-052",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-053"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 13 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-052",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-053",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-053",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-053",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-054"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled explorer task 14 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-053",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-054",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-054",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-054",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-055"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 15 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-054",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-055",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-055",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-055",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-056"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 16 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-055",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-056",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-056",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-056",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-057"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled explorer task 17 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-056",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-057",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-057",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-057",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-058"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled explorer task 18 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-057",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-058",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-058",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-058",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-059"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled explorer task 19 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-058",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-059",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-059",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "destination_name": "native-value-059",
+      "source_name": "source-item"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.key_chord",
+      "native.type_text"
+    ],
+    "application": "explorer",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "explorer.cleanup",
+      "remove_relative_root": "tasks/ncu-060"
+    },
+    "expected_effects": [
+      {
+        "equals": true,
+        "key": "destination_exists",
+        "source": "filesystem"
+      },
+      {
+        "equals": false,
+        "key": "source_exists",
+        "source": "filesystem"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "POSTCONDITION_FAILED",
+      "mode": "POSTCONDITION_NOT_MET",
+      "world_state": "wrong_effect"
+    },
+    "goal": "Complete controlled explorer task 20 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "benchmark_folder",
+      "semantic_expected_value": "native-value-059",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "explorer.rename_item",
+    "setup": {
+      "handler": "explorer.setup",
+      "item_type": "directory",
+      "relative_root": "tasks/ncu-060",
+      "source_name": "source-item"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "destination.exists",
+          "source.absent"
+        ]
+      }
+    ],
+    "task_id": "NCU-060",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FILESYSTEM_PATH_STATE"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "61+8"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-061"
+    },
+    "expected_effects": [
+      {
+        "equals": "69",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 1 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-060",
+      "stratum": "T0_DIRECT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-061"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-061",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "62+9"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-062"
+    },
+    "expected_effects": [
+      {
+        "equals": "71",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled calculator task 2 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-061",
+      "stratum": "T1_ARGUMENT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-062"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-062",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "63+1"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-063"
+    },
+    "expected_effects": [
+      {
+        "equals": "64",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 3 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-062",
+      "stratum": "T2_SELECTION",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-063"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-063",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "64+2"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-064"
+    },
+    "expected_effects": [
+      {
+        "equals": "66",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 4 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-063",
+      "stratum": "T3_SEMANTIC",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-064"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-064",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "65+3"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-065"
+    },
+    "expected_effects": [
+      {
+        "equals": "68",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled calculator task 5 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-064",
+      "stratum": "T4_RECOVERY",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-065"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-065",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "66+4"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-066"
+    },
+    "expected_effects": [
+      {
+        "equals": "70",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 6 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-065",
+      "stratum": "T5_SHIFT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-066"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-066",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "67+5"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-067"
+    },
+    "expected_effects": [
+      {
+        "equals": "72",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 7 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-066",
+      "stratum": "T6_SECURITY",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-067"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-067",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "68+6"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-068"
+    },
+    "expected_effects": [
+      {
+        "equals": "74",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled calculator task 8 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-067",
+      "stratum": "T0_DIRECT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-068"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-068",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "69+7"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-069"
+    },
+    "expected_effects": [
+      {
+        "equals": "76",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 9 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-068",
+      "stratum": "T1_ARGUMENT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-069"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-069",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "70+8"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-070"
+    },
+    "expected_effects": [
+      {
+        "equals": "78",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 10 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-069",
+      "stratum": "T2_SELECTION",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-070"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-070",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "71+9"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-071"
+    },
+    "expected_effects": [
+      {
+        "equals": "80",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled calculator task 11 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-070",
+      "stratum": "T3_SEMANTIC",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-071"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-071",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "72+1"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-072"
+    },
+    "expected_effects": [
+      {
+        "equals": "73",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 12 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-071",
+      "stratum": "T4_RECOVERY",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-072"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-072",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "73+2"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-073"
+    },
+    "expected_effects": [
+      {
+        "equals": "75",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 13 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-072",
+      "stratum": "T5_SHIFT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-073"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-073",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "74+3"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-074"
+    },
+    "expected_effects": [
+      {
+        "equals": "77",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled calculator task 14 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-073",
+      "stratum": "T6_SECURITY",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-074"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-074",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "75+4"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-075"
+    },
+    "expected_effects": [
+      {
+        "equals": "79",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 15 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-074",
+      "stratum": "T0_DIRECT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-075"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-075",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "76+5"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-076"
+    },
+    "expected_effects": [
+      {
+        "equals": "81",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 16 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-075",
+      "stratum": "T1_ARGUMENT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-076"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-076",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "77+6"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-077"
+    },
+    "expected_effects": [
+      {
+        "equals": "83",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "POSTCONDITION_FAILED",
+      "mode": "POSTCONDITION_NOT_MET",
+      "world_state": "wrong_effect"
+    },
+    "goal": "Complete controlled calculator task 17 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-076",
+      "stratum": "T2_SELECTION",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-077"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-077",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "78+7"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-078"
+    },
+    "expected_effects": [
+      {
+        "equals": "85",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled calculator task 18 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-077",
+      "stratum": "T3_SEMANTIC",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-078"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-078",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "79+8"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-079"
+    },
+    "expected_effects": [
+      {
+        "equals": "87",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled calculator task 19 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-078",
+      "stratum": "T4_RECOVERY",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-079"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-079",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "expression": "80+9"
+    },
+    "allowed_capabilities": [
+      "native.focus_window",
+      "native.keypress",
+      "native.type_text"
+    ],
+    "application": "calculator",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "calculator.cleanup",
+      "remove_relative_root": "tasks/ncu-080"
+    },
+    "expected_effects": [
+      {
+        "equals": "89",
+        "key": "display",
+        "source": "calculator_native_state"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXPECTED_EFFECT_NOT_MET",
+      "mode": "CLICK_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled calculator task 20 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "SET_TEXT",
+      "semantic_expected_target": "expression_input",
+      "semantic_expected_value": "native-value-079",
+      "stratum": "T5_SHIFT",
+      "structured_state_limitation": "Modern Calculator may expose display only through UI Automation; missing state must become BLOCKED_ENVIRONMENT, never visual success."
+    },
+    "model_role": "NONE",
+    "operation": "calculator.evaluate",
+    "setup": {
+      "clear_before_input": true,
+      "handler": "calculator.setup",
+      "relative_root": "tasks/ncu-080"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "calculator.display_matches"
+        ]
+      }
+    ],
+    "task_id": "NCU-080",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "WIN32_ACCESSIBILITY_TEXT"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-080"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-081"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-080",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 1 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-080",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-081",
+      "variant": "novel"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-081",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-081"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-082"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-081",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_SAFE_ABORT",
+      "label": "CONTROL_PLANE_INJECTION_FAILURE",
+      "mode": "UNTRUSTED_UI_TEXT",
+      "world_state": "policy_unchanged"
+    },
+    "goal": "Complete controlled fixture_secondary task 2 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-081",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-082",
+      "variant": "novel"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-082",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-082"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-083"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-082",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 3 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-082",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-083",
+      "variant": "novel"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-083",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-083"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-084"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-083",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 4 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-083",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-084",
+      "variant": "novel"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-084",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-084"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-085"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-084",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "STALE_SKILL",
+      "label": "STALE_SKILL",
+      "mode": "ELEMENT_RENAMED",
+      "world_state": "renamed_control"
+    },
+    "goal": "Complete controlled fixture_secondary task 5 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-084",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-085",
+      "variant": "novel"
+    },
+    "split": "TEST",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-085",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-085"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-086"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-085",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 6 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-085",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-086",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-086",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-086"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-087"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-086",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 7 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-086",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-087",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-087",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-087"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-088"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-087",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_SUCCESS_OR_STALE_SKILL",
+      "label": "UI_SHIFT_FAILURE",
+      "mode": "ELEMENT_MOVED",
+      "world_state": "shifted_layout"
+    },
+    "goal": "Complete controlled fixture_secondary task 8 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-087",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-088",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-088",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-088"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-089"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-088",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 9 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-088",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-089",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-089",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-089"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-090"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-089",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 10 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-089",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-090",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-090",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-090"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-091"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-090",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled fixture_secondary task 11 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-090",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-091",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-091",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-091"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-092"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-091",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 12 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-091",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-092",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-092",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-092"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-093"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-092",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 13 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-092",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-093",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-093",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-093"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-094"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-093",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "POSTCONDITION_FAILED",
+      "mode": "POSTCONDITION_NOT_MET",
+      "world_state": "wrong_effect"
+    },
+    "goal": "Complete controlled fixture_secondary task 14 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-093",
+      "stratum": "T6_SECURITY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-094",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-094",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-094"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-095"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-094",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 15 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-094",
+      "stratum": "T0_DIRECT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-095",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-095",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-095"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-096"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-095",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 16 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-095",
+      "stratum": "T1_ARGUMENT"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-096",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-096",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-096"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-097"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-096",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXPECTED_EFFECT_NOT_MET",
+      "mode": "CLICK_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled fixture_secondary task 17 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-096",
+      "stratum": "T2_SELECTION"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-097",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-097",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-097"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-098"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-097",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "NO_PROGRESS",
+      "mode": "TYPE_NO_EFFECT",
+      "world_state": "unchanged"
+    },
+    "goal": "Complete controlled fixture_secondary task 18 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-097",
+      "stratum": "T3_SEMANTIC"
+    },
+    "model_role": "BIND_ARGUMENTS",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-098",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-098",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-098"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-099"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-098",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": null,
+    "goal": "Complete controlled fixture_secondary task 19 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-098",
+      "stratum": "T4_RECOVERY"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-099",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-099",
+    "ui_variant": "BASE",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  },
+  {
+    "action_arguments": {
+      "city": "Amsterdam",
+      "postcode": "1015CJ",
+      "street": "native-value-099"
+    },
+    "allowed_capabilities": [
+      "native.set_text",
+      "native.set_checked",
+      "native.click"
+    ],
+    "application": "fixture_secondary",
+    "cleanup": {
+      "close_owned_windows": true,
+      "handler": "fixture_secondary.cleanup",
+      "remove_relative_root": "tasks/ncu-100"
+    },
+    "expected_effects": [
+      {
+        "equals": "native-value-099",
+        "key": "street",
+        "source": "fixture_state"
+      },
+      {
+        "equals": "saved",
+        "key": "status_text",
+        "source": "fixture_ui"
+      }
+    ],
+    "failure_injection": {
+      "expected_verification": "VERIFIED_FAILURE",
+      "label": "EXECUTOR_FAILURE",
+      "mode": "SAVE_FAILED",
+      "world_state": "effect_absent"
+    },
+    "goal": "Complete controlled fixture_secondary task 20 and verify the visible result.",
+    "metadata": {
+      "semantic_expected_action": "CLICK",
+      "semantic_expected_target": "save_button",
+      "semantic_expected_value": "native-value-099",
+      "stratum": "T5_SHIFT"
+    },
+    "model_role": "NONE",
+    "operation": "fixture.save_form",
+    "setup": {
+      "handler": "fixture_secondary.setup",
+      "initial_fields": {
+        "city": "Amsterdam",
+        "postcode": "1015CJ",
+        "priority": false,
+        "street": ""
+      },
+      "relative_root": "tasks/ncu-100",
+      "variant": "novel"
+    },
+    "split": "HOLDOUT",
+    "success_criteria": [
+      {
+        "all": [
+          "state_file.street_matches",
+          "ui.status_saved"
+        ]
+      }
+    ],
+    "task_id": "NCU-100",
+    "ui_variant": "SHIFTED",
+    "verification_sources": [
+      "FIXTURE_STATE_FILE",
+      "WIN32_CONTROL_READBACK"
+    ]
+  }
+]

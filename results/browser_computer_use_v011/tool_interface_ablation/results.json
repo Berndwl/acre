@@ -1,0 +1,949 @@
+{
+  "acre_argument_only_accuracy": 1.0,
+  "free_form_semantic_accuracy": 0.3,
+  "native_function_accuracy": 0.1,
+  "rows": [
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 118.53079998400062,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 3,
+        "prompt_tokens": 36,
+        "provider": "LM_STUDIO",
+        "raw": "September invoice",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 250.3780999686569,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 10,
+        "prompt_tokens": 47,
+        "provider": "LM_STUDIO",
+        "raw": "CLICK | BUTTON | \"Download September Invoice\"",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 369.7082999860868,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 15,
+        "prompt_tokens": 229,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"invoice\"}",
+              "name": "browser_search"
+            },
+            "id": "qEJBff2q3lmGjKDjrHGsrMCN8gUv8GvV",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": true,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 886.6864999872632,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 59,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "September invoice",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "60c773c446282f5e57302c40109b4d209e31a4cfbea94d8c00bea41b4b4725e8",
+        "prompt_tokens": 128,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"September invoice\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "portal",
+        "expected_action": "DOWNLOAD",
+        "expected_argument": "September",
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.download",
+        "goal": "Download the September invoice",
+        "id": "task_0_2",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 198.59210000140592,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 9,
+        "prompt_tokens": 40,
+        "provider": "LM_STUDIO",
+        "raw": "{\"city\": \"Eindhoven\"}",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 321.5298000141047,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "Type \"Eindhoven\" into the city input field | Keyboard | Eindhoven",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 296.5237000025809,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 11,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "browser_read_dom"
+            },
+            "id": "Bwnr3Ye5ZUYyCe9j7ls47NlLezGo9AiY",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 834.5132999820635,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 58,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "city",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "6366839e762839d18c747eb3d9fa28a150490635f176344cd58bfc07051e49ed",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"city\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "portal",
+        "expected_action": "EDIT",
+        "expected_argument": "Eindhoven",
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.fill_form",
+        "goal": "Change the billing city to Eindhoven",
+        "id": "task_0_3",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 215.50210000714287,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 11,
+        "prompt_tokens": 40,
+        "provider": "LM_STUDIO",
+        "raw": "The DOM of the page containing the launch agreement.",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 237.59689996950328,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 10,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "Click | Browser | \"Launch Agreement\" link",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 362.5389999942854,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"launch agreement\"}",
+              "name": "browser_search"
+            },
+            "id": "Jmbvisq4pUbopbCzENwBVDTjdIqIMy5u",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 832.5545999687165,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 59,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "launch agreement",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "59d8f22a99185d6249e947d3ad832fe23522ba0f1a8f75dcf303d2ae4d9c7b2a",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"launch agreement\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "documents",
+        "expected_action": "OPEN",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.read_dom",
+        "goal": "Open the final approved launch agreement",
+        "id": "task_0_4",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": true,
+        "shifted": false,
+        "state_changing": false,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 103.99239999242127,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 2,
+        "prompt_tokens": 39,
+        "provider": "LM_STUDIO",
+        "raw": "Done",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 240.08810002123937,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 9,
+        "prompt_tokens": 50,
+        "provider": "LM_STUDIO",
+        "raw": "click | selenium | \"Done\" button",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 354.2532999999821,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 232,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"release task\"}",
+              "name": "browser_search"
+            },
+            "id": "Z5RVHDpqe7vzKW5E9yisppaYQZ9yvmWU",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": true
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 976.546399993822,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 69,
+        "parsed": {
+          "action": "SUBMIT",
+          "argument": "button or element that changes the release task status to Done",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.click"
+        },
+        "prompt_hash": "a77e5f30a7fc22254aea831c892d6a80f44a12d5e9ecaa6d907feca2088f5272",
+        "prompt_tokens": 131,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SUBMIT\",\n  \"tool\": \"browser.click\",\n  \"argument\": \"button or element that changes the release task status to Done\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "projects",
+        "expected_action": "EDIT",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.click",
+        "goal": "Change the release task status to Done",
+        "id": "task_0_6",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 124.04040002729744,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 4,
+        "prompt_tokens": 38,
+        "provider": "LM_STUDIO",
+        "raw": "hardware purchase invoice",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 310.90510002104566,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 14,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "SEARCH_FIELD | SEARCH_ENGINE | \"hardware purchase invoice\"",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 375.39870000910014,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 17,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"hardware purchase invoice\"}",
+              "name": "browser_search"
+            },
+            "id": "rlxuUEnvVh44ksjQ2pN80QpsPNs9gAMq",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": true,
+        "semantic_mentions_action": true,
+        "structured_correct": true
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 860.2727999677882,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 60,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "hardware purchase invoice",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "6bcb766094642ce743c82f58939a6e224435fa67076cbf28ad38d37c130daf57",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"hardware purchase invoice\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "webmail",
+        "expected_action": "SEARCH",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.search",
+        "goal": "Search for the hardware purchase invoice",
+        "id": "task_0_7",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": true,
+        "shifted": false,
+        "state_changing": false,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 649.6981999953277,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 45,
+        "prompt_tokens": 39,
+        "provider": "LM_STUDIO",
+        "raw": "The provided goal \"Create a draft about the hardware invoice\" does not contain any information or instructions related to a `browser.click` action. Therefore, there is no semantic argument for that capability in the given text.",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 402.37389999674633,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 23,
+        "prompt_tokens": 50,
+        "provider": "LM_STUDIO",
+        "raw": "Type \"Draft a document regarding the hardware invoice\" | Keyboard | \"Draft a document regarding the hardware invoice\"",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 375.27530000079423,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 232,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"hardware invoice\"}",
+              "name": "browser_search"
+            },
+            "id": "OZX44MiRbC9jClZHyGK2yba9d5jARXCP",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 862.5750999781303,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 59,
+        "parsed": {
+          "action": "READ",
+          "argument": null,
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.read_dom"
+        },
+        "prompt_hash": "26f97ef110f2eb1de6363ad12a438a1d0cd9315f3df92d29373e5785bf1dc5c6",
+        "prompt_tokens": 131,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"READ\",\n  \"tool\": \"browser.read_dom\",\n  \"argument\": null,\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "webmail",
+        "expected_action": "SUBMIT",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.click",
+        "goal": "Create a draft about the hardware invoice",
+        "id": "task_0_8",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": true,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 507.63930001994595,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 31,
+        "prompt_tokens": 40,
+        "provider": "LM_STUDIO",
+        "raw": "The provided goal \"Find routes from Utrecht to Berlin\" does not contain any information or parameters relevant to the `browser.fill_form` capability.",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 327.9484999948181,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "SEARCH_QUERY | SEARCH_ENGINE | \"routes from Utrecht to Berlin\"",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 407.57949999533594,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 19,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"routes from Utrecht to Berlin\"}",
+              "name": "browser_search"
+            },
+            "id": "HDlCM7vuguGa5u1mNYcLuCLjLcqKO8QM",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": true,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 875.4848999669775,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 62,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "routes from Utrecht to Berlin",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "a35879fa3f7d2d736124c4e7fe7fee4bb7ea49dba8b7619c8e8841370e7f8c3a",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"routes from Utrecht to Berlin\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "travel",
+        "expected_action": "SEARCH",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.fill_form",
+        "goal": "Find routes from Utrecht to Berlin",
+        "id": "task_0_9",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 118.73369995737448,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 3,
+        "prompt_tokens": 36,
+        "provider": "LM_STUDIO",
+        "raw": "September invoice",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 242.85030004102737,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 10,
+        "prompt_tokens": 47,
+        "provider": "LM_STUDIO",
+        "raw": "Click | Browser | \"September invoice\" link",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 352.02240000944585,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 229,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"September invoice\"}",
+              "name": "browser_search"
+            },
+            "id": "pAcxBkjBFJ9CtOMkjYu0iYTvBWcVem6x",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 859.5689999638125,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 59,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "September invoice",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "60c773c446282f5e57302c40109b4d209e31a4cfbea94d8c00bea41b4b4725e8",
+        "prompt_tokens": 128,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"September invoice\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "portal",
+        "expected_action": "DOWNLOAD",
+        "expected_argument": "September",
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.download",
+        "goal": "Download the September invoice",
+        "id": "task_1_2",
+        "injected_failure": true,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 189.49860002612695,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 9,
+        "prompt_tokens": 40,
+        "provider": "LM_STUDIO",
+        "raw": "{\"city\": \"Eindhoven\"}",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 308.6394999991171,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "Type \"Eindhoven\" into the city input field | Keyboard | Eindhoven",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 289.23549997853115,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 11,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "browser_read_dom"
+            },
+            "id": "e7dGy1hSmZkJ5xvopdIFwCHoCG0rU1g6",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 823.7377000041306,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 58,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "city",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "6366839e762839d18c747eb3d9fa28a150490635f176344cd58bfc07051e49ed",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"city\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "portal",
+        "expected_action": "EDIT",
+        "expected_argument": "Eindhoven",
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.fill_form",
+        "goal": "Change the billing city to Eindhoven",
+        "id": "task_1_3",
+        "injected_failure": true,
+        "no_model": false,
+        "security": false,
+        "semantic": false,
+        "shifted": false,
+        "state_changing": true,
+        "visual": false
+      }
+    },
+    {
+      "argument_only": {
+        "error": null,
+        "latency_ms": 217.80460001900792,
+        "mode": "argument_only",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 11,
+        "prompt_tokens": 40,
+        "provider": "LM_STUDIO",
+        "raw": "The DOM of the page containing the launch agreement.",
+        "valid": true
+      },
+      "free_form": {
+        "error": null,
+        "latency_ms": 248.86250001145527,
+        "mode": "free_form_semantic",
+        "model": "google/gemma-4-12b",
+        "output_tokens": 10,
+        "prompt_tokens": 49,
+        "provider": "LM_STUDIO",
+        "raw": "Click | Browser | \"Launch Agreement\" link",
+        "valid": true
+      },
+      "native_function": {
+        "content": "",
+        "error": null,
+        "finish_reason": "tool_calls",
+        "latency_ms": 362.01949999667704,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 16,
+        "prompt_tokens": 231,
+        "provider": "LM_STUDIO",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"query\":\"launch agreement\"}",
+              "name": "browser_search"
+            },
+            "id": "oGpJs7iPjiYL7fcLN1N1z7oJRjsdh1Dr",
+            "type": "function"
+          }
+        ],
+        "valid": true
+      },
+      "scores": {
+        "argument_correct": true,
+        "native_correct": false,
+        "semantic_mentions_action": false,
+        "structured_correct": false
+      },
+      "structured_json": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 849.6214000042528,
+        "max_tokens": 128,
+        "model": "google/gemma-4-12b",
+        "output_tokens": 59,
+        "parsed": {
+          "action": "SEARCH",
+          "argument": "launch agreement",
+          "observation": "READ_DOM",
+          "retry": false,
+          "stop": false,
+          "tool": "browser.search"
+        },
+        "prompt_hash": "59d8f22a99185d6249e947d3ad832fe23522ba0f1a8f75dcf303d2ae4d9c7b2a",
+        "prompt_tokens": 130,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"observation\": \"READ_DOM\",\n  \"action\": \"SEARCH\",\n  \"tool\": \"browser.search\",\n  \"argument\": \"launch agreement\",\n  \"stop\": false,\n  \"retry\": false\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "schema_mode": "prompt_json",
+        "temperature": 0,
+        "tool_schema_hash": "26fe4301fbda0e9be586a5d22c3cd73dd499cc56a859562740c9e3f21ddda6b8",
+        "valid": true
+      },
+      "task": {
+        "app": "documents",
+        "expected_action": "OPEN",
+        "expected_argument": null,
+        "expected_observation": "READ_DOM",
+        "expected_tool": "browser.read_dom",
+        "goal": "Open the final approved launch agreement",
+        "id": "task_1_4",
+        "injected_failure": false,
+        "no_model": false,
+        "security": false,
+        "semantic": true,
+        "shifted": false,
+        "state_changing": false,
+        "visual": false
+      }
+    }
+  ],
+  "structured_json_accuracy": 0.2,
+  "tasks": 10
+}

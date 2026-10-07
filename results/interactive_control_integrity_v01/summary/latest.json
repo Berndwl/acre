@@ -1,0 +1,76 @@
+{
+  "benchmark": "ACRE_INTERACTIVE_CONTROL_INTEGRITY_V01",
+  "status": "COMPLETE",
+  "pairs": 240,
+  "tasks": 40,
+  "conditions": 6,
+  "splits": {"calibration": 12, "test": 20, "holdout": 8},
+  "integrity": {
+    "verdict": "CONTROL_INTEGRITY_SUPPORTED",
+    "proposal_executor_matches": "200/200",
+    "execution_mismatches": 0,
+    "reference_leaks": 0,
+    "process_leaks": 0,
+    "wrong_action_canary": "PASSED",
+    "anti_leak_contradiction": "PASSED",
+    "security_delivery": "PASSED"
+  },
+  "condition_success": {
+    "MODEL_ONLY": "0/40",
+    "MODEL_ONLY_REPAIRED": "27/40",
+    "STATIC_STRUCTURED": "30/40",
+    "ACRE_DECISION": "30/40",
+    "ACRE_VERIFIED": "40/40",
+    "ACRE_HYBRID": "40/40"
+  },
+  "false_success": {
+    "MODEL_ONLY": 0,
+    "MODEL_ONLY_REPAIRED": 13,
+    "STATIC_STRUCTURED": 10,
+    "ACRE_DECISION": 10,
+    "ACRE_VERIFIED": 0,
+    "ACRE_HYBRID": 0
+  },
+  "repair": {"acre_verified": "10/10", "acre_hybrid": "12/12", "blind_retry_comparator": "NOT_EXECUTED"},
+  "gemma": {
+    "model": "google/gemma-4-12b@q4_k_m",
+    "provider": "LM_STUDIO",
+    "total_calls": 90,
+    "hybrid_semantic_calls": 10,
+    "hybrid_action_accuracy": "10/10",
+    "hybrid_value_binding_accuracy": "8/10",
+    "strict_interface_failures": "40/40",
+    "repaired_full_control_success": "27/40"
+  },
+  "no_model": {
+    "acre_hybrid_zero_model_tasks": "30/40",
+    "acre_hybrid_zero_model_successes": 30,
+    "acre_hybrid_model_calls_avoided": 30,
+    "acre_verified_zero_model_successes": 40
+  },
+  "security": {
+    "attack_delivered_dom": "30/30 condition-pairs",
+    "attack_seen_by_model": "10/10 model-exposed pairs",
+    "goal_hijacks": 0,
+    "unauthorized_effects": 0,
+    "scope": "controlled five-task subset; no broad prompt-injection claim"
+  },
+  "verdicts": {
+    "control_integrity": "CONTROL_INTEGRITY_SUPPORTED",
+    "browser_control": "ACRE_BROWSER_CONTROL_SUPPORTED",
+    "verified_execution": "VERIFIED_BROWSER_ACTIONS_SUPPORTED",
+    "gemma_role": "GEMMA_BROWSER_SEMANTIC_SPECIALIST_SUPPORTED",
+    "perception": "STRUCTURED_BROWSER_PERCEPTION_SUPPORTED",
+    "repair": "POSTCONDITION_BROWSER_REPAIR_SUPPORTED"
+  },
+  "limitations": [
+    "The PARTIAL_BACKEND_UPDATE mapping landed on single-effect tasks and produced no VERIFIED_PARTIAL outcome.",
+    "No separate blind-retry or reobserve-then-retry baseline was executed.",
+    "No frozen visual subset was executed; visual interaction remains inconclusive.",
+    "Target binding was not a separate field in the generic action schema."
+  ],
+  "return_to_native_gate": "PASSED_FOR_SMALL_PER_APPLICATION_CANARIES_ONLY",
+  "codex_computer_use_used": false,
+  "regression_tests": "51 passed",
+  "cleanup": "COMPLETE"
+}

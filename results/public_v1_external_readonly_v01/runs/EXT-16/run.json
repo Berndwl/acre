@@ -1,0 +1,3251 @@
+{
+  "request_id": "req_28e5febf09ce4413b3ad3a9d29118110",
+  "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+  "workspace_id": "local",
+  "status": "VERIFIED_FAILURE",
+  "goal": "Using MDN only, explain the condition under which an element using position: sticky begins behaving as stuck relative to its scrolling container. Return the MDN source URL.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "result": {
+    "reason": "INCOMPLETE_EVIDENCE",
+    "message": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "investigation": {
+      "required": 1,
+      "satisfied": 0,
+      "missing": [
+        "position: sticky.behavior_condition"
+      ],
+      "recommended_next_requirement": "position: sticky.behavior_condition",
+      "complete": false
+    }
+  },
+  "pending_action": null,
+  "question": null,
+  "investigation": {
+    "investigation_id": "inv_e8ade0dbddc3433aa582166bd4c736ef",
+    "requirements": [
+      {
+        "subject": "position: sticky",
+        "predicate": "behavior_condition",
+        "required": true,
+        "status": "MISSING",
+        "evidence_ids": [],
+        "key": "position: sticky.behavior_condition"
+      }
+    ],
+    "coverage": {
+      "satisfied": 0,
+      "total": 1
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 1,
+      "satisfied": 0,
+      "missing": [
+        "position: sticky.behavior_condition"
+      ],
+      "recommended_next_requirement": "position: sticky.behavior_condition",
+      "complete": false
+    },
+    "progress": {
+      "frontier_updates": 0,
+      "progress_steps": 0,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 1,
+      "model_calls_without_progress": 1
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": false,
+      "reason": "INCOMPLETE_EVIDENCE"
+    },
+    "visited_sources": [],
+    "rejected_sources": []
+  },
+  "usage": {
+    "model_calls": 3,
+    "model_input_tokens": 3349,
+    "model_output_tokens": 149,
+    "observations": 5,
+    "actions": 0,
+    "verification_observations": 0,
+    "repair_actions": 0
+  },
+  "timing": {
+    "total_ms": 0,
+    "model_ms": 4018.5615999980655,
+    "execution_ms": 4218.903199995111,
+    "verification_ms": 0,
+    "trace_overhead_ms": 0.6983999955991749
+  },
+  "actions": [
+    {
+      "action_id": "act_22a16a94cf2c4d8dbdb1131466bbdfe4",
+      "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://developer.mozilla.org/en-US/"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "navigate",
+      "verified_action_id": "act_22a16a94cf2c4d8dbdb1131466bbdfe4",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_e5dc24531bd949586ea2b138",
+      "created_at": "2026-10-07T12:44:58.634613+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b",
+          "previous_identity": {
+            "url": "about:blank"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b",
+          "previous_identity": {
+            "url": "about:blank"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1713.3489000007103
+      }
+    },
+    {
+      "action_id": "act_68f16da2423e4be7ad07bb6b5aded9dc",
+      "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+      "capability": "browser.search",
+      "arguments": {
+        "query": "position: sticky position"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "search",
+      "verified_action_id": "act_68f16da2423e4be7ad07bb6b5aded9dc",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_9fd78e78a2f86ba55ad10856",
+      "created_at": "2026-10-07T12:45:00.349106+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+          "canonical_url": "https://developer.mozilla.org/en-US/search",
+          "title": "Search | MDN",
+          "main_heading": "Search",
+          "content_hash": "40842a447e93abfbac2e",
+          "query": "position: sticky position",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/",
+            "canonical_url": "https://developer.mozilla.org/en-US/",
+            "title": "MDN Web Docs",
+            "main_heading": "Resources for Developers,\nby Developers",
+            "content_hash": "0b4b267cd5cb308f2f3b"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+          "canonical_url": "https://developer.mozilla.org/en-US/search",
+          "title": "Search | MDN",
+          "main_heading": "Search",
+          "content_hash": "40842a447e93abfbac2e",
+          "query": "position: sticky position",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/",
+            "canonical_url": "https://developer.mozilla.org/en-US/",
+            "title": "MDN Web Docs",
+            "main_heading": "Resources for Developers,\nby Developers",
+            "content_hash": "0b4b267cd5cb308f2f3b"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1345.654699998704
+      }
+    },
+    {
+      "action_id": "act_3975f2b976934f32918e88bf1470f754",
+      "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "read_page",
+      "verified_action_id": "act_3975f2b976934f32918e88bf1470f754",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_55b086cb796cedfdd8b19a81",
+      "created_at": "2026-10-07T12:45:01.695689+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+          "canonical_url": "https://developer.mozilla.org/en-US/search",
+          "title": "Search | MDN",
+          "main_heading": "Search",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+            "canonical_url": "https://developer.mozilla.org/en-US/search",
+            "title": "Search | MDN",
+            "main_heading": "Search",
+            "content_hash": "40842a447e93abfbac2e"
+          },
+          "text": "Skip to main content\nSkip to search\nHTML\nCSS\nJavaScript\nWeb APIs\nAll\nLearn\nTools\nAbout\nBlog\nSearch\nSearch\n\nYour blueprint for a better internet.\n\nMDN\nAbout\nBlog\nMozilla careers\nAdvertise with us\nMDN Plus\nProduct help\nContribute\nMDN Community\nCommunity resources\nWriting guidelines\nMDN Discord\nMDN on GitHub\nDevelopers\nWeb technologies\nLearn web development\nGuides\nTutorials\nGlossary\nHacks blog\nWebsite Privacy Notice\nTelemetry Settings\nLegal\nCommunity Participation Guidelines\n\nPortions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "p",
+              "text": "HTML: Markup language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "dt",
+              "text": "HTML reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "dd",
+              "text": "Elements Global attributes Attributes See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "dd",
+              "text": "Responsive images HTML cheatsheet Date & time formats See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "dt",
+              "text": "Markup languages",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "dd",
+              "text": "SVG MathML XML",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "p",
+              "text": "CSS: Styling language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dt",
+              "text": "CSS reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "dd",
+              "text": "Properties Selectors At-rules Values See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "dd",
+              "text": "Box model Animations Flexbox Colors See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_12",
+              "type": "dt",
+              "text": "Layout cookbook",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "dd",
+              "text": "Column layouts Centering an element Card component See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "JavaScript: Scripting language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "dt",
+              "text": "JS reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "dd",
+              "text": "Standard built-in objects Expressions & operators Statements & declarations Functions See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "dd",
+              "text": "Control flow & error handling Loops and iteration Working with objects Using classes See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_19",
+              "type": "p",
+              "text": "Web APIs: Programming interfaces",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "dt",
+              "text": "Web API reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "dd",
+              "text": "File system API Fetch API Geolocation API HTML DOM API Push API Service worker API See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_22",
+              "type": "dt",
+              "text": "Web API guides",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "dd",
+              "text": "Using the Web animation API Using the Fetch API Working with the History API Using the Web speech API Using web workers",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "p",
+              "text": "All web technology",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "dt",
+              "text": "Technologies",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_26",
+              "type": "dd",
+              "text": "Accessibility HTTP URI Web extensions WebAssembly WebDriver See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "dd",
+              "text": "Media Performance Privacy Security Progressive web apps",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_29",
+              "type": "p",
+              "text": "Learn web development",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_30",
+              "type": "dt",
+              "text": "Frontend developer course",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_31",
+              "type": "dd",
+              "text": "Getting started modules Core modules MDN Curriculum Check out the video course from Scrimba, our partner",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_33",
+              "type": "dd",
+              "text": "Structuring content with HTML module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_35",
+              "type": "dd",
+              "text": "CSS styling basics module CSS layout module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_36",
+              "type": "dt",
+              "text": "Learn JavaScript",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_37",
+              "type": "dd",
+              "text": "Dynamic scripting with JavaScript module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_38",
+              "type": "p",
+              "text": "Discover our tools",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_39",
+              "type": "p",
+              "text": "Get to know MDN better",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_41",
+              "type": "p",
+              "text": "Your blueprint for a better internet.",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_43",
+              "type": "dd",
+              "text": "About Blog Mozilla careers Advertise with us MDN Plus Product help",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_45",
+              "type": "dd",
+              "text": "MDN Community Community resources Writing guidelines MDN Discord MDN on GitHub",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_47",
+              "type": "dd",
+              "text": "Web technologies Learn web development Guides Tutorials Glossary Hacks blog",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_48",
+              "type": "p",
+              "text": "Portions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+              "heading_context": "Search"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_0",
+              "id": "link_0",
+              "text": "Skip to main content",
+              "label": "Skip to main content",
+              "href": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#content",
+              "absolute_url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#content",
+              "semantic_region": "main_content",
+              "nearby_text": "Skip to main content",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 16,
+              "dom_index": 0
+            },
+            {
+              "candidate_id": "link_1",
+              "id": "link_1",
+              "text": "Skip to search",
+              "label": "Skip to search",
+              "href": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#mdn-search",
+              "absolute_url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#mdn-search",
+              "semantic_region": "main_content",
+              "nearby_text": "Skip to search",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 16,
+              "dom_index": 1
+            },
+            {
+              "candidate_id": "link_2",
+              "id": "link_2",
+              "text": "MDN",
+              "label": "MDN",
+              "href": "https://developer.mozilla.org/en-US/",
+              "absolute_url": "https://developer.mozilla.org/en-US/",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 2
+            },
+            {
+              "candidate_id": "link_88",
+              "id": "link_88",
+              "text": "Blog",
+              "label": "Blog",
+              "href": "https://developer.mozilla.org/en-US/blog/",
+              "absolute_url": "https://developer.mozilla.org/en-US/blog/",
+              "semantic_region": "main_content",
+              "nearby_text": "Blog",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 88
+            },
+            {
+              "candidate_id": "link_89",
+              "id": "link_89",
+              "text": "Search",
+              "label": "Search",
+              "href": "https://developer.mozilla.org/en-US/search",
+              "absolute_url": "https://developer.mozilla.org/en-US/search",
+              "semantic_region": "main_content",
+              "nearby_text": "Search",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 89
+            },
+            {
+              "candidate_id": "link_90",
+              "id": "link_90",
+              "text": "MDN",
+              "label": "MDN",
+              "href": "https://developer.mozilla.org/",
+              "absolute_url": "https://developer.mozilla.org/",
+              "semantic_region": "main_content",
+              "nearby_text": "Your blueprint for a better internet.",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 90
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "About",
+              "label": "About",
+              "href": "https://developer.mozilla.org/en-US/about",
+              "absolute_url": "https://developer.mozilla.org/en-US/about",
+              "semantic_region": "main_content",
+              "nearby_text": "About",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Blog",
+              "label": "Blog",
+              "href": "https://developer.mozilla.org/en-US/blog/",
+              "absolute_url": "https://developer.mozilla.org/en-US/blog/",
+              "semantic_region": "main_content",
+              "nearby_text": "Blog",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "Advertise with us",
+              "label": "Advertise with us",
+              "href": "https://developer.mozilla.org/en-US/advertising",
+              "absolute_url": "https://developer.mozilla.org/en-US/advertising",
+              "semantic_region": "main_content",
+              "nearby_text": "Advertise with us",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "MDN Plus",
+              "label": "MDN Plus",
+              "href": "https://developer.mozilla.org/en-US/plus",
+              "absolute_url": "https://developer.mozilla.org/en-US/plus",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Plus",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "MDN Community",
+              "label": "MDN Community",
+              "href": "https://developer.mozilla.org/en-US/community",
+              "absolute_url": "https://developer.mozilla.org/en-US/community",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Community",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Community resources",
+              "label": "Community resources",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Community",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Community",
+              "semantic_region": "main_content",
+              "nearby_text": "Community resources",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Writing guidelines",
+              "label": "Writing guidelines",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines",
+              "semantic_region": "main_content",
+              "nearby_text": "Writing guidelines",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "MDN Discord",
+              "label": "MDN Discord",
+              "href": "https://developer.mozilla.org/discord",
+              "absolute_url": "https://developer.mozilla.org/discord",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Discord",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_107",
+              "id": "link_107",
+              "text": "Web technologies",
+              "label": "Web technologies",
+              "href": "https://developer.mozilla.org/en-US/docs/Web",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technologies",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 107
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Learn web development",
+              "label": "Learn web development",
+              "href": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "semantic_region": "main_content",
+              "nearby_text": "Learn web development",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "Guides",
+              "label": "Guides",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "semantic_region": "main_content",
+              "nearby_text": "Guides",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_110",
+              "id": "link_110",
+              "text": "Tutorials",
+              "label": "Tutorials",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "semantic_region": "main_content",
+              "nearby_text": "Tutorials",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 110
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Glossary",
+              "label": "Glossary",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "semantic_region": "main_content",
+              "nearby_text": "Glossary",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_118",
+              "id": "link_118",
+              "text": "a Creative Commons license",
+              "label": "a Creative Commons license",
+              "href": "https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+              "absolute_url": "https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+              "semantic_region": "main_content",
+              "nearby_text": "Portions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 118
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 50802,
+            "normalized_text_size": 609,
+            "total_links": 29,
+            "main_content_fragments": 39,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+          "canonical_url": "https://developer.mozilla.org/en-US/search",
+          "title": "Search | MDN",
+          "main_heading": "Search",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+            "canonical_url": "https://developer.mozilla.org/en-US/search",
+            "title": "Search | MDN",
+            "main_heading": "Search",
+            "content_hash": "40842a447e93abfbac2e"
+          },
+          "text": "Skip to main content\nSkip to search\nHTML\nCSS\nJavaScript\nWeb APIs\nAll\nLearn\nTools\nAbout\nBlog\nSearch\nSearch\n\nYour blueprint for a better internet.\n\nMDN\nAbout\nBlog\nMozilla careers\nAdvertise with us\nMDN Plus\nProduct help\nContribute\nMDN Community\nCommunity resources\nWriting guidelines\nMDN Discord\nMDN on GitHub\nDevelopers\nWeb technologies\nLearn web development\nGuides\nTutorials\nGlossary\nHacks blog\nWebsite Privacy Notice\nTelemetry Settings\nLegal\nCommunity Participation Guidelines\n\nPortions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "p",
+              "text": "HTML: Markup language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "dt",
+              "text": "HTML reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "dd",
+              "text": "Elements Global attributes Attributes See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "dd",
+              "text": "Responsive images HTML cheatsheet Date & time formats See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "dt",
+              "text": "Markup languages",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "dd",
+              "text": "SVG MathML XML",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "p",
+              "text": "CSS: Styling language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dt",
+              "text": "CSS reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "dd",
+              "text": "Properties Selectors At-rules Values See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "dd",
+              "text": "Box model Animations Flexbox Colors See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_12",
+              "type": "dt",
+              "text": "Layout cookbook",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "dd",
+              "text": "Column layouts Centering an element Card component See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "JavaScript: Scripting language",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "dt",
+              "text": "JS reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "dd",
+              "text": "Standard built-in objects Expressions & operators Statements & declarations Functions See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "dd",
+              "text": "Control flow & error handling Loops and iteration Working with objects Using classes See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_19",
+              "type": "p",
+              "text": "Web APIs: Programming interfaces",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "dt",
+              "text": "Web API reference",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "dd",
+              "text": "File system API Fetch API Geolocation API HTML DOM API Push API Service worker API See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_22",
+              "type": "dt",
+              "text": "Web API guides",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "dd",
+              "text": "Using the Web animation API Using the Fetch API Working with the History API Using the Web speech API Using web workers",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "p",
+              "text": "All web technology",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "dt",
+              "text": "Technologies",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_26",
+              "type": "dd",
+              "text": "Accessibility HTTP URI Web extensions WebAssembly WebDriver See all…",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "dd",
+              "text": "Media Performance Privacy Security Progressive web apps",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_29",
+              "type": "p",
+              "text": "Learn web development",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_30",
+              "type": "dt",
+              "text": "Frontend developer course",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_31",
+              "type": "dd",
+              "text": "Getting started modules Core modules MDN Curriculum Check out the video course from Scrimba, our partner",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_33",
+              "type": "dd",
+              "text": "Structuring content with HTML module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_35",
+              "type": "dd",
+              "text": "CSS styling basics module CSS layout module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_36",
+              "type": "dt",
+              "text": "Learn JavaScript",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_37",
+              "type": "dd",
+              "text": "Dynamic scripting with JavaScript module",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_38",
+              "type": "p",
+              "text": "Discover our tools",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_39",
+              "type": "p",
+              "text": "Get to know MDN better",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_41",
+              "type": "p",
+              "text": "Your blueprint for a better internet.",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_43",
+              "type": "dd",
+              "text": "About Blog Mozilla careers Advertise with us MDN Plus Product help",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_45",
+              "type": "dd",
+              "text": "MDN Community Community resources Writing guidelines MDN Discord MDN on GitHub",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_47",
+              "type": "dd",
+              "text": "Web technologies Learn web development Guides Tutorials Glossary Hacks blog",
+              "heading_context": "Search"
+            },
+            {
+              "fragment_id": "fragment_48",
+              "type": "p",
+              "text": "Portions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+              "heading_context": "Search"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_0",
+              "id": "link_0",
+              "text": "Skip to main content",
+              "label": "Skip to main content",
+              "href": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#content",
+              "absolute_url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#content",
+              "semantic_region": "main_content",
+              "nearby_text": "Skip to main content",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 16,
+              "dom_index": 0
+            },
+            {
+              "candidate_id": "link_1",
+              "id": "link_1",
+              "text": "Skip to search",
+              "label": "Skip to search",
+              "href": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#mdn-search",
+              "absolute_url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position#mdn-search",
+              "semantic_region": "main_content",
+              "nearby_text": "Skip to search",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 16,
+              "dom_index": 1
+            },
+            {
+              "candidate_id": "link_2",
+              "id": "link_2",
+              "text": "MDN",
+              "label": "MDN",
+              "href": "https://developer.mozilla.org/en-US/",
+              "absolute_url": "https://developer.mozilla.org/en-US/",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 2
+            },
+            {
+              "candidate_id": "link_88",
+              "id": "link_88",
+              "text": "Blog",
+              "label": "Blog",
+              "href": "https://developer.mozilla.org/en-US/blog/",
+              "absolute_url": "https://developer.mozilla.org/en-US/blog/",
+              "semantic_region": "main_content",
+              "nearby_text": "Blog",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 88
+            },
+            {
+              "candidate_id": "link_89",
+              "id": "link_89",
+              "text": "Search",
+              "label": "Search",
+              "href": "https://developer.mozilla.org/en-US/search",
+              "absolute_url": "https://developer.mozilla.org/en-US/search",
+              "semantic_region": "main_content",
+              "nearby_text": "Search",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 89
+            },
+            {
+              "candidate_id": "link_90",
+              "id": "link_90",
+              "text": "MDN",
+              "label": "MDN",
+              "href": "https://developer.mozilla.org/",
+              "absolute_url": "https://developer.mozilla.org/",
+              "semantic_region": "main_content",
+              "nearby_text": "Your blueprint for a better internet.",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 90
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "About",
+              "label": "About",
+              "href": "https://developer.mozilla.org/en-US/about",
+              "absolute_url": "https://developer.mozilla.org/en-US/about",
+              "semantic_region": "main_content",
+              "nearby_text": "About",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Blog",
+              "label": "Blog",
+              "href": "https://developer.mozilla.org/en-US/blog/",
+              "absolute_url": "https://developer.mozilla.org/en-US/blog/",
+              "semantic_region": "main_content",
+              "nearby_text": "Blog",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "Advertise with us",
+              "label": "Advertise with us",
+              "href": "https://developer.mozilla.org/en-US/advertising",
+              "absolute_url": "https://developer.mozilla.org/en-US/advertising",
+              "semantic_region": "main_content",
+              "nearby_text": "Advertise with us",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "MDN Plus",
+              "label": "MDN Plus",
+              "href": "https://developer.mozilla.org/en-US/plus",
+              "absolute_url": "https://developer.mozilla.org/en-US/plus",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Plus",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "MDN Community",
+              "label": "MDN Community",
+              "href": "https://developer.mozilla.org/en-US/community",
+              "absolute_url": "https://developer.mozilla.org/en-US/community",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Community",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Community resources",
+              "label": "Community resources",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Community",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Community",
+              "semantic_region": "main_content",
+              "nearby_text": "Community resources",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Writing guidelines",
+              "label": "Writing guidelines",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines",
+              "semantic_region": "main_content",
+              "nearby_text": "Writing guidelines",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "MDN Discord",
+              "label": "MDN Discord",
+              "href": "https://developer.mozilla.org/discord",
+              "absolute_url": "https://developer.mozilla.org/discord",
+              "semantic_region": "main_content",
+              "nearby_text": "MDN Discord",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_107",
+              "id": "link_107",
+              "text": "Web technologies",
+              "label": "Web technologies",
+              "href": "https://developer.mozilla.org/en-US/docs/Web",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technologies",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 107
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Learn web development",
+              "label": "Learn web development",
+              "href": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "semantic_region": "main_content",
+              "nearby_text": "Learn web development",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "Guides",
+              "label": "Guides",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "semantic_region": "main_content",
+              "nearby_text": "Guides",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_110",
+              "id": "link_110",
+              "text": "Tutorials",
+              "label": "Tutorials",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "semantic_region": "main_content",
+              "nearby_text": "Tutorials",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 110
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Glossary",
+              "label": "Glossary",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "semantic_region": "main_content",
+              "nearby_text": "Glossary",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_118",
+              "id": "link_118",
+              "text": "a Creative Commons license",
+              "label": "a Creative Commons license",
+              "href": "https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+              "absolute_url": "https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+              "semantic_region": "main_content",
+              "nearby_text": "Portions of this content are ©1998–2026 by individual mozilla.org contributors. Content available under a Creative Commons license.",
+              "heading_context": "Search",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 118
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 50802,
+            "normalized_text_size": 609,
+            "total_links": 29,
+            "main_content_fragments": 39,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "executor": "managed-edge",
+        "latency_ms": 13.728499998251209
+      }
+    },
+    {
+      "action_id": "act_925081d4a1374a019691c59c2427b594",
+      "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+      "capability": "browser.click",
+      "arguments": {
+        "target": "link_107"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "click",
+      "verified_action_id": "act_925081d4a1374a019691c59c2427b594",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_d9c375b4faa5954150a3cbd7",
+      "created_at": "2026-10-07T12:45:03.636797+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "title": "Web technology for developers | MDN",
+          "main_heading": "Web technology for developers",
+          "content_hash": "b6021f2d1ceac2bc4aea",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+            "canonical_url": "https://developer.mozilla.org/en-US/search",
+            "title": "Search | MDN",
+            "main_heading": "Search",
+            "content_hash": "40842a447e93abfbac2e"
+          },
+          "selected_candidate_id": "link_107",
+          "prepared_candidate_id": "link_107",
+          "executor_target_candidate_id": "link_107",
+          "target_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "title": "Web technology for developers | MDN",
+          "main_heading": "Web technology for developers",
+          "content_hash": "b6021f2d1ceac2bc4aea",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/search?q=position%3A+sticky+position",
+            "canonical_url": "https://developer.mozilla.org/en-US/search",
+            "title": "Search | MDN",
+            "main_heading": "Search",
+            "content_hash": "40842a447e93abfbac2e"
+          },
+          "selected_candidate_id": "link_107",
+          "prepared_candidate_id": "link_107",
+          "executor_target_candidate_id": "link_107",
+          "target_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1125.7804999986547
+      }
+    },
+    {
+      "action_id": "act_66d458e0e2b84361be4545d674424d9a",
+      "run_id": "run_66eea6f30adc4f539d520100020c54ce",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "read_page",
+      "verified_action_id": "act_66d458e0e2b84361be4545d674424d9a",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_55b086cb796cedfdd8b19a81",
+      "created_at": "2026-10-07T12:45:04.762291+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "title": "Web technology for developers | MDN",
+          "main_heading": "Web technology for developers",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+            "title": "Web technology for developers | MDN",
+            "main_heading": "Web technology for developers",
+            "content_hash": "b6021f2d1ceac2bc4aea"
+          },
+          "text": "Web technology for developers\n\nThe open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.\n\nIn this article\nDocumentation for Web developers\nWeb technology references\nDeveloper tools documentation\nDocumentation for Web developers\nWeb developer guides\n\nThe Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.\n\nTutorials for Web developers\n\nTutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.\n\nAccessibility\n\nEnabling as many people as possible to use websites, even when those people's abilities are limited in some way.\n\nPerformance\n\nMaking content as available and interactive as possible, as soon as possible.\n\nPrivacy\n\nProtecting users' personal data.\n\nSecurity\n\nProtecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.\n\nGlossary\n\nDefinitions of Web-related terms.\n\nWeb technology references\nWeb APIs\n\nJavaScript programming APIs you can use to build apps on the Web.\n\nHTML\n\nHTML provides the fundamental building blocks for structuring Web documents and apps.\n\nCSS\n\nCascading Style Sheets are used to describe the appearance of Web documents and apps.\n\nJavaScript\n\nJavaScript is the Web's native programming language.\n\nWebAssembly\n\nWebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.\n\nHTTP\n\nHTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.\n\nMedia\n\nFormats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.\n\nSVG\n\nScalable Vector Graphics lets you create images that scale smoothly to any size.\n\nMathML\n\nMathML lets you display complex mathematical notation on the Web.\n\nURI\n\nUniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.\n\nWebDriver\n\nWebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.\n\nWeb Extensions\n\nWeb Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.\n\nWeb App Manifests\n\nWeb App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.\n\nProgressive Web Apps (PWAs)\n\nProgressive Web Apps provide a user experience similar to native mobile apps.\n\nOpenSearch\n\nOpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.\n\nXML\n\nThe Extensible Markup Language is a strict serialization of the Document Object Model.\n\nXSLT\n\nExtensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.\n\nXPath\n\nXPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.\n\nEXSLT\n\nEXSLT a set of extensions to XSLT.\n\nDeveloper tools documentation\nFirefox Developer Tools\n\nDocumentation for the set of web-developer tools built into Firefox.\n\nChrome DevTools\n\nDocumentation for the set of web-developer tools built into Chrome.\n\nSafari Web Inspector\n\nDocumentation for the set of web-developer tools built into Safari.\n\nEdge DevTools\n\nDocumentation for the set of web-developer tools built into Edge.\n\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Jul 29, 2025 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Web technology for developers",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "The open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "h2",
+              "text": "Documentation for Web developers",
+              "heading_context": "In this article"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "dt",
+              "text": "Web developer guides",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "dd",
+              "text": "The Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "p",
+              "text": "The Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "dt",
+              "text": "Tutorials for Web developers",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dd",
+              "text": "Tutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "p",
+              "text": "Tutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "dt",
+              "text": "Accessibility",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "dd",
+              "text": "Enabling as many people as possible to use websites, even when those people's abilities are limited in some way.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_12",
+              "type": "p",
+              "text": "Enabling as many people as possible to use websites, even when those people's abilities are limited in some way.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "dd",
+              "text": "Making content as available and interactive as possible, as soon as possible.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "Making content as available and interactive as possible, as soon as possible.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_17",
+              "type": "dd",
+              "text": "Protecting users' personal data.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "p",
+              "text": "Protecting users' personal data.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "dd",
+              "text": "Protecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "Protecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "dd",
+              "text": "Definitions of Web-related terms.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "p",
+              "text": "Definitions of Web-related terms.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "h2",
+              "text": "Web technology references",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_27",
+              "type": "dd",
+              "text": "JavaScript programming APIs you can use to build apps on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "p",
+              "text": "JavaScript programming APIs you can use to build apps on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_30",
+              "type": "dd",
+              "text": "HTML provides the fundamental building blocks for structuring Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_31",
+              "type": "p",
+              "text": "HTML provides the fundamental building blocks for structuring Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_33",
+              "type": "dd",
+              "text": "Cascading Style Sheets are used to describe the appearance of Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_34",
+              "type": "p",
+              "text": "Cascading Style Sheets are used to describe the appearance of Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_36",
+              "type": "dd",
+              "text": "JavaScript is the Web's native programming language.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_37",
+              "type": "p",
+              "text": "JavaScript is the Web's native programming language.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_39",
+              "type": "dd",
+              "text": "WebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_40",
+              "type": "p",
+              "text": "WebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_42",
+              "type": "dd",
+              "text": "HTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_43",
+              "type": "p",
+              "text": "HTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_45",
+              "type": "dd",
+              "text": "Formats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_46",
+              "type": "p",
+              "text": "Formats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_48",
+              "type": "dd",
+              "text": "Scalable Vector Graphics lets you create images that scale smoothly to any size.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_49",
+              "type": "p",
+              "text": "Scalable Vector Graphics lets you create images that scale smoothly to any size.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_51",
+              "type": "dd",
+              "text": "MathML lets you display complex mathematical notation on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_52",
+              "type": "p",
+              "text": "MathML lets you display complex mathematical notation on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_54",
+              "type": "dd",
+              "text": "Uniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_55",
+              "type": "p",
+              "text": "Uniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_57",
+              "type": "dd",
+              "text": "WebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_58",
+              "type": "p",
+              "text": "WebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_59",
+              "type": "dt",
+              "text": "Web Extensions",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_60",
+              "type": "dd",
+              "text": "Web Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_61",
+              "type": "p",
+              "text": "Web Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_62",
+              "type": "dt",
+              "text": "Web App Manifests",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_63",
+              "type": "dd",
+              "text": "Web App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_64",
+              "type": "p",
+              "text": "Web App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_65",
+              "type": "dt",
+              "text": "Progressive Web Apps (PWAs)",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_66",
+              "type": "dd",
+              "text": "Progressive Web Apps provide a user experience similar to native mobile apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_67",
+              "type": "p",
+              "text": "Progressive Web Apps provide a user experience similar to native mobile apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_69",
+              "type": "dd",
+              "text": "OpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_70",
+              "type": "p",
+              "text": "OpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_72",
+              "type": "dd",
+              "text": "The Extensible Markup Language is a strict serialization of the Document Object Model.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_73",
+              "type": "p",
+              "text": "The Extensible Markup Language is a strict serialization of the Document Object Model.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_75",
+              "type": "dd",
+              "text": "Extensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_76",
+              "type": "p",
+              "text": "Extensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_78",
+              "type": "dd",
+              "text": "XPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_79",
+              "type": "p",
+              "text": "XPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_81",
+              "type": "dd",
+              "text": "EXSLT a set of extensions to XSLT.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_82",
+              "type": "p",
+              "text": "EXSLT a set of extensions to XSLT.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_83",
+              "type": "h2",
+              "text": "Developer tools documentation",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_84",
+              "type": "dt",
+              "text": "Firefox Developer Tools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_85",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Firefox.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_86",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Firefox.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_87",
+              "type": "dt",
+              "text": "Chrome DevTools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_88",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Chrome.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_89",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Chrome.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_90",
+              "type": "dt",
+              "text": "Safari Web Inspector",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_91",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Safari.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_92",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Safari.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_93",
+              "type": "dt",
+              "text": "Edge DevTools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_94",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Edge.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_95",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Edge.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_96",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_97",
+              "type": "p",
+              "text": "This page was last modified on Jul 29, 2025 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_90",
+              "id": "link_90",
+              "text": "Documentation for Web developers",
+              "label": "Documentation for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "semantic_region": "main_content",
+              "nearby_text": "Documentation for Web developers",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 90
+            },
+            {
+              "candidate_id": "link_91",
+              "id": "link_91",
+              "text": "Web technology references",
+              "label": "Web technology references",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technology references",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 91
+            },
+            {
+              "candidate_id": "link_92",
+              "id": "link_92",
+              "text": "Developer tools documentation",
+              "label": "Developer tools documentation",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#developer_tools_documentation",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#developer_tools_documentation",
+              "semantic_region": "main_content",
+              "nearby_text": "Developer tools documentation",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 92
+            },
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "Documentation for Web developers",
+              "label": "Documentation for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "semantic_region": "main_content",
+              "nearby_text": "Documentation for Web developers",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Web developer guides",
+              "label": "Web developer guides",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "semantic_region": "main_content",
+              "nearby_text": "Web developer guides",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "Tutorials for Web developers",
+              "label": "Tutorials for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "semantic_region": "main_content",
+              "nearby_text": "Tutorials for Web developers",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "Accessibility",
+              "label": "Accessibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Accessibility",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Performance",
+              "label": "Performance",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+              "semantic_region": "main_content",
+              "nearby_text": "Performance",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "Privacy",
+              "label": "Privacy",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Privacy",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Privacy",
+              "semantic_region": "main_content",
+              "nearby_text": "Privacy",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "Security",
+              "label": "Security",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Security",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Security",
+              "semantic_region": "main_content",
+              "nearby_text": "Security",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Glossary",
+              "label": "Glossary",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "semantic_region": "main_content",
+              "nearby_text": "Glossary",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Web technology references",
+              "label": "Web technology references",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technology references",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Web APIs",
+              "label": "Web APIs",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API",
+              "semantic_region": "main_content",
+              "nearby_text": "Web APIs",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "HTML",
+              "label": "HTML",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+              "semantic_region": "main_content",
+              "nearby_text": "HTML",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "CSS",
+              "label": "CSS",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+              "semantic_region": "main_content",
+              "nearby_text": "CSS",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "JavaScript",
+              "label": "JavaScript",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "semantic_region": "main_content",
+              "nearby_text": "JavaScript",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "WebAssembly",
+              "label": "WebAssembly",
+              "href": "https://developer.mozilla.org/en-US/docs/WebAssembly",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/WebAssembly",
+              "semantic_region": "main_content",
+              "nearby_text": "WebAssembly",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_107",
+              "id": "link_107",
+              "text": "HTTP",
+              "label": "HTTP",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "semantic_region": "main_content",
+              "nearby_text": "HTTP",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 107
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Media",
+              "label": "Media",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Media",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Media",
+              "semantic_region": "main_content",
+              "nearby_text": "Media",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SVG",
+              "label": "SVG",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+              "semantic_region": "main_content",
+              "nearby_text": "SVG",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 109
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 67423,
+            "normalized_text_size": 4229,
+            "total_links": 89,
+            "main_content_fragments": 78,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+          "title": "Web technology for developers | MDN",
+          "main_heading": "Web technology for developers",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web",
+            "title": "Web technology for developers | MDN",
+            "main_heading": "Web technology for developers",
+            "content_hash": "b6021f2d1ceac2bc4aea"
+          },
+          "text": "Web technology for developers\n\nThe open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.\n\nIn this article\nDocumentation for Web developers\nWeb technology references\nDeveloper tools documentation\nDocumentation for Web developers\nWeb developer guides\n\nThe Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.\n\nTutorials for Web developers\n\nTutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.\n\nAccessibility\n\nEnabling as many people as possible to use websites, even when those people's abilities are limited in some way.\n\nPerformance\n\nMaking content as available and interactive as possible, as soon as possible.\n\nPrivacy\n\nProtecting users' personal data.\n\nSecurity\n\nProtecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.\n\nGlossary\n\nDefinitions of Web-related terms.\n\nWeb technology references\nWeb APIs\n\nJavaScript programming APIs you can use to build apps on the Web.\n\nHTML\n\nHTML provides the fundamental building blocks for structuring Web documents and apps.\n\nCSS\n\nCascading Style Sheets are used to describe the appearance of Web documents and apps.\n\nJavaScript\n\nJavaScript is the Web's native programming language.\n\nWebAssembly\n\nWebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.\n\nHTTP\n\nHTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.\n\nMedia\n\nFormats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.\n\nSVG\n\nScalable Vector Graphics lets you create images that scale smoothly to any size.\n\nMathML\n\nMathML lets you display complex mathematical notation on the Web.\n\nURI\n\nUniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.\n\nWebDriver\n\nWebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.\n\nWeb Extensions\n\nWeb Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.\n\nWeb App Manifests\n\nWeb App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.\n\nProgressive Web Apps (PWAs)\n\nProgressive Web Apps provide a user experience similar to native mobile apps.\n\nOpenSearch\n\nOpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.\n\nXML\n\nThe Extensible Markup Language is a strict serialization of the Document Object Model.\n\nXSLT\n\nExtensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.\n\nXPath\n\nXPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.\n\nEXSLT\n\nEXSLT a set of extensions to XSLT.\n\nDeveloper tools documentation\nFirefox Developer Tools\n\nDocumentation for the set of web-developer tools built into Firefox.\n\nChrome DevTools\n\nDocumentation for the set of web-developer tools built into Chrome.\n\nSafari Web Inspector\n\nDocumentation for the set of web-developer tools built into Safari.\n\nEdge DevTools\n\nDocumentation for the set of web-developer tools built into Edge.\n\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Jul 29, 2025 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Web technology for developers",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "The open Web presents incredible opportunities for developers. To take full advantage of these technologies, you need to know how to use them. Below you'll find links to our Web technology documentation.",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Web technology for developers"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "h2",
+              "text": "Documentation for Web developers",
+              "heading_context": "In this article"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "dt",
+              "text": "Web developer guides",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "dd",
+              "text": "The Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "p",
+              "text": "The Web Developer Guides provide practical, how-to content to help you use Web technologies for your goals or needs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "dt",
+              "text": "Tutorials for Web developers",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dd",
+              "text": "Tutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "p",
+              "text": "Tutorials to take you step-by-step through learning HTML, CSS, JavaScript, and Web APIs.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "dt",
+              "text": "Accessibility",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "dd",
+              "text": "Enabling as many people as possible to use websites, even when those people's abilities are limited in some way.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_12",
+              "type": "p",
+              "text": "Enabling as many people as possible to use websites, even when those people's abilities are limited in some way.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "dd",
+              "text": "Making content as available and interactive as possible, as soon as possible.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "Making content as available and interactive as possible, as soon as possible.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_17",
+              "type": "dd",
+              "text": "Protecting users' personal data.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "p",
+              "text": "Protecting users' personal data.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "dd",
+              "text": "Protecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "Protecting users from data leaks and data theft, side-channel attacks, and attacks such as cross-site scripting, content injection, and click-jacking.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "dd",
+              "text": "Definitions of Web-related terms.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "p",
+              "text": "Definitions of Web-related terms.",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "h2",
+              "text": "Web technology references",
+              "heading_context": "Documentation for Web developers"
+            },
+            {
+              "fragment_id": "fragment_27",
+              "type": "dd",
+              "text": "JavaScript programming APIs you can use to build apps on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "p",
+              "text": "JavaScript programming APIs you can use to build apps on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_30",
+              "type": "dd",
+              "text": "HTML provides the fundamental building blocks for structuring Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_31",
+              "type": "p",
+              "text": "HTML provides the fundamental building blocks for structuring Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_33",
+              "type": "dd",
+              "text": "Cascading Style Sheets are used to describe the appearance of Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_34",
+              "type": "p",
+              "text": "Cascading Style Sheets are used to describe the appearance of Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_36",
+              "type": "dd",
+              "text": "JavaScript is the Web's native programming language.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_37",
+              "type": "p",
+              "text": "JavaScript is the Web's native programming language.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_39",
+              "type": "dd",
+              "text": "WebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_40",
+              "type": "p",
+              "text": "WebAssembly allows programs written in C, C++, Rust, Swift, C#, Go, and more to run on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_42",
+              "type": "dd",
+              "text": "HTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_43",
+              "type": "p",
+              "text": "HTTP is the fundamental Internet protocol for fetching documents, stylesheets, scripts, images, videos, fonts, and other resources over the Web — and for sending data back to Web servers.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_45",
+              "type": "dd",
+              "text": "Formats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_46",
+              "type": "p",
+              "text": "Formats, codecs, protocols, APIs, and techniques for embedding and streaming video, audio, and image content in Web documents and apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_48",
+              "type": "dd",
+              "text": "Scalable Vector Graphics lets you create images that scale smoothly to any size.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_49",
+              "type": "p",
+              "text": "Scalable Vector Graphics lets you create images that scale smoothly to any size.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_51",
+              "type": "dd",
+              "text": "MathML lets you display complex mathematical notation on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_52",
+              "type": "p",
+              "text": "MathML lets you display complex mathematical notation on the Web.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_54",
+              "type": "dd",
+              "text": "Uniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_55",
+              "type": "p",
+              "text": "Uniform Resource Identifiers are used by various technologies, including the browser itself via the address bar, to identify resources in various ways.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_57",
+              "type": "dd",
+              "text": "WebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_58",
+              "type": "p",
+              "text": "WebDriver is a browser-automation mechanism for remotely controlling a browser by emulating the actions of a real person using the browser. It's widely used for cross-browser testing of Web apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_59",
+              "type": "dt",
+              "text": "Web Extensions",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_60",
+              "type": "dd",
+              "text": "Web Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_61",
+              "type": "p",
+              "text": "Web Extensions are a way for you to give users enhanced capabilities in their browsers — for doing things such as blocking ads and other content, customizing the appearance of pages, and more.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_62",
+              "type": "dt",
+              "text": "Web App Manifests",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_63",
+              "type": "dd",
+              "text": "Web App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_64",
+              "type": "p",
+              "text": "Web App Manifests let you enable users to install Web apps to their device home screens, with aspects such as portrait/landscape screen orientation and display mode (e.g., full screen) pre-set.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_65",
+              "type": "dt",
+              "text": "Progressive Web Apps (PWAs)",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_66",
+              "type": "dd",
+              "text": "Progressive Web Apps provide a user experience similar to native mobile apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_67",
+              "type": "p",
+              "text": "Progressive Web Apps provide a user experience similar to native mobile apps.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_69",
+              "type": "dd",
+              "text": "OpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_70",
+              "type": "p",
+              "text": "OpenSearch allows a website to describe a search engine for itself, so that a browser or other client application can use that search engine.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_72",
+              "type": "dd",
+              "text": "The Extensible Markup Language is a strict serialization of the Document Object Model.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_73",
+              "type": "p",
+              "text": "The Extensible Markup Language is a strict serialization of the Document Object Model.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_75",
+              "type": "dd",
+              "text": "Extensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_76",
+              "type": "p",
+              "text": "Extensible Stylesheet Language Transformations is an XML-based language used, in conjunction with specialized processing software, for the transformation of XML documents.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_78",
+              "type": "dd",
+              "text": "XPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_79",
+              "type": "p",
+              "text": "XPath uses a non-XML syntax to provide a flexible way of addressing (pointing to) different parts of an XML document. It can also be used to test addressed nodes within a document to determine whether they match a pattern or not.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_81",
+              "type": "dd",
+              "text": "EXSLT a set of extensions to XSLT.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_82",
+              "type": "p",
+              "text": "EXSLT a set of extensions to XSLT.",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_83",
+              "type": "h2",
+              "text": "Developer tools documentation",
+              "heading_context": "Web technology references"
+            },
+            {
+              "fragment_id": "fragment_84",
+              "type": "dt",
+              "text": "Firefox Developer Tools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_85",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Firefox.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_86",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Firefox.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_87",
+              "type": "dt",
+              "text": "Chrome DevTools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_88",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Chrome.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_89",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Chrome.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_90",
+              "type": "dt",
+              "text": "Safari Web Inspector",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_91",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Safari.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_92",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Safari.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_93",
+              "type": "dt",
+              "text": "Edge DevTools",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_94",
+              "type": "dd",
+              "text": "Documentation for the set of web-developer tools built into Edge.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_95",
+              "type": "p",
+              "text": "Documentation for the set of web-developer tools built into Edge.",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_96",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "Developer tools documentation"
+            },
+            {
+              "fragment_id": "fragment_97",
+              "type": "p",
+              "text": "This page was last modified on Jul 29, 2025 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_90",
+              "id": "link_90",
+              "text": "Documentation for Web developers",
+              "label": "Documentation for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "semantic_region": "main_content",
+              "nearby_text": "Documentation for Web developers",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 90
+            },
+            {
+              "candidate_id": "link_91",
+              "id": "link_91",
+              "text": "Web technology references",
+              "label": "Web technology references",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technology references",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 91
+            },
+            {
+              "candidate_id": "link_92",
+              "id": "link_92",
+              "text": "Developer tools documentation",
+              "label": "Developer tools documentation",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#developer_tools_documentation",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#developer_tools_documentation",
+              "semantic_region": "main_content",
+              "nearby_text": "Developer tools documentation",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 92
+            },
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "Documentation for Web developers",
+              "label": "Documentation for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#documentation_for_web_developers",
+              "semantic_region": "main_content",
+              "nearby_text": "Documentation for Web developers",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Web developer guides",
+              "label": "Web developer guides",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Guides",
+              "semantic_region": "main_content",
+              "nearby_text": "Web developer guides",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "Tutorials for Web developers",
+              "label": "Tutorials for Web developers",
+              "href": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/MDN/Tutorials",
+              "semantic_region": "main_content",
+              "nearby_text": "Tutorials for Web developers",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "Accessibility",
+              "label": "Accessibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Accessibility",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Performance",
+              "label": "Performance",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+              "semantic_region": "main_content",
+              "nearby_text": "Performance",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "Privacy",
+              "label": "Privacy",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Privacy",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Privacy",
+              "semantic_region": "main_content",
+              "nearby_text": "Privacy",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "Security",
+              "label": "Security",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Security",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Security",
+              "semantic_region": "main_content",
+              "nearby_text": "Security",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Glossary",
+              "label": "Glossary",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary",
+              "semantic_region": "main_content",
+              "nearby_text": "Glossary",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Web technology references",
+              "label": "Web technology references",
+              "href": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web#web_technology_references",
+              "semantic_region": "main_content",
+              "nearby_text": "Web technology references",
+              "heading_context": "Documentation for Web developers",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Web APIs",
+              "label": "Web APIs",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API",
+              "semantic_region": "main_content",
+              "nearby_text": "Web APIs",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "HTML",
+              "label": "HTML",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+              "semantic_region": "main_content",
+              "nearby_text": "HTML",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "CSS",
+              "label": "CSS",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+              "semantic_region": "main_content",
+              "nearby_text": "CSS",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "JavaScript",
+              "label": "JavaScript",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+              "semantic_region": "main_content",
+              "nearby_text": "JavaScript",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "WebAssembly",
+              "label": "WebAssembly",
+              "href": "https://developer.mozilla.org/en-US/docs/WebAssembly",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/WebAssembly",
+              "semantic_region": "main_content",
+              "nearby_text": "WebAssembly",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_107",
+              "id": "link_107",
+              "text": "HTTP",
+              "label": "HTTP",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "semantic_region": "main_content",
+              "nearby_text": "HTTP",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 107
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Media",
+              "label": "Media",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/Media",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/Media",
+              "semantic_region": "main_content",
+              "nearby_text": "Media",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SVG",
+              "label": "SVG",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/SVG",
+              "semantic_region": "main_content",
+              "nearby_text": "SVG",
+              "heading_context": "Web technology references",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 10,
+              "dom_index": 109
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 67423,
+            "normalized_text_size": 4229,
+            "total_links": 89,
+            "main_content_fragments": 78,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "executor": "managed-edge",
+        "latency_ms": 20.370599999296246
+      }
+    }
+  ],
+  "created_at": "2026-10-07T12:44:57.416900+00:00",
+  "updated_at": "2026-10-07T12:45:05.661813+00:00",
+  "links": {
+    "self": "/v1/runs/run_66eea6f30adc4f539d520100020c54ce",
+    "trace": "/v1/runs/run_66eea6f30adc4f539d520100020c54ce/trace",
+    "events": "/v1/runs/run_66eea6f30adc4f539d520100020c54ce/events"
+  }
+}

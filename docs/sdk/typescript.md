@@ -1,0 +1,25 @@
+# TypeScript SDK
+
+The package source is under `sdk/typescript`. `acre.runs`, `acre.actions`, `acre.capabilities`, and `acre.executors` mirror the frozen public resources. Runs include trace, event, state, evidence, frontier, input, and cancellation helpers. Error mapping and BYO callback execution are built in.
+
+Browser applications can import the dependency-free `@acre/sdk/browser` entrypoint. The local ACRE app serves that same module at `/sdk/acre-browser.js`; the executable `/examples` gallery imports it directly and uses it for its live runs rather than maintaining a separate demo HTTP client.
+
+For Bring Your Own Executor workflows, `acre.local.register` stores a typed callback in the client process and `acre.runs.run` automatically drives pending actions. See [TypeScript local capabilities](typescript-local-capabilities.md) and [BYO executor](byo-executor.md).
+
+```ts
+const acre = new AcreClient({ baseUrl: "http://127.0.0.1:8000" });
+acre.executors.register("orders.get", async () => ({ "order.status": "PROCESSING" }));
+const result = await acre.runs.runWithLocalExecutors({
+  goal: "Mark order 1842 as shipped.",
+  capabilities: ["orders.get", "orders.mark_shipped"]
+});
+
+const trace = await acre.runs.trace(result.run_id);
+const capabilities = await acre.capabilities.list();
+const sameTrace = await result.trace();
+const frontier = await result.frontier();
+const evidence = await result.evidence();
+const resumed = await result.resume(undefined, "resume-once");
+```
+
+Run its dependency-free Node tests with `node --test sdk/typescript/test/sdk.test.ts`.

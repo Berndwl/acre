@@ -1,0 +1,97 @@
+{
+  "investigation_id": "inv_192166f0b47f48989910efb6a8d41827",
+  "goal": "Using only the official Python documentation, determine what dict.get(key) returns when the key does not exist and no default value was provided.",
+  "requirements": [
+    {
+      "subject": "dict.get() method",
+      "predicate": "return_value_missing_key",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "dict.get() method"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "https://docs.python.org/3/library/collections.html#collections.defaultdict",
+      "entity": "dict.get() method",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [],
+      "last_frontier_delta": 0,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 1,
+    "model_calls_without_progress": 2
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using only the official Python documentation, determine what dict.get(key) returns when the key does not exist and no default value was provided.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.read_page",
+      "browser.click",
+      "browser.navigate",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://docs.python.org/3/builtins/stdtypes.html",
+      "investigation_mode": true,
+      "async_run": true,
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "dict.get() method",
+            "predicate": "return_value_missing_key",
+            "attribute": "return value when key is missing and no default provided",
+            "query": "python dict.get() documentation"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      },
+      "_browser_metrics": {
+        "raw_dom_size": 1084639,
+        "normalized_text_size": 252059,
+        "total_links": 1657,
+        "main_content_fragments": 460,
+        "candidate_links": 60,
+        "model_visible_fragments": 36
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 20,
+      "max_model_calls": 8
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T13:57:01.789415+00:00",
+  "updated_at": "2026-10-07T13:57:11.555120+00:00"
+}

@@ -1,0 +1,723 @@
+{
+  "request_id": "req_02c5e5b4fc7947b79e92065db0fcdbab",
+  "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_b09485c5229748ff8d2501a99b41d6fc",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:44:48.416171+00:00",
+      "data": {
+        "goal": "Using MDN only, determine the default HTTP method used by an HTML form when the method attribute is omitted. Return the MDN source URL.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6b7772f71ea34b51a23cc39cb4b3c071",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:48.417169+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b5097cd0c0c348ba839716d4a4f06be4",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:49.762753+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 1,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_27009dc04551493abf909e66fab94e24",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:44:49.762753+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "HTML <form> element.default_method"
+          ],
+          "recommended_next_requirement": "HTML <form> element.default_method",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2b4687c658464a969ebe88ca2bd1a8de",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:49.764756+00:00",
+      "data": {
+        "action_id": "act_0ddcc835bee2490dab87b2c6dc980523",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://developer.mozilla.org/en-US/"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a81bdb919631481fa484b97747e6880e",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:49.764756+00:00",
+      "data": {
+        "action_id": "act_0ddcc835bee2490dab87b2c6dc980523",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5b129c6cfb2d4bd0a3bcd683a49099a2",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "action_id": "act_0ddcc835bee2490dab87b2c6dc980523",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_368423e818b44c129a06ff1deb0c2666",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_1c2418340700435d97a500124b7c6cbc",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4905d83541074df5961df557b728ce1e",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "action_id": "act_0ddcc835bee2490dab87b2c6dc980523",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_3289006c6ae0413993f179e0218d6ce9",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "action_id": "act_089a27066c554e5880d54c492c651c8b",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "HTML <form> element"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_eaa1e38bb0e74b449be1b6b0fe37dc5f",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:51.405178+00:00",
+      "data": {
+        "action_id": "act_089a27066c554e5880d54c492c651c8b",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_955a8a1a0d0443f1aa979a6f6ca7d5c6",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "action_id": "act_089a27066c554e5880d54c492c651c8b",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c080326e95124aed8239e38eec4d3978",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_46cf83b295fc4e24aab813d0fca78803",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN",
+          "main_heading": "<form> HTML form element",
+          "content_hash": "fd10a6caa1c5102159e1"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_2939e3f1721145a8854c276ad56955d0",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "action_id": "act_089a27066c554e5880d54c492c651c8b",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a8739bb24d0c424e84c07bfe32049d91",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "action_id": "act_e21392254b8245dba1a8acce56e40ddb",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d0d0e5dd79ad4314b903426e901f25e9",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:52.835163+00:00",
+      "data": {
+        "action_id": "act_e21392254b8245dba1a8acce56e40ddb",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_33862e0537a74627b062d70be7c0bef8",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "action_id": "act_e21392254b8245dba1a8acce56e40ddb",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_eb2c8b0e66eb4a98a09c06bd895c89aa",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ed0f13fd29544acda8c92f6194e5109b",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN",
+          "main_heading": "<form> HTML form element",
+          "content_hash": "fd10a6caa1c5102159e1"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ee2046a16da74048b8b6a86840738268",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 109839,
+          "normalized_text_size": 5753,
+          "total_links": 406,
+          "main_content_fragments": 44,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "<form> HTML form element",
+        "fragment_count": 44
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2b620e3de37c451b9f99ae8f094fe862",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_185",
+          "link_204",
+          "link_190",
+          "link_96",
+          "link_100",
+          "link_136",
+          "link_138",
+          "link_145",
+          "link_156",
+          "link_161",
+          "link_169",
+          "link_123",
+          "link_181",
+          "link_205",
+          "link_94",
+          "link_95",
+          "link_97",
+          "link_98",
+          "link_99",
+          "link_101"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_de04a54db49f4b808c7673912cf5621d",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "action_id": "act_e21392254b8245dba1a8acce56e40ddb",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "title": "<form> HTML form element - HTML | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7a5473db326e45a1a14081b6ef0ec4ef",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "entity": "HTML <form> element",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "HTML <form> element.default_method"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cd472f48bbf1446688f3d891dffaf87e",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "target": "HTML <form> element",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b2b23da1a12e4789901233049bbcf397",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:52.896140+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "HTML <form> element.default_method"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_aed2dc11c7924b61b4bfc58dd31e226e",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:55.156398+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_136",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e48511b110f542849e8c1d5b7a20ede2",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:55.156398+00:00",
+      "data": {
+        "selected_candidate_id": "link_136",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_bf82444b756840b2bf1ab0653082254d",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:55.156398+00:00",
+      "data": {
+        "target": "HTML <form> element.default_method",
+        "fragment_ids": [
+          "fragment_37",
+          "fragment_33",
+          "fragment_30",
+          "fragment_44",
+          "fragment_31",
+          "fragment_38",
+          "fragment_39",
+          "fragment_41",
+          "fragment_1",
+          "fragment_3",
+          "fragment_4",
+          "fragment_34"
+        ],
+        "excerpt_chars": 3970
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_06451cbfdf20481c83e3d2e2030d14d2",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:55.156398+00:00",
+      "data": {
+        "target": "HTML <form> element.default_method"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_fd005d7c1327468b80c205f7d13d5adf",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:55.156398+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "HTML <form> element.default_method"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_00aaa6dd0b4a43a3a74079006bf9e33a",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:56.336001+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "HTML <form> element.default_method",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_37",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_dc36e2eeb183435d977341792be22698",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:56.336001+00:00",
+      "data": {
+        "target": "HTML <form> element.default_method",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_37"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_06152a48cf154684b3a69dd1cb14d4b1",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:56.336001+00:00",
+      "data": {
+        "evidence_id": "ev_2d23734389654a0d93c992358c2f4a3f",
+        "subject": "HTML <form> element",
+        "predicate": "default_method",
+        "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_460f34c055a142b1959abffeb05d1117",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:56.336001+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b946140c2954431da620c0496af8e38f",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 37,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:56.339122+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_aaa9c9a12a9a4ef89436ac21ec752988",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 38,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:44:57.300729+00:00",
+      "data": {
+        "result": {
+          "answer": "The default HTTP method used by an HTML form when the method attribute is omitted is GET. Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+          "evidence_ids": [
+            "ev_2d23734389654a0d93c992358c2f4a3f"
+          ],
+          "sources": [
+            "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+          ],
+          "evidence_coverage": {
+            "satisfied": 1,
+            "total": 1
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_477d8411f0c248ba82ee4f868d4e217b",
+      "run_id": "run_c7f5d2ef9fed4f8fa9afb7285e119c8e",
+      "sequence": 39,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:44:57.300729+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

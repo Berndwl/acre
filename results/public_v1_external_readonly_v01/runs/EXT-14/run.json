@@ -1,0 +1,2369 @@
+{
+  "request_id": "req_b66505fef39b4300930014b59c91f57f",
+  "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+  "workspace_id": "local",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using MDN only, compare localStorage and sessionStorage with respect to how long their data persists. Return the relevant MDN source URL or URLs.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "result": {
+    "answer": "localStorage has no expiration time, while sessionStorage persists for the duration of the page session. Sources: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage, https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+    "evidence_ids": [
+      "ev_a5f6737c2e9048fdabfca49d560fed74",
+      "ev_34c058f544f7451c83c38535f3287e64"
+    ],
+    "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+    ],
+    "evidence_coverage": {
+      "satisfied": 2,
+      "total": 2
+    },
+    "aggregation": "SYNTHESIZE"
+  },
+  "pending_action": null,
+  "question": null,
+  "investigation": {
+    "investigation_id": "inv_95d9b970d4ed46ea8ad7241f9572fcfb",
+    "requirements": [
+      {
+        "subject": "localStorage",
+        "predicate": "persistence_duration",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_a5f6737c2e9048fdabfca49d560fed74"
+        ],
+        "key": "localStorage.persistence_duration"
+      },
+      {
+        "subject": "sessionStorage",
+        "predicate": "persistence_duration",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_34c058f544f7451c83c38535f3287e64"
+        ],
+        "key": "sessionStorage.persistence_duration"
+      }
+    ],
+    "coverage": {
+      "satisfied": 2,
+      "total": 2
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 2,
+      "satisfied": 2,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 2,
+      "progress_steps": 2,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 4,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+        "entity": "localStorage",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_a5f6737c2e9048fdabfca49d560fed74"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+        "entity": "sessionStorage",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_34c058f544f7451c83c38535f3287e64"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  },
+  "usage": {
+    "model_calls": 6,
+    "model_input_tokens": 10010,
+    "model_output_tokens": 436,
+    "observations": 5,
+    "actions": 0,
+    "verification_observations": 0,
+    "repair_actions": 0
+  },
+  "timing": {
+    "total_ms": 0,
+    "model_ms": 9918.538899997657,
+    "execution_ms": 4473.333599999023,
+    "verification_ms": 0,
+    "trace_overhead_ms": 1.0705000022426248
+  },
+  "actions": [
+    {
+      "action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "capability": "browser.navigate",
+      "arguments": {
+        "url": "https://developer.mozilla.org/en-US/"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "navigate",
+      "verified_action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_e5dc24531bd949586ea2b138",
+      "created_at": "2026-10-07T12:44:35.686517+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b",
+          "previous_identity": {
+            "url": "about:blank"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b",
+          "previous_identity": {
+            "url": "about:blank"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1655.6792000010319
+      }
+    },
+    {
+      "action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "capability": "browser.search",
+      "arguments": {
+        "query": "localStorage"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "search",
+      "verified_action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_d76e91990411e07d11e63757",
+      "created_at": "2026-10-07T12:44:37.341996+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "content_hash": "498874908005ada04e23",
+          "query": "localStorage",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/",
+            "canonical_url": "https://developer.mozilla.org/en-US/",
+            "title": "MDN Web Docs",
+            "main_heading": "Resources for Developers,\nby Developers",
+            "content_hash": "0b4b267cd5cb308f2f3b"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "content_hash": "498874908005ada04e23",
+          "query": "localStorage",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/",
+            "canonical_url": "https://developer.mozilla.org/en-US/",
+            "title": "MDN Web Docs",
+            "main_heading": "Resources for Developers,\nby Developers",
+            "content_hash": "0b4b267cd5cb308f2f3b"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1392.779599998903
+      }
+    },
+    {
+      "action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "read_page",
+      "verified_action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_55b086cb796cedfdd8b19a81",
+      "created_at": "2026-10-07T12:44:38.735524+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "title": "Window: localStorage property - Web APIs | MDN",
+            "main_heading": "Window: localStorage property",
+            "content_hash": "498874908005ada04e23"
+          },
+          "text": "Window: localStorage property\nBaseline\nWIDELY AVAILABLE\n\nThe localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.\n\nlocalStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)\n\nIn this article\nValue\nDescription\nExamples\nSpecifications\nBrowser compatibility\nSee also\nValue\n\nA Storage object which can be used to access the current origin's local storage space.\n\nExceptions\nSecurityError\n\nThrown in one of the following cases:\n\nThe origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example.\nThe request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data.\n\nNote that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.\n\nDescription\n\nThe keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.\n\nlocalStorage data is specific to the protocol of the document. In particular, for a site loaded over HTTP (e.g., http://example.com), localStorage returns a different object than localStorage for the corresponding site loaded over HTTPS (e.g., https://example.com).\n\nFor documents loaded from file: URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for localStorage behavior are undefined and may vary among different browsers.\n\nIn all current browsers, localStorage seems to return a different object for each file: URL. In other words, each file: URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for file: URLs remain undefined. So it's possible that browsers may change their file: URL handling for localStorage at any time. In fact some browsers have changed their handling for it over time.\n\nExamples\n\nThe following snippet accesses the current domain's local Storage object and adds a data item to it using Storage.setItem(), or updates the item if one already exists for that key.\n\nThe syntax for reading the localStorage item is as follows:\n\nThe syntax for removing the localStorage item is as follows:\n\nThe syntax for removing all the localStorage items is as follows:\n\nNote: Please refer to the Using the Web Storage API article for a full example.\n\nSpecifications\nSpecification\nHTML\n# dom-localstorage-dev\nBrowser compatibility\nSee also\nUsing the Web Storage API\nWindow.sessionStorage\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Jul 28, 2026 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Window: localStorage property",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "p",
+              "text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "p",
+              "text": "localStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "p",
+              "text": "A Storage object which can be used to access the current origin's local storage space.",
+              "heading_context": "Value"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dt",
+              "text": "SecurityError",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "dd",
+              "text": "Thrown in one of the following cases: The origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example. The request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data. Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "p",
+              "text": "Thrown in one of the following cases:",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "p",
+              "text": "Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "p",
+              "text": "The keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "localStorage data is specific to the protocol of the document. In particular, for a site loaded over HTTP (e.g., http://example.com), localStorage returns a different object than localStorage for the corresponding site loaded over HTTPS (e.g., https://example.com).",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "For documents loaded from file: URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for localStorage behavior are undefined and may vary among different browsers.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "p",
+              "text": "In all current browsers, localStorage seems to return a different object for each file: URL. In other words, each file: URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for file: URLs remain undefined. So it's possible that browsers may change their file: URL handling for localStorage at any time. In fact some browsers have changed their handling for it over time.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "p",
+              "text": "The following snippet accesses the current domain's local Storage object and adds a data item to it using Storage.setItem(), or updates the item if one already exists for that key.",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_19",
+              "type": "p",
+              "text": "The syntax for reading the localStorage item is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "p",
+              "text": "The syntax for removing the localStorage item is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "The syntax for removing all the localStorage items is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_22",
+              "type": "p",
+              "text": "Note: Please refer to the Using the Web Storage API article for a full example.",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "h2",
+              "text": "Specifications",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "table",
+              "text": "Specification HTML # dom-localstorage-dev",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "h2",
+              "text": "Browser compatibility",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_27",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "See also"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "p",
+              "text": "This page was last modified on Jul 28, 2026 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "See full compatibility",
+              "label": "See full compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Learn more",
+              "label": "Learn more",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "window",
+              "label": "window",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "Storage",
+              "label": "Storage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Document",
+              "label": "Document",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "origin",
+              "label": "origin",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "sessionStorage",
+              "label": "sessionStorage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+              "semantic_region": "main_content",
+              "nearby_text": "localStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Description",
+              "label": "Description",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "semantic_region": "main_content",
+              "nearby_text": "Description",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Browser compatibility",
+              "label": "Browser compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Browser compatibility",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "See also",
+              "label": "See also",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#see_also",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#see_also",
+              "semantic_region": "main_content",
+              "nearby_text": "See also",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Exceptions",
+              "label": "Exceptions",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#exceptions",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#exceptions",
+              "semantic_region": "main_content",
+              "nearby_text": "Exceptions",
+              "heading_context": "Value",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SecurityError",
+              "label": "SecurityError",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#securityerror",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#securityerror",
+              "semantic_region": "main_content",
+              "nearby_text": "SecurityError",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Description",
+              "label": "Description",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "semantic_region": "main_content",
+              "nearby_text": "Description",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_112",
+              "id": "link_112",
+              "text": "UTF-16",
+              "label": "UTF-16",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/UTF-16",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/UTF-16",
+              "semantic_region": "main_content",
+              "nearby_text": "The keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.",
+              "heading_context": "Description",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 112
+            },
+            {
+              "candidate_id": "link_113",
+              "id": "link_113",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "Description",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 113
+            },
+            {
+              "candidate_id": "link_117",
+              "id": "link_117",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "Examples",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 117
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 92206,
+            "normalized_text_size": 3172,
+            "total_links": 233,
+            "main_content_fragments": 24,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "title": "Window: localStorage property - Web APIs | MDN",
+            "main_heading": "Window: localStorage property",
+            "content_hash": "498874908005ada04e23"
+          },
+          "text": "Window: localStorage property\nBaseline\nWIDELY AVAILABLE\n\nThe localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.\n\nlocalStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)\n\nIn this article\nValue\nDescription\nExamples\nSpecifications\nBrowser compatibility\nSee also\nValue\n\nA Storage object which can be used to access the current origin's local storage space.\n\nExceptions\nSecurityError\n\nThrown in one of the following cases:\n\nThe origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example.\nThe request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data.\n\nNote that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.\n\nDescription\n\nThe keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.\n\nlocalStorage data is specific to the protocol of the document. In particular, for a site loaded over HTTP (e.g., http://example.com), localStorage returns a different object than localStorage for the corresponding site loaded over HTTPS (e.g., https://example.com).\n\nFor documents loaded from file: URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for localStorage behavior are undefined and may vary among different browsers.\n\nIn all current browsers, localStorage seems to return a different object for each file: URL. In other words, each file: URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for file: URLs remain undefined. So it's possible that browsers may change their file: URL handling for localStorage at any time. In fact some browsers have changed their handling for it over time.\n\nExamples\n\nThe following snippet accesses the current domain's local Storage object and adds a data item to it using Storage.setItem(), or updates the item if one already exists for that key.\n\nThe syntax for reading the localStorage item is as follows:\n\nThe syntax for removing the localStorage item is as follows:\n\nThe syntax for removing all the localStorage items is as follows:\n\nNote: Please refer to the Using the Web Storage API article for a full example.\n\nSpecifications\nSpecification\nHTML\n# dom-localstorage-dev\nBrowser compatibility\nSee also\nUsing the Web Storage API\nWindow.sessionStorage\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Jul 28, 2026 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Window: localStorage property",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "p",
+              "text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "p",
+              "text": "localStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_4",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Window: localStorage property"
+            },
+            {
+              "fragment_id": "fragment_6",
+              "type": "p",
+              "text": "A Storage object which can be used to access the current origin's local storage space.",
+              "heading_context": "Value"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dt",
+              "text": "SecurityError",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "dd",
+              "text": "Thrown in one of the following cases: The origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example. The request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data. Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "p",
+              "text": "Thrown in one of the following cases:",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_11",
+              "type": "p",
+              "text": "Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "p",
+              "text": "The keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "localStorage data is specific to the protocol of the document. In particular, for a site loaded over HTTP (e.g., http://example.com), localStorage returns a different object than localStorage for the corresponding site loaded over HTTPS (e.g., https://example.com).",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "For documents loaded from file: URLs (that is, files opened in the browser directly from the user's local filesystem, rather than being served from a web server) the requirements for localStorage behavior are undefined and may vary among different browsers.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "p",
+              "text": "In all current browsers, localStorage seems to return a different object for each file: URL. In other words, each file: URL seems to have its own unique local-storage area. But there are no guarantees about that behavior, so you shouldn't rely on it because, as mentioned above, the requirements for file: URLs remain undefined. So it's possible that browsers may change their file: URL handling for localStorage at any time. In fact some browsers have changed their handling for it over time.",
+              "heading_context": "Description"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "p",
+              "text": "The following snippet accesses the current domain's local Storage object and adds a data item to it using Storage.setItem(), or updates the item if one already exists for that key.",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_19",
+              "type": "p",
+              "text": "The syntax for reading the localStorage item is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "p",
+              "text": "The syntax for removing the localStorage item is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "The syntax for removing all the localStorage items is as follows:",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_22",
+              "type": "p",
+              "text": "Note: Please refer to the Using the Web Storage API article for a full example.",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_23",
+              "type": "h2",
+              "text": "Specifications",
+              "heading_context": "Examples"
+            },
+            {
+              "fragment_id": "fragment_24",
+              "type": "table",
+              "text": "Specification HTML # dom-localstorage-dev",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_25",
+              "type": "h2",
+              "text": "Browser compatibility",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_27",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "See also"
+            },
+            {
+              "fragment_id": "fragment_28",
+              "type": "p",
+              "text": "This page was last modified on Jul 28, 2026 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "See full compatibility",
+              "label": "See full compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Learn more",
+              "label": "Learn more",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "window",
+              "label": "window",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "Storage",
+              "label": "Storage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "Document",
+              "label": "Document",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "origin",
+              "label": "origin",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "semantic_region": "main_content",
+              "nearby_text": "The localStorage read-only property of the window interface allows you to access a Storage object for the Document's origin; the stored data is saved across browser sessions.",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "sessionStorage",
+              "label": "sessionStorage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+              "semantic_region": "main_content",
+              "nearby_text": "localStorage is similar to sessionStorage, except that while localStorage data has no expiration time, sessionStorage data gets cleared when the page session ends — that is, when the page is closed. (localStorage data for a document loaded in a \"private browsing\" or \"incognito\" session is cleared when the last \"private\" tab is closed.)",
+              "heading_context": "Window: localStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Description",
+              "label": "Description",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "semantic_region": "main_content",
+              "nearby_text": "Description",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Browser compatibility",
+              "label": "Browser compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Browser compatibility",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "See also",
+              "label": "See also",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#see_also",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#see_also",
+              "semantic_region": "main_content",
+              "nearby_text": "See also",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Exceptions",
+              "label": "Exceptions",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#exceptions",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#exceptions",
+              "semantic_region": "main_content",
+              "nearby_text": "Exceptions",
+              "heading_context": "Value",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SecurityError",
+              "label": "SecurityError",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#securityerror",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#securityerror",
+              "semantic_region": "main_content",
+              "nearby_text": "SecurityError",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Description",
+              "label": "Description",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description",
+              "semantic_region": "main_content",
+              "nearby_text": "Description",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_112",
+              "id": "link_112",
+              "text": "UTF-16",
+              "label": "UTF-16",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/UTF-16",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/UTF-16",
+              "semantic_region": "main_content",
+              "nearby_text": "The keys and the values stored with localStorage are in the UTF-16 string format. As with objects, integer keys are automatically converted to strings.",
+              "heading_context": "Description",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 112
+            },
+            {
+              "candidate_id": "link_113",
+              "id": "link_113",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "Description",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 113
+            },
+            {
+              "candidate_id": "link_117",
+              "id": "link_117",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "Examples",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 117
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 92206,
+            "normalized_text_size": 3172,
+            "total_links": 233,
+            "main_content_fragments": 24,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "executor": "managed-edge",
+        "latency_ms": 35.233899998274865
+      }
+    },
+    {
+      "action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "capability": "browser.search",
+      "arguments": {
+        "query": "sessionStorage"
+      },
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "search",
+      "verified_action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_16e4afd52f58de1835a44ab3",
+      "created_at": "2026-10-07T12:44:41.945626+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "content_hash": "655ec33c3e8e3fb74e44",
+          "query": "sessionStorage",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "title": "Window: localStorage property - Web APIs | MDN",
+            "main_heading": "Window: localStorage property",
+            "content_hash": "498874908005ada04e23"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "content_hash": "655ec33c3e8e3fb74e44",
+          "query": "sessionStorage",
+          "previous_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "title": "Window: localStorage property - Web APIs | MDN",
+            "main_heading": "Window: localStorage property",
+            "content_hash": "498874908005ada04e23"
+          },
+          "transition_status": "TRANSITION_CONFIRMED",
+          "navigation_verified": true
+        },
+        "executor": "managed-edge",
+        "latency_ms": 1358.0213000022923
+      }
+    },
+    {
+      "action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "capability": "browser.read_page",
+      "arguments": {},
+      "expected_effects": [],
+      "side_effect": "READ_ONLY",
+      "executor_id": "managed-edge",
+      "operation": "read_page",
+      "verified_action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+      "purpose": "EXECUTE",
+      "execution_status": "VERIFIED_SUCCESS",
+      "verification_status": "VERIFIED_SUCCESS",
+      "repair_status": "NONE",
+      "idempotency_key": "idem_55b086cb796cedfdd8b19a81",
+      "created_at": "2026-10-07T12:44:43.303958+00:00",
+      "result": {
+        "output": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+            "title": "Window: sessionStorage property - Web APIs | MDN",
+            "main_heading": "Window: sessionStorage property",
+            "content_hash": "655ec33c3e8e3fb74e44"
+          },
+          "text": "Window: sessionStorage property\nBaseline\nWIDELY AVAILABLE\n\nThe read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.\n\nWhenever a document is loaded in a particular tab in the browser, a unique page session gets created and assigned to that particular tab. That page session is accessible only in that particular tab. The main document, and all embedded browsing contexts (iframes), are grouped by their origin and each origin has access to its own separate storage area.\nIf the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).\nA page session lasts as long as the tab or the browser is open, and survives over page reloads and restores.\nOpening a page in a new tab or window creates a new session with the value of the top-level browsing context, which differs from how session cookies work.\nClosing the tab/window ends the session and clears the data in sessionStorage.\nIn this article\nValue\nExamples\nSpecifications\nBrowser compatibility\nSee also\nValue\n\nA Storage object which can be used to access the current origin's session storage space.\n\nExceptions\nSecurityError\n\nThrown in one of the following cases:\n\nThe origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example.\nThe request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data.\n\nNote that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.\n\nExamples\nBasic usage\nSaving text between refreshes\n\nThe following example autosaves the contents of a text field, and if the browser is refreshed, restores the text field content so that no writing is lost.\n\nNote: Please refer to the Using the Web Storage API article for a full example.\n\nSpecifications\nSpecification\nHTML\n# dom-sessionstorage-dev\nBrowser compatibility\nSee also\nUsing the Web Storage API\nWindow.localStorage\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Nov 30, 2025 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Window: sessionStorage property",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "p",
+              "text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "p",
+              "text": "A Storage object which can be used to access the current origin's session storage space.",
+              "heading_context": "Value"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "dt",
+              "text": "SecurityError",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dd",
+              "text": "Thrown in one of the following cases: The origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example. The request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data. Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "p",
+              "text": "Thrown in one of the following cases:",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "p",
+              "text": "Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "h3",
+              "text": "Saving text between refreshes",
+              "heading_context": "Basic usage"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "The following example autosaves the contents of a text field, and if the browser is refreshed, restores the text field content so that no writing is lost.",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "Note: Please refer to the Using the Web Storage API article for a full example.",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "h2",
+              "text": "Specifications",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_17",
+              "type": "table",
+              "text": "Specification HTML # dom-sessionstorage-dev",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "h2",
+              "text": "Browser compatibility",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "See also"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "This page was last modified on Nov 30, 2025 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "See full compatibility",
+              "label": "See full compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Learn more",
+              "label": "Learn more",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "Storage",
+              "label": "Storage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "origin",
+              "label": "origin",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "localStorage",
+              "label": "localStorage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "browsing contexts",
+              "label": "browsing contexts",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Browsing_context",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Browsing_context",
+              "semantic_region": "main_content",
+              "nearby_text": "Whenever a document is loaded in a particular tab in the browser, a unique page session gets created and assigned to that particular tab. That page session is accessible only in that particular tab. The main document, and all embedded browsing contexts (iframes), are grouped by their origin and each origin has access to its own separate storage area.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "opener",
+              "label": "opener",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "semantic_region": "main_content",
+              "nearby_text": "If the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Window.opener",
+              "label": "Window.opener",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "semantic_region": "main_content",
+              "nearby_text": "If the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Browser compatibility",
+              "label": "Browser compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Browser compatibility",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "See also",
+              "label": "See also",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#see_also",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#see_also",
+              "semantic_region": "main_content",
+              "nearby_text": "See also",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Exceptions",
+              "label": "Exceptions",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#exceptions",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#exceptions",
+              "semantic_region": "main_content",
+              "nearby_text": "Exceptions",
+              "heading_context": "Value",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SecurityError",
+              "label": "SecurityError",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#securityerror",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#securityerror",
+              "semantic_region": "main_content",
+              "nearby_text": "SecurityError",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_112",
+              "id": "link_112",
+              "text": "Basic usage",
+              "label": "Basic usage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#basic_usage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#basic_usage",
+              "semantic_region": "main_content",
+              "nearby_text": "Basic usage",
+              "heading_context": "Examples",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 112
+            },
+            {
+              "candidate_id": "link_113",
+              "id": "link_113",
+              "text": "Saving text between refreshes",
+              "label": "Saving text between refreshes",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#saving_text_between_refreshes",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#saving_text_between_refreshes",
+              "semantic_region": "main_content",
+              "nearby_text": "Saving text between refreshes",
+              "heading_context": "Basic usage",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 113
+            },
+            {
+              "candidate_id": "link_115",
+              "id": "link_115",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "Saving text between refreshes",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 115
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 91966,
+            "normalized_text_size": 2665,
+            "total_links": 231,
+            "main_content_fragments": 17,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "after": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "page_identity": {
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+            "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+            "title": "Window: sessionStorage property - Web APIs | MDN",
+            "main_heading": "Window: sessionStorage property",
+            "content_hash": "655ec33c3e8e3fb74e44"
+          },
+          "text": "Window: sessionStorage property\nBaseline\nWIDELY AVAILABLE\n\nThe read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.\n\nWhenever a document is loaded in a particular tab in the browser, a unique page session gets created and assigned to that particular tab. That page session is accessible only in that particular tab. The main document, and all embedded browsing contexts (iframes), are grouped by their origin and each origin has access to its own separate storage area.\nIf the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).\nA page session lasts as long as the tab or the browser is open, and survives over page reloads and restores.\nOpening a page in a new tab or window creates a new session with the value of the top-level browsing context, which differs from how session cookies work.\nClosing the tab/window ends the session and clears the data in sessionStorage.\nIn this article\nValue\nExamples\nSpecifications\nBrowser compatibility\nSee also\nValue\n\nA Storage object which can be used to access the current origin's session storage space.\n\nExceptions\nSecurityError\n\nThrown in one of the following cases:\n\nThe origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example.\nThe request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data.\n\nNote that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.\n\nExamples\nBasic usage\nSaving text between refreshes\n\nThe following example autosaves the contents of a text field, and if the browser is refreshed, restores the text field content so that no writing is lost.\n\nNote: Please refer to the Using the Web Storage API article for a full example.\n\nSpecifications\nSpecification\nHTML\n# dom-sessionstorage-dev\nBrowser compatibility\nSee also\nUsing the Web Storage API\nWindow.localStorage\nHelp improve MDN\nLearn how to contribute\n\nThis page was last modified on Nov 30, 2025 by MDN contributors.\n\nView this page on GitHub • Report a problem with this content",
+          "fragments": [
+            {
+              "fragment_id": "fragment_0",
+              "type": "h1",
+              "text": "Window: sessionStorage property",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_1",
+              "type": "p",
+              "text": "This feature is well established and works across many devices and browser versions. It’s been available across browsers since July 2015.",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_2",
+              "type": "p",
+              "text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_3",
+              "type": "h2",
+              "text": "In this article",
+              "heading_context": "Window: sessionStorage property"
+            },
+            {
+              "fragment_id": "fragment_5",
+              "type": "p",
+              "text": "A Storage object which can be used to access the current origin's session storage space.",
+              "heading_context": "Value"
+            },
+            {
+              "fragment_id": "fragment_7",
+              "type": "dt",
+              "text": "SecurityError",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_8",
+              "type": "dd",
+              "text": "Thrown in one of the following cases: The origin is not a valid scheme/host/port tuple. This can happen if the origin uses the file: or data: schemes, for example. The request violates a policy decision. For example, the user has configured the browsers to prevent the page from persisting data. Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_9",
+              "type": "p",
+              "text": "Thrown in one of the following cases:",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_10",
+              "type": "p",
+              "text": "Note that if the user blocks cookies, browsers will probably interpret this as an instruction to prevent the page from persisting data.",
+              "heading_context": "Exceptions"
+            },
+            {
+              "fragment_id": "fragment_13",
+              "type": "h3",
+              "text": "Saving text between refreshes",
+              "heading_context": "Basic usage"
+            },
+            {
+              "fragment_id": "fragment_14",
+              "type": "p",
+              "text": "The following example autosaves the contents of a text field, and if the browser is refreshed, restores the text field content so that no writing is lost.",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_15",
+              "type": "p",
+              "text": "Note: Please refer to the Using the Web Storage API article for a full example.",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_16",
+              "type": "h2",
+              "text": "Specifications",
+              "heading_context": "Saving text between refreshes"
+            },
+            {
+              "fragment_id": "fragment_17",
+              "type": "table",
+              "text": "Specification HTML # dom-sessionstorage-dev",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_18",
+              "type": "h2",
+              "text": "Browser compatibility",
+              "heading_context": "Specifications"
+            },
+            {
+              "fragment_id": "fragment_20",
+              "type": "h2",
+              "text": "Help improve MDN",
+              "heading_context": "See also"
+            },
+            {
+              "fragment_id": "fragment_21",
+              "type": "p",
+              "text": "This page was last modified on Nov 30, 2025 by MDN contributors.",
+              "heading_context": "Help improve MDN"
+            }
+          ],
+          "links": [
+            {
+              "candidate_id": "link_93",
+              "id": "link_93",
+              "text": "See full compatibility",
+              "label": "See full compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 93
+            },
+            {
+              "candidate_id": "link_94",
+              "id": "link_94",
+              "text": "Learn more",
+              "label": "Learn more",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 94
+            },
+            {
+              "candidate_id": "link_95",
+              "id": "link_95",
+              "text": "Storage",
+              "label": "Storage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 95
+            },
+            {
+              "candidate_id": "link_96",
+              "id": "link_96",
+              "text": "origin",
+              "label": "origin",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Origin",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 96
+            },
+            {
+              "candidate_id": "link_97",
+              "id": "link_97",
+              "text": "localStorage",
+              "label": "localStorage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+              "semantic_region": "main_content",
+              "nearby_text": "The read-only sessionStorage property accesses a session Storage object for the current origin. sessionStorage is similar to localStorage; the difference is that while localStorage is partitioned by origin only, sessionStorage is partitioned by both origin and browser tabs (top-level browsing contexts). The data in sessionStorage is only kept for the duration of the page session.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 97
+            },
+            {
+              "candidate_id": "link_98",
+              "id": "link_98",
+              "text": "browsing contexts",
+              "label": "browsing contexts",
+              "href": "https://developer.mozilla.org/en-US/docs/Glossary/Browsing_context",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Glossary/Browsing_context",
+              "semantic_region": "main_content",
+              "nearby_text": "Whenever a document is loaded in a particular tab in the browser, a unique page session gets created and assigned to that particular tab. That page session is accessible only in that particular tab. The main document, and all embedded browsing contexts (iframes), are grouped by their origin and each origin has access to its own separate storage area.",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 98
+            },
+            {
+              "candidate_id": "link_99",
+              "id": "link_99",
+              "text": "opener",
+              "label": "opener",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "semantic_region": "main_content",
+              "nearby_text": "If the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 99
+            },
+            {
+              "candidate_id": "link_100",
+              "id": "link_100",
+              "text": "Window.opener",
+              "label": "Window.opener",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/opener",
+              "semantic_region": "main_content",
+              "nearby_text": "If the page has an opener, the sessionStorage is initially a copy of the opener's sessionStorage object. However, they are still separate and changes to one do not affect the other. To prevent the sessionStorage from being copied, use one of the techniques that remove opener (see Window.opener).",
+              "heading_context": "Window: sessionStorage property",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 100
+            },
+            {
+              "candidate_id": "link_101",
+              "id": "link_101",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 101
+            },
+            {
+              "candidate_id": "link_102",
+              "id": "link_102",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 102
+            },
+            {
+              "candidate_id": "link_103",
+              "id": "link_103",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 103
+            },
+            {
+              "candidate_id": "link_104",
+              "id": "link_104",
+              "text": "Browser compatibility",
+              "label": "Browser compatibility",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#browser_compatibility",
+              "semantic_region": "main_content",
+              "nearby_text": "Browser compatibility",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 104
+            },
+            {
+              "candidate_id": "link_105",
+              "id": "link_105",
+              "text": "See also",
+              "label": "See also",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#see_also",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#see_also",
+              "semantic_region": "main_content",
+              "nearby_text": "See also",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 105
+            },
+            {
+              "candidate_id": "link_106",
+              "id": "link_106",
+              "text": "Value",
+              "label": "Value",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#value",
+              "semantic_region": "main_content",
+              "nearby_text": "Value",
+              "heading_context": "In this article",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 106
+            },
+            {
+              "candidate_id": "link_108",
+              "id": "link_108",
+              "text": "Exceptions",
+              "label": "Exceptions",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#exceptions",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#exceptions",
+              "semantic_region": "main_content",
+              "nearby_text": "Exceptions",
+              "heading_context": "Value",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 108
+            },
+            {
+              "candidate_id": "link_109",
+              "id": "link_109",
+              "text": "SecurityError",
+              "label": "SecurityError",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#securityerror",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#securityerror",
+              "semantic_region": "main_content",
+              "nearby_text": "SecurityError",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 109
+            },
+            {
+              "candidate_id": "link_111",
+              "id": "link_111",
+              "text": "Examples",
+              "label": "Examples",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#examples",
+              "semantic_region": "main_content",
+              "nearby_text": "Examples",
+              "heading_context": "Exceptions",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 111
+            },
+            {
+              "candidate_id": "link_112",
+              "id": "link_112",
+              "text": "Basic usage",
+              "label": "Basic usage",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#basic_usage",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#basic_usage",
+              "semantic_region": "main_content",
+              "nearby_text": "Basic usage",
+              "heading_context": "Examples",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 112
+            },
+            {
+              "candidate_id": "link_113",
+              "id": "link_113",
+              "text": "Saving text between refreshes",
+              "label": "Saving text between refreshes",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#saving_text_between_refreshes",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#saving_text_between_refreshes",
+              "semantic_region": "main_content",
+              "nearby_text": "Saving text between refreshes",
+              "heading_context": "Basic usage",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 113
+            },
+            {
+              "candidate_id": "link_115",
+              "id": "link_115",
+              "text": "Specifications",
+              "label": "Specifications",
+              "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "absolute_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage#specifications",
+              "semantic_region": "main_content",
+              "nearby_text": "Specifications",
+              "heading_context": "Saving text between refreshes",
+              "visited": false,
+              "role": "link",
+              "relevance_score": 13,
+              "dom_index": 115
+            }
+          ],
+          "controls": [
+            {
+              "control_id": "control_1",
+              "type": "button",
+              "role": "",
+              "label": "HTML",
+              "visible": true
+            },
+            {
+              "control_id": "control_2",
+              "type": "button",
+              "role": "",
+              "label": "CSS",
+              "visible": true
+            },
+            {
+              "control_id": "control_3",
+              "type": "button",
+              "role": "",
+              "label": "JavaScript",
+              "visible": true
+            },
+            {
+              "control_id": "control_4",
+              "type": "button",
+              "role": "",
+              "label": "Web APIs",
+              "visible": true
+            },
+            {
+              "control_id": "control_5",
+              "type": "button",
+              "role": "",
+              "label": "All",
+              "visible": true
+            },
+            {
+              "control_id": "control_6",
+              "type": "button",
+              "role": "",
+              "label": "Learn",
+              "visible": true
+            },
+            {
+              "control_id": "control_7",
+              "type": "button",
+              "role": "",
+              "label": "Tools",
+              "visible": true
+            },
+            {
+              "control_id": "control_8",
+              "type": "button",
+              "role": "",
+              "label": "About",
+              "visible": true
+            }
+          ],
+          "perception_metrics": {
+            "raw_dom_size": 91966,
+            "normalized_text_size": 2665,
+            "total_links": 231,
+            "main_content_fragments": 17,
+            "candidate_links": 20,
+            "model_visible_fragments": 12
+          }
+        },
+        "executor": "managed-edge",
+        "latency_ms": 31.597199998941505
+      }
+    }
+  ],
+  "created_at": "2026-10-07T12:44:33.819293+00:00",
+  "updated_at": "2026-10-07T12:44:48.225191+00:00",
+  "links": {
+    "self": "/v1/runs/run_4d82040155e041c1b64f5b47f161cc80",
+    "trace": "/v1/runs/run_4d82040155e041c1b64f5b47f161cc80/trace",
+    "events": "/v1/runs/run_4d82040155e041c1b64f5b47f161cc80/events"
+  }
+}

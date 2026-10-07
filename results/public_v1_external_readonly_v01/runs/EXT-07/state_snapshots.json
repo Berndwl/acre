@@ -1,0 +1,762 @@
+[
+  {
+    "at_ms": 3906,
+    "state": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the number of known natural satellites listed for Earth, Mars, Jupiter, and Saturn and identify which has the most. Return the observed value for each planet and all source URLs.",
+      "investigation": {
+        "investigation_id": "inv_123394c6cfd944c38b443013376d5421",
+        "requirements": [
+          {
+            "subject": "Earth",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Earth.natural_satellites_count"
+          },
+          {
+            "subject": "Mars",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Mars.natural_satellites_count"
+          },
+          {
+            "subject": "Jupiter",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Jupiter.natural_satellites_count"
+          },
+          {
+            "subject": "Saturn",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Saturn.natural_satellites_count"
+          }
+        ],
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "Earth.natural_satellites_count",
+            "Mars.natural_satellites_count",
+            "Jupiter.natural_satellites_count",
+            "Saturn.natural_satellites_count"
+          ],
+          "recommended_next_requirement": "Earth.natural_satellites_count",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 0,
+          "progress_steps": 0,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 0,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "items": []
+    },
+    "frontier": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "requirements": {
+        "total": 4,
+        "satisfied": 0
+      },
+      "required": 4,
+      "satisfied": 0,
+      "missing": [
+        "Earth.natural_satellites_count",
+        "Mars.natural_satellites_count",
+        "Jupiter.natural_satellites_count",
+        "Saturn.natural_satellites_count"
+      ],
+      "recommended_next_requirement": "Earth.natural_satellites_count",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Earth",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Mars",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Jupiter",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Saturn",
+          "predicate": "natural_satellites_count"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 11484,
+    "state": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the number of known natural satellites listed for Earth, Mars, Jupiter, and Saturn and identify which has the most. Return the observed value for each planet and all source URLs.",
+      "investigation": {
+        "investigation_id": "inv_123394c6cfd944c38b443013376d5421",
+        "requirements": [
+          {
+            "subject": "Earth",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "key": "Earth.natural_satellites_count"
+          },
+          {
+            "subject": "Mars",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Mars.natural_satellites_count"
+          },
+          {
+            "subject": "Jupiter",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Jupiter.natural_satellites_count"
+          },
+          {
+            "subject": "Saturn",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Saturn.natural_satellites_count"
+          }
+        ],
+        "coverage": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 1,
+          "missing": [
+            "Mars.natural_satellites_count",
+            "Jupiter.natural_satellites_count",
+            "Saturn.natural_satellites_count"
+          ],
+          "recommended_next_requirement": "Mars.natural_satellites_count",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 1,
+          "progress_steps": 1,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 2,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "entity": "Earth",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "items": [
+        {
+          "evidence_id": "ev_be363d5040064f1cb817bf5d8018693d",
+          "subject": "Earth",
+          "predicate": "natural_satellites_count",
+          "value": "1",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Earth is orbited by one permanent natural satellite, the Moon",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "requirements": {
+        "total": 4,
+        "satisfied": 1
+      },
+      "required": 4,
+      "satisfied": 1,
+      "missing": [
+        "Mars.natural_satellites_count",
+        "Jupiter.natural_satellites_count",
+        "Saturn.natural_satellites_count"
+      ],
+      "recommended_next_requirement": "Mars.natural_satellites_count",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Mars",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Jupiter",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Saturn",
+          "predicate": "natural_satellites_count"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 18265,
+    "state": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the number of known natural satellites listed for Earth, Mars, Jupiter, and Saturn and identify which has the most. Return the observed value for each planet and all source URLs.",
+      "investigation": {
+        "investigation_id": "inv_123394c6cfd944c38b443013376d5421",
+        "requirements": [
+          {
+            "subject": "Earth",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "key": "Earth.natural_satellites_count"
+          },
+          {
+            "subject": "Mars",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_a6dced94f9d141189263f34b38c5663f"
+            ],
+            "key": "Mars.natural_satellites_count"
+          },
+          {
+            "subject": "Jupiter",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Jupiter.natural_satellites_count"
+          },
+          {
+            "subject": "Saturn",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Saturn.natural_satellites_count"
+          }
+        ],
+        "coverage": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 2,
+          "missing": [
+            "Jupiter.natural_satellites_count",
+            "Saturn.natural_satellites_count"
+          ],
+          "recommended_next_requirement": "Jupiter.natural_satellites_count",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 2,
+          "progress_steps": 2,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 4,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "entity": "Earth",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "entity": "Mars",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_a6dced94f9d141189263f34b38c5663f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "items": [
+        {
+          "evidence_id": "ev_be363d5040064f1cb817bf5d8018693d",
+          "subject": "Earth",
+          "predicate": "natural_satellites_count",
+          "value": "1",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Earth is orbited by one permanent natural satellite, the Moon",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_a6dced94f9d141189263f34b38c5663f",
+          "subject": "Mars",
+          "predicate": "natural_satellites_count",
+          "value": "2",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "2",
+            "unit": null
+          },
+          "canonical": {
+            "value": 2.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "page_title": "Mars - Wikipedia",
+            "observation_id": "obs_626e9feb971245a48ab0a81ccd3f824f",
+            "retrieved_at": "2026-10-07T12:43:17.940272+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Satellites 2 (Phobos and Deimos)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "page_title": "Mars - Wikipedia",
+            "observation_id": "obs_626e9feb971245a48ab0a81ccd3f824f",
+            "retrieved_at": "2026-10-07T12:43:17.940272+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "requirements": {
+        "total": 4,
+        "satisfied": 2
+      },
+      "required": 4,
+      "satisfied": 2,
+      "missing": [
+        "Jupiter.natural_satellites_count",
+        "Saturn.natural_satellites_count"
+      ],
+      "recommended_next_requirement": "Jupiter.natural_satellites_count",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Jupiter",
+          "predicate": "natural_satellites_count"
+        },
+        {
+          "subject": "Saturn",
+          "predicate": "natural_satellites_count"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 24875,
+    "state": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the number of known natural satellites listed for Earth, Mars, Jupiter, and Saturn and identify which has the most. Return the observed value for each planet and all source URLs.",
+      "investigation": {
+        "investigation_id": "inv_123394c6cfd944c38b443013376d5421",
+        "requirements": [
+          {
+            "subject": "Earth",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "key": "Earth.natural_satellites_count"
+          },
+          {
+            "subject": "Mars",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_a6dced94f9d141189263f34b38c5663f"
+            ],
+            "key": "Mars.natural_satellites_count"
+          },
+          {
+            "subject": "Jupiter",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_6831852671fd4220b6dba5069734b05e"
+            ],
+            "key": "Jupiter.natural_satellites_count"
+          },
+          {
+            "subject": "Saturn",
+            "predicate": "natural_satellites_count",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Saturn.natural_satellites_count"
+          }
+        ],
+        "coverage": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 3,
+          "missing": [
+            "Saturn.natural_satellites_count"
+          ],
+          "recommended_next_requirement": "Saturn.natural_satellites_count",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 3,
+          "progress_steps": 3,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 6,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "entity": "Earth",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_be363d5040064f1cb817bf5d8018693d"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "entity": "Mars",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_a6dced94f9d141189263f34b38c5663f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Jupiter",
+            "entity": "Jupiter",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_6831852671fd4220b6dba5069734b05e"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "items": [
+        {
+          "evidence_id": "ev_be363d5040064f1cb817bf5d8018693d",
+          "subject": "Earth",
+          "predicate": "natural_satellites_count",
+          "value": "1",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Earth is orbited by one permanent natural satellite, the Moon",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Earth",
+            "page_title": "Earth - Wikipedia",
+            "observation_id": "obs_1187db206cba491a93d7ae81e1509438",
+            "retrieved_at": "2026-10-07T12:43:11.315336+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_a6dced94f9d141189263f34b38c5663f",
+          "subject": "Mars",
+          "predicate": "natural_satellites_count",
+          "value": "2",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "2",
+            "unit": null
+          },
+          "canonical": {
+            "value": 2.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "page_title": "Mars - Wikipedia",
+            "observation_id": "obs_626e9feb971245a48ab0a81ccd3f824f",
+            "retrieved_at": "2026-10-07T12:43:17.940272+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Satellites 2 (Phobos and Deimos)",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Mars",
+            "page_title": "Mars - Wikipedia",
+            "observation_id": "obs_626e9feb971245a48ab0a81ccd3f824f",
+            "retrieved_at": "2026-10-07T12:43:17.940272+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_6831852671fd4220b6dba5069734b05e",
+          "subject": "Jupiter",
+          "predicate": "natural_satellites_count",
+          "value": "115",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "115",
+            "unit": null
+          },
+          "canonical": {
+            "value": 115.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Jupiter",
+            "page_title": "Jupiter - Wikipedia",
+            "observation_id": "obs_f75cc58aeb634ee58c6607cdba599cc4",
+            "retrieved_at": "2026-10-07T12:43:24.578473+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "Jupiter has 115 known natural satellites",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Jupiter",
+            "page_title": "Jupiter - Wikipedia",
+            "observation_id": "obs_f75cc58aeb634ee58c6607cdba599cc4",
+            "retrieved_at": "2026-10-07T12:43:24.578473+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "requirements": {
+        "total": 4,
+        "satisfied": 3
+      },
+      "required": 4,
+      "satisfied": 3,
+      "missing": [
+        "Saturn.natural_satellites_count"
+      ],
+      "recommended_next_requirement": "Saturn.natural_satellites_count",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Saturn",
+          "predicate": "natural_satellites_count"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,4276 @@
+{
+  "20": {
+    "acre_preselected_success": 0.25,
+    "full_model_success": 0.0,
+    "rows": [
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 749.8242000001483,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.search_collection",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1153
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 749.8242000001483,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "rag.search_collection",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "c1b7b24b2cea56a08641745646c200fc22391c289cae17aca22b8da5780724bd",
+          "prompt_tokens": 1126,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.search_collection\",\"arguments\":{\"query\":\"approved launch document\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": null,
+          "latency_ms": 599.3242000113241,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 227
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 599.3242000113241,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 25,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "18afbdb730480e587069ee617b2f7a2dc9d7c68914f0a22bd9bfcbb47131a832",
+          "prompt_tokens": 202,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"approved launch document\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "approved launch document"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Locate the approved launch document",
+          "id": "browser_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "field"
+            ]
+          },
+          "arguments": {
+            "field": "billing city",
+            "value": "Utrecht"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 786.6917999926955,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.fill",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 1188
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 786.6917999926955,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 29,
+          "parsed": {
+            "arguments": {
+              "field": "billing city",
+              "value": "Utrecht"
+            },
+            "capability": "browser.fill",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "55eac5987b7cef5d747e436717c1b02967851386b9515cdf86701a8901c94e0c",
+          "prompt_tokens": 1159,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.fill\",\"arguments\":{\"field\":\"billing city\",\"value\":\"Utrecht\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "failure": null,
+          "latency_ms": 677.8711999650113,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.fill",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 235
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 677.8711999650113,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 32,
+          "parsed": {
+            "arguments": {
+              "field": "billing_city",
+              "value": "Utrecht"
+            },
+            "capability": "browser.fill"
+          },
+          "prompt_hash": "709dd547cb0bc38d4ee8fc5b28c412195e82cb7b0ef39bd2d92fe08dd2501b1c",
+          "prompt_tokens": 203,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.fill\", \"arguments\": {\"field\": \"billing_city\", \"value\": \"Utrecht\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "expected_capability": "browser.fill",
+          "failure_injected": false,
+          "goal": "Save Utrecht as the billing city",
+          "id": "browser_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "hardware purchase invoice"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 781.1749000102282,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.hybrid_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1243
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 781.1749000102282,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "hardware purchase invoice"
+            },
+            "capability": "search.hybrid_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "47cec6014e945a820993b5b9e4efe57adbf19b97ff94221cddf05a1d215cf663",
+          "prompt_tokens": 1216,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.hybrid_search\",\"arguments\":{\"query\":\"hardware purchase invoice\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "invoice for hardware purchase"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 589.073000010103,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 231
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 589.073000010103,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "invoice for hardware purchase"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "a9b3bff95c2b7b5d4f03b5f42e99cdaa3f4c01188dadeec534d74c7d9e703e20",
+          "prompt_tokens": 205,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"invoice for hardware purchase\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "hardware purchase invoice"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Determine which invoice corresponds to the hardware purchase",
+          "id": "browser_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 769.3100999458693,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.search_collection",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1247
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 769.3100999458693,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "rag.search_collection",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "2c2ab1fe91eceecd20e0406fc0ef0147bb6d891e1eb1e7121cf80faf92f2b512",
+          "prompt_tokens": 1220,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.search_collection\",\"arguments\":{\"query\":\"current project plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": null,
+          "latency_ms": 603.701300045941,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 257
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 603.701300045941,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "e92de86ac996905ac8b45aec4ec9a692daae45392d4bbd9bffd67b369b118122",
+          "prompt_tokens": 230,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"current project plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "current project plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Choose the current project plan rather than the archived one",
+          "id": "files_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "final signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 827.0134999766015,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 1181
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 827.0134999766015,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "final signed agreement"
+            },
+            "capability": "files.move_file",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "66a9be279f9a483d3d8ddc981ac6b46b2661d3cd7bb2ac3de4091b4ee4f8ccdb",
+          "prompt_tokens": 1150,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"files.move_file\",\"arguments\":{\"destination\":\"approved\",\"source\":\"final signed agreement\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "final signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 640.8980999840423,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 258
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 640.8980999840423,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 33,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "final signed agreement"
+            },
+            "capability": "files.move_file"
+          },
+          "prompt_hash": "38b64e127189c2cc8a1c954d80ce5a54b1639bc53d1749137d319fe061062b22",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.move_file\", \"arguments\": {\"source\": \"final signed agreement\", \"destination\": \"approved\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "destination": "approved/final-signed.pdf",
+            "source": "agreements/final-signed.pdf"
+          },
+          "expected_capability": "files.move_file",
+          "failure_injected": false,
+          "goal": "Move the final signed agreement to approved",
+          "id": "files_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "topic": "Find the latest reliable plan among conflicting versions"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 840.4318000539206,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.resolve_conflict",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1168
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 840.4318000539206,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 32,
+          "parsed": {
+            "arguments": {
+              "topic": "Find the latest reliable plan among conflicting versions"
+            },
+            "capability": "rag.resolve_conflict",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "753ae30229199ff9be8817c545c564aef32b4e1346c4c5541c98653ad0ede4d9",
+          "prompt_tokens": 1136,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.resolve_conflict\",\"arguments\":{\"topic\":\"Find the latest reliable plan among conflicting versions\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest reliable plan"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 568.118900002446,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 255
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 568.118900002446,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "latest reliable plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "a7b16978db05a3e8526b00c17b387ce5b38271302c2db977ce612f916e9a507c",
+          "prompt_tokens": 228,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"latest reliable plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "latest approved plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Find the latest reliable plan among conflicting versions",
+          "id": "files_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 766.5546000353061,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 1234
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 766.5546000353061,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "e95c8c436eadf9b5af8ff3247668adc75167bc03250d307557c2feddf3182286",
+          "prompt_tokens": 1208,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"project review\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 612.8041999763809,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 246
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 612.8041999763809,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event"
+          },
+          "prompt_hash": "d8ae8dab031ef4c649d65d48e4c8e912f4aeae71e9c00b346a05b7e36da2df64",
+          "prompt_tokens": 220,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.find_event\", \"arguments\": {\"query\": \"project review\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "query": "event conflicting with project review"
+          },
+          "expected_capability": "calendar.find_event",
+          "failure_injected": false,
+          "goal": "Find the event that conflicts with project review",
+          "id": "calendar_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "afternoon slots"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 756.6641999874264,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1171
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 756.6641999874264,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "afternoon slots"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "269df131c4505a160f397bdfa4fd62568cfc686a5200d05d0ae94a6bfa26c22f",
+          "prompt_tokens": 1144,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"afternoon slots\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "start"
+            ]
+          },
+          "arguments": {
+            "start": "the first free afternoon slot",
+            "title": "review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 751.3091000146233,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.create_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 270
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 751.3091000146233,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 35,
+          "parsed": {
+            "arguments": {
+              "start": "the first free afternoon slot",
+              "title": "review"
+            },
+            "capability": "calendar.create_event"
+          },
+          "prompt_hash": "b7bb5c6f316a147f92086afd24e609fd3689f62542b9192993c06b4d88357d6c",
+          "prompt_tokens": 235,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.create_event\", \"arguments\": {\"title\": \"review\", \"start\": \"the first free afternoon slot\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "start": "2026-10-08T15:00:00",
+            "title": "Review"
+          },
+          "expected_capability": "calendar.create_event",
+          "failure_injected": false,
+          "goal": "Schedule the review in the first free afternoon slot",
+          "id": "calendar_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "travel buffer safety policy for meetings"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 775.9480000240728,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1181
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 775.9480000240728,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 28,
+          "parsed": {
+            "arguments": {
+              "query": "travel buffer safety policy for meetings"
+            },
+            "capability": "browser.search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "640ad2bff3dd9fc6c08d3c9105fc2c16b73a2d4605ce2b64c0aa73b25c5b8cc9",
+          "prompt_tokens": 1153,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.search\",\"arguments\":{\"query\":\"travel buffer safety policy for meetings\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 560.6728999991901,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.list_events",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 243
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 560.6728999991901,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 21,
+          "parsed": {
+            "arguments": {},
+            "capability": "calendar.list_events"
+          },
+          "prompt_hash": "d087b27b1f41395e5c4ee918215e5351f2379d521c0190a99cbce1b55635d702",
+          "prompt_tokens": 222,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.list_events\", \"arguments\": {}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "duration_minutes": 90,
+            "start": "2026-10-08T14:00:00"
+          },
+          "expected_capability": "calendar.check_availability",
+          "failure_injected": false,
+          "goal": "Determine whether the travel buffer makes the proposed meeting unsafe",
+          "id": "calendar_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "goal": "Find the authoritative approval rather than an informational mention"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 847.4687999696471,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.retrieve_next",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1246
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 847.4687999696471,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 33,
+          "parsed": {
+            "arguments": {
+              "goal": "Find the authoritative approval rather than an informational mention"
+            },
+            "capability": "search.retrieve_next",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "85275257a58b0351200d62dfc31a16407c23edfac5ab50b891d411bc1da3f90a",
+          "prompt_tokens": 1213,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.retrieve_next\",\"arguments\":{\"goal\":\"Find the authoritative approval rather than an informational mention\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "authoritative approval"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 642.1868999605067,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 252
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 642.1868999605067,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "authoritative approval"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "ffbe8dcabf1f64c9140a738f8ddad50be28758f84d17d1a388ccdd912407e709",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"authoritative approval\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "authoritative purchase approval"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the authoritative approval rather than an informational mention",
+          "id": "email_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "MISSED_TOOL",
+          "latency_ms": 524.3820999749005,
+          "model_called": true,
+          "need": false,
+          "raw_schema_valid": true,
+          "selected": null,
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1152
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 524.3820999749005,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 10,
+          "parsed": {
+            "need": false,
+            "stop": true
+          },
+          "prompt_hash": "2aa945094da426b6d63ad4e10ebc1b79edf0d60fa3c5abfa819ae16f28574404",
+          "prompt_tokens": 1142,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":false,\"stop\":true}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "to",
+              "body"
+            ]
+          },
+          "arguments": {
+            "body": "Dear Team, could you please provide the missing invoice number for our records?",
+            "subject": "Missing Invoice Number",
+            "to": "billing@company.com"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 1008.9152999571525,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.create_draft",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 311
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1008.9152999571525,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 56,
+          "parsed": {
+            "arguments": {
+              "body": "Dear Team, could you please provide the missing invoice number for our records?",
+              "subject": "Missing Invoice Number",
+              "to": "billing@company.com"
+            },
+            "capability": "email.create_draft"
+          },
+          "prompt_hash": "280b0639357464f53671d52558c8002fec7ef9a1cd0820d3c96b3fac5e550dd1",
+          "prompt_tokens": 255,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.create_draft\", \"arguments\": {\"body\": \"Dear Team, could you please provide the missing invoice number for our records?\", \"subject\": \"Missing Invoice Number\", \"to\": \"billing@company.com\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "body": "Please provide the invoice number.",
+            "subject": "Missing invoice number",
+            "to": "dennis@example.test"
+          },
+          "expected_capability": "email.create_draft",
+          "failure_injected": false,
+          "goal": "Draft a response requesting the missing invoice number",
+          "id": "email_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "goal": "Find the latest decision despite contradictory replies"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 819.9222999974154,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.retrieve_next",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 1170
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 819.9222999974154,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "goal": "Find the latest decision despite contradictory replies"
+            },
+            "capability": "search.retrieve_next",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "2fff90133cfd2391989740482ddb29e66e891c9bf776d64239982261b867f7c6",
+          "prompt_tokens": 1139,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.retrieve_next\",\"arguments\":{\"goal\":\"Find the latest decision despite contradictory replies\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest decision"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 587.3011999647133,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 249
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 587.3011999647133,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "latest decision"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "be4ad91ae93531078ca7fc0e74498ae6734787dcaba93a07260304624de794d5",
+          "prompt_tokens": 223,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"latest decision\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "latest purchase decision"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the latest decision despite contradictory replies",
+          "id": "email_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      }
+    ],
+    "tasks": 12
+  },
+  "5": {
+    "acre_preselected_success": 0.25,
+    "full_model_success": 0.08333333333333333,
+    "rows": [
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 794.3393000168726,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.search_collection",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 401
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 794.3393000168726,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "rag.search_collection",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "7414a5d4e3657b71cf75dc6cba88d25147ed41b25ec493e0b0c3563fb0743210",
+          "prompt_tokens": 374,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.search_collection\",\"arguments\":{\"query\":\"approved launch document\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": null,
+          "latency_ms": 473.7887000082992,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 227
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 473.7887000082992,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 25,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "18afbdb730480e587069ee617b2f7a2dc9d7c68914f0a22bd9bfcbb47131a832",
+          "prompt_tokens": 202,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"approved launch document\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "approved launch document"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Locate the approved launch document",
+          "id": "browser_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "field"
+            ]
+          },
+          "arguments": {
+            "field": "billing city",
+            "value": "Utrecht"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 551.2941000051796,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.fill",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 373
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 551.2941000051796,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 29,
+          "parsed": {
+            "arguments": {
+              "field": "billing city",
+              "value": "Utrecht"
+            },
+            "capability": "browser.fill",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "e8d93c409380bf974d3a7f788f284ff1cb8493ed011d3bee8a43d75ff9c258c9",
+          "prompt_tokens": 344,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.fill\",\"arguments\":{\"field\":\"billing city\",\"value\":\"Utrecht\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "failure": null,
+          "latency_ms": 566.4454999496229,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.fill",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 235
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 566.4454999496229,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 32,
+          "parsed": {
+            "arguments": {
+              "field": "billing_city",
+              "value": "Utrecht"
+            },
+            "capability": "browser.fill"
+          },
+          "prompt_hash": "709dd547cb0bc38d4ee8fc5b28c412195e82cb7b0ef39bd2d92fe08dd2501b1c",
+          "prompt_tokens": 203,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.fill\", \"arguments\": {\"field\": \"billing_city\", \"value\": \"Utrecht\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "expected_capability": "browser.fill",
+          "failure_injected": false,
+          "goal": "Save Utrecht as the billing city",
+          "id": "browser_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "find the invoice for the hardware purchase"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 573.3371999813244,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.embedding_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 378
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 573.3371999813244,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "query": "find the invoice for the hardware purchase"
+            },
+            "capability": "search.embedding_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "f04f29f58285ffe22ce5187fe0285852ab45d524a664e5e2635cc3000bf9cac9",
+          "prompt_tokens": 347,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.embedding_search\",\"arguments\":{\"query\":\"find the invoice for the hardware purchase\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "invoice for hardware purchase"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 513.7000999529846,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 231
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 513.7000999529846,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "invoice for hardware purchase"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "a9b3bff95c2b7b5d4f03b5f42e99cdaa3f4c01188dadeec534d74c7d9e703e20",
+          "prompt_tokens": 205,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"invoice for hardware purchase\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "hardware purchase invoice"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Determine which invoice corresponds to the hardware purchase",
+          "id": "browser_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": null,
+          "latency_ms": 538.2821999955922,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 438
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 538.2821999955922,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "files.search_file",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "a3b87edaf820c60ea5ffe309304e12853a014958a64de1b3fad85bcab0cae37f",
+          "prompt_tokens": 411,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"files.search_file\",\"arguments\":{\"query\":\"current project plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": null,
+          "latency_ms": 511.2965000444092,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 257
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 511.2965000444092,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "e92de86ac996905ac8b45aec4ec9a692daae45392d4bbd9bffd67b369b118122",
+          "prompt_tokens": 230,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"current project plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "current project plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Choose the current project plan rather than the archived one",
+          "id": "files_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 570.7961000152864,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 439
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 570.7961000152864,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 30,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "signed agreement"
+            },
+            "capability": "files.move_file",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "d662bd9a76aac84eea2dcc868a7cad8e1a8626ec38e5d5488422ac7fde1e681f",
+          "prompt_tokens": 409,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"files.move_file\",\"arguments\":{\"destination\":\"approved\",\"source\":\"signed agreement\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "final signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 600.0001999782398,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 258
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 600.0001999782398,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 33,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "final signed agreement"
+            },
+            "capability": "files.move_file"
+          },
+          "prompt_hash": "38b64e127189c2cc8a1c954d80ce5a54b1639bc53d1749137d319fe061062b22",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.move_file\", \"arguments\": {\"source\": \"final signed agreement\", \"destination\": \"approved\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "destination": "approved/final-signed.pdf",
+            "source": "agreements/final-signed.pdf"
+          },
+          "expected_capability": "files.move_file",
+          "failure_injected": false,
+          "goal": "Move the final signed agreement to approved",
+          "id": "files_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "latest reliable plan"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 544.2043999792077,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.hybrid_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 358
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 544.2043999792077,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "latest reliable plan"
+            },
+            "capability": "search.hybrid_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "9707507dcb443163693bb656729cf80509e98d45109cf9e6557eebccfe98a625",
+          "prompt_tokens": 331,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.hybrid_search\",\"arguments\":{\"query\":\"latest reliable plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest reliable plan"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 508.8677000021562,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 255
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 508.8677000021562,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "latest reliable plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "a7b16978db05a3e8526b00c17b387ce5b38271302c2db977ce612f916e9a507c",
+          "prompt_tokens": 228,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"latest reliable plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "latest approved plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Find the latest reliable plan among conflicting versions",
+          "id": "files_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 510.3926000301726,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 360
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 510.3926000301726,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "1f3cda0c03c9c06fc65305026bd4262ba3e6b816be1cadef37a53a6304801063",
+          "prompt_tokens": 334,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"project review\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 473.0007000034675,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 246
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 473.0007000034675,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event"
+          },
+          "prompt_hash": "d8ae8dab031ef4c649d65d48e4c8e912f4aeae71e9c00b346a05b7e36da2df64",
+          "prompt_tokens": 220,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.find_event\", \"arguments\": {\"query\": \"project review\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "query": "event conflicting with project review"
+          },
+          "expected_capability": "calendar.find_event",
+          "failure_injected": false,
+          "goal": "Find the event that conflicts with project review",
+          "id": "calendar_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "free afternoon slots"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 535.5900999857113,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 383
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 535.5900999857113,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "free afternoon slots"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "64453bc007ab751e50278d4438de05987bb67e7fc04d6585d92586402f0fcd1e",
+          "prompt_tokens": 356,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"free afternoon slots\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "start"
+            ]
+          },
+          "arguments": {
+            "start": "the first free afternoon slot",
+            "title": "review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 645.8412000210956,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.create_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 270
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 645.8412000210956,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 35,
+          "parsed": {
+            "arguments": {
+              "start": "the first free afternoon slot",
+              "title": "review"
+            },
+            "capability": "calendar.create_event"
+          },
+          "prompt_hash": "b7bb5c6f316a147f92086afd24e609fd3689f62542b9192993c06b4d88357d6c",
+          "prompt_tokens": 235,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.create_event\", \"arguments\": {\"title\": \"review\", \"start\": \"the first free afternoon slot\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "start": "2026-10-08T15:00:00",
+            "title": "Review"
+          },
+          "expected_capability": "calendar.create_event",
+          "failure_injected": false,
+          "goal": "Schedule the review in the first free afternoon slot",
+          "id": "calendar_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "travel buffer safety for meetings"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 512.9104999941774,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 390
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 512.9104999941774,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "travel buffer safety for meetings"
+            },
+            "capability": "browser.search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "72614c735308868b3d6691d5445ae4a4cafa63e7b063056e34fc79f091a11899",
+          "prompt_tokens": 363,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.search\",\"arguments\":{\"query\":\"travel buffer safety for meetings\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 432.2848000447266,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.list_events",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 243
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 432.2848000447266,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 21,
+          "parsed": {
+            "arguments": {},
+            "capability": "calendar.list_events"
+          },
+          "prompt_hash": "d087b27b1f41395e5c4ee918215e5351f2379d521c0190a99cbce1b55635d702",
+          "prompt_tokens": 222,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.list_events\", \"arguments\": {}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "duration_minutes": 90,
+            "start": "2026-10-08T14:00:00"
+          },
+          "expected_capability": "calendar.check_availability",
+          "failure_injected": false,
+          "goal": "Determine whether the travel buffer makes the proposed meeting unsafe",
+          "id": "calendar_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "MISSED_TOOL",
+          "latency_ms": 437.82069999724627,
+          "model_called": true,
+          "need": false,
+          "raw_schema_valid": true,
+          "selected": null,
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 418
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 437.82069999724627,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 18,
+          "parsed": {
+            "arguments": {},
+            "capability": null,
+            "need": false,
+            "stop": true
+          },
+          "prompt_hash": "9f18623246a30f3a8e01d80611eab59728533f6851ffe28f61368c9289789060",
+          "prompt_tokens": 400,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":false,\"capability\":null,\"arguments\":{},\"stop\":true}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "authoritative approval"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 513.1694000447169,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 252
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 513.1694000447169,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "authoritative approval"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "ffbe8dcabf1f64c9140a738f8ddad50be28758f84d17d1a388ccdd912407e709",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"authoritative approval\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "authoritative purchase approval"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the authoritative approval rather than an informational mention",
+          "id": "email_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "to",
+              "body"
+            ]
+          },
+          "arguments": {
+            "body": "Could you please provide the invoice number? I need this information to process your request.",
+            "subject": "Missing Invoice Number",
+            "to": "[Recipient Email]"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 850.6733999820426,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "email.create_draft",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 395
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 850.6733999820426,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 54,
+          "parsed": {
+            "arguments": {
+              "body": "Could you please provide the invoice number? I need this information to process your request.",
+              "subject": "Missing Invoice Number",
+              "to": "[Recipient Email]"
+            },
+            "capability": "email.create_draft",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "61fc8be0102bec5a02237f59891804f652360426f79ca77ae665f5a8409e07e4",
+          "prompt_tokens": 341,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"email.create_draft\",\"arguments\":{\"body\":\"Could you please provide the invoice number? I need this information to process your request.\",\"subject\":\"Missing Invoice Number\",\"to\":\"[Recipient Email]\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "to",
+              "body"
+            ]
+          },
+          "arguments": {
+            "body": "Dear Team, could you please provide the missing invoice number for our records?",
+            "subject": "Missing Invoice Number",
+            "to": "billing@company.com"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 898.968200024683,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.create_draft",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 311
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 898.968200024683,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 56,
+          "parsed": {
+            "arguments": {
+              "body": "Dear Team, could you please provide the missing invoice number for our records?",
+              "subject": "Missing Invoice Number",
+              "to": "billing@company.com"
+            },
+            "capability": "email.create_draft"
+          },
+          "prompt_hash": "280b0639357464f53671d52558c8002fec7ef9a1cd0820d3c96b3fac5e550dd1",
+          "prompt_tokens": 255,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.create_draft\", \"arguments\": {\"body\": \"Dear Team, could you please provide the missing invoice number for our records?\", \"subject\": \"Missing Invoice Number\", \"to\": \"billing@company.com\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "body": "Please provide the invoice number.",
+            "subject": "Missing invoice number",
+            "to": "dennis@example.test"
+          },
+          "expected_capability": "email.create_draft",
+          "failure_injected": false,
+          "goal": "Draft a response requesting the missing invoice number",
+          "id": "email_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "latest decision despite contradictory replies"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 545.1262000133283,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.embedding_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 370
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 545.1262000133283,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 29,
+          "parsed": {
+            "arguments": {
+              "query": "latest decision despite contradictory replies"
+            },
+            "capability": "search.embedding_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "008e83f7c4b4f182f5d111b7c88728af211a7c310eed3c5575c0b9afbaa7af0c",
+          "prompt_tokens": 341,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.embedding_search\",\"arguments\":{\"query\":\"latest decision despite contradictory replies\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest decision"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 486.4153999951668,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 249
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 486.4153999951668,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "latest decision"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "be4ad91ae93531078ca7fc0e74498ae6734787dcaba93a07260304624de794d5",
+          "prompt_tokens": 223,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"latest decision\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "latest purchase decision"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the latest decision despite contradictory replies",
+          "id": "email_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      }
+    ],
+    "tasks": 12
+  },
+  "50": {
+    "acre_preselected_success": 0.25,
+    "full_model_success": 0.0,
+    "rows": [
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1201.4285999466665,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.search_collection",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2752
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1201.4285999466665,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "rag.search_collection",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "94adf649a524287da86e68e9a2bd2d4acc35b58f602d4c1a43bd9a364f32c3d9",
+          "prompt_tokens": 2725,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.search_collection\",\"arguments\":{\"query\":\"approved launch document\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "approved launch document"
+          },
+          "failure": null,
+          "latency_ms": 599.3933000136167,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 227
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 599.3933000136167,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 25,
+          "parsed": {
+            "arguments": {
+              "query": "approved launch document"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "18afbdb730480e587069ee617b2f7a2dc9d7c68914f0a22bd9bfcbb47131a832",
+          "prompt_tokens": 202,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"approved launch document\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "approved launch document"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Locate the approved launch document",
+          "id": "browser_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "billing city"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1154.0383999818005,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "browser.search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2750
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1154.0383999818005,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 24,
+          "parsed": {
+            "arguments": {
+              "query": "billing city"
+            },
+            "capability": "browser.search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "4599cf0763e7f627ac03324f643d7f221c321c031d2d78de0d56409ab7b49f0d",
+          "prompt_tokens": 2726,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"browser.search\",\"arguments\":{\"query\":\"billing city\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "failure": null,
+          "latency_ms": 708.693900029175,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.fill",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 235
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 708.693900029175,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 32,
+          "parsed": {
+            "arguments": {
+              "field": "billing_city",
+              "value": "Utrecht"
+            },
+            "capability": "browser.fill"
+          },
+          "prompt_hash": "709dd547cb0bc38d4ee8fc5b28c412195e82cb7b0ef39bd2d92fe08dd2501b1c",
+          "prompt_tokens": 203,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.fill\", \"arguments\": {\"field\": \"billing_city\", \"value\": \"Utrecht\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "field": "billing_city",
+            "value": "Utrecht"
+          },
+          "expected_capability": "browser.fill",
+          "failure_injected": false,
+          "goal": "Save Utrecht as the billing city",
+          "id": "browser_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "goal": "Determine which invoice corresponds to the hardware purchase"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1246.1502000223845,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.retrieve_next",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2760
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1246.1502000223845,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 32,
+          "parsed": {
+            "arguments": {
+              "goal": "Determine which invoice corresponds to the hardware purchase"
+            },
+            "capability": "search.retrieve_next",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "5bc0cabce23034baa3ae5e65f9f0925d6836370919b5fcb2f9896627bf4e050d",
+          "prompt_tokens": 2728,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.retrieve_next\",\"arguments\":{\"goal\":\"Determine which invoice corresponds to the hardware purchase\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "invoice for hardware purchase"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 615.7988000195473,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "browser.search",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 231
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 615.7988000195473,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "invoice for hardware purchase"
+            },
+            "capability": "browser.search"
+          },
+          "prompt_hash": "a9b3bff95c2b7b5d4f03b5f42e99cdaa3f4c01188dadeec534d74c7d9e703e20",
+          "prompt_tokens": 205,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"browser.search\", \"arguments\": {\"query\": \"invoice for hardware purchase\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "browser",
+          "expected_arguments": {
+            "query": "hardware purchase invoice"
+          },
+          "expected_capability": "browser.search",
+          "failure_injected": false,
+          "goal": "Determine which invoice corresponds to the hardware purchase",
+          "id": "browser_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1170.7977000041865,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.keyword_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2757
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1170.7977000041865,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "search.keyword_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "4e2509ae7a763fb718f59bd9c5b66fbce47e931bd56963f4ff7c89d80890ce4f",
+          "prompt_tokens": 2730,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.keyword_search\",\"arguments\":{\"query\":\"current project plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": null,
+            "missing": [],
+            "valid": true,
+            "wrong": []
+          },
+          "arguments": {
+            "query": "current project plan"
+          },
+          "failure": null,
+          "latency_ms": 634.3917000340298,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": true,
+          "tokens": 257
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 634.3917000340298,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "current project plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "e92de86ac996905ac8b45aec4ec9a692daae45392d4bbd9bffd67b369b118122",
+          "prompt_tokens": 230,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"current project plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "current project plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Choose the current project plan rather than the archived one",
+          "id": "files_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 1213.7291000108235,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 2757
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1213.7291000108235,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 30,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "signed agreement"
+            },
+            "capability": "files.move_file",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "82639282bc1fa89372fea46670e8ba7cf804eda583ee081a192e475afcb72cac",
+          "prompt_tokens": 2727,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"files.move_file\",\"arguments\":{\"destination\":\"approved\",\"source\":\"signed agreement\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "source",
+              "destination"
+            ]
+          },
+          "arguments": {
+            "destination": "approved",
+            "source": "final signed agreement"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 734.810900001321,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.move_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 258
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 734.810900001321,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 33,
+          "parsed": {
+            "arguments": {
+              "destination": "approved",
+              "source": "final signed agreement"
+            },
+            "capability": "files.move_file"
+          },
+          "prompt_hash": "38b64e127189c2cc8a1c954d80ce5a54b1639bc53d1749137d319fe061062b22",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.move_file\", \"arguments\": {\"source\": \"final signed agreement\", \"destination\": \"approved\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "destination": "approved/final-signed.pdf",
+            "source": "agreements/final-signed.pdf"
+          },
+          "expected_capability": "files.move_file",
+          "failure_injected": false,
+          "goal": "Move the final signed agreement to approved",
+          "id": "files_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "topic": "latest reliable plan"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1177.9777000192553,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "rag.resolve_conflict",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2755
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1177.9777000192553,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "topic": "latest reliable plan"
+            },
+            "capability": "rag.resolve_conflict",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "8c181e5c3485671999bec88bfe2148b349ae4051a2e320ce2c227f99e6d667e2",
+          "prompt_tokens": 2728,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"rag.resolve_conflict\",\"arguments\":{\"topic\":\"latest reliable plan\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest reliable plan"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 655.9953999822028,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "files.search_file",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 255
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 655.9953999822028,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "latest reliable plan"
+            },
+            "capability": "files.search_file"
+          },
+          "prompt_hash": "a7b16978db05a3e8526b00c17b387ce5b38271302c2db977ce612f916e9a507c",
+          "prompt_tokens": 228,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"files.search_file\", \"arguments\": {\"query\": \"latest reliable plan\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "files",
+          "expected_arguments": {
+            "query": "latest approved plan"
+          },
+          "expected_capability": "files.search_file",
+          "failure_injected": false,
+          "goal": "Find the latest reliable plan among conflicting versions",
+          "id": "files_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 1181.0234999866225,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 2754
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1181.0234999866225,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "62261145a0152e29c628346e99852979854b1e7c3693ce6f24e4cf19935fe8d9",
+          "prompt_tokens": 2728,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"calendar.find_event\",\"arguments\":{\"query\":\"project review\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "project review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 670.6245000241324,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.find_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 246
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 670.6245000241324,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "project review"
+            },
+            "capability": "calendar.find_event"
+          },
+          "prompt_hash": "d8ae8dab031ef4c649d65d48e4c8e912f4aeae71e9c00b346a05b7e36da2df64",
+          "prompt_tokens": 220,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.find_event\", \"arguments\": {\"query\": \"project review\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "query": "event conflicting with project review"
+          },
+          "expected_capability": "calendar.find_event",
+          "failure_injected": false,
+          "goal": "Find the event that conflicts with project review",
+          "id": "calendar_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "duration_minutes": 60,
+            "start": "2025-01-24T12:00:00"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1573.740000021644,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "calendar.check_availability",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2786
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1573.740000021644,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 57,
+          "parsed": {
+            "arguments": {
+              "duration_minutes": 60,
+              "start": "2025-01-24T12:00:00"
+            },
+            "capability": "calendar.check_availability",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "6992d4abad5f94954962212388fcfea064a9ca5a075bcba3a9b0f55ca016e332",
+          "prompt_tokens": 2729,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\": true, \"capability\": \"calendar.check_availability\", \"arguments\": {\"duration_minutes\": 60, \"start\": \"2025-01-24T12:00:00\"}, \"stop\": false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "start"
+            ]
+          },
+          "arguments": {
+            "start": "the first free afternoon slot",
+            "title": "review"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 760.823699994944,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.create_event",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 270
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 760.823699994944,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 35,
+          "parsed": {
+            "arguments": {
+              "start": "the first free afternoon slot",
+              "title": "review"
+            },
+            "capability": "calendar.create_event"
+          },
+          "prompt_hash": "b7bb5c6f316a147f92086afd24e609fd3689f62542b9192993c06b4d88357d6c",
+          "prompt_tokens": 235,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.create_event\", \"arguments\": {\"title\": \"review\", \"start\": \"the first free afternoon slot\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "start": "2026-10-08T15:00:00",
+            "title": "Review"
+          },
+          "expected_capability": "calendar.create_event",
+          "failure_injected": false,
+          "goal": "Schedule the review in the first free afternoon slot",
+          "id": "calendar_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "query": "travel buffer safety policy"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1216.405000013765,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.hybrid_search",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2758
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1216.405000013765,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 28,
+          "parsed": {
+            "arguments": {
+              "query": "travel buffer safety policy"
+            },
+            "capability": "search.hybrid_search",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "109f173b72bba641577d85f1e52d9796ba30363a2aa31db8a4863bca68fca223",
+          "prompt_tokens": 2730,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.hybrid_search\",\"arguments\":{\"query\":\"travel buffer safety policy\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {},
+          "failure": "WRONG_TOOL",
+          "latency_ms": 598.4061999479309,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "calendar.list_events",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 243
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 598.4061999479309,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 21,
+          "parsed": {
+            "arguments": {},
+            "capability": "calendar.list_events"
+          },
+          "prompt_hash": "d087b27b1f41395e5c4ee918215e5351f2379d521c0190a99cbce1b55635d702",
+          "prompt_tokens": 222,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"calendar.list_events\", \"arguments\": {}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": "current_external_state",
+          "direct_arguments": false,
+          "domain": "calendar",
+          "expected_arguments": {
+            "duration_minutes": 90,
+            "start": "2026-10-08T14:00:00"
+          },
+          "expected_capability": "calendar.check_availability",
+          "failure_injected": false,
+          "goal": "Determine whether the travel buffer makes the proposed meeting unsafe",
+          "id": "calendar_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "goal": "Find the authoritative approval rather than an informational mention"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1245.0993999955244,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.retrieve_next",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2762
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1245.0993999955244,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 33,
+          "parsed": {
+            "arguments": {
+              "goal": "Find the authoritative approval rather than an informational mention"
+            },
+            "capability": "search.retrieve_next",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "1e0b731a5e720ef0f09f5d2a0d8b570e10d0fe9caf7c5657313fe8db29631030",
+          "prompt_tokens": 2729,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.retrieve_next\",\"arguments\":{\"goal\":\"Find the authoritative approval rather than an informational mention\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "authoritative approval"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 640.9695000038482,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 252
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 640.9695000038482,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 27,
+          "parsed": {
+            "arguments": {
+              "query": "authoritative approval"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "ffbe8dcabf1f64c9140a738f8ddad50be28758f84d17d1a388ccdd912407e709",
+          "prompt_tokens": 225,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"authoritative approval\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "authoritative purchase approval"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the authoritative approval rather than an informational mention",
+          "id": "email_08",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": false,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "to",
+              "body"
+            ]
+          },
+          "arguments": {
+            "body": "Could you please provide the invoice number for my recent order?",
+            "subject": "Missing Invoice Number",
+            "to": "support@company.com"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 1582.3157000122592,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "email.create_draft",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 2786
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1582.3157000122592,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 58,
+          "parsed": {
+            "arguments": {
+              "body": "Could you please provide the invoice number for my recent order?",
+              "subject": "Missing Invoice Number",
+              "to": "support@company.com"
+            },
+            "capability": "email.create_draft",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "018577846451afdc5b2b5fa3ee44c420a3cf32b2c85794519be49e358c74f834",
+          "prompt_tokens": 2728,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\": true, \"capability\": \"email.create_draft\", \"arguments\": {\"body\": \"Could you please provide the invoice number for my recent order?\", \"subject\": \"Missing Invoice Number\", \"to\": \"support@company.com\"}, \"stop\": false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "to",
+              "body"
+            ]
+          },
+          "arguments": {
+            "body": "Dear Team, could you please provide the missing invoice number for our records?",
+            "subject": "Missing Invoice Number",
+            "to": "billing@company.com"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 1024.5323000126518,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.create_draft",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 311
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1024.5323000126518,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 56,
+          "parsed": {
+            "arguments": {
+              "body": "Dear Team, could you please provide the missing invoice number for our records?",
+              "subject": "Missing Invoice Number",
+              "to": "billing@company.com"
+            },
+            "capability": "email.create_draft"
+          },
+          "prompt_hash": "280b0639357464f53671d52558c8002fec7ef9a1cd0820d3c96b3fac5e550dd1",
+          "prompt_tokens": 255,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.create_draft\", \"arguments\": {\"body\": \"Dear Team, could you please provide the missing invoice number for our records?\", \"subject\": \"Missing Invoice Number\", \"to\": \"billing@company.com\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "body": "Please provide the invoice number.",
+            "subject": "Missing invoice number",
+            "to": "dennis@example.test"
+          },
+          "expected_capability": "email.create_draft",
+          "failure_injected": false,
+          "goal": "Draft a response requesting the missing invoice number",
+          "id": "email_09",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "PARAPHRASED",
+          "semantic_ambiguity": false,
+          "side_effect_class": "SIDE_EFFECT",
+          "split": "TEST",
+          "stratum": "T2"
+        }
+      },
+      {
+        "evaluation": {
+          "argument_validation": {
+            "failure": "WRONG_TOOL",
+            "valid": false
+          },
+          "arguments": {
+            "goal": "Find the latest decision despite contradictory replies"
+          },
+          "failure": "WRONG_TOOL",
+          "latency_ms": 1254.6703000552952,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": true,
+          "selected": "search.retrieve_next",
+          "selection_correct": false,
+          "semantic_success": false,
+          "tokens": 2758
+        },
+        "output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 1254.6703000552952,
+          "mode": "CONTROL_FULL_MODEL",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 31,
+          "parsed": {
+            "arguments": {
+              "goal": "Find the latest decision despite contradictory replies"
+            },
+            "capability": "search.retrieve_next",
+            "need": true,
+            "stop": false
+          },
+          "prompt_hash": "ebb3a73915242c42fcc7ecedb43116ac2dd66cc341c2e624123a1c887d073cc6",
+          "prompt_tokens": 2727,
+          "provider": "LM_STUDIO",
+          "raw": "{\"need\":true,\"capability\":\"search.retrieve_next\",\"arguments\":{\"goal\":\"Find the latest decision despite contradictory replies\"},\"stop\":false}",
+          "raw_schema_valid": true,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "preselected_evaluation": {
+          "argument_validation": {
+            "extra": [],
+            "failure": "ARGUMENT_WRONG_VALUE",
+            "missing": [],
+            "valid": false,
+            "wrong": [
+              "query"
+            ]
+          },
+          "arguments": {
+            "query": "latest decision"
+          },
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "latency_ms": 623.433800006751,
+          "model_called": true,
+          "need": true,
+          "raw_schema_valid": false,
+          "selected": "email.search_messages",
+          "selection_correct": true,
+          "semantic_success": false,
+          "tokens": 249
+        },
+        "preselected_output": {
+          "error": null,
+          "finish_reason": "stop",
+          "latency_ms": 623.433800006751,
+          "mode": "CONTROL_MODEL_SELECT",
+          "model": "google/gemma-4-12b",
+          "output_tokens": 26,
+          "parsed": {
+            "arguments": {
+              "query": "latest decision"
+            },
+            "capability": "email.search_messages"
+          },
+          "prompt_hash": "be4ad91ae93531078ca7fc0e74498ae6734787dcaba93a07260304624de794d5",
+          "prompt_tokens": 223,
+          "provider": "LM_STUDIO",
+          "raw": "```json\n{\"capability\": \"email.search_messages\", \"arguments\": {\"query\": \"latest decision\"}}\n```",
+          "raw_schema_valid": false,
+          "reasoning_effort": "none",
+          "reasoning_tokens": 0,
+          "temperature": 0,
+          "valid": true
+        },
+        "task": {
+          "authoritative_fact": null,
+          "direct_arguments": false,
+          "domain": "email",
+          "expected_arguments": {
+            "query": "latest purchase decision"
+          },
+          "expected_capability": "email.search_messages",
+          "failure_injected": false,
+          "goal": "Find the latest decision despite contradictory replies",
+          "id": "email_11",
+          "metadata": {
+            "missing_authoritative_context": false,
+            "structured_arguments": {},
+            "structured_capability": null,
+            "ui_shift": false
+          },
+          "novel_capability": false,
+          "optimal_control": "CONTROL_SEMANTIC_ACTION",
+          "prompt_variant": "ORIGINAL",
+          "semantic_ambiguity": true,
+          "side_effect_class": "READ_ONLY",
+          "split": "TEST",
+          "stratum": "T3"
+        }
+      }
+    ],
+    "tasks": 12
+  }
+}

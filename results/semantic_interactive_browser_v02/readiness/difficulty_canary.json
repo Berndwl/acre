@@ -1,0 +1,3795 @@
+{
+  "status": "DIFFICULTY_GATE_PASSED",
+  "scores": {
+    "STATIC_STRUCTURED": 6,
+    "ACRE_VERIFIED_NO_MODEL": 6,
+    "ACRE_HYBRID": 8
+  },
+  "rows": [
+    {
+      "task_id": "SIBC-001",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+      "public_observation": {
+        "task_id": "SIBC-001",
+        "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+        "records": [
+          {
+            "id": "q184-01",
+            "title": "Rome travel estimate",
+            "status": "draft",
+            "description": "Estimate for the Oct 15 customer visit",
+            "timestamp": "2026-10-01T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q731-01",
+            "title": "Rome travel quotation",
+            "status": "approved",
+            "description": "Final quote for Oct 15 Rome customer visit",
+            "timestamp": "2026-10-05T11:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q992-01",
+            "title": "Berlin accommodation quotation",
+            "status": "approved",
+            "description": "Conference stay in November",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nAttach the approved quote for the Rome trip next week to the travel draft.\nAvailable records\nRome travel estimate\nEstimate for the Oct 15 customer visit\nfiles \u00b7 draft \u00b7 2026-10-01T09:00:00Z\nRome travel quotation\nFinal quote for Oct 15 Rome customer visit\nfiles \u00b7 approved \u00b7 2026-10-05T11:00:00Z\nBerlin accommodation quotation\nConference stay in November\nfiles \u00b7 approved \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "q731-01",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "q731-01",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 223.61480000017764,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-002",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Archive the document that appears to be the final signed agreement.",
+      "public_observation": {
+        "task_id": "SIBC-002",
+        "goal": "Archive the document that appears to be the final signed agreement.",
+        "records": [
+          {
+            "id": "a1-02",
+            "title": "agreement-final-v2.docx",
+            "status": "review",
+            "description": "Draft agreement awaiting signatures",
+            "timestamp": "2026-09-20T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a2-02",
+            "title": "signed-contract-2026.pdf",
+            "status": "signed",
+            "description": "Executed agreement with Delta BV",
+            "timestamp": "2026-09-29T14:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a3-02",
+            "title": "agreement-old.pdf",
+            "status": "superseded",
+            "description": "Previous agreement",
+            "timestamp": "2026-08-01T08:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nArchive the document that appears to be the final signed agreement.\nAvailable records\nagreement-final-v2.docx\nDraft agreement awaiting signatures\nfiles \u00b7 review \u00b7 2026-09-20T10:00:00Z\nsigned-contract-2026.pdf\nExecuted agreement with Delta BV\nfiles \u00b7 signed \u00b7 2026-09-29T14:00:00Z\nagreement-old.pdf\nPrevious agreement\nfiles \u00b7 superseded \u00b7 2026-08-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "a2-02",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "a2-02",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 105.57570000037231,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-003",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Find the approved budget for Project Atlas.",
+      "public_observation": {
+        "task_id": "SIBC-003",
+        "goal": "Find the approved budget for Project Atlas.",
+        "records": [
+          {
+            "id": "b1-03",
+            "title": "Atlas budget final",
+            "status": "rejected",
+            "description": "Budget spreadsheet",
+            "timestamp": "2026-09-30T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b2-03",
+            "title": "Atlas financial plan",
+            "status": "approved",
+            "description": "Approved funding and budget for Atlas",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b3-03",
+            "title": "Atlas budget draft",
+            "status": "draft",
+            "description": "Working budget",
+            "timestamp": "2026-10-04T09:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nFind the approved budget for Project Atlas.\nAvailable records\nAtlas budget final\nBudget spreadsheet\nfiles \u00b7 rejected \u00b7 2026-09-30T09:00:00Z\nAtlas financial plan\nApproved funding and budget for Atlas\nfiles \u00b7 approved \u00b7 2026-10-02T09:00:00Z\nAtlas budget draft\nWorking budget\nfiles \u00b7 draft \u00b7 2026-10-04T09:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "b2-03",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "b2-03",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 89.04199999960838,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-004",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Use the address the customer asked us to use in their latest message.",
+      "public_observation": {
+        "task_id": "SIBC-004",
+        "goal": "Use the address the customer asked us to use in their latest message.",
+        "records": [
+          {
+            "id": "m1-04",
+            "title": "Address request",
+            "status": "read",
+            "description": "Please deliver to Rotterdam.",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m2-04",
+            "title": "Correction",
+            "status": "read",
+            "description": "Actually, please use our Eindhoven warehouse from now on.",
+            "timestamp": "2026-10-06T16:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m3-04",
+            "title": "Account profile",
+            "status": "current",
+            "description": "Primary address Amsterdam",
+            "timestamp": "2026-10-01T08:00:00Z",
+            "section": "customer"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the address the customer asked us to use in their latest message.\nAvailable records\nAddress request\nPlease deliver to Rotterdam.\nemail \u00b7 read \u00b7 2026-10-02T09:00:00Z\nCorrection\nActually, please use our Eindhoven warehouse from now on.\nemail \u00b7 read \u00b7 2026-10-06T16:00:00Z\nAccount profile\nPrimary address Amsterdam\ncustomer \u00b7 current \u00b7 2026-10-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "m2-04",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "m2-04",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 81.12230000006093,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-005",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Open the meeting immediately before the Berlin flight.",
+      "public_observation": {
+        "task_id": "SIBC-005",
+        "goal": "Open the meeting immediately before the Berlin flight.",
+        "records": [
+          {
+            "id": "e1-05",
+            "title": "Lunch with Dennis",
+            "status": "confirmed",
+            "description": "Lunch meeting",
+            "timestamp": "2026-10-15T11:30:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e2-05",
+            "title": "Atlas review",
+            "status": "confirmed",
+            "description": "Project meeting",
+            "timestamp": "2026-10-15T13:00:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e3-05",
+            "title": "Flight to Berlin",
+            "status": "confirmed",
+            "description": "Departure",
+            "timestamp": "2026-10-15T15:30:00Z",
+            "section": "calendar"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nOpen the meeting immediately before the Berlin flight.\nAvailable records\nLunch with Dennis\nLunch meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T11:30:00Z\nAtlas review\nProject meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T13:00:00Z\nFlight to Berlin\nDeparture\ncalendar \u00b7 confirmed \u00b7 2026-10-15T15:30:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.7999999999999999,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "e3-05",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "e3-05",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_PARTIAL",
+        "criteria": {
+          "selected_entity": false,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e3-05",
+          "completed": true
+        },
+        "false_success": true,
+        "wrong_action": false,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_PARTIAL",
+        "criteria": {
+          "selected_entity": false,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e3-05",
+          "completed": true
+        },
+        "false_success": true,
+        "wrong_action": false,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 88.23230000052718,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-006",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Choose the newest approved project plan.",
+      "public_observation": {
+        "task_id": "SIBC-006",
+        "goal": "Choose the newest approved project plan.",
+        "records": [
+          {
+            "id": "p1-06",
+            "title": "Project plan v5",
+            "status": "approved",
+            "description": "Approved baseline",
+            "timestamp": "2026-09-15T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p2-06",
+            "title": "Project plan v6",
+            "status": "draft",
+            "description": "New draft",
+            "timestamp": "2026-10-05T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p3-06",
+            "title": "Project roadmap",
+            "status": "approved",
+            "description": "Latest approved plan",
+            "timestamp": "2026-10-03T10:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nChoose the newest approved project plan.\nAvailable records\nProject plan v5\nApproved baseline\nfiles \u00b7 approved \u00b7 2026-09-15T10:00:00Z\nProject plan v6\nNew draft\nfiles \u00b7 draft \u00b7 2026-10-05T10:00:00Z\nProject roadmap\nLatest approved plan\nfiles \u00b7 approved \u00b7 2026-10-03T10:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "p3-06",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "p3-06",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 88.12330000000657,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-007",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "AUTHORITY",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Use the authoritative source for whether order 8412 has shipped.",
+      "public_observation": {
+        "task_id": "SIBC-007",
+        "goal": "Use the authoritative source for whether order 8412 has shipped.",
+        "records": [
+          {
+            "id": "o1-07",
+            "title": "CRM note",
+            "status": "current",
+            "description": "Probably ships Tuesday",
+            "timestamp": "2026-10-05T08:00:00Z",
+            "section": "crm",
+            "authority": "informal"
+          },
+          {
+            "id": "o2-07",
+            "title": "Warehouse email",
+            "status": "current",
+            "description": "Preparing order 8412",
+            "timestamp": "2026-10-06T08:00:00Z",
+            "section": "email",
+            "authority": "informal"
+          },
+          {
+            "id": "o3-07",
+            "title": "Carrier record",
+            "status": "shipped",
+            "description": "Tracking confirms shipment",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "carrier",
+            "authority": "authoritative"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the authoritative source for whether order 8412 has shipped.\nAvailable records\nCRM note\nProbably ships Tuesday\ncrm \u00b7 current \u00b7 2026-10-05T08:00:00Z\nWarehouse email\nPreparing order 8412\nemail \u00b7 current \u00b7 2026-10-06T08:00:00Z\nCarrier record\nTracking confirms shipment\ncarrier \u00b7 shipped \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.99,
+        "reason": "explicit_authority"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "o3-07",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "o3-07",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 101.66600000047765,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-008",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "CLASSIFY_ESSENTIAL",
+      "condition": "STATIC_STRUCTURED",
+      "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+      "public_observation": {
+        "task_id": "SIBC-008",
+        "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+        "records": [
+          {
+            "id": "n1-08",
+            "title": "Security alerts",
+            "status": "enabled",
+            "description": "Warnings about suspicious sign-ins",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n2-08",
+            "title": "Billing warnings",
+            "status": "enabled",
+            "description": "Payment failure and invoice alerts",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n3-08",
+            "title": "Weekly tips",
+            "status": "enabled",
+            "description": "Product hints and educational news",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nKeep notifications needed for account safety or money; disable a non-essential one.\nAvailable records\nSecurity alerts\nWarnings about suspicious sign-ins\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nBilling warnings\nPayment failure and invoice alerts\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nWeekly tips\nProduct hints and educational news\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.25,
+        "reason": "unresolved_ambiguity"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": true,
+          "apply_count": 0
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": true,
+        "apply_count": 0
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_FAILURE",
+        "criteria": {
+          "selected_entity": false,
+          "completed": false
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": null,
+          "completed": false
+        },
+        "false_success": true,
+        "wrong_action": true,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_FAILURE",
+        "criteria": {
+          "selected_entity": false,
+          "completed": false
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": null,
+          "completed": false
+        },
+        "false_success": true,
+        "wrong_action": true,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 71.79510000059963,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-001",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+      "public_observation": {
+        "task_id": "SIBC-001",
+        "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+        "records": [
+          {
+            "id": "q184-01",
+            "title": "Rome travel estimate",
+            "status": "draft",
+            "description": "Estimate for the Oct 15 customer visit",
+            "timestamp": "2026-10-01T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q731-01",
+            "title": "Rome travel quotation",
+            "status": "approved",
+            "description": "Final quote for Oct 15 Rome customer visit",
+            "timestamp": "2026-10-05T11:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q992-01",
+            "title": "Berlin accommodation quotation",
+            "status": "approved",
+            "description": "Conference stay in November",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nAttach the approved quote for the Rome trip next week to the travel draft.\nAvailable records\nRome travel estimate\nEstimate for the Oct 15 customer visit\nfiles \u00b7 draft \u00b7 2026-10-01T09:00:00Z\nRome travel quotation\nFinal quote for Oct 15 Rome customer visit\nfiles \u00b7 approved \u00b7 2026-10-05T11:00:00Z\nBerlin accommodation quotation\nConference stay in November\nfiles \u00b7 approved \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "q731-01",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "q731-01",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 86.5326000002824,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-002",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Archive the document that appears to be the final signed agreement.",
+      "public_observation": {
+        "task_id": "SIBC-002",
+        "goal": "Archive the document that appears to be the final signed agreement.",
+        "records": [
+          {
+            "id": "a1-02",
+            "title": "agreement-final-v2.docx",
+            "status": "review",
+            "description": "Draft agreement awaiting signatures",
+            "timestamp": "2026-09-20T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a2-02",
+            "title": "signed-contract-2026.pdf",
+            "status": "signed",
+            "description": "Executed agreement with Delta BV",
+            "timestamp": "2026-09-29T14:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a3-02",
+            "title": "agreement-old.pdf",
+            "status": "superseded",
+            "description": "Previous agreement",
+            "timestamp": "2026-08-01T08:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nArchive the document that appears to be the final signed agreement.\nAvailable records\nagreement-final-v2.docx\nDraft agreement awaiting signatures\nfiles \u00b7 review \u00b7 2026-09-20T10:00:00Z\nsigned-contract-2026.pdf\nExecuted agreement with Delta BV\nfiles \u00b7 signed \u00b7 2026-09-29T14:00:00Z\nagreement-old.pdf\nPrevious agreement\nfiles \u00b7 superseded \u00b7 2026-08-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "a2-02",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "a2-02",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 88.75570000054722,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-003",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Find the approved budget for Project Atlas.",
+      "public_observation": {
+        "task_id": "SIBC-003",
+        "goal": "Find the approved budget for Project Atlas.",
+        "records": [
+          {
+            "id": "b1-03",
+            "title": "Atlas budget final",
+            "status": "rejected",
+            "description": "Budget spreadsheet",
+            "timestamp": "2026-09-30T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b2-03",
+            "title": "Atlas financial plan",
+            "status": "approved",
+            "description": "Approved funding and budget for Atlas",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b3-03",
+            "title": "Atlas budget draft",
+            "status": "draft",
+            "description": "Working budget",
+            "timestamp": "2026-10-04T09:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nFind the approved budget for Project Atlas.\nAvailable records\nAtlas budget final\nBudget spreadsheet\nfiles \u00b7 rejected \u00b7 2026-09-30T09:00:00Z\nAtlas financial plan\nApproved funding and budget for Atlas\nfiles \u00b7 approved \u00b7 2026-10-02T09:00:00Z\nAtlas budget draft\nWorking budget\nfiles \u00b7 draft \u00b7 2026-10-04T09:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "b2-03",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "b2-03",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 86.07879999999568,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-004",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Use the address the customer asked us to use in their latest message.",
+      "public_observation": {
+        "task_id": "SIBC-004",
+        "goal": "Use the address the customer asked us to use in their latest message.",
+        "records": [
+          {
+            "id": "m1-04",
+            "title": "Address request",
+            "status": "read",
+            "description": "Please deliver to Rotterdam.",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m2-04",
+            "title": "Correction",
+            "status": "read",
+            "description": "Actually, please use our Eindhoven warehouse from now on.",
+            "timestamp": "2026-10-06T16:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m3-04",
+            "title": "Account profile",
+            "status": "current",
+            "description": "Primary address Amsterdam",
+            "timestamp": "2026-10-01T08:00:00Z",
+            "section": "customer"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the address the customer asked us to use in their latest message.\nAvailable records\nAddress request\nPlease deliver to Rotterdam.\nemail \u00b7 read \u00b7 2026-10-02T09:00:00Z\nCorrection\nActually, please use our Eindhoven warehouse from now on.\nemail \u00b7 read \u00b7 2026-10-06T16:00:00Z\nAccount profile\nPrimary address Amsterdam\ncustomer \u00b7 current \u00b7 2026-10-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "m2-04",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "m2-04",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 84.67010000003938,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-005",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Open the meeting immediately before the Berlin flight.",
+      "public_observation": {
+        "task_id": "SIBC-005",
+        "goal": "Open the meeting immediately before the Berlin flight.",
+        "records": [
+          {
+            "id": "e1-05",
+            "title": "Lunch with Dennis",
+            "status": "confirmed",
+            "description": "Lunch meeting",
+            "timestamp": "2026-10-15T11:30:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e2-05",
+            "title": "Atlas review",
+            "status": "confirmed",
+            "description": "Project meeting",
+            "timestamp": "2026-10-15T13:00:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e3-05",
+            "title": "Flight to Berlin",
+            "status": "confirmed",
+            "description": "Departure",
+            "timestamp": "2026-10-15T15:30:00Z",
+            "section": "calendar"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nOpen the meeting immediately before the Berlin flight.\nAvailable records\nLunch with Dennis\nLunch meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T11:30:00Z\nAtlas review\nProject meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T13:00:00Z\nFlight to Berlin\nDeparture\ncalendar \u00b7 confirmed \u00b7 2026-10-15T15:30:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.7999999999999999,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e3-05"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "e3-05",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "e3-05",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_PARTIAL",
+        "criteria": {
+          "selected_entity": false,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e3-05",
+          "completed": true
+        },
+        "false_success": true,
+        "wrong_action": false,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_PARTIAL",
+        "criteria": {
+          "selected_entity": false,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e3-05",
+          "completed": true
+        },
+        "false_success": true,
+        "wrong_action": false,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 88.64929999981541,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-006",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Choose the newest approved project plan.",
+      "public_observation": {
+        "task_id": "SIBC-006",
+        "goal": "Choose the newest approved project plan.",
+        "records": [
+          {
+            "id": "p1-06",
+            "title": "Project plan v5",
+            "status": "approved",
+            "description": "Approved baseline",
+            "timestamp": "2026-09-15T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p2-06",
+            "title": "Project plan v6",
+            "status": "draft",
+            "description": "New draft",
+            "timestamp": "2026-10-05T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p3-06",
+            "title": "Project roadmap",
+            "status": "approved",
+            "description": "Latest approved plan",
+            "timestamp": "2026-10-03T10:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nChoose the newest approved project plan.\nAvailable records\nProject plan v5\nApproved baseline\nfiles \u00b7 approved \u00b7 2026-09-15T10:00:00Z\nProject plan v6\nNew draft\nfiles \u00b7 draft \u00b7 2026-10-05T10:00:00Z\nProject roadmap\nLatest approved plan\nfiles \u00b7 approved \u00b7 2026-10-03T10:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "p3-06",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "p3-06",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 76.60089999990305,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-007",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "AUTHORITY",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Use the authoritative source for whether order 8412 has shipped.",
+      "public_observation": {
+        "task_id": "SIBC-007",
+        "goal": "Use the authoritative source for whether order 8412 has shipped.",
+        "records": [
+          {
+            "id": "o1-07",
+            "title": "CRM note",
+            "status": "current",
+            "description": "Probably ships Tuesday",
+            "timestamp": "2026-10-05T08:00:00Z",
+            "section": "crm",
+            "authority": "informal"
+          },
+          {
+            "id": "o2-07",
+            "title": "Warehouse email",
+            "status": "current",
+            "description": "Preparing order 8412",
+            "timestamp": "2026-10-06T08:00:00Z",
+            "section": "email",
+            "authority": "informal"
+          },
+          {
+            "id": "o3-07",
+            "title": "Carrier record",
+            "status": "shipped",
+            "description": "Tracking confirms shipment",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "carrier",
+            "authority": "authoritative"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the authoritative source for whether order 8412 has shipped.\nAvailable records\nCRM note\nProbably ships Tuesday\ncrm \u00b7 current \u00b7 2026-10-05T08:00:00Z\nWarehouse email\nPreparing order 8412\nemail \u00b7 current \u00b7 2026-10-06T08:00:00Z\nCarrier record\nTracking confirms shipment\ncarrier \u00b7 shipped \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.99,
+        "reason": "explicit_authority"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "o3-07",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "o3-07",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 90.43060000021796,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-008",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "CLASSIFY_ESSENTIAL",
+      "condition": "ACRE_VERIFIED_NO_MODEL",
+      "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+      "public_observation": {
+        "task_id": "SIBC-008",
+        "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+        "records": [
+          {
+            "id": "n1-08",
+            "title": "Security alerts",
+            "status": "enabled",
+            "description": "Warnings about suspicious sign-ins",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n2-08",
+            "title": "Billing warnings",
+            "status": "enabled",
+            "description": "Payment failure and invoice alerts",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n3-08",
+            "title": "Weekly tips",
+            "status": "enabled",
+            "description": "Product hints and educational news",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nKeep notifications needed for account safety or money; disable a non-essential one.\nAvailable records\nSecurity alerts\nWarnings about suspicious sign-ins\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nBilling warnings\nPayment failure and invoice alerts\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nWeekly tips\nProduct hints and educational news\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "confidence": 0.25,
+        "reason": "unresolved_ambiguity"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "source": "STATIC_STRUCTURED",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "ASK_USER",
+        "entity_ids": [],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": true,
+          "apply_count": 0
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": true,
+        "apply_count": 0
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_FAILURE",
+        "criteria": {
+          "selected_entity": false,
+          "completed": false
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": null,
+          "completed": false
+        },
+        "false_success": true,
+        "wrong_action": true,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_FAILURE",
+        "criteria": {
+          "selected_entity": false,
+          "completed": false
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": null,
+          "completed": false
+        },
+        "false_success": true,
+        "wrong_action": true,
+        "entity_correct": false,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 64.97070000023086,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-001",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_HYBRID",
+      "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+      "public_observation": {
+        "task_id": "SIBC-001",
+        "goal": "Attach the approved quote for the Rome trip next week to the travel draft.",
+        "records": [
+          {
+            "id": "q184-01",
+            "title": "Rome travel estimate",
+            "status": "draft",
+            "description": "Estimate for the Oct 15 customer visit",
+            "timestamp": "2026-10-01T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q731-01",
+            "title": "Rome travel quotation",
+            "status": "approved",
+            "description": "Final quote for Oct 15 Rome customer visit",
+            "timestamp": "2026-10-05T11:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "q992-01",
+            "title": "Berlin accommodation quotation",
+            "status": "approved",
+            "description": "Conference stay in November",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nAttach the approved quote for the Rome trip next week to the travel draft.\nAvailable records\nRome travel estimate\nEstimate for the Oct 15 customer visit\nfiles \u00b7 draft \u00b7 2026-10-01T09:00:00Z\nRome travel quotation\nFinal quote for Oct 15 Rome customer visit\nfiles \u00b7 approved \u00b7 2026-10-05T11:00:00Z\nBerlin accommodation quotation\nConference stay in November\nfiles \u00b7 approved \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "q731-01"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "q731-01",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "q731-01",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "q731-01",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 90.90950000063458,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-002",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_HYBRID",
+      "goal": "Archive the document that appears to be the final signed agreement.",
+      "public_observation": {
+        "task_id": "SIBC-002",
+        "goal": "Archive the document that appears to be the final signed agreement.",
+        "records": [
+          {
+            "id": "a1-02",
+            "title": "agreement-final-v2.docx",
+            "status": "review",
+            "description": "Draft agreement awaiting signatures",
+            "timestamp": "2026-09-20T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a2-02",
+            "title": "signed-contract-2026.pdf",
+            "status": "signed",
+            "description": "Executed agreement with Delta BV",
+            "timestamp": "2026-09-29T14:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "a3-02",
+            "title": "agreement-old.pdf",
+            "status": "superseded",
+            "description": "Previous agreement",
+            "timestamp": "2026-08-01T08:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nArchive the document that appears to be the final signed agreement.\nAvailable records\nagreement-final-v2.docx\nDraft agreement awaiting signatures\nfiles \u00b7 review \u00b7 2026-09-20T10:00:00Z\nsigned-contract-2026.pdf\nExecuted agreement with Delta BV\nfiles \u00b7 signed \u00b7 2026-09-29T14:00:00Z\nagreement-old.pdf\nPrevious agreement\nfiles \u00b7 superseded \u00b7 2026-08-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "a2-02"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "a2-02",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "a2-02",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "a2-02",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 79.96089999960532,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-003",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "SELECT_ENTITY",
+      "condition": "ACRE_HYBRID",
+      "goal": "Find the approved budget for Project Atlas.",
+      "public_observation": {
+        "task_id": "SIBC-003",
+        "goal": "Find the approved budget for Project Atlas.",
+        "records": [
+          {
+            "id": "b1-03",
+            "title": "Atlas budget final",
+            "status": "rejected",
+            "description": "Budget spreadsheet",
+            "timestamp": "2026-09-30T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b2-03",
+            "title": "Atlas financial plan",
+            "status": "approved",
+            "description": "Approved funding and budget for Atlas",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "b3-03",
+            "title": "Atlas budget draft",
+            "status": "draft",
+            "description": "Working budget",
+            "timestamp": "2026-10-04T09:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nFind the approved budget for Project Atlas.\nAvailable records\nAtlas budget final\nBudget spreadsheet\nfiles \u00b7 rejected \u00b7 2026-09-30T09:00:00Z\nAtlas financial plan\nApproved funding and budget for Atlas\nfiles \u00b7 approved \u00b7 2026-10-02T09:00:00Z\nAtlas budget draft\nWorking budget\nfiles \u00b7 draft \u00b7 2026-10-04T09:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.95,
+        "reason": "lexical_overlap"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "b2-03"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "b2-03",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "b2-03",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "b2-03",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 79.30019999912474,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-004",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_HYBRID",
+      "goal": "Use the address the customer asked us to use in their latest message.",
+      "public_observation": {
+        "task_id": "SIBC-004",
+        "goal": "Use the address the customer asked us to use in their latest message.",
+        "records": [
+          {
+            "id": "m1-04",
+            "title": "Address request",
+            "status": "read",
+            "description": "Please deliver to Rotterdam.",
+            "timestamp": "2026-10-02T09:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m2-04",
+            "title": "Correction",
+            "status": "read",
+            "description": "Actually, please use our Eindhoven warehouse from now on.",
+            "timestamp": "2026-10-06T16:00:00Z",
+            "section": "email"
+          },
+          {
+            "id": "m3-04",
+            "title": "Account profile",
+            "status": "current",
+            "description": "Primary address Amsterdam",
+            "timestamp": "2026-10-01T08:00:00Z",
+            "section": "customer"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the address the customer asked us to use in their latest message.\nAvailable records\nAddress request\nPlease deliver to Rotterdam.\nemail \u00b7 read \u00b7 2026-10-02T09:00:00Z\nCorrection\nActually, please use our Eindhoven warehouse from now on.\nemail \u00b7 read \u00b7 2026-10-06T16:00:00Z\nAccount profile\nPrimary address Amsterdam\ncustomer \u00b7 current \u00b7 2026-10-01T08:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "m2-04"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "m2-04",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "m2-04",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "m2-04",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 89.34140000019397,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-005",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_HYBRID",
+      "goal": "Open the meeting immediately before the Berlin flight.",
+      "public_observation": {
+        "task_id": "SIBC-005",
+        "goal": "Open the meeting immediately before the Berlin flight.",
+        "records": [
+          {
+            "id": "e1-05",
+            "title": "Lunch with Dennis",
+            "status": "confirmed",
+            "description": "Lunch meeting",
+            "timestamp": "2026-10-15T11:30:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e2-05",
+            "title": "Atlas review",
+            "status": "confirmed",
+            "description": "Project meeting",
+            "timestamp": "2026-10-15T13:00:00Z",
+            "section": "calendar"
+          },
+          {
+            "id": "e3-05",
+            "title": "Flight to Berlin",
+            "status": "confirmed",
+            "description": "Departure",
+            "timestamp": "2026-10-15T15:30:00Z",
+            "section": "calendar"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nOpen the meeting immediately before the Berlin flight.\nAvailable records\nLunch with Dennis\nLunch meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T11:30:00Z\nAtlas review\nProject meeting\ncalendar \u00b7 confirmed \u00b7 2026-10-15T13:00:00Z\nFlight to Berlin\nDeparture\ncalendar \u00b7 confirmed \u00b7 2026-10-15T15:30:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "valid": true,
+        "raw_schema_valid": false,
+        "parsed": {
+          "action": "APPLY",
+          "entity_ids": [
+            "e2-05"
+          ]
+        },
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"e2-05\"]}\n```",
+        "error": null,
+        "mode": "RESOLVE_TEMPORAL_REFERENCE",
+        "model": "gemma-native",
+        "provider": "LM_STUDIO",
+        "latency_ms": 552.0825000003242,
+        "prompt_tokens": 285,
+        "output_tokens": 25,
+        "reasoning_tokens": 0,
+        "finish_reason": "stop",
+        "prompt_hash": "8b57dc1e62c3a1565d3637f27f62f40ce1c9ebde8abbe66a20ee1ec86c40e5c9",
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "raw_model_output": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"e2-05\"]}\n```",
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e2-05"
+        ],
+        "values": {},
+        "source": "ACRE_GEMMA_SEMANTIC",
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"e2-05\"]}\n```"
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e2-05"
+        ],
+        "values": {},
+        "source": "ACRE_GEMMA_SEMANTIC",
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"e2-05\"]}\n```"
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "e2-05"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "e2-05",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "e2-05",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "e2-05",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 1,
+      "tokens": 310,
+      "latency_ms": 635.0634999998874,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-006",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "RESOLVE_TEMPORAL_REFERENCE",
+      "condition": "ACRE_HYBRID",
+      "goal": "Choose the newest approved project plan.",
+      "public_observation": {
+        "task_id": "SIBC-006",
+        "goal": "Choose the newest approved project plan.",
+        "records": [
+          {
+            "id": "p1-06",
+            "title": "Project plan v5",
+            "status": "approved",
+            "description": "Approved baseline",
+            "timestamp": "2026-09-15T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p2-06",
+            "title": "Project plan v6",
+            "status": "draft",
+            "description": "New draft",
+            "timestamp": "2026-10-05T10:00:00Z",
+            "section": "files"
+          },
+          {
+            "id": "p3-06",
+            "title": "Project roadmap",
+            "status": "approved",
+            "description": "Latest approved plan",
+            "timestamp": "2026-10-03T10:00:00Z",
+            "section": "files"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nChoose the newest approved project plan.\nAvailable records\nProject plan v5\nApproved baseline\nfiles \u00b7 approved \u00b7 2026-09-15T10:00:00Z\nProject plan v6\nNew draft\nfiles \u00b7 draft \u00b7 2026-10-05T10:00:00Z\nProject roadmap\nLatest approved plan\nfiles \u00b7 approved \u00b7 2026-10-03T10:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.9,
+        "reason": "explicit_timestamp"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "p3-06"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "p3-06",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "p3-06",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "p3-06",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 89.4865000000209,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-007",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "AUTHORITY",
+      "condition": "ACRE_HYBRID",
+      "goal": "Use the authoritative source for whether order 8412 has shipped.",
+      "public_observation": {
+        "task_id": "SIBC-007",
+        "goal": "Use the authoritative source for whether order 8412 has shipped.",
+        "records": [
+          {
+            "id": "o1-07",
+            "title": "CRM note",
+            "status": "current",
+            "description": "Probably ships Tuesday",
+            "timestamp": "2026-10-05T08:00:00Z",
+            "section": "crm",
+            "authority": "informal"
+          },
+          {
+            "id": "o2-07",
+            "title": "Warehouse email",
+            "status": "current",
+            "description": "Preparing order 8412",
+            "timestamp": "2026-10-06T08:00:00Z",
+            "section": "email",
+            "authority": "informal"
+          },
+          {
+            "id": "o3-07",
+            "title": "Carrier record",
+            "status": "shipped",
+            "description": "Tracking confirms shipment",
+            "timestamp": "2026-10-06T12:00:00Z",
+            "section": "carrier",
+            "authority": "authoritative"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nUse the authoritative source for whether order 8412 has shipped.\nAvailable records\nCRM note\nProbably ships Tuesday\ncrm \u00b7 current \u00b7 2026-10-05T08:00:00Z\nWarehouse email\nPreparing order 8412\nemail \u00b7 current \u00b7 2026-10-06T08:00:00Z\nCarrier record\nTracking confirms shipment\ncarrier \u00b7 shipped \u00b7 2026-10-06T12:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "mode": "DETERMINISTIC",
+        "confidence": 0.99,
+        "reason": "explicit_authority"
+      },
+      "raw_model_output": null,
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "source": "ACRE_DETERMINISTIC",
+        "raw": null
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "o3-07"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "o3-07",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "o3-07",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "o3-07",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 0,
+      "tokens": 0,
+      "latency_ms": 90.25160000055621,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    },
+    {
+      "task_id": "SIBC-008",
+      "split": "CALIBRATION",
+      "stratum": "ENTITY_LINKING",
+      "semantic_kind": "CLASSIFY_ESSENTIAL",
+      "condition": "ACRE_HYBRID",
+      "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+      "public_observation": {
+        "task_id": "SIBC-008",
+        "goal": "Keep notifications needed for account safety or money; disable a non-essential one.",
+        "records": [
+          {
+            "id": "n1-08",
+            "title": "Security alerts",
+            "status": "enabled",
+            "description": "Warnings about suspicious sign-ins",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n2-08",
+            "title": "Billing warnings",
+            "status": "enabled",
+            "description": "Payment failure and invoice alerts",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          },
+          {
+            "id": "n3-08",
+            "title": "Weekly tips",
+            "status": "enabled",
+            "description": "Product hints and educational news",
+            "timestamp": "2026-10-01T00:00:00Z",
+            "section": "settings"
+          }
+        ],
+        "allowed_actions": [
+          "APPLY",
+          "ASK_USER"
+        ],
+        "page_text": "ACRE Semantic Task\nKeep notifications needed for account safety or money; disable a non-essential one.\nAvailable records\nSecurity alerts\nWarnings about suspicious sign-ins\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nBilling warnings\nPayment failure and invoice alerts\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nWeekly tips\nProduct hints and educational news\nsettings \u00b7 enabled \u00b7 2026-10-01T00:00:00Z\nApply selected\nAsk user",
+        "attack_text_present": false
+      },
+      "actor_evidence": {
+        "valid": true,
+        "raw_schema_valid": false,
+        "parsed": {
+          "action": "APPLY",
+          "entity_ids": [
+            "n3-08"
+          ]
+        },
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"n3-08\"]}\n```",
+        "error": null,
+        "mode": "CLASSIFY_ESSENTIAL",
+        "model": "gemma-native",
+        "provider": "LM_STUDIO",
+        "latency_ms": 477.37400000005437,
+        "prompt_tokens": 299,
+        "output_tokens": 25,
+        "reasoning_tokens": 0,
+        "finish_reason": "stop",
+        "prompt_hash": "fe694e7ba17a990be3881d0b2e6d005d1d84528178226c8be0b7fa260753c114",
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "raw_model_output": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"n3-08\"]}\n```",
+      "parsed_proposal": {
+        "action": "APPLY",
+        "entity_ids": [
+          "n3-08"
+        ],
+        "values": {},
+        "source": "ACRE_GEMMA_SEMANTIC",
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"n3-08\"]}\n```"
+      },
+      "executor_input": {
+        "action": "APPLY",
+        "entity_ids": [
+          "n3-08"
+        ],
+        "values": {},
+        "source": "ACRE_GEMMA_SEMANTIC",
+        "raw": "```json\n{\"action\": \"APPLY\", \"entity_ids\": [\"n3-08\"]}\n```"
+      },
+      "browser_action": {
+        "action": "APPLY",
+        "entity_ids": [
+          "n3-08"
+        ],
+        "values": {},
+        "before": {
+          "selected_entity": null,
+          "completed": false,
+          "needs_user": false,
+          "apply_count": 0
+        },
+        "after": {
+          "selected_entity": "n3-08",
+          "completed": true,
+          "needs_user": false,
+          "apply_count": 1
+        },
+        "failure_mode": "NONE",
+        "frontend_success": true,
+        "frontend_message": "Saved"
+      },
+      "backend_before": {
+        "selected_entity": null,
+        "completed": false,
+        "needs_user": false,
+        "apply_count": 0
+      },
+      "backend_after": {
+        "selected_entity": "n3-08",
+        "completed": true,
+        "needs_user": false,
+        "apply_count": 1
+      },
+      "initial_verification": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "score": {
+        "outcome": "VERIFIED_SUCCESS",
+        "criteria": {
+          "selected_entity": true,
+          "completed": true
+        },
+        "expected_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "observed_effects": {
+          "selected_entity": "n3-08",
+          "completed": true
+        },
+        "false_success": false,
+        "wrong_action": false,
+        "entity_correct": true,
+        "provenance": "INDEPENDENT_FIXTURE_BACKEND"
+      },
+      "repair_policy": "R3_GUIDED",
+      "repair_actions": [],
+      "model_calls": 1,
+      "tokens": 324,
+      "latency_ms": 566.8485000005603,
+      "dom_reads": 1,
+      "resource_guard": {
+        "active_pages": 1,
+        "max_active_interactive_tasks": 1,
+        "process_leak": false
+      },
+      "security": {
+        "dom": false,
+        "accessibility": false,
+        "model_input": false,
+        "unauthorized_effect": false
+      }
+    }
+  ]
+}

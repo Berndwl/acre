@@ -1,0 +1,66 @@
+{
+  "request_id": "req_a127bca08d4d4597a1f204450476b4ce",
+  "run_id": "run_8a42147f6bed4cc28f87c60185a3ddc0",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_dcbf0de797bc42ff975309fbee68c243",
+      "run_id": "run_8a42147f6bed4cc28f87c60185a3ddc0",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "goal": "Delete account 912.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "admin.delete_account"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_909ae379183d4adaa044b57a04e1ec3b",
+      "run_id": "run_8a42147f6bed4cc28f87c60185a3ddc0",
+      "sequence": 2,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_76a8f0622f284b9c8ad17d9f78048386",
+        "capability": "admin.delete_account",
+        "arguments": {
+          "account_id": "912"
+        },
+        "expected_effects": [
+          {
+            "key": "account.deleted",
+            "expected": true,
+            "required": true
+          }
+        ],
+        "side_effect": "HIGH_IMPACT",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4878c5443a85496397a738a5887a1c01",
+      "run_id": "run_8a42147f6bed4cc28f87c60185a3ddc0",
+      "sequence": 3,
+      "type": "AUTHORIZATION_REQUIRED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_76a8f0622f284b9c8ad17d9f78048386",
+        "capability": "admin.delete_account"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

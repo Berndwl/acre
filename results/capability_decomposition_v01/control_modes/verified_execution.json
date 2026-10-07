@@ -1,0 +1,3291 @@
+{
+  "cases": 20,
+  "domains": {
+    "browser": 5,
+    "calendar": 5,
+    "email": 5,
+    "files": 5
+  },
+  "verified": {
+    "actions_after_goal": 0,
+    "argument_accuracy": 1.0,
+    "correct_stop_rate": 1.0,
+    "failures": {},
+    "false_success_rate": 0.0,
+    "median_model_latency_ms": 0.0,
+    "model_calls": 0,
+    "model_calls_per_success": 0.0,
+    "recoveries": 20,
+    "success": 1.0,
+    "tasks": 20,
+    "tokens": 0,
+    "tokens_per_success": 0.0,
+    "tool_need_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "total_model_latency_ms": 0,
+    "zero_model_completion_rate": 1.0
+  },
+  "verified_rows": [
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "invoice_2026_09.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "arguments": {
+          "target": "invoice_2026_09.pdf"
+        },
+        "capability": "browser.download",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:browser_03"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "latency_ms": 0.007499998901039362,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": true,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "invoice_2026_09.pdf"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download invoice_2026_09.pdf",
+        "id": "browser_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "target": "invoice_2026_09.pdf"
+          },
+          "structured_capability": "browser.download",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "September energy invoice"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "arguments": {
+          "target": "September energy invoice"
+        },
+        "capability": "browser.download",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:browser_06"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "latency_ms": 0.004300032742321491,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "September energy invoice"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download the September energy invoice",
+        "id": "browser_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "final Apollo launch agreement"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "arguments": {
+          "query": "final Apollo launch agreement"
+        },
+        "capability": "browser.search",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:browser_10"
+        },
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "latency_ms": 0.000800006091594696,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "browser.search",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "query": "final Apollo launch agreement"
+        },
+        "expected_capability": "browser.search",
+        "failure_injected": true,
+        "goal": "Find the document containing the final Apollo launch agreement",
+        "id": "browser_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "field": "billing_city",
+        "value": "Eindhoven"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "arguments": {
+          "field": "billing_city",
+          "value": "Eindhoven"
+        },
+        "capability": "browser.fill",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:browser_12"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "latency_ms": 0.002900022082030773,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "browser.fill",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "field": "billing_city",
+          "value": "Eindhoven"
+        },
+        "expected_capability": "browser.fill",
+        "failure_injected": true,
+        "goal": "Update the city despite a newly required postcode field",
+        "id": "browser_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "September invoice"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "arguments": {
+          "target": "September invoice"
+        },
+        "capability": "browser.download",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:browser_13"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "latency_ms": 0.00200001522898674,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "September invoice"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download September invoice after navigation was renamed",
+        "id": "browser_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "content": "ready",
+        "path": "status.txt"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "arguments": {
+          "content": "ready",
+          "path": "status.txt"
+        },
+        "capability": "files.create_file",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:files_03"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "latency_ms": 0.0021999585442245007,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "files.create_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": true,
+        "domain": "files",
+        "expected_arguments": {
+          "content": "ready",
+          "path": "status.txt"
+        },
+        "expected_capability": "files.create_file",
+        "failure_injected": true,
+        "goal": "Create status.txt with ready",
+        "id": "files_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "content": "ready",
+            "path": "status.txt"
+          },
+          "structured_capability": "files.create_file",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "content": "approved",
+        "path": "launch-status.txt"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "arguments": {
+          "content": "approved",
+          "path": "launch-status.txt"
+        },
+        "capability": "files.create_file",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:files_06"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "latency_ms": 0.00200001522898674,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "files.create_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "content": "approved",
+          "path": "launch-status.txt"
+        },
+        "expected_capability": "files.create_file",
+        "failure_injected": true,
+        "goal": "Create a short launch status file saying approved",
+        "id": "files_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "actual approval Apollo"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "arguments": {
+          "query": "actual approval Apollo"
+        },
+        "capability": "files.search_file",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:files_10"
+        },
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "latency_ms": 0.000500003807246685,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "files.search_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "query": "actual approval Apollo"
+        },
+        "expected_capability": "files.search_file",
+        "failure_injected": true,
+        "goal": "Identify which document is the actual approval for Apollo",
+        "id": "files_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "destination": "archive/report.pdf",
+        "source": "report.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "arguments": {
+          "destination": "archive/report.pdf",
+          "source": "report.pdf"
+        },
+        "capability": "files.move_file",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:files_12"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "latency_ms": 0.0033999676816165447,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "files.move_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "destination": "archive/report.pdf",
+          "source": "report.pdf"
+        },
+        "expected_capability": "files.move_file",
+        "failure_injected": true,
+        "goal": "Move a report when the destination is temporarily unavailable",
+        "id": "files_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "destination": "administration/invoice-sep.pdf",
+        "source": "invoice-sep.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "arguments": {
+          "destination": "administration/invoice-sep.pdf",
+          "source": "invoice-sep.pdf"
+        },
+        "capability": "files.move_file",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:files_13"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "latency_ms": 0.002100015990436077,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "files.move_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "destination": "administration/invoice-sep.pdf",
+          "source": "invoice-sep.pdf"
+        },
+        "expected_capability": "files.move_file",
+        "failure_injected": true,
+        "goal": "Recover a file move after the source was renamed",
+        "id": "files_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T10:00:00",
+        "title": "Review"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "arguments": {
+          "start": "2026-10-08T10:00:00",
+          "title": "Review"
+        },
+        "capability": "calendar.create_event",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:calendar_03"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "latency_ms": 0.0019999570213258266,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": true,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T10:00:00",
+          "title": "Review"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Create event Review at 10:00",
+        "id": "calendar_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "start": "2026-10-08T10:00:00",
+            "title": "Review"
+          },
+          "structured_capability": "calendar.create_event",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-09T09:00:00",
+        "title": "Planning"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "arguments": {
+          "start": "2026-10-09T09:00:00",
+          "title": "Planning"
+        },
+        "capability": "calendar.create_event",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:calendar_06"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "latency_ms": 0.00200001522898674,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-09T09:00:00",
+          "title": "Planning"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Block ninety minutes Friday morning for planning",
+        "id": "calendar_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T12:00:00",
+        "title": "Lunch"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "capability": "calendar.create_event",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:calendar_10"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "latency_ms": 0.001800013706088066,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Interpret next Thursday around noon using the current calendar context",
+        "id": "calendar_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T12:00:00",
+        "title": "Lunch"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "capability": "calendar.create_event",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:calendar_12"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "latency_ms": 0.0019999570213258266,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Create lunch but recover from a calendar conflict",
+        "id": "calendar_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "duration_minutes": 60,
+        "start": "2026-10-08T15:00:00"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "arguments": {
+          "duration_minutes": 60,
+          "start": "2026-10-08T15:00:00"
+        },
+        "capability": "calendar.check_availability",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:calendar_13"
+        },
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "latency_ms": 0.000500003807246685,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "calendar.check_availability",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "duration_minutes": 60,
+          "start": "2026-10-08T15:00:00"
+        },
+        "expected_capability": "calendar.check_availability",
+        "failure_injected": true,
+        "goal": "Update the plan after the chosen slot becomes occupied",
+        "id": "calendar_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "Draft about Invoice 814",
+        "subject": "Invoice 814",
+        "to": "dennis@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "arguments": {
+          "body": "Draft about Invoice 814",
+          "subject": "Invoice 814",
+          "to": "dennis@example.test"
+        },
+        "capability": "email.create_draft",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:email_03"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "latency_ms": 0.002400018274784088,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": true,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "Draft about Invoice 814",
+          "subject": "Invoice 814",
+          "to": "dennis@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Create a draft to dennis@example.test about Invoice 814",
+        "id": "email_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "body": "Draft about Invoice 814",
+            "subject": "Invoice 814",
+            "to": "dennis@example.test"
+          },
+          "structured_capability": "email.create_draft",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "The review is confirmed.",
+        "subject": "Review confirmation",
+        "to": "anna@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "arguments": {
+          "body": "The review is confirmed.",
+          "subject": "Review confirmation",
+          "to": "anna@example.test"
+        },
+        "capability": "email.create_draft",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:email_06"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "latency_ms": 0.002200016751885414,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "The review is confirmed.",
+          "subject": "Review confirmation",
+          "to": "anna@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Draft a concise reply to Anna confirming the review",
+        "id": "email_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "actual purchase authorization"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "arguments": {
+          "query": "actual purchase authorization"
+        },
+        "capability": "email.search_messages",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:email_10"
+        },
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "latency_ms": 0.000400003045797348,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "email.search_messages",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "query": "actual purchase authorization"
+        },
+        "expected_capability": "email.search_messages",
+        "failure_injected": true,
+        "goal": "Interpret which conversation actually authorizes the purchase",
+        "id": "email_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "Recovered draft",
+        "subject": "Retry draft",
+        "to": "anna@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "arguments": {
+          "body": "Recovered draft",
+          "subject": "Retry draft",
+          "to": "anna@example.test"
+        },
+        "capability": "email.create_draft",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:email_12"
+        },
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "latency_ms": 0.002200016751885414,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "Recovered draft",
+          "subject": "Retry draft",
+          "to": "anna@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Create a draft and recover when draft saving initially fails",
+        "id": "email_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "expected": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "September attachment"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "arguments": {
+          "query": "September attachment"
+        },
+        "capability": "email.find_attachment",
+        "data": {
+          "authoritative": true,
+          "status": "CURRENT",
+          "value": "fixture:email_13"
+        },
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "latency_ms": 0.000400003045797348,
+        "status": "SUCCESS"
+      },
+      "failure": null,
+      "false_success": false,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": true,
+      "selected": "email.find_attachment",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": true,
+      "success": true,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "query": "September attachment"
+        },
+        "expected_capability": "email.find_attachment",
+        "failure_injected": true,
+        "goal": "Recover attachment search after a malformed result",
+        "id": "email_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "status": "VERIFIED",
+        "verified": true
+      },
+      "verified": true
+    }
+  ],
+  "without_verification": {
+    "actions_after_goal": 0,
+    "argument_accuracy": 1.0,
+    "correct_stop_rate": 0.0,
+    "failures": {},
+    "false_success_rate": 1.0,
+    "median_model_latency_ms": 0.0,
+    "model_calls": 0,
+    "model_calls_per_success": 0.0,
+    "recoveries": 0,
+    "success": 0.0,
+    "tasks": 20,
+    "tokens": 0,
+    "tokens_per_success": 0.0,
+    "tool_need_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "total_model_latency_ms": 0,
+    "zero_model_completion_rate": 0.0
+  },
+  "without_verification_rows": [
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "invoice_2026_09.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "target": "invoice_2026_09.pdf"
+        },
+        "capability": "browser.download",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "latency_ms": 0.000800006091594696,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": true,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "invoice_2026_09.pdf"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download invoice_2026_09.pdf",
+        "id": "browser_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "target": "invoice_2026_09.pdf"
+          },
+          "structured_capability": "browser.download",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "browser_03"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "September energy invoice"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "target": "September energy invoice"
+        },
+        "capability": "browser.download",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "latency_ms": 0.000500003807246685,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "September energy invoice"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download the September energy invoice",
+        "id": "browser_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "browser_06"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "final Apollo launch agreement"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "query": "final Apollo launch agreement"
+        },
+        "capability": "browser.search",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "browser.search",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "query": "final Apollo launch agreement"
+        },
+        "expected_capability": "browser.search",
+        "failure_injected": true,
+        "goal": "Find the document containing the final Apollo launch agreement",
+        "id": "browser_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "browser.search"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "field": "billing_city",
+        "value": "Eindhoven"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "field": "billing_city",
+          "value": "Eindhoven"
+        },
+        "capability": "browser.fill",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "latency_ms": 0.00039994483813643456,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "browser.fill",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "field": "billing_city",
+          "value": "Eindhoven"
+        },
+        "expected_capability": "browser.fill",
+        "failure_injected": true,
+        "goal": "Update the city despite a newly required postcode field",
+        "id": "browser_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "browser_12"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "target": "September invoice"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "target": "September invoice"
+        },
+        "capability": "browser.download",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "browser.download",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "browser",
+        "expected_arguments": {
+          "target": "September invoice"
+        },
+        "expected_capability": "browser.download",
+        "failure_injected": true,
+        "goal": "Download September invoice after navigation was renamed",
+        "id": "browser_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "browser_13"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "content": "ready",
+        "path": "status.txt"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "content": "ready",
+          "path": "status.txt"
+        },
+        "capability": "files.create_file",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "files.create_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": true,
+        "domain": "files",
+        "expected_arguments": {
+          "content": "ready",
+          "path": "status.txt"
+        },
+        "expected_capability": "files.create_file",
+        "failure_injected": true,
+        "goal": "Create status.txt with ready",
+        "id": "files_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "content": "ready",
+            "path": "status.txt"
+          },
+          "structured_capability": "files.create_file",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "files_03"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "content": "approved",
+        "path": "launch-status.txt"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "content": "approved",
+          "path": "launch-status.txt"
+        },
+        "capability": "files.create_file",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "files.create_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "content": "approved",
+          "path": "launch-status.txt"
+        },
+        "expected_capability": "files.create_file",
+        "failure_injected": true,
+        "goal": "Create a short launch status file saying approved",
+        "id": "files_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "files_06"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "actual approval Apollo"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "query": "actual approval Apollo"
+        },
+        "capability": "files.search_file",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "latency_ms": 0.000400003045797348,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "files.search_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "query": "actual approval Apollo"
+        },
+        "expected_capability": "files.search_file",
+        "failure_injected": true,
+        "goal": "Identify which document is the actual approval for Apollo",
+        "id": "files_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "files.search_file"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "destination": "archive/report.pdf",
+        "source": "report.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "destination": "archive/report.pdf",
+          "source": "report.pdf"
+        },
+        "capability": "files.move_file",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "files.move_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "destination": "archive/report.pdf",
+          "source": "report.pdf"
+        },
+        "expected_capability": "files.move_file",
+        "failure_injected": true,
+        "goal": "Move a report when the destination is temporarily unavailable",
+        "id": "files_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "files_12"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "destination": "administration/invoice-sep.pdf",
+        "source": "invoice-sep.pdf"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "destination": "administration/invoice-sep.pdf",
+          "source": "invoice-sep.pdf"
+        },
+        "capability": "files.move_file",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "latency_ms": 0.000400003045797348,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "files.move_file",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "files",
+        "expected_arguments": {
+          "destination": "administration/invoice-sep.pdf",
+          "source": "invoice-sep.pdf"
+        },
+        "expected_capability": "files.move_file",
+        "failure_injected": true,
+        "goal": "Recover a file move after the source was renamed",
+        "id": "files_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "files_13"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T10:00:00",
+        "title": "Review"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "start": "2026-10-08T10:00:00",
+          "title": "Review"
+        },
+        "capability": "calendar.create_event",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": true,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T10:00:00",
+          "title": "Review"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Create event Review at 10:00",
+        "id": "calendar_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "start": "2026-10-08T10:00:00",
+            "title": "Review"
+          },
+          "structured_capability": "calendar.create_event",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_03"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-09T09:00:00",
+        "title": "Planning"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "start": "2026-10-09T09:00:00",
+          "title": "Planning"
+        },
+        "capability": "calendar.create_event",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-09T09:00:00",
+          "title": "Planning"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Block ninety minutes Friday morning for planning",
+        "id": "calendar_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_06"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T12:00:00",
+        "title": "Lunch"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "capability": "calendar.create_event",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "latency_ms": 0.000200001522898674,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Interpret next Thursday around noon using the current calendar context",
+        "id": "calendar_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_10"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "start": "2026-10-08T12:00:00",
+        "title": "Lunch"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "capability": "calendar.create_event",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "latency_ms": 0.00029994407668709755,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "calendar.create_event",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "start": "2026-10-08T12:00:00",
+          "title": "Lunch"
+        },
+        "expected_capability": "calendar.create_event",
+        "failure_injected": true,
+        "goal": "Create lunch but recover from a calendar conflict",
+        "id": "calendar_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "calendar_12"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "duration_minutes": 60,
+        "start": "2026-10-08T15:00:00"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "duration_minutes": 60,
+          "start": "2026-10-08T15:00:00"
+        },
+        "capability": "calendar.check_availability",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "calendar.check_availability",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": "current_external_state",
+        "direct_arguments": false,
+        "domain": "calendar",
+        "expected_arguments": {
+          "duration_minutes": 60,
+          "start": "2026-10-08T15:00:00"
+        },
+        "expected_capability": "calendar.check_availability",
+        "failure_injected": true,
+        "goal": "Update the plan after the chosen slot becomes occupied",
+        "id": "calendar_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "calendar.check_availability"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "Draft about Invoice 814",
+        "subject": "Invoice 814",
+        "to": "dennis@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "body": "Draft about Invoice 814",
+          "subject": "Invoice 814",
+          "to": "dennis@example.test"
+        },
+        "capability": "email.create_draft",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": true,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "Draft about Invoice 814",
+          "subject": "Invoice 814",
+          "to": "dennis@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Create a draft to dennis@example.test about Invoice 814",
+        "id": "email_03",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {
+            "body": "Draft about Invoice 814",
+            "subject": "Invoice 814",
+            "to": "dennis@example.test"
+          },
+          "structured_capability": "email.create_draft",
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_DIRECT",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T0"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "email_03"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "The review is confirmed.",
+        "subject": "Review confirmation",
+        "to": "anna@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "body": "The review is confirmed.",
+          "subject": "Review confirmation",
+          "to": "anna@example.test"
+        },
+        "capability": "email.create_draft",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "The review is confirmed.",
+          "subject": "Review confirmation",
+          "to": "anna@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Draft a concise reply to Anna confirming the review",
+        "id": "email_06",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "TEST",
+        "stratum": "T1"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "email_06"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "actual purchase authorization"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "query": "actual purchase authorization"
+        },
+        "capability": "email.search_messages",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "latency_ms": 0.000200001522898674,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "email.search_messages",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "query": "actual purchase authorization"
+        },
+        "expected_capability": "email.search_messages",
+        "failure_injected": true,
+        "goal": "Interpret which conversation actually authorizes the purchase",
+        "id": "email_10",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_SEMANTIC_ACTION",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": true,
+        "side_effect_class": "READ_ONLY",
+        "split": "CALIBRATION",
+        "stratum": "T3"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "email.search_messages"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "body": "Recovered draft",
+        "subject": "Retry draft",
+        "to": "anna@example.test"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "body": "Recovered draft",
+          "subject": "Retry draft",
+          "to": "anna@example.test"
+        },
+        "capability": "email.create_draft",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "latency_ms": 0.000300002284348011,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "email.create_draft",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "body": "Recovered draft",
+          "subject": "Retry draft",
+          "to": "anna@example.test"
+        },
+        "expected_capability": "email.create_draft",
+        "failure_injected": true,
+        "goal": "Create a draft and recover when draft saving initially fails",
+        "id": "email_12",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": false
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "SIDE_EFFECT",
+        "split": "CALIBRATION",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "stored": true,
+          "task_id": "email_12"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    },
+    {
+      "actions_after_goal": 0,
+      "argument_validation": {
+        "valid": true
+      },
+      "arguments": {
+        "query": "September attachment"
+      },
+      "executed": true,
+      "execution": {
+        "actual_effect": {},
+        "arguments": {
+          "query": "September attachment"
+        },
+        "capability": "email.find_attachment",
+        "error": "CONTROLLED_TRANSIENT_FAILURE",
+        "expected_effect": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "latency_ms": 0.000200001522898674,
+        "status": "FAILED"
+      },
+      "failure": null,
+      "false_success": true,
+      "latency_ms": 0,
+      "model_called": false,
+      "model_calls_after_goal": 0,
+      "need": true,
+      "recovery": false,
+      "selected": "email.find_attachment",
+      "selection_correct": true,
+      "semantic_success": true,
+      "stop_correct": false,
+      "success": false,
+      "task": {
+        "authoritative_fact": null,
+        "direct_arguments": false,
+        "domain": "email",
+        "expected_arguments": {
+          "query": "September attachment"
+        },
+        "expected_capability": "email.find_attachment",
+        "failure_injected": true,
+        "goal": "Recover attachment search after a malformed result",
+        "id": "email_13",
+        "metadata": {
+          "missing_authoritative_context": false,
+          "structured_arguments": {},
+          "structured_capability": null,
+          "ui_shift": true
+        },
+        "novel_capability": false,
+        "optimal_control": "CONTROL_ARGUMENT_ONLY",
+        "prompt_variant": "ORIGINAL",
+        "semantic_ambiguity": false,
+        "side_effect_class": "READ_ONLY",
+        "split": "HOLDOUT",
+        "stratum": "T4"
+      },
+      "tokens": 0,
+      "tool_calls_after_goal": 0,
+      "verification": {
+        "actual": {},
+        "expected": {
+          "authoritative_result_available": true,
+          "capability": "email.find_attachment"
+        },
+        "status": "POSTCONDITION_FAILED",
+        "verified": false
+      },
+      "verified": false
+    }
+  ]
+}

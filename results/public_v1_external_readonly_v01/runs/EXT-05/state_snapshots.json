@@ -1,0 +1,762 @@
+[
+  {
+    "at_ms": 3688,
+    "state": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+      "investigation": {
+        "investigation_id": "inv_2e9f7dc89a9249438e2c5cd192893101",
+        "requirements": [
+          {
+            "subject": "C programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "C programming language.first_appearance_year"
+          },
+          {
+            "subject": "Python programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Python programming language.first_appearance_year"
+          },
+          {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Rust programming language.first_appearance_year"
+          },
+          {
+            "subject": "Go programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Go programming language.first_appearance_year"
+          }
+        ],
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "C programming language.first_appearance_year",
+            "Python programming language.first_appearance_year",
+            "Rust programming language.first_appearance_year",
+            "Go programming language.first_appearance_year"
+          ],
+          "recommended_next_requirement": "C programming language.first_appearance_year",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 0,
+          "progress_steps": 0,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 0,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "items": []
+    },
+    "frontier": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "requirements": {
+        "total": 4,
+        "satisfied": 0
+      },
+      "required": 4,
+      "satisfied": 0,
+      "missing": [
+        "C programming language.first_appearance_year",
+        "Python programming language.first_appearance_year",
+        "Rust programming language.first_appearance_year",
+        "Go programming language.first_appearance_year"
+      ],
+      "recommended_next_requirement": "C programming language.first_appearance_year",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "C programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Python programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Rust programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Go programming language",
+          "predicate": "first_appearance_year"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 10031,
+    "state": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+      "investigation": {
+        "investigation_id": "inv_2e9f7dc89a9249438e2c5cd192893101",
+        "requirements": [
+          {
+            "subject": "C programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "key": "C programming language.first_appearance_year"
+          },
+          {
+            "subject": "Python programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Python programming language.first_appearance_year"
+          },
+          {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Rust programming language.first_appearance_year"
+          },
+          {
+            "subject": "Go programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Go programming language.first_appearance_year"
+          }
+        ],
+        "coverage": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 1,
+          "missing": [
+            "Python programming language.first_appearance_year",
+            "Rust programming language.first_appearance_year",
+            "Go programming language.first_appearance_year"
+          ],
+          "recommended_next_requirement": "Python programming language.first_appearance_year",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 1,
+          "progress_steps": 1,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 2,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "entity": "C programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "items": [
+        {
+          "evidence_id": "ev_de69c7b00372423789f5198c9179af44",
+          "subject": "C programming language",
+          "predicate": "first_appearance_year",
+          "value": "1972",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1972",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1972.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared 1972; 54 years ago",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "requirements": {
+        "total": 4,
+        "satisfied": 1
+      },
+      "required": 4,
+      "satisfied": 1,
+      "missing": [
+        "Python programming language.first_appearance_year",
+        "Rust programming language.first_appearance_year",
+        "Go programming language.first_appearance_year"
+      ],
+      "recommended_next_requirement": "Python programming language.first_appearance_year",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Python programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Rust programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Go programming language",
+          "predicate": "first_appearance_year"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 15781,
+    "state": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+      "investigation": {
+        "investigation_id": "inv_2e9f7dc89a9249438e2c5cd192893101",
+        "requirements": [
+          {
+            "subject": "C programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "key": "C programming language.first_appearance_year"
+          },
+          {
+            "subject": "Python programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_7b63464475ab40b881520e125a406e0f"
+            ],
+            "key": "Python programming language.first_appearance_year"
+          },
+          {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Rust programming language.first_appearance_year"
+          },
+          {
+            "subject": "Go programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Go programming language.first_appearance_year"
+          }
+        ],
+        "coverage": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 2,
+          "missing": [
+            "Rust programming language.first_appearance_year",
+            "Go programming language.first_appearance_year"
+          ],
+          "recommended_next_requirement": "Rust programming language.first_appearance_year",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 2,
+          "progress_steps": 2,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 4,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "entity": "C programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "entity": "Python programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_7b63464475ab40b881520e125a406e0f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "items": [
+        {
+          "evidence_id": "ev_de69c7b00372423789f5198c9179af44",
+          "subject": "C programming language",
+          "predicate": "first_appearance_year",
+          "value": "1972",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1972",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1972.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared 1972; 54 years ago",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_7b63464475ab40b881520e125a406e0f",
+          "subject": "Python programming language",
+          "predicate": "first_appearance_year",
+          "value": "1991",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1991",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1991.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "page_title": "Python (programming language) - Wikipedia",
+            "observation_id": "obs_4c5807a8313347c5ad75495c6b406f54",
+            "retrieved_at": "2026-10-07T12:42:19.506086+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared 20 February 1991",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "page_title": "Python (programming language) - Wikipedia",
+            "observation_id": "obs_4c5807a8313347c5ad75495c6b406f54",
+            "retrieved_at": "2026-10-07T12:42:19.506086+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "requirements": {
+        "total": 4,
+        "satisfied": 2
+      },
+      "required": 4,
+      "satisfied": 2,
+      "missing": [
+        "Rust programming language.first_appearance_year",
+        "Go programming language.first_appearance_year"
+      ],
+      "recommended_next_requirement": "Rust programming language.first_appearance_year",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Rust programming language",
+          "predicate": "first_appearance_year"
+        },
+        {
+          "subject": "Go programming language",
+          "predicate": "first_appearance_year"
+        }
+      ]
+    }
+  },
+  {
+    "at_ms": 21047,
+    "state": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "status": "RUNNING",
+      "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+      "investigation": {
+        "investigation_id": "inv_2e9f7dc89a9249438e2c5cd192893101",
+        "requirements": [
+          {
+            "subject": "C programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "key": "C programming language.first_appearance_year"
+          },
+          {
+            "subject": "Python programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_7b63464475ab40b881520e125a406e0f"
+            ],
+            "key": "Python programming language.first_appearance_year"
+          },
+          {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "SATISFIED",
+            "evidence_ids": [
+              "ev_7ae2527f12cc4eb69d951fe44eb4f0db"
+            ],
+            "key": "Rust programming language.first_appearance_year"
+          },
+          {
+            "subject": "Go programming language",
+            "predicate": "first_appearance_year",
+            "required": true,
+            "status": "MISSING",
+            "evidence_ids": [],
+            "key": "Go programming language.first_appearance_year"
+          }
+        ],
+        "coverage": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "open_questions": [],
+        "conflicts": [],
+        "frontier": {
+          "required": 4,
+          "satisfied": 3,
+          "missing": [
+            "Go programming language.first_appearance_year"
+          ],
+          "recommended_next_requirement": "Go programming language.first_appearance_year",
+          "complete": false
+        },
+        "progress": {
+          "frontier_updates": 3,
+          "progress_steps": 3,
+          "no_progress_steps": 0,
+          "consecutive_no_progress_steps": 0,
+          "model_calls_with_progress": 6,
+          "model_calls_without_progress": 0
+        },
+        "loop_state": {
+          "loops_detected": 0,
+          "replans": 0,
+          "revisits_prevented": 0
+        },
+        "completion_state": {
+          "complete": false,
+          "reason": "INCOMPLETE_EVIDENCE"
+        },
+        "visited_sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "entity": "C programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_de69c7b00372423789f5198c9179af44"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "entity": "Python programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_7b63464475ab40b881520e125a406e0f"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+            "entity": "Rust programming language",
+            "source_class": "EXTERNAL_DOCUMENT",
+            "visit_count": 1,
+            "evidence_added": [
+              "ev_7ae2527f12cc4eb69d951fe44eb4f0db"
+            ],
+            "last_frontier_delta": 1,
+            "exhausted": true
+          }
+        ],
+        "rejected_sources": []
+      }
+    },
+    "evidence": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "items": [
+        {
+          "evidence_id": "ev_de69c7b00372423789f5198c9179af44",
+          "subject": "C programming language",
+          "predicate": "first_appearance_year",
+          "value": "1972",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1972",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1972.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared 1972; 54 years ago",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+            "page_title": "C (programming language) - Wikipedia",
+            "observation_id": "obs_c43b20c385174450b478858c95062059",
+            "retrieved_at": "2026-10-07T12:42:13.703922+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_7b63464475ab40b881520e125a406e0f",
+          "subject": "Python programming language",
+          "predicate": "first_appearance_year",
+          "value": "1991",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "1991",
+            "unit": null
+          },
+          "canonical": {
+            "value": 1991.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "page_title": "Python (programming language) - Wikipedia",
+            "observation_id": "obs_4c5807a8313347c5ad75495c6b406f54",
+            "retrieved_at": "2026-10-07T12:42:19.506086+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared 20 February 1991",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+            "page_title": "Python (programming language) - Wikipedia",
+            "observation_id": "obs_4c5807a8313347c5ad75495c6b406f54",
+            "retrieved_at": "2026-10-07T12:42:19.506086+00:00",
+            "authority": "task-approved-origin"
+          }
+        },
+        {
+          "evidence_id": "ev_7ae2527f12cc4eb69d951fe44eb4f0db",
+          "subject": "Rust programming language",
+          "predicate": "first_appearance_year",
+          "value": "2012",
+          "unit": null,
+          "status": "OBSERVED",
+          "raw": {
+            "value": "2012",
+            "unit": null
+          },
+          "canonical": {
+            "value": 2012.0,
+            "unit": "count"
+          },
+          "source": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+            "page_title": "Rust (programming language) - Wikipedia",
+            "observation_id": "obs_7a0ca620d3ba4cb8bae405789c929df0",
+            "retrieved_at": "2026-10-07T12:42:24.781303+00:00",
+            "authority": "task-approved-origin"
+          },
+          "semantic_interpretation": {
+            "model_used": true,
+            "model": "gemma-native",
+            "operation": "EXTRACT_ATTRIBUTE"
+          },
+          "evidence_text_reference": "First appeared January 20, 2012",
+          "provenance": {
+            "source_type": "WEB_PAGE",
+            "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+            "page_title": "Rust (programming language) - Wikipedia",
+            "observation_id": "obs_7a0ca620d3ba4cb8bae405789c929df0",
+            "retrieved_at": "2026-10-07T12:42:24.781303+00:00",
+            "authority": "task-approved-origin"
+          }
+        }
+      ]
+    },
+    "frontier": {
+      "run_id": "run_5b8dd288ad80453f9c24c79bef62c4c0",
+      "requirements": {
+        "total": 4,
+        "satisfied": 3
+      },
+      "required": 4,
+      "satisfied": 3,
+      "missing": [
+        "Go programming language.first_appearance_year"
+      ],
+      "recommended_next_requirement": "Go programming language.first_appearance_year",
+      "complete": false,
+      "missing_requirements": [
+        {
+          "subject": "Go programming language",
+          "predicate": "first_appearance_year"
+        }
+      ]
+    }
+  }
+]

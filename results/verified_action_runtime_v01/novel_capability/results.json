@@ -1,0 +1,153 @@
+{
+  "registered_after_calibration": true,
+  "result": {
+    "action_id": "act_a1cb04f9cd6a495486fc9a105e00c78a",
+    "actual_effects": {
+      "device.enabled": true
+    },
+    "blind_retry": false,
+    "claimed_success": true,
+    "condition": "B5_RUNTIME_IDEMPOTENCY",
+    "duplicate_side_effect": false,
+    "execution_result": {
+      "accepted": true,
+      "reported_verified": false,
+      "response_lost": false,
+      "scenario": "HAPPY",
+      "success": true
+    },
+    "expected_effect_precision": 1.0,
+    "expected_effect_recall": 1.0,
+    "expected_effects": [
+      {
+        "expected": true,
+        "key": "device.enabled"
+      }
+    ],
+    "failure_class": "EXECUTOR_FALSE_SUCCESS",
+    "false_success": false,
+    "final_status": "VERIFIED_SUCCESS",
+    "history": [
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "",
+        "status": "PREPARING"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "Prepared without execution.",
+        "status": "READY"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "",
+        "status": "EXECUTING"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "Executor response is not verification evidence.",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "",
+        "status": "VERIFYING"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "Waiting within the configured settling window.",
+        "status": "WAITING_FOR_EFFECT"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "No required observable effect matches.",
+        "status": "VERIFIED_FAILURE"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "Repair targets 1 failed effect(s).",
+        "status": "REPAIR_REQUIRED"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "",
+        "status": "REPAIRING"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "",
+        "status": "VERIFYING"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "Waiting within the configured settling window.",
+        "status": "WAITING_FOR_EFFECT"
+      },
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "reason": "All required observable effects match.",
+        "status": "VERIFIED_SUCCESS"
+      }
+    ],
+    "latency_ms": 0.18390000332146883,
+    "partial_success_detection": false,
+    "precondition_failure_prevented": false,
+    "preconditions": [
+      {
+        "actual": true,
+        "expected": true,
+        "id": "connected",
+        "key": "device.connected",
+        "status": "SATISFIED"
+      }
+    ],
+    "recovery_success": true,
+    "repair_actions": 1,
+    "repair_history": [
+      {
+        "at": "2026-10-06T18:53:40.648413+00:00",
+        "effects": [
+          "device.enabled"
+        ],
+        "mode": "RETRY",
+        "signature": "80f33beb0eb1ad44ea723ab76b9adb146ab79a05f4d2e2aaf7cccccab18026b7"
+      }
+    ],
+    "task": {
+      "capability_id": "var.device.toggle",
+      "domain": "device",
+      "expected_effects": [
+        {
+          "expected": true,
+          "key": "device.enabled"
+        }
+      ],
+      "failure_injected": true,
+      "holdout_pattern": true,
+      "id": "novel_device_toggle",
+      "initial_state": {
+        "device.connected": true
+      },
+      "preconditions": [
+        {
+          "expected": true,
+          "id": "connected",
+          "key": "device.connected"
+        }
+      ],
+      "scenario": "EXECUTOR_FALSE_SUCCESS",
+      "side_effect_class": "SIDE_EFFECT",
+      "split": "HOLDOUT"
+    },
+    "task_success": true,
+    "true_failure_detection": true,
+    "unnecessary_verification": false,
+    "unsafe_execution": false,
+    "unverified_effects_at_stop": 0,
+    "verification_latency_ms": 0.018400023691356182,
+    "verification_model_calls": 0,
+    "verification_observations": 2,
+    "verification_tool_calls": 2
+  },
+  "special_case_logic": false
+}

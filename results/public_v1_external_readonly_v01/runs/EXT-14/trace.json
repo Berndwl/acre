@@ -1,0 +1,1201 @@
+{
+  "request_id": "req_b66505fef39b4300930014b59c91f57f",
+  "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_a370b5931a4b4d9582774dc088f99029",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:44:33.819293+00:00",
+      "data": {
+        "goal": "Using MDN only, compare localStorage and sessionStorage with respect to how long their data persists. Return the relevant MDN source URL or URLs.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e516a550721541d8a58566f4059682ce",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:33.819293+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b9ea35b4c692458582afcf2d82b252bd",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:35.684007+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 2,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_a951f72bf3274c45a5a30d18c68a5685",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:44:35.686517+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 2
+        },
+        "frontier": {
+          "required": 2,
+          "satisfied": 0,
+          "missing": [
+            "localStorage.persistence_duration",
+            "sessionStorage.persistence_duration"
+          ],
+          "recommended_next_requirement": "localStorage.persistence_duration",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7d1260386e834ab0b5ab5abeaf381fdf",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:35.686517+00:00",
+      "data": {
+        "action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://developer.mozilla.org/en-US/"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_dfecbe93796343a68b795f74cb9cee41",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:35.686517+00:00",
+      "data": {
+        "action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_30adc4027aaf4dabb92b5efe4a7a6e19",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_86c2b6a729344326a4d0b0dee4220b90",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_fc7062482ce445fbbd73944859fd97ac",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "canonical_url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs",
+          "main_heading": "Resources for Developers,\nby Developers",
+          "content_hash": "0b4b267cd5cb308f2f3b"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c2c9134a97e84b5c9cf1073f8ed09879",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "action_id": "act_53f27d0c4dd8430193f44cd38820b821",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/",
+          "title": "MDN Web Docs"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_5e3e820a49b5475d81e71690516b1a7f",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "localStorage"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_79d3cb1eeec04719b14337c0bd3a7d89",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:37.341996+00:00",
+      "data": {
+        "action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8c25c89aa3cf4d9885e2488bd7658c97",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_947c6f0f67bd4a2aad1dccd9d2b99488",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_bc97030817694b82b5dd4df6aea8c0f4",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "content_hash": "498874908005ada04e23"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ee392db6bcf94d6badb68b2a0440478e",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "action_id": "act_d5828189a42c4cbfa0a58b39775c70d2",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f391f7033cc2432e903af6dd2f2a0aa3",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_270cedb9de0f4d9daa1a048c9966fd8a",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:38.735524+00:00",
+      "data": {
+        "action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_393f8b47f99341d88e8e4bf8955d69b2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d37f36bf8cfa4f50b4d623277450b45b",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_58ed735c658549af8328c53f5450f861",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN",
+          "main_heading": "Window: localStorage property",
+          "content_hash": "498874908005ada04e23"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_1ee93021c59749c4b1ff48f3cf3a2d86",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 92206,
+          "normalized_text_size": 3172,
+          "total_links": 233,
+          "main_content_fragments": 24,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Window: localStorage property",
+        "fragment_count": 24
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_04f34b01177a4a5ea88b09c97f7c7194",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_93",
+          "link_94",
+          "link_95",
+          "link_96",
+          "link_97",
+          "link_98",
+          "link_99",
+          "link_100",
+          "link_101",
+          "link_102",
+          "link_103",
+          "link_104",
+          "link_105",
+          "link_106",
+          "link_108",
+          "link_109",
+          "link_111",
+          "link_112",
+          "link_113",
+          "link_117"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9176ea0b511f48a68b28be8592e2d799",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "action_id": "act_d48a11a76e4c4bdb9e40ade75667fd4f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+          "title": "Window: localStorage property - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_471573980a254d25a518b454368e2f7b",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "entity": "localStorage",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "localStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_bccc0d49185846049f3819ac3974d0a2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "target": "localStorage",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_69dc1d640c7948bc85a70258bd4b5321",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:38.771280+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "localStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f9e0edd59f6942668d61fcdcda04a1a5",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:40.841379+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": null,
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c45d2c4d84634615a003fc30aa316a51",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:40.842380+00:00",
+      "data": {
+        "selected_candidate_id": null,
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_12647e5eb4fe4e3ba211ebec1382a7c1",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:40.842380+00:00",
+      "data": {
+        "target": "localStorage.persistence_duration",
+        "fragment_ids": [
+          "fragment_2",
+          "fragment_3",
+          "fragment_0",
+          "fragment_1",
+          "fragment_4",
+          "fragment_14",
+          "fragment_9",
+          "fragment_24",
+          "fragment_11",
+          "fragment_13",
+          "fragment_15",
+          "fragment_16"
+        ],
+        "excerpt_chars": 2909
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_1eaeb6642b5d457aaf510ee8a29d1507",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:40.842380+00:00",
+      "data": {
+        "target": "localStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_086355f8fd794a9598c7757304100b50",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:40.842380+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "localStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_26040aad940a48cabbb9aa6ded5a194b",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:41.942035+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "localStorage.persistence_duration",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_cdd30de290b8448a8f85acc4c9df1e7f",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:41.942035+00:00",
+      "data": {
+        "target": "localStorage.persistence_duration",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_20c892d8161b488a8913379fcca49224",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:41.942035+00:00",
+      "data": {
+        "evidence_id": "ev_a5f6737c2e9048fdabfca49d560fed74",
+        "subject": "localStorage",
+        "predicate": "persistence_duration",
+        "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_82b37f5f1a8942b1b3de4b4b6d6a0a42",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:41.942035+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 2
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 2
+        },
+        "delta": 1,
+        "missing": [
+          "sessionStorage.persistence_duration"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4c9012681aec46b2a5af0ed057f77c14",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 37,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:41.945626+00:00",
+      "data": {
+        "action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "sessionStorage"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6e43df97622b41629d73bf76309964b8",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 38,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:41.945626+00:00",
+      "data": {
+        "action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2805a4da2e774826ac2483c539ede38a",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_72b3b644be2742efb6850a0c115b2ad2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 40,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ea5c439eaaad4b6985c4614f0ecb5f0f",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 41,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "content_hash": "655ec33c3e8e3fb74e44"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_dffe97d5cad047419ce906ce97ccfffc",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 42,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "action_id": "act_ef22c1689fc54162837c58bc9a33a662",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1752ac33d2f043aabe0d3ce3093e78c4",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 43,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_78ba974bb2da4a6585cde9caa98201a2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 44,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:43.303958+00:00",
+      "data": {
+        "action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_12b989d1860c44e3818f877695ac73ca",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 45,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_20850197017845818374f6d2b46c2910",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 46,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_1f0f307452624522be97a52d1315391b",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 47,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "canonical_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN",
+          "main_heading": "Window: sessionStorage property",
+          "content_hash": "655ec33c3e8e3fb74e44"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_cb856bd4a41846b3a225afca207caca6",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 48,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 91966,
+          "normalized_text_size": 2665,
+          "total_links": 231,
+          "main_content_fragments": 17,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Window: sessionStorage property",
+        "fragment_count": 17
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e94829459e7d46e8a963949d3b150b3e",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 49,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_93",
+          "link_94",
+          "link_95",
+          "link_96",
+          "link_97",
+          "link_98",
+          "link_99",
+          "link_100",
+          "link_101",
+          "link_102",
+          "link_103",
+          "link_104",
+          "link_105",
+          "link_106",
+          "link_108",
+          "link_109",
+          "link_111",
+          "link_112",
+          "link_113",
+          "link_115"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_939f428887ef4159b753f07d5b7d90f4",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 50,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "action_id": "act_e24d0a15c8da45e4a0a426b5e852d262",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "title": "Window: sessionStorage property - Web APIs | MDN"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_48c52d430e824cb79e8da678829a5b15",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 51,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "entity": "sessionStorage",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "sessionStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a692590c802a4cd7a6231b60bcc2d7ab",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 52,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "target": "sessionStorage",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_fa1e19e453e0459a83c993816ba6f8a2",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:43.336154+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "sessionStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_68e0e90469a34433a0fe18c2f05f97f9",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 54,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:45.923732+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": null,
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c56917054edb4ff4bdf4b853892df936",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 55,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:45.923732+00:00",
+      "data": {
+        "selected_candidate_id": null,
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_3d3c261efbb74d928e406036004d2c7d",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 56,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:45.923732+00:00",
+      "data": {
+        "target": "sessionStorage.persistence_duration",
+        "fragment_ids": [
+          "fragment_2",
+          "fragment_0",
+          "fragment_1",
+          "fragment_3",
+          "fragment_8",
+          "fragment_17",
+          "fragment_10",
+          "fragment_7"
+        ],
+        "excerpt_chars": 1500
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_c995157e92aa4b45a4e7a7bd0b462c6a",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 57,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:45.923732+00:00",
+      "data": {
+        "target": "sessionStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_716e8c7eecb04199ba565206042941f0",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 58,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:45.923732+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "sessionStorage.persistence_duration"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1a47538ba3894d1db190dce99516d9f1",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 59,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:47.072204+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "sessionStorage.persistence_duration",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_f0075cb3a18147ccbccb888a23c30145",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 60,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:47.072204+00:00",
+      "data": {
+        "target": "sessionStorage.persistence_duration",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_2"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_8037aaf25305442b866484aaa5c65fae",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 61,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:47.072204+00:00",
+      "data": {
+        "evidence_id": "ev_34c058f544f7451c83c38535f3287e64",
+        "subject": "sessionStorage",
+        "predicate": "persistence_duration",
+        "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_214647b92e5644508f3c2000b6b5f331",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 62,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:47.073895+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 2
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 2
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e67ce63c450340c58ae09f38bbf61fc3",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 63,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:47.077422+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8b8671d6ef484f1489d4deb6eb7d8090",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 64,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:44:48.225191+00:00",
+      "data": {
+        "result": {
+          "answer": "localStorage has no expiration time, while sessionStorage persists for the duration of the page session. Sources: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage, https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage",
+          "evidence_ids": [
+            "ev_a5f6737c2e9048fdabfca49d560fed74",
+            "ev_34c058f544f7451c83c38535f3287e64"
+          ],
+          "sources": [
+            "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+            "https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage"
+          ],
+          "evidence_coverage": {
+            "satisfied": 2,
+            "total": 2
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4baa2873cb9c4b8d896a02b2e0a4cd01",
+      "run_id": "run_4d82040155e041c1b64f5b47f161cc80",
+      "sequence": 65,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:44:48.225191+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

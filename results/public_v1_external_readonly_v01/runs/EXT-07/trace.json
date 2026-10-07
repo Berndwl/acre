@@ -1,0 +1,2163 @@
+{
+  "request_id": "req_16ff2b3ac04d4c19801c90a3f5650ffd",
+  "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_f66321c831f743d1ab56a7ed8b9f0a3b",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:42:59.867708+00:00",
+      "data": {
+        "goal": "Using Wikipedia only, compare the number of known natural satellites listed for Earth, Mars, Jupiter, and Saturn and identify which has the most. Return the observed value for each planet and all source URLs.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_367a282e0c2e485e9fe3f46a3285a872",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:59.867708+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6797395fb5e64dc9a85c454ebe2a8daf",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:03.582105+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 4,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_3c19a169a3d94ef198f1a88ef0a209a5",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:43:03.584105+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "Earth.natural_satellites_count",
+            "Mars.natural_satellites_count",
+            "Jupiter.natural_satellites_count",
+            "Saturn.natural_satellites_count"
+          ],
+          "recommended_next_requirement": "Earth.natural_satellites_count",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b78ce5fd0051454bb76659f44ccdd1c6",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:03.584105+00:00",
+      "data": {
+        "action_id": "act_90c2104fd93f444abce59fe25ceec764",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7be30320b1c44621b0d940a76d619f39",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:03.584105+00:00",
+      "data": {
+        "action_id": "act_90c2104fd93f444abce59fe25ceec764",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_26365b1abc6641539957310b3d237795",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "action_id": "act_90c2104fd93f444abce59fe25ceec764",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f0742a330cbe40ef8f3ba780a39027c1",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_fd5a5bf0059f4048b3ab998a23aae68a",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_2089224a22fa459f8309e97a2fe656e8",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "action_id": "act_90c2104fd93f444abce59fe25ceec764",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b863c2b07d0045c9afc7652fb66d1029",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "action_id": "act_e4ee891562f24f429e964009356f477f",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Earth"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5f0739d325ec4a098df46d4f29baa069",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:04.899633+00:00",
+      "data": {
+        "action_id": "act_e4ee891562f24f429e964009356f477f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bf48d9a2b89f44bb932835bb7366d18c",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "action_id": "act_e4ee891562f24f429e964009356f477f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f66c7e18c7b04b9fa29af3271aa9f7dd",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_2d14f25da4114eb38641c30e90dd7349",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "canonical_url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia",
+          "main_heading": "Earth",
+          "content_hash": "dc0aee8c32ba3675bd70"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_98c043edaa424d8f8db5d279b999d371",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "action_id": "act_e4ee891562f24f429e964009356f477f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d636329bf3ba405398acfa31c038cecf",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "action_id": "act_93a5522c4b514044aaf5253d9c31d21a",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4293cd288cc54204a8f62e23b9a4734c",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:06.036274+00:00",
+      "data": {
+        "action_id": "act_93a5522c4b514044aaf5253d9c31d21a",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_86159682b0a745519ff9802de668ad89",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "action_id": "act_93a5522c4b514044aaf5253d9c31d21a",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_266306a0ffc64c72927a99a0bf164d69",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_6a8e1999e236458888f8474fe1652819",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "canonical_url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia",
+          "main_heading": "Earth",
+          "content_hash": "dc0aee8c32ba3675bd70"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_e27a10d00bdf47858cd8014c90521edf",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 2191836,
+          "normalized_text_size": 135756,
+          "total_links": 3573,
+          "main_content_fragments": 171,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Earth",
+        "fragment_count": 171
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_dcc0c866dab14bbfa9cbe87885ade8fa",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_411",
+          "link_412",
+          "link_534",
+          "link_580",
+          "link_581",
+          "link_588",
+          "link_594",
+          "link_658",
+          "link_660",
+          "link_689",
+          "link_690",
+          "link_703",
+          "link_707",
+          "link_756",
+          "link_794",
+          "link_810",
+          "link_812",
+          "link_859",
+          "link_860",
+          "link_861"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b1a36f1d8e114033a6c1cf3ad5e7d319",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "action_id": "act_93a5522c4b514044aaf5253d9c31d21a",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "title": "Earth - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b8177d77161649eb9c1b8e4ad7689002",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "entity": "Earth",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Earth.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_19deaba3e16b4e1e8f20c64e4e634ba1",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "target": "Earth",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_73d1c628f2a04579bfa5d8f598a931d5",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:06.692821+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Earth.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cbc3430b18f342f89fdb9ecc06e705fd",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:09.221074+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_12",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_850af013f3984965b68dc33a776d02b2",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:09.221074+00:00",
+      "data": {
+        "selected_candidate_id": "link_12",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_df2cbb5a253e4715842db5eb11b85e0d",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:43:09.221074+00:00",
+      "data": {
+        "target": "Earth.natural_satellites_count",
+        "fragment_ids": [
+          "fragment_3",
+          "fragment_178",
+          "fragment_5",
+          "fragment_7",
+          "fragment_8",
+          "fragment_15",
+          "fragment_93",
+          "fragment_94",
+          "fragment_95",
+          "fragment_159",
+          "fragment_160",
+          "fragment_180"
+        ],
+        "excerpt_chars": 10979
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_f512f801384040cdbdb7757a318fef82",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:09.221074+00:00",
+      "data": {
+        "target": "Earth.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1c28dcf1396a47e9ad9e0e1269bb31e0",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:09.221074+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Earth.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8f0111e9bdac406d8beac6075f6bbd03",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:11.315336+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Earth.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_7",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_a7072e80621a4d22b75cb4e21e158339",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:11.315336+00:00",
+      "data": {
+        "target": "Earth.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_7"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_7801a081195e4e398dcd8689edeebed3",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:43:11.315336+00:00",
+      "data": {
+        "evidence_id": "ev_be363d5040064f1cb817bf5d8018693d",
+        "subject": "Earth",
+        "predicate": "natural_satellites_count",
+        "source_url": "https://en.wikipedia.org/wiki/Earth"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_0013953873f54fdc943a1fd5721cec1f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:43:11.315336+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Mars.natural_satellites_count",
+          "Jupiter.natural_satellites_count",
+          "Saturn.natural_satellites_count"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a1d65c29599147dcb951af6024addb2b",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 37,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:11.319563+00:00",
+      "data": {
+        "action_id": "act_fa0ba219112a46529ecd3a66d64a9fbc",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Mars"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_db0e573880b7464498dd34d480a2a6a7",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 38,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:11.319563+00:00",
+      "data": {
+        "action_id": "act_fa0ba219112a46529ecd3a66d64a9fbc",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_55788d4f82dd4f2e99e5d7ea8cc64945",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "action_id": "act_fa0ba219112a46529ecd3a66d64a9fbc",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cf2917c5b631417c85f8c91c8b424ae4",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 40,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_02d0a4af036f4f25b9e7568ff7d0e2a4",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 41,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia",
+          "main_heading": "Mars",
+          "content_hash": "e2f3d50d63a8bf7f46fe"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_bb752f83e38d47cd85c02ffca71ed3c5",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 42,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "action_id": "act_fa0ba219112a46529ecd3a66d64a9fbc",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1fe9693d5ab846bcbe9b2cb3e9d37526",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 43,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "action_id": "act_db61995759904604a7343610d14a842a",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_112998d0c1974b1e857ba1bae34b3098",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 44,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:12.490230+00:00",
+      "data": {
+        "action_id": "act_db61995759904604a7343610d14a842a",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_d915e40002c047929fb911bfa9afdaf9",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 45,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "action_id": "act_db61995759904604a7343610d14a842a",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ff829fbdad5a43258fa88adcb31cf330",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 46,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_434d1e6375d743719d1e9a20e6db8f70",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 47,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia",
+          "main_heading": "Mars",
+          "content_hash": "e2f3d50d63a8bf7f46fe"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_0a66afb18f6249ccaffce683b55db398",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 48,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 2261679,
+          "normalized_text_size": 130305,
+          "total_links": 4206,
+          "main_content_fragments": 172,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Mars",
+        "fragment_count": 172
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e2c24f2497c242f7b560d73487dd457d",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 49,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_347",
+          "link_348",
+          "link_357",
+          "link_501",
+          "link_522",
+          "link_526",
+          "link_527",
+          "link_530",
+          "link_531",
+          "link_534",
+          "link_583",
+          "link_586",
+          "link_587",
+          "link_634",
+          "link_719",
+          "link_724",
+          "link_728",
+          "link_730",
+          "link_734",
+          "link_783"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a46c235a552b4404ae84108dffb29b2f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 50,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "action_id": "act_db61995759904604a7343610d14a842a",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mars",
+          "title": "Mars - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_44f85f09f8e04a258abbe7778195341d",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 51,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:43:13.358899+00:00",
+      "data": {
+        "entity": "Mars",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Mars.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ccf6540bc8344368a3c96435e7b02be3",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 52,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:13.360903+00:00",
+      "data": {
+        "target": "Mars",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_785bc32258c44551bdc32b9a14621230",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:13.360903+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Mars.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_718b1dfb131d42d5985fbeb06b3fc9f0",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 54,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:16.199123+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c5b571115da74f7382212dfa198f55b8",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 55,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:16.199123+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_6be304f29cdb41798e4d63cb8e1b9371",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 56,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:43:16.200130+00:00",
+      "data": {
+        "target": "Mars.natural_satellites_count",
+        "fragment_ids": [
+          "fragment_7",
+          "fragment_3",
+          "fragment_183",
+          "fragment_6",
+          "fragment_11",
+          "fragment_185",
+          "fragment_4",
+          "fragment_8",
+          "fragment_9",
+          "fragment_10",
+          "fragment_87",
+          "fragment_88"
+        ],
+        "excerpt_chars": 10202
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8b43ee1bc2804c7caa96a49c81f9edb2",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 57,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:16.200130+00:00",
+      "data": {
+        "target": "Mars.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d88555b513c244d7a378f292f769d363",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 58,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:16.200130+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mars.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b3fc5d14518f402293dd173f477d2581",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 59,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:17.940272+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mars.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_8947faa626dd4d68b119ca6234ac8b77",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 60,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:17.940272+00:00",
+      "data": {
+        "target": "Mars.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_3"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_69ed431b0c5a4834b68bf847fc4ce444",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 61,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:43:17.940272+00:00",
+      "data": {
+        "evidence_id": "ev_a6dced94f9d141189263f34b38c5663f",
+        "subject": "Mars",
+        "predicate": "natural_satellites_count",
+        "source_url": "https://en.wikipedia.org/wiki/Mars"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_63e9eb52849b44059ecd7aad93f29b77",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 62,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:43:17.940272+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Jupiter.natural_satellites_count",
+          "Saturn.natural_satellites_count"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7cc522b86fef493f8271d380ee746485",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 63,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:17.943534+00:00",
+      "data": {
+        "action_id": "act_55ba0344dfad4ee2bd5e2ded9e89764e",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Jupiter"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_0fb47b4d0a894298a4e6996f60cba8dc",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 64,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:17.943534+00:00",
+      "data": {
+        "action_id": "act_55ba0344dfad4ee2bd5e2ded9e89764e",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_808711fa5b4b4b07b3eab6de418f118c",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 65,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "action_id": "act_55ba0344dfad4ee2bd5e2ded9e89764e",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_af619630b8a94d15854207c6fe4b3c2f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 66,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_0d3540842dce4cbe937de9b134ed31bd",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 67,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "canonical_url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia",
+          "main_heading": "Jupiter",
+          "content_hash": "b23417e490e9bdcb6491"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_67fac7b51a174f2ab08d2d4bbb2d9da0",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 68,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "action_id": "act_55ba0344dfad4ee2bd5e2ded9e89764e",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_11f54b0777bf4c79909e11ac83a783a2",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 69,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "action_id": "act_384aac516bd34c27a9e49c39e9dac098",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8fa04a6483d5487ca77d429aa99dde79",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 70,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:19.088976+00:00",
+      "data": {
+        "action_id": "act_384aac516bd34c27a9e49c39e9dac098",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_0f299564ba2d4fdab12322b6d09489f7",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 71,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:19.597023+00:00",
+      "data": {
+        "action_id": "act_384aac516bd34c27a9e49c39e9dac098",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_9fed2e50aa2e4808909917f4d7acc69c",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 72,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_bfe1101dbd7645ef80e3c21d171aa4ee",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 73,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "canonical_url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia",
+          "main_heading": "Jupiter",
+          "content_hash": "b23417e490e9bdcb6491"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ed6353165db449c7b77b0793955dc022",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 74,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1787230,
+          "normalized_text_size": 115407,
+          "total_links": 2939,
+          "main_content_fragments": 140,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Jupiter",
+        "fragment_count": 140
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6305aa4320b24aefba5a93c7b4658070",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 75,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_329",
+          "link_330",
+          "link_339",
+          "link_468",
+          "link_470",
+          "link_499",
+          "link_504",
+          "link_507",
+          "link_565",
+          "link_582",
+          "link_616",
+          "link_617",
+          "link_630",
+          "link_637",
+          "link_707",
+          "link_780",
+          "link_846",
+          "link_849",
+          "link_865",
+          "link_963"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5220e4e74ff146f7bf1d5cb58d22459f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 76,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "action_id": "act_384aac516bd34c27a9e49c39e9dac098",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Jupiter",
+          "title": "Jupiter - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_53e412c2e5264412955301bf4077b455",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 77,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "entity": "Jupiter",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Jupiter.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_9ac95e69327449e0b1436394fc782aae",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 78,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "target": "Jupiter",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_0b1364ee04f74dbf81f33fb8fc666916",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 79,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:19.599023+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Jupiter.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6713f4bbaf3445e4a6d5d100ad19c527",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 80,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:22.759705+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_865",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_2336124958ed417dbe175ab416b85332",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 81,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:22.759705+00:00",
+      "data": {
+        "selected_candidate_id": "link_865",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_5f800ce3bd5a43f4aaa79541dbc97299",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 82,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:43:22.761210+00:00",
+      "data": {
+        "target": "Jupiter.natural_satellites_count",
+        "fragment_ids": [
+          "fragment_3",
+          "fragment_72",
+          "fragment_147",
+          "fragment_5",
+          "fragment_9",
+          "fragment_149",
+          "fragment_6",
+          "fragment_7",
+          "fragment_8",
+          "fragment_53",
+          "fragment_68",
+          "fragment_134"
+        ],
+        "excerpt_chars": 11268
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_3d543fabdb75496daf98e48915cc91a0",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 83,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:22.761210+00:00",
+      "data": {
+        "target": "Jupiter.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_958ee13aebbb40119cc51b4d7330e599",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 84,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:22.761210+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Jupiter.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d544522c8a9147baadf4645289e18214",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 85,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:24.578473+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Jupiter.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_72",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d8a7d48e01dc40eabe14a6fbc611e396",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 86,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:24.578473+00:00",
+      "data": {
+        "target": "Jupiter.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_72"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_dd2cbb2244194c22815177e836249032",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 87,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:43:24.578473+00:00",
+      "data": {
+        "evidence_id": "ev_6831852671fd4220b6dba5069734b05e",
+        "subject": "Jupiter",
+        "predicate": "natural_satellites_count",
+        "source_url": "https://en.wikipedia.org/wiki/Jupiter"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_167622f6299648a0ab20f8a17e369eff",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 88,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:43:24.578473+00:00",
+      "data": {
+        "before": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Saturn.natural_satellites_count"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4f9edb449ce04faab9d2a2e16693a00f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 89,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:24.581781+00:00",
+      "data": {
+        "action_id": "act_5413c29838904aa5b2b26e709aea1f54",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Saturn"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e480098b4c8746a9b4a2bc290685fff5",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 90,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:24.581781+00:00",
+      "data": {
+        "action_id": "act_5413c29838904aa5b2b26e709aea1f54",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9b10c400b2544a59b1f839a08469e80a",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 91,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "action_id": "act_5413c29838904aa5b2b26e709aea1f54",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b33345ff9baf47a59d13ace7185ddac6",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 92,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4a99814110b247d9a5a3d65f61a95856",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 93,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "canonical_url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia",
+          "main_heading": "Saturn",
+          "content_hash": "546afb3c1e4240f0ead5"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cfbb277010894520a9a2606c54927c8f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 94,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "action_id": "act_5413c29838904aa5b2b26e709aea1f54",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_0e0f71059cc54f8cad673a40cb61f3d9",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 95,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "action_id": "act_b04d0fb6ec914523898f1d593ed380fc",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a5c9a91977d04f0890a8e8877d8f0f5f",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 96,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:25.630890+00:00",
+      "data": {
+        "action_id": "act_b04d0fb6ec914523898f1d593ed380fc",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bf7d92f14f374219b2d018d3e07590ba",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 97,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "action_id": "act_b04d0fb6ec914523898f1d593ed380fc",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_c404f6bdc9664748809abd5cf0a30253",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 98,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c31307f72dae4cda848e554c4107f6bf",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 99,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "canonical_url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia",
+          "main_heading": "Saturn",
+          "content_hash": "546afb3c1e4240f0ead5"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_6d84baad2eae47c1b9a189bf1ec02181",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 100,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1283079,
+          "normalized_text_size": 73188,
+          "total_links": 1996,
+          "main_content_fragments": 105,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Saturn",
+        "fragment_count": 105
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_91f09222a9d64d03a79c7c8099404ad3",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 101,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_319",
+          "link_320",
+          "link_328",
+          "link_603",
+          "link_635",
+          "link_698",
+          "link_748",
+          "link_750",
+          "link_760",
+          "link_791",
+          "link_792",
+          "link_798",
+          "link_880",
+          "link_935",
+          "link_942",
+          "link_944",
+          "link_1818",
+          "link_1825",
+          "link_1864",
+          "link_1865"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b074f1dc030b44eea1a7fb645c31814c",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 102,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "action_id": "act_b04d0fb6ec914523898f1d593ed380fc",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Saturn",
+          "title": "Saturn - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_2a2a13a94e0a4f4ea35ed18ee301bf47",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 103,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "entity": "Saturn",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Saturn.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8add1744d1b04268be386a97b14fc1a9",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 104,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "target": "Saturn",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e82cc87d60ee482bb6101825b0547eae",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 105,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:25.976736+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Saturn.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_898ba3d75aa34e6c899655bcf612447e",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 106,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:28.644301+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "link_698",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_b35709a977824a488c3c12b68c44d584",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 107,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:28.644301+00:00",
+      "data": {
+        "selected_candidate_id": "link_698",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_4ea7c9fe4c174740a82cbe43f425dcd4",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 108,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:43:28.646305+00:00",
+      "data": {
+        "target": "Saturn.natural_satellites_count",
+        "fragment_ids": [
+          "fragment_56",
+          "fragment_55",
+          "fragment_57",
+          "fragment_58",
+          "fragment_59",
+          "fragment_4",
+          "fragment_60",
+          "fragment_61",
+          "fragment_109",
+          "fragment_2",
+          "fragment_111",
+          "fragment_6"
+        ],
+        "excerpt_chars": 8063
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7d68a1d26509455f81d668b4a6e36813",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 109,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:28.646305+00:00",
+      "data": {
+        "target": "Saturn.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a16ab7d7fced459a96acdf6f4d5d0404",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 110,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:28.646305+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Saturn.natural_satellites_count"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_aeaa34d3fe4f42689a0379fb2e32f83a",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 111,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:30.244627+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Saturn.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_eaa4f0284f7f4e52b5311de0456f4362",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 112,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:30.244627+00:00",
+      "data": {
+        "target": "Saturn.natural_satellites_count",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_a2362b574d0647bd8a1b96297aa4b8e4",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 113,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:43:30.244627+00:00",
+      "data": {
+        "evidence_id": "ev_0c42a614d9b843fc9d56458ee413a3ad",
+        "subject": "Saturn",
+        "predicate": "natural_satellites_count",
+        "source_url": "https://en.wikipedia.org/wiki/Saturn"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4a150539083e46e7b7b9a391c7b4f3b0",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 114,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:43:30.244627+00:00",
+      "data": {
+        "before": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9fab372031a141ba8ad07ec8109227cb",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 115,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:43:30.250403+00:00",
+      "data": {
+        "result": {
+          "answer": {
+            "subject": "Saturn",
+            "predicate": "natural_satellites_count",
+            "value": "293",
+            "unit": null
+          },
+          "evidence_ids": [
+            "ev_be363d5040064f1cb817bf5d8018693d",
+            "ev_a6dced94f9d141189263f34b38c5663f",
+            "ev_6831852671fd4220b6dba5069734b05e",
+            "ev_0c42a614d9b843fc9d56458ee413a3ad"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Earth",
+            "https://en.wikipedia.org/wiki/Mars",
+            "https://en.wikipedia.org/wiki/Jupiter",
+            "https://en.wikipedia.org/wiki/Saturn"
+          ],
+          "evidence_coverage": {
+            "satisfied": 4,
+            "total": 4
+          },
+          "aggregation": "MAX"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_86ff3093eca24e2ab49214e400cad41d",
+      "run_id": "run_254117f5a33248db91583d6e803a7ef7",
+      "sequence": 116,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:43:30.250403+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

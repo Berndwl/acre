@@ -1,0 +1,106 @@
+{
+  "investigation_id": "inv_b19a1cf2b4ae4609882ff9609af37812",
+  "goal": "Using Wikipedia only, identify the person who created the Python programming language, visit that person's article, and determine their country of birth. Return both article URLs used.",
+  "requirements": [
+    {
+      "subject": "Python programming language",
+      "predicate": "creator_name",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Guido van Rossum",
+      "predicate": "birth_country",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "MAPPING",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "Python programming language",
+    "Guido van Rossum"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using Wikipedia only, identify the person who created the Python programming language, visit that person's article, and determine their country of birth. Return both article URLs used.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+      "allowed_hosts": [
+        "en.wikipedia.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "Python programming language",
+            "predicate": "creator_name",
+            "attribute": "creator",
+            "query": "Python programming language creator"
+          },
+          {
+            "subject": "Guido van Rossum",
+            "predicate": "birth_country",
+            "attribute": "country of birth",
+            "query": "Guido van Rossum birth country"
+          }
+        ],
+        "aggregation": "MAPPING"
+      },
+      "_browser_metrics": {
+        "raw_dom_size": 1304409,
+        "normalized_text_size": 82597,
+        "total_links": 2060,
+        "main_content_fragments": 112,
+        "candidate_links": 20,
+        "model_visible_fragments": 12
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T12:34:48.963554+00:00",
+  "updated_at": "2026-10-07T12:34:48.963554+00:00"
+}

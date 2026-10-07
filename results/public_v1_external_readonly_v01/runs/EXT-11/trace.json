@@ -1,0 +1,1027 @@
+{
+  "request_id": "req_1c958cb384114a6fae7408343dc02e35",
+  "run_id": "run_78617242354644618c69df1535f8356e",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_8654858d34b242948aaece6b08724911",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:43:57.647475+00:00",
+      "data": {
+        "goal": "Using the official Python documentation only, determine in which Python version asyncio.TaskGroup was added. Return the source URL.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_763fcad61c9d4aa68652594ab1d1e251",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:43:57.647475+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2f999290790f47258b83b160d1955db5",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:43:59.013521+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 1,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_68a2b6548d104927bf1fd4ea85a3395c",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:43:59.015638+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "asyncio.TaskGroup.introduced_in_version"
+          ],
+          "recommended_next_requirement": "asyncio.TaskGroup.introduced_in_version",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8f5fbe66fe9c4fbda97583d1da5f86b7",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:43:59.015638+00:00",
+      "data": {
+        "action_id": "act_80f9dce6a09b443693c9f4d0791979a2",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://docs.python.org/3/"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f3475dc43e774fbf896a86dda8aadf1b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:43:59.015638+00:00",
+      "data": {
+        "action_id": "act_80f9dce6a09b443693c9f4d0791979a2",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_262d4c464fc346e28ae1470ced8e4b8e",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "action_id": "act_80f9dce6a09b443693c9f4d0791979a2",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cc8298e0aa9541488a9a1685efa051d6",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://docs.python.org/3/",
+          "title": "3.14.8 Documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_1eebf54dea65422f9c002080b24dfdc1",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/",
+          "canonical_url": "https://docs.python.org/3/index.html",
+          "title": "3.14.8 Documentation",
+          "main_heading": "Python 3.14.8 documentation",
+          "content_hash": "a8c589cdd2df3bedf555"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1b7939e5d4bd48d3b5cdcf06489ee968",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "action_id": "act_80f9dce6a09b443693c9f4d0791979a2",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/",
+          "title": "3.14.8 Documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_61bd13ba06a444c09fd470c619888604",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "action_id": "act_0d65fc15c720436bbab72f4713bdac1f",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "asyncio.TaskGroup"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_9e4d7290a70f49cca8f68de7684d8538",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:00.258645+00:00",
+      "data": {
+        "action_id": "act_0d65fc15c720436bbab72f4713bdac1f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_cba21a3af0e74d0abbd358876e1e0e65",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "action_id": "act_0d65fc15c720436bbab72f4713bdac1f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f074ad86f59b4b38b4d55d419d7f05a6",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_81ea3b4f2c8f45b2badad5afacc9fb06",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "f764b8915cc7bf1326d7"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_893a8291205c4ad384d8a48ee4bc275b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "action_id": "act_0d65fc15c720436bbab72f4713bdac1f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cfee3e5c729a44d487fc397b7d383f16",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "action_id": "act_155c9e335a524a2eb6e212546b11bbda",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_797aab120ba545c3aa67480f88c5d9b9",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:01.186973+00:00",
+      "data": {
+        "action_id": "act_155c9e335a524a2eb6e212546b11bbda",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a20a3daebf2943bd8b911067167598be",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "action_id": "act_155c9e335a524a2eb6e212546b11bbda",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_29eadec5ffc649bb9a2030cb734199cc",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_7bd6e08ec5ec4674a570021a79bff6f1",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "f764b8915cc7bf1326d7"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c2522dc6a3164ab4ae5ef6c57fbffd23",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 18602,
+          "normalized_text_size": 2619,
+          "total_links": 26,
+          "main_content_fragments": 12,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Search",
+        "fragment_count": 12
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4100876de6b64c3fbb22c23ebd77dd90",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_7",
+          "link_11",
+          "link_8",
+          "link_10",
+          "link_12",
+          "link_13",
+          "link_14",
+          "link_15",
+          "link_16",
+          "link_17",
+          "link_9",
+          "link_5",
+          "link_22",
+          "link_23",
+          "link_24",
+          "link_26",
+          "link_1",
+          "link_2",
+          "link_4",
+          "link_18"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_98fac7ebb29742ebb7a390eaba907817",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:01.205245+00:00",
+      "data": {
+        "action_id": "act_155c9e335a524a2eb6e212546b11bbda",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=asyncio.TaskGroup",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_637fe92daee940dc93d75f09be0d306a",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:01.206244+00:00",
+      "data": {
+        "entity": "asyncio.TaskGroup",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "asyncio.TaskGroup.introduced_in_version"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3f65517c8b9e41e1a8f33b97210080be",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:01.206244+00:00",
+      "data": {
+        "target": "asyncio.TaskGroup",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3d3b3971aad443c3bf403a482359699a",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:01.206244+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "asyncio.TaskGroup.introduced_in_version"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_511f165ede544b8c868fd881a2ef074c",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": false,
+        "selected_candidate_id": "link_8",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_96000095c1f74c38987211981fbc2a23",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "selected_candidate_id": "link_8",
+        "use_current": false,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_8f68633df91346c98ecd91984ff8d2ea",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 30,
+      "type": "NAVIGATION_TARGET_BOUND",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "model_selected_candidate_id": "link_8",
+        "action_prepared_candidate_id": "link_8",
+        "executor_target_candidate_id": "link_8",
+        "absolute_url": "https://docs.python.org/3/whatsnew/3.11.html"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2e859e3a28314cc7b2831cb7bfb712d7",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 31,
+      "type": "NAVIGATION_EXECUTED",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "candidate_id": "link_8"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_3b684ad832e84e1882752c1cb0ff5690",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 32,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "action_id": "act_be385636e70c42f187cd290b9b2473ba",
+        "capability": "browser.click",
+        "arguments": {
+          "target": "link_8"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_35403cc62665436b82d47e22c209d716",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 33,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:03.600905+00:00",
+      "data": {
+        "action_id": "act_be385636e70c42f187cd290b9b2473ba",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_931de1a86d9145f6bd4ee19e3da3c79b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 34,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "action_id": "act_be385636e70c42f187cd290b9b2473ba",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_42ed0dbbbc424b29b5fb17ce74fcb335",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 35,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "capability": "browser.click",
+        "state": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_6b928d5f0b7845b88189435f259b2db2",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 36,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "canonical_url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+          "main_heading": "What’s New In Python 3.11",
+          "content_hash": "da106e0e476d5fde5a72"
+        },
+        "selected_candidate_id": "link_8",
+        "prepared_candidate_id": "link_8",
+        "executor_target_candidate_id": "link_8"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7335c38460c2419ab0e9e1d6d85fab49",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 37,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "action_id": "act_be385636e70c42f187cd290b9b2473ba",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_62a63bafca2e4252a8a14da6455799b8",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 38,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "action_id": "act_3d99518f94d14322ba45f7b71ea7aadc",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_533e0602202047e993487d09c9b16aa4",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:04.326873+00:00",
+      "data": {
+        "action_id": "act_3d99518f94d14322ba45f7b71ea7aadc",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6ffb88f806c74c518f8527010917c7ea",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 40,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:04.481622+00:00",
+      "data": {
+        "action_id": "act_3d99518f94d14322ba45f7b71ea7aadc",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b13fb60d403641b3a7da80f617fda4f1",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 41,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c7d2d01d25184eb398d291724b0885e3",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 42,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "canonical_url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation",
+          "main_heading": "What’s New In Python 3.11",
+          "content_hash": "da106e0e476d5fde5a72"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_5002161c08374bcf9593d9f464dec77a",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 43,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 354571,
+          "normalized_text_size": 81263,
+          "total_links": 1099,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "What’s New In Python 3.11",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e3c40b2d00094784ac3847da30152cbd",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 44,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_289",
+          "link_316",
+          "link_303",
+          "link_305",
+          "link_586",
+          "link_620",
+          "link_775",
+          "link_812",
+          "link_855",
+          "link_290",
+          "link_291",
+          "link_292",
+          "link_313",
+          "link_314",
+          "link_315",
+          "link_288",
+          "link_294",
+          "link_295",
+          "link_297",
+          "link_298"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_fa886a3cb69b4060bbfedeed5970cf7b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 45,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "action_id": "act_3d99518f94d14322ba45f7b71ea7aadc",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/whatsnew/3.11.html",
+          "title": "What’s New In Python 3.11 — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_581c23a640dc4105a2c30a055d38160b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 46,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "target": "asyncio.TaskGroup.introduced_in_version",
+        "fragment_ids": [
+          "fragment_2",
+          "fragment_0",
+          "fragment_3",
+          "fragment_4",
+          "fragment_5",
+          "fragment_51",
+          "fragment_104",
+          "fragment_110",
+          "fragment_30",
+          "fragment_49",
+          "fragment_100",
+          "fragment_101"
+        ],
+        "excerpt_chars": 3190
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6187306e670c468697ff6154516aefc3",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 47,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "target": "asyncio.TaskGroup.introduced_in_version"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6c0d06e59c1f4655b4b34c8aaf955dd4",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 48,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:04.482622+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "asyncio.TaskGroup.introduced_in_version"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4f3c6df4641f459482dd9a853b564058",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 49,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:05.740932+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "asyncio.TaskGroup.introduced_in_version",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_110",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_a890aa60d2054a39ae530864583b3017",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 50,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:05.740932+00:00",
+      "data": {
+        "target": "asyncio.TaskGroup.introduced_in_version",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_110"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_37428994a95b467c967a966ccf2f3bcc",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 51,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:05.740932+00:00",
+      "data": {
+        "evidence_id": "ev_c47a0cb7f96f4529a3f3b98b97e336c8",
+        "subject": "asyncio.TaskGroup",
+        "predicate": "introduced_in_version",
+        "source_url": "https://docs.python.org/3/whatsnew/3.11.html"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_8d627217ef50412dbed3f947e4d8841b",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 52,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:05.740932+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_056a64c1ac554149b625bdeb4141e481",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:05.745440+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_59315761b6294a2687008c427bdb9c3a",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 54,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:44:06.642478+00:00",
+      "data": {
+        "result": {
+          "answer": "asyncio.TaskGroup was introduced in Python version 3.11 (https://docs.python.org/3/whatsnew/3.11.html)",
+          "evidence_ids": [
+            "ev_c47a0cb7f96f4529a3f3b98b97e336c8"
+          ],
+          "sources": [
+            "https://docs.python.org/3/whatsnew/3.11.html"
+          ],
+          "evidence_coverage": {
+            "satisfied": 1,
+            "total": 1
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_422ba4da1f814e058d22cdfa71295eae",
+      "run_id": "run_78617242354644618c69df1535f8356e",
+      "sequence": 55,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:44:06.642478+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "run_b868eb58f1624bb887166397f8ce874b",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used.",
+  "investigation": {
+    "investigation_id": "inv_df11cccf87a448bf920605ceb209725f",
+    "requirements": [
+      {
+        "subject": "Mercury",
+        "predicate": "sidereal_rotation_period",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_b17be65a55714e8984065620d424aa65"
+        ],
+        "key": "Mercury.sidereal_rotation_period"
+      },
+      {
+        "subject": "Venus",
+        "predicate": "sidereal_rotation_period",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_a4516f077bec4cffb93b658319636ef0"
+        ],
+        "key": "Venus.sidereal_rotation_period"
+      },
+      {
+        "subject": "Earth",
+        "predicate": "sidereal_rotation_period",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_4746860764a745538540a6403793e2ad"
+        ],
+        "key": "Earth.sidereal_rotation_period"
+      },
+      {
+        "subject": "Mars",
+        "predicate": "sidereal_rotation_period",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_47e223fa8c964ea8b630d8522d0f15f9"
+        ],
+        "key": "Mars.sidereal_rotation_period"
+      }
+    ],
+    "coverage": {
+      "satisfied": 4,
+      "total": 4
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 4,
+      "satisfied": 4,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 4,
+      "progress_steps": 4,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 5,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Solar_System",
+        "entity": null,
+        "source_class": "SEED_PAGE",
+        "visit_count": 1,
+        "evidence_added": [],
+        "last_frontier_delta": 0,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+        "entity": "Mercury",
+        "source_class": "ENTITY_ARTICLE",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_b17be65a55714e8984065620d424aa65"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Venus",
+        "entity": "Venus",
+        "source_class": "ENTITY_ARTICLE",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_a4516f077bec4cffb93b658319636ef0"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "entity": "Earth",
+        "source_class": "ENTITY_ARTICLE",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_4746860764a745538540a6403793e2ad"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mars",
+        "entity": "Mars",
+        "source_class": "ENTITY_ARTICLE",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_47e223fa8c964ea8b630d8522d0f15f9"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  }
+}

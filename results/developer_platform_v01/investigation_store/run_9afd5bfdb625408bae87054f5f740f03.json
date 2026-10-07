@@ -1,0 +1,79 @@
+{
+  "investigation_id": "inv_7b2d01baa87e471493d409874f053578",
+  "goal": "Using only the official Python documentation, determine what dict.get(key) returns when the key does not exist and no default value was provided.",
+  "requirements": [
+    {
+      "subject": "dict.get() method",
+      "predicate": "return_value_missing_key",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "dict.get() method"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using only the official Python documentation, determine what dict.get(key) returns when the key does not exist and no default value was provided.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.read_page",
+      "browser.click",
+      "browser.navigate",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://docs.python.org/3/",
+      "investigation_mode": true,
+      "async_run": true,
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "dict.get() method",
+            "predicate": "return_value_missing_key",
+            "attribute": "return value when key is missing and no default provided",
+            "query": "python dict.get(key) documentation"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 20,
+      "max_model_calls": 8
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T13:29:53.675728+00:00",
+  "updated_at": "2026-10-07T13:29:53.675728+00:00"
+}

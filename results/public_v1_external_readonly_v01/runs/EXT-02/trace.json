@@ -1,0 +1,723 @@
+{
+  "request_id": "req_598d8769a6454c6eaf9ef40ea361ffa9",
+  "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_e93e813017ac45149316944fc7f519f4",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:41:16.282234+00:00",
+      "data": {
+        "goal": "Using Wikipedia, find Mercury the planet, not the chemical element. Determine its approximate distance from the Sun in astronomical units and return the article URL used.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_0685b53bcdb140949e63d8ea38a18840",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:16.282732+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_39d96bbc33a64177a72668a83cc4695e",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:18.464825+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 1,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e91b2613bb604cb19eab5a43aa5ed1f7",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:41:18.466225+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "frontier": {
+          "required": 1,
+          "satisfied": 0,
+          "missing": [
+            "Mercury (planet).distance_from_sun"
+          ],
+          "recommended_next_requirement": "Mercury (planet).distance_from_sun",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_739a84ded21042b18ae21897a9dd52e3",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:18.466225+00:00",
+      "data": {
+        "action_id": "act_1f33f93e2f3043b8a0b482a9724026aa",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3d0c565c6cc9453ca4536fe42676d583",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:18.466225+00:00",
+      "data": {
+        "action_id": "act_1f33f93e2f3043b8a0b482a9724026aa",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_9c4c0ec4476740a999628d2a7c950a99",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:19.803437+00:00",
+      "data": {
+        "action_id": "act_1f33f93e2f3043b8a0b482a9724026aa",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ec4ce6c694104862a0125361b21e4770",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:19.804101+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c36752cbb60f4110af5ba0e844fa1137",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:19.804101+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_66cab4d773674419a129206c0495b099",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:19.804101+00:00",
+      "data": {
+        "action_id": "act_1f33f93e2f3043b8a0b482a9724026aa",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_83341093fcd94daab6b9a3154827e364",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:19.804101+00:00",
+      "data": {
+        "action_id": "act_fd3c947c919e41b9b15d2766b9c16fbd",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Mercury (planet)"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ed7b7d2332c24193b2fa5f58c1f3f31d",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:19.804101+00:00",
+      "data": {
+        "action_id": "act_fd3c947c919e41b9b15d2766b9c16fbd",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_959dce2ff70b4c118972be5a9aeb38ef",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "action_id": "act_fd3c947c919e41b9b15d2766b9c16fbd",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4d0a429d6d9a46249cd934735c4de17f",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_0e5dd88201b8407997f5cd420caaa219",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia",
+          "main_heading": "Mercury (planet)",
+          "content_hash": "d48ddf024ea0c5c166db"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ec7e4682e5614584a88788476c3b5d41",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "action_id": "act_fd3c947c919e41b9b15d2766b9c16fbd",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_939bc8f69e6040d5838a172163cd5a39",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "action_id": "act_72f0eaba046f41a7b0782a3d0f40f5d1",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e16cdcf6784f49c3ae178dcbd6efa446",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:41:20.861723+00:00",
+      "data": {
+        "action_id": "act_72f0eaba046f41a7b0782a3d0f40f5d1",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_829f70bb97a04fc9ba0ea428b1439401",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "action_id": "act_72f0eaba046f41a7b0782a3d0f40f5d1",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_51e5a03e9d1f4c76837a3be0fdaa4795",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_40ede10203f74aa1aa5671fb9e80fd3d",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "canonical_url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia",
+          "main_heading": "Mercury (planet)",
+          "content_hash": "d48ddf024ea0c5c166db"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_974943c757224f2599c16ec611d14e55",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1574859,
+          "normalized_text_size": 110688,
+          "total_links": 2678,
+          "main_content_fragments": 114,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Mercury (planet)",
+        "fragment_count": 114
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a7ac7be89ba24cd68fdd44cf913cf16d",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_1092",
+          "link_2968",
+          "link_448",
+          "link_451",
+          "link_465",
+          "link_480",
+          "link_488",
+          "link_490",
+          "link_501",
+          "link_514",
+          "link_520",
+          "link_556",
+          "link_603",
+          "link_606",
+          "link_793",
+          "link_1033",
+          "link_2315",
+          "link_2628",
+          "link_2645",
+          "link_2666"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_12f6f64481e9499e8983c705eff0d12f",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "action_id": "act_72f0eaba046f41a7b0782a3d0f40f5d1",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "title": "Mercury (planet) - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_da9ec625e119487eb0206a056f1cfdab",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "entity": "Mercury (planet)",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Mercury (planet).distance_from_sun"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f55bfec9e346468d8f41b2cc79f1eff7",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "target": "Mercury (planet)",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e0ba874d7e1648009d753723ef6c29b6",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:21.324307+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Mercury (planet).distance_from_sun"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_9e6ac6bdc9284db8b38ac3bfc74a10f9",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:24.083581+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_09c8db5bb0e1492bb4780ac6cdf51a3f",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:24.083581+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d21e53f22fbd4a1c8b3d2d4b991979ea",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:41:24.090886+00:00",
+      "data": {
+        "target": "Mercury (planet).distance_from_sun",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_6",
+          "fragment_7",
+          "fragment_8",
+          "fragment_2",
+          "fragment_5",
+          "fragment_9",
+          "fragment_0",
+          "fragment_10",
+          "fragment_60",
+          "fragment_64",
+          "fragment_65"
+        ],
+        "excerpt_chars": 8125
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_e1b893a54e6343b98a53e92a11a4b2bf",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:24.090886+00:00",
+      "data": {
+        "target": "Mercury (planet).distance_from_sun"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a579e3fae9d04eb2b08b89ce144a6e2a",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:24.090886+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mercury (planet).distance_from_sun"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_eb7b314cc2b5456192f3b3a4c87ab594",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:25.895008+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Mercury (planet).distance_from_sun",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_cfe788edafdd4ed989dd3967c4c875a4",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:41:25.895008+00:00",
+      "data": {
+        "target": "Mercury (planet).distance_from_sun",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_d9f5d8d27cc2400888abe40ec5d6077d",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:41:25.895008+00:00",
+      "data": {
+        "evidence_id": "ev_bd850b08c2a941cd99b80d186eb5914d",
+        "subject": "Mercury (planet)",
+        "predicate": "distance_from_sun",
+        "source_url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ddb1a68c09114f068a1d9235766d894d",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:41:25.895008+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 1
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 1
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_40e201fe5fba4115b72e68e2230c5bca",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 37,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:41:25.897208+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_da117816637f47e18578d73c2bc6c264",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 38,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:41:26.755814+00:00",
+      "data": {
+        "result": {
+          "answer": "Mercury is approximately 0.387098 AU from the Sun. Source: https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "evidence_ids": [
+            "ev_bd850b08c2a941cd99b80d186eb5914d"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mercury_(planet)"
+          ],
+          "evidence_coverage": {
+            "satisfied": 1,
+            "total": 1
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_764fbaec2d4140eeaa4ef4a63a6c8dc6",
+      "run_id": "run_77ffee1391d6454b9afc6796e1ab0a82",
+      "sequence": 39,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:41:26.755814+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

@@ -1,0 +1,33 @@
+{
+  "provider": "LM_STUDIO",
+  "endpoint": "http://127.0.0.1:1234/v1",
+  "ollama_used": false,
+  "sampling": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_output_tokens": 192
+  },
+  "models": [
+    {
+      "role": "PRIMARY",
+      "api_model_id": "google/gemma-4-12b",
+      "loaded_run_identifier": "gemma-capability",
+      "model_file": "gemma-4-12B-it-Q4_K_M.gguf",
+      "parameter_tier": "12B",
+      "quantization": "Q4_K_M",
+      "context_length": 8192,
+      "scope": "120-task full matrix plus scaling and robustness"
+    },
+    {
+      "role": "COMPARATOR",
+      "api_model_id": "qwen",
+      "model_file": "Qwen3.8-27B-IQ4_XS.gguf",
+      "parameter_tier": "27B",
+      "quantization": "IQ4_XS",
+      "context_length": 8192,
+      "scope": "32-task predeclared stratified comparator"
+    }
+  ],
+  "chat_template": "provider-supplied LM Studio model template",
+  "structured_output_modes": ["JSON instruction", "native OpenAI-compatible tools", "semantic action", "argument only"]
+}

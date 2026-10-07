@@ -1,0 +1,92 @@
+{
+  "investigation_id": "inv_fd1d2ace1f934747b39a90f3d7425600",
+  "goal": "Using the official Python documentation only, determine what dict.get(key) returns when the key is absent and no default argument is provided. Return the documentation URL used.",
+  "requirements": [
+    {
+      "subject": "dict.get() method",
+      "predicate": "return_value_on_missing_key",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "dict.get() method"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 1,
+    "model_calls_without_progress": 1
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using the official Python documentation only, determine what dict.get(key) returns when the key is absent and no default argument is provided. Return the documentation URL used.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://docs.python.org/3/",
+      "allowed_hosts": [
+        "docs.python.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "dict.get() method",
+            "predicate": "return_value_on_missing_key",
+            "attribute": "return value when key is absent and no default provided",
+            "query": "python dict.get(key) documentation"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      },
+      "_browser_metrics": {
+        "raw_dom_size": 866787,
+        "normalized_text_size": 207204,
+        "total_links": 1375,
+        "main_content_fragments": 280,
+        "candidate_links": 40,
+        "model_visible_fragments": 24
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T12:43:40.781483+00:00",
+  "updated_at": "2026-10-07T12:43:40.781483+00:00"
+}

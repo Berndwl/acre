@@ -1,0 +1,247 @@
+{
+  "events": [
+    {
+      "event_id": "evt_ae8bd7860a834790b00c6ee894f8c1cb",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "goal": "Mark order 1842 as shipped.",
+        "execution_mode": "BYO_EXECUTOR",
+        "capabilities": [
+          "orders.get",
+          "orders.mark_shipped"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_5457486143c44f1cb05cd3eca89c89f4",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 2,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_ef03ff67b4294a0e997985fb22d21297",
+        "capability": "orders.get",
+        "arguments": {
+          "order_id": 1842
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_58651deefbd440038445d42fd3910178",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 3,
+      "type": "INFORMATION_REQUIRED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_ef03ff67b4294a0e997985fb22d21297",
+        "owner": "CLIENT",
+        "capability": "orders.get"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_efe8ff8ba206495a80eb9cd71a24cd25",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 4,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_ef03ff67b4294a0e997985fb22d21297",
+        "executor_id": "BYO_CLIENT",
+        "status": "EXECUTED_UNVERIFIED",
+        "reported_status": "SUCCESS"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_61e91bfea7744aaabb0c2de87a91492d",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 5,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "capability": "orders.get",
+        "state": {
+          "order.status": "PROCESSING"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_d7c4280cc2954ab28c085ca2c29d919c",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 6,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_6eaa10468f0a4df0b1f03ad41ec890b4",
+        "capability": "orders.mark_shipped",
+        "arguments": {
+          "order_id": 1842
+        },
+        "expected_effects": [
+          {
+            "key": "order.status",
+            "expected": "SHIPPED",
+            "required": true
+          }
+        ],
+        "side_effect": "SIDE_EFFECT",
+        "executor_id": "controlled-local",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2dfe80ab3a4848258f21228e31c1111f",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_6eaa10468f0a4df0b1f03ad41ec890b4",
+        "owner": "CLIENT",
+        "capability": "orders.mark_shipped"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_fda893defa384d06af61973653b4049e",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 8,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_6eaa10468f0a4df0b1f03ad41ec890b4",
+        "executor_id": "BYO_CLIENT",
+        "status": "EXECUTED_UNVERIFIED",
+        "reported_status": "SUCCESS"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_3dc93162373e44f2b17459da21d56b27",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 9,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_7d00d084ed6941899d48958cbc1c369a",
+        "capability": "orders.get",
+        "arguments": {
+          "order_id": 1842
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "controlled-local",
+        "purpose": "VERIFY"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5f739bb351994643a3998d863a37c7eb",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 10,
+      "type": "VERIFICATION_STARTED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_6eaa10468f0a4df0b1f03ad41ec890b4",
+        "verification_action_id": "act_7d00d084ed6941899d48958cbc1c369a",
+        "owner": "CLIENT"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_dbfb3d98c5f0410fb215f808163aefca",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 11,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_7d00d084ed6941899d48958cbc1c369a",
+        "executor_id": "BYO_CLIENT",
+        "status": "EXECUTED_UNVERIFIED",
+        "reported_status": "SUCCESS"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_dca456aca8264413a168b428dfb43720",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 12,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "action_id": "act_6eaa10468f0a4df0b1f03ad41ec890b4",
+        "effect": {
+          "path": "order.status",
+          "equals": "SHIPPED"
+        },
+        "actual": "SHIPPED",
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_f307d4d444c94424b95f1e165ee6d4b2",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 13,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "result": {
+          "order.status": "SHIPPED"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_03fe73e976884f56b850f6910122bfff",
+      "run_id": "run_c6c7f3e9ad8849a2932b0e9c96639cd4",
+      "sequence": 14,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T09:35:58.550417+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ]
+}

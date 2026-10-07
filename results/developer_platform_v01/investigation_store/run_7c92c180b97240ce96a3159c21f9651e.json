@@ -1,0 +1,83 @@
+{
+  "investigation_id": "inv_33449e48f2f44c7084b83e9c766969f9",
+  "goal": "Using the official Python documentation only, determine what dict.get(key) returns when the key is absent and no default argument is provided. Return the documentation URL used.",
+  "requirements": [
+    {
+      "subject": "dict.get(key)",
+      "predicate": "return_value_when_missing",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "dict.get(key)"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using the official Python documentation only, determine what dict.get(key) returns when the key is absent and no default argument is provided. Return the documentation URL used.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://docs.python.org/3/",
+      "allowed_hosts": [
+        "docs.python.org"
+      ],
+      "investigation_mode": true,
+      "headed": false,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "dict.get(key)",
+            "predicate": "return_value_when_missing",
+            "attribute": "return value when key is absent and no default provided",
+            "query": "python dict.get() documentation"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 20,
+      "max_model_calls": 12
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T10:52:05.981202+00:00",
+  "updated_at": "2026-10-07T10:52:05.981202+00:00"
+}

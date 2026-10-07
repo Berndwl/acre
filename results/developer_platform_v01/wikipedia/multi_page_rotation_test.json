@@ -1,0 +1,40 @@
+{
+  "executed_at": "2026-10-07",
+  "run_id": "run_9a9296c6b8364490b1f52230ed14e47d",
+  "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period.",
+  "status": "VERIFIED_FAILURE",
+  "failure": {
+    "code": "EXECUTION_FAILED",
+    "message": "The browser run reached its semantic step limit without a verified answer."
+  },
+  "observed_route": [
+    "Solar System",
+    "Mercury disambiguation",
+    "Mercury (planet)",
+    "Venus",
+    "Mercury disambiguation",
+    "Mercury (planet)",
+    "Venus",
+    "Mercury disambiguation",
+    "Mercury (planet)"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "model_input_tokens": 31094,
+    "model_output_tokens": 463,
+    "observations": 17
+  },
+  "diagnosis": {
+    "false_success": false,
+    "earth_visited": false,
+    "mars_visited": false,
+    "multi_page_evidence_accumulated": false,
+    "loop_detected_by_step_limit": true,
+    "primary_gap": "The runtime does not persist structured per-article evidence or a completed-source checklist across browser steps."
+  },
+  "trace_invariants": {
+    "chain_of_thought_exposed": false,
+    "model_decisions_are_proposals": true,
+    "goal_was_not_marked_verified": true
+  }
+}

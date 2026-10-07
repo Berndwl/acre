@@ -1,0 +1,50 @@
+[
+  {
+    "allows_interface_repair": false,
+    "condition": "MODEL_ONLY",
+    "implementation": "ModelOnly",
+    "uses_acre_decision": false,
+    "uses_repair": false,
+    "uses_verification": false
+  },
+  {
+    "allows_interface_repair": true,
+    "condition": "MODEL_ONLY_REPAIRED",
+    "implementation": "ModelOnlyRepaired",
+    "uses_acre_decision": false,
+    "uses_repair": false,
+    "uses_verification": false
+  },
+  {
+    "allows_interface_repair": false,
+    "condition": "STATIC_SKILL",
+    "implementation": "StaticSkill",
+    "uses_acre_decision": false,
+    "uses_repair": false,
+    "uses_verification": false
+  },
+  {
+    "allows_interface_repair": false,
+    "condition": "ACRE_DECISION",
+    "implementation": "AcreDecision",
+    "uses_acre_decision": true,
+    "uses_repair": false,
+    "uses_verification": false
+  },
+  {
+    "allows_interface_repair": false,
+    "condition": "ACRE_VERIFIED",
+    "implementation": "AcreVerified",
+    "uses_acre_decision": true,
+    "uses_repair": true,
+    "uses_verification": true
+  },
+  {
+    "allows_interface_repair": false,
+    "condition": "ACRE_HYBRID",
+    "implementation": "AcreHybrid",
+    "uses_acre_decision": true,
+    "uses_repair": true,
+    "uses_verification": true
+  }
+]

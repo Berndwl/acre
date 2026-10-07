@@ -1,0 +1,1808 @@
+{
+  "request_id": "req_3b0ae7da30ef4f62a3299e7c55ca5bbe",
+  "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_caa7a3d393954805a33022c866f8e74e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:44:06.791565+00:00",
+      "data": {
+        "goal": "Using the official Python documentation only, determine the default value of the sort_keys argument of json.dumps and explain what enabling it changes. Return the source URL.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_3705601c15f34de48d10985d2ee13eed",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:06.791565+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_99f43c85c0d24f8095dbeef95126efac",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:08.996037+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 2,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_1d04cf93424e4f799ed880693f0bd044",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:44:08.996542+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 2
+        },
+        "frontier": {
+          "required": 2,
+          "satisfied": 0,
+          "missing": [
+            "json.dumps.default_value",
+            "sort_keys parameter.behavior_change"
+          ],
+          "recommended_next_requirement": "json.dumps.default_value",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4566633bedd44b9797807447011383af",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:08.996542+00:00",
+      "data": {
+        "action_id": "act_e65d87eb604b4d509ba3d6b6082b5e42",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://docs.python.org/3/"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_341829824627465c955b0fabbc6220c8",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:08.996542+00:00",
+      "data": {
+        "action_id": "act_e65d87eb604b4d509ba3d6b6082b5e42",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a37b2b21855842ff8e75e3ae2334190d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "action_id": "act_e65d87eb604b4d509ba3d6b6082b5e42",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_81a42d218b0447a99a4bdf69baa1a3d3",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://docs.python.org/3/",
+          "title": "3.14.8 Documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_07a346896a5f4ca5a92c01b5691cee4b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/",
+          "canonical_url": "https://docs.python.org/3/index.html",
+          "title": "3.14.8 Documentation",
+          "main_heading": "Python 3.14.8 documentation",
+          "content_hash": "a8c589cdd2df3bedf555"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_33ba194924bb4154a6b4e9feb1ece49d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "action_id": "act_e65d87eb604b4d509ba3d6b6082b5e42",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/",
+          "title": "3.14.8 Documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_317b83830f87468ebdbabf3c4a8cd2bf",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "action_id": "act_e81a2fd6c58346509d32cc0ce2d955b9",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "json.dumps"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d3c750b7679a4564bc410acb5d2df8e2",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:10.212328+00:00",
+      "data": {
+        "action_id": "act_e81a2fd6c58346509d32cc0ce2d955b9",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_08da3f36b6d147908b108607b47ded86",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "action_id": "act_e81a2fd6c58346509d32cc0ce2d955b9",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_89a8ace033fb4de880ebc978c8e64418",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_d3b962ea0e94486481cd88d63d8ef53b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "11abaf61b830b5d95e2c"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a47c73d953d240239d6e578c9726abde",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "action_id": "act_e81a2fd6c58346509d32cc0ce2d955b9",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_23e6b1b120c946dfa59c9097e67a8f99",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "action_id": "act_bda6dc0b087e483fb763791d59ffd389",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e8fc0c86adbc453a883498b630c51191",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:11.224494+00:00",
+      "data": {
+        "action_id": "act_bda6dc0b087e483fb763791d59ffd389",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b9804392135243dbb288b5b884d6ea10",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "action_id": "act_bda6dc0b087e483fb763791d59ffd389",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7e0694f12a2341f287b8aa4445936d74",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_fb8df525ffdc4c068063c66e7f76d4ba",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "11abaf61b830b5d95e2c"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_655113d81b99495b989208b223168e57",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 22636,
+          "normalized_text_size": 5338,
+          "total_links": 35,
+          "main_content_fragments": 22,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Search",
+        "fragment_count": 22
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_658714f757e84b80bd6e6975ccdad643",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_7",
+          "link_8",
+          "link_10",
+          "link_14",
+          "link_17",
+          "link_9",
+          "link_15",
+          "link_16",
+          "link_18",
+          "link_25",
+          "link_11",
+          "link_12",
+          "link_13",
+          "link_19",
+          "link_20",
+          "link_21",
+          "link_22",
+          "link_23",
+          "link_24",
+          "link_26"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_05ee9b85cae542f0ad8d20fecd485fd4",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "action_id": "act_bda6dc0b087e483fb763791d59ffd389",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=json.dumps",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ce1dafe01a374e8b8cd81b40481e062f",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "entity": "json.dumps",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "json.dumps.default_value"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_3045397431514322ac1e457e73d3972e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "target": "json.dumps",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1eda21a2ab0c4760b49d001b10705dfc",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:11.236713+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "json.dumps.default_value"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_64c9b33156394654aae4eaca3c4131af",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": false,
+        "selected_candidate_id": "link_7",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_243108c69b744442b22c987874412f84",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "selected_candidate_id": "link_7",
+        "use_current": false,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_8c1b0b2737f24a6ab33f070c2000b4af",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 30,
+      "type": "NAVIGATION_TARGET_BOUND",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "model_selected_candidate_id": "link_7",
+        "action_prepared_candidate_id": "link_7",
+        "executor_target_candidate_id": "link_7",
+        "absolute_url": "https://docs.python.org/3/library/json.html#json.dumps"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_1e633c3c27754f119cd6f9956e5cb5e5",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 31,
+      "type": "NAVIGATION_EXECUTED",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "candidate_id": "link_7"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_24e4a4009c51439e88eb66a682a7e970",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 32,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "action_id": "act_a4051ede5c2846639a0a20387516565b",
+        "capability": "browser.click",
+        "arguments": {
+          "target": "link_7"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_85ca7f07f37142b1a28e8927a0cd134d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 33,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:14.091817+00:00",
+      "data": {
+        "action_id": "act_a4051ede5c2846639a0a20387516565b",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7efc1d9769c846b18ce99d6de1de8402",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 34,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "action_id": "act_a4051ede5c2846639a0a20387516565b",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4920ceca4fc047e7901f414aadc44524",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 35,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "capability": "browser.click",
+        "state": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_80ae823ea38e436da4a3b07663118bac",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 36,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "canonical_url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "main_heading": "json — JSON encoder and decoder",
+          "content_hash": "294a1359d53d16f88b91"
+        },
+        "selected_candidate_id": "link_7",
+        "prepared_candidate_id": "link_7",
+        "executor_target_candidate_id": "link_7"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_44fbe626e1bc4ec78bf519f3965e41f6",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 37,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "action_id": "act_a4051ede5c2846639a0a20387516565b",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_930afd412d65491bb42133c9ed5090f1",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 38,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "action_id": "act_ee285f31490d4654bdd60a1d9d342de4",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_0961edcd35154162b6be24c17ab33ee6",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:14.736605+00:00",
+      "data": {
+        "action_id": "act_ee285f31490d4654bdd60a1d9d342de4",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_507c4a652dbe40eb863d5170982d8da6",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 40,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "action_id": "act_ee285f31490d4654bdd60a1d9d342de4",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_553a8c406dcd4ad6a5fe8e74321b625e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 41,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ce71ca2dcd9747a4ab9c93237cf1a2cb",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 42,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "canonical_url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "main_heading": "json — JSON encoder and decoder",
+          "content_hash": "294a1359d53d16f88b91"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_5f146e7a76ce4b9fb4d3a643d506a5af",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 43,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 124552,
+          "normalized_text_size": 24278,
+          "total_links": 194,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "json — JSON encoder and decoder",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bb24d3c41cc54c268d49153a9b702bae",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 44,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_175",
+          "link_38",
+          "link_44",
+          "link_62",
+          "link_77",
+          "link_81",
+          "link_92",
+          "link_113",
+          "link_117",
+          "link_147",
+          "link_148",
+          "link_70",
+          "link_28",
+          "link_35",
+          "link_36",
+          "link_37",
+          "link_39",
+          "link_41",
+          "link_42",
+          "link_43"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_79234a65c98a4cbcb0343cb7cd04639d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 45,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "action_id": "act_ee285f31490d4654bdd60a1d9d342de4",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/library/json.html#json.dumps",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_dbeeb27876fa4443a72fef56b1e86d2e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 46,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "target": "json.dumps.default_value",
+        "fragment_ids": [
+          "fragment_9",
+          "fragment_13",
+          "fragment_15",
+          "fragment_21",
+          "fragment_53",
+          "fragment_11",
+          "fragment_30",
+          "fragment_126",
+          "fragment_127",
+          "fragment_26",
+          "fragment_28",
+          "fragment_49"
+        ],
+        "excerpt_chars": 5046
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_218dc5b7ca7842a181f360a2f98f1e41",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 47,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "target": "json.dumps.default_value"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_85f543e4af264891aab0e5db8e3e2242",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 48,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:14.788271+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "json.dumps.default_value"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_90dd0f86cb204d499b30aace972b4aec",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 49,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:16.675301+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "json.dumps.default_value",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_127",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e40f05f3cdd44a73a4d11766db323d27",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 50,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:16.675301+00:00",
+      "data": {
+        "target": "json.dumps.default_value",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_127"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_cd6e401f30d5460a94fcc3cbbf9a6ee5",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 51,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:16.675763+00:00",
+      "data": {
+        "evidence_id": "ev_844e0caa016b48cd9fb62ab2e86913ce",
+        "subject": "json.dumps",
+        "predicate": "default_value",
+        "source_url": "https://docs.python.org/3/library/json.html#json.dumps"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_9417869661aa4a4fb6cc16b3dbd6bd54",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 52,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:16.675763+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 2
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 2
+        },
+        "delta": 1,
+        "missing": [
+          "sort_keys parameter.behavior_change"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6c91823de49c4eb59d5f5483d0acc33e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 53,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:16.676571+00:00",
+      "data": {
+        "action_id": "act_59ab9e88a97148cea40a7b708e27c4cf",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "sort_keys parameter"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ddbbcf7c05f74cb38db11ac25a03a071",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 54,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:16.676571+00:00",
+      "data": {
+        "action_id": "act_59ab9e88a97148cea40a7b708e27c4cf",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a2ed9f5e5bcd4441994ae937b34d7c61",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 55,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "action_id": "act_59ab9e88a97148cea40a7b708e27c4cf",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_21bd04bbf876405fa99c8312f27b2848",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 56,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_de6f13a71747456b8b59db3c076a0b62",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 57,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "52cb9850c29d0fefb9e5"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_49d8fd794d22470084f118e90dbc28b2",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 58,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "action_id": "act_59ab9e88a97148cea40a7b708e27c4cf",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_591319f671b64d3e910996ed52744318",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 59,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "action_id": "act_38f0139dbfbb448d94f808df3ebc50d4",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_81c94444b0b84ffea3478eaa4765c20d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 60,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:17.416344+00:00",
+      "data": {
+        "action_id": "act_38f0139dbfbb448d94f808df3ebc50d4",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ae4e14ac83de48699d66ddbdb85afbcd",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 61,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "action_id": "act_38f0139dbfbb448d94f808df3ebc50d4",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_cb1dec41943d4a6eae498f43eb6e54bd",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 62,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "title": "Search — Python 3.14.8 documentation",
+          "link_count": 15
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_670d05ff53474c00a0e9803e1fd6ba24",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 63,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "canonical_url": "https://docs.python.org/3/search.html",
+          "title": "Search — Python 3.14.8 documentation",
+          "main_heading": "Search",
+          "content_hash": "52cb9850c29d0fefb9e5"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_31149e851dd64e5fb61a7f002037bc46",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 64,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 15962,
+          "normalized_text_size": 1236,
+          "total_links": 19,
+          "main_content_fragments": 7,
+          "candidate_links": 15,
+          "model_visible_fragments": 7
+        },
+        "main_heading": "Search",
+        "fragment_count": 7
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_d56737c5d99f45b8a446d1bf994cbb4f",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 65,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "candidate_count": 15,
+        "candidate_ids": [
+          "link_7",
+          "link_8",
+          "link_9",
+          "link_10",
+          "link_5",
+          "link_15",
+          "link_16",
+          "link_17",
+          "link_19",
+          "link_1",
+          "link_2",
+          "link_4",
+          "link_11",
+          "link_12",
+          "link_14"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_ecc7087083f2403f8d829d538f3a517b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 66,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "action_id": "act_38f0139dbfbb448d94f808df3ebc50d4",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/search.html?q=sort_keys+parameter",
+          "title": "Search — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_946758f628414fa9a0c5d60a6c13c894",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 67,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "entity": "sort_keys parameter",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "sort_keys parameter.behavior_change"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_51ec3a7f09f44c8cb4a9e07b7c865943",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 68,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "target": "sort_keys parameter",
+        "candidate_count": 15
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cb019c2c4fee4705b9053ef4e4299d38",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 69,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:17.424746+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "sort_keys parameter.behavior_change"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8aef4d41fa724fd291324942d98fe370",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 70,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": false,
+        "selected_candidate_id": "link_7",
+        "ambiguity": false,
+        "candidate_count": 15
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_543994199b994435a03097e8337c00d8",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 71,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "selected_candidate_id": "link_7",
+        "use_current": false,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_85dbf03b7a2f4cb7adaa4faee537e6bb",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 72,
+      "type": "NAVIGATION_TARGET_BOUND",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "model_selected_candidate_id": "link_7",
+        "action_prepared_candidate_id": "link_7",
+        "executor_target_candidate_id": "link_7",
+        "absolute_url": "https://docs.python.org/3/library/json.html"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f7b2a55985f34bbd963085aa7c9f87e3",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 73,
+      "type": "NAVIGATION_EXECUTED",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "candidate_id": "link_7"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_cb1713db5ebe46608ee791d369828461",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 74,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "action_id": "act_3d82bbbde8a44c6588572b38dc4bc46c",
+        "capability": "browser.click",
+        "arguments": {
+          "target": "link_7"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7ebe1693d21f4b68a99a398c9f66319d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 75,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:19.463449+00:00",
+      "data": {
+        "action_id": "act_3d82bbbde8a44c6588572b38dc4bc46c",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_29fd857533ce40cab732e57033d2c21b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 76,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "action_id": "act_3d82bbbde8a44c6588572b38dc4bc46c",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_aa338ab763b347e3a17828dc06c6e508",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 77,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "capability": "browser.click",
+        "state": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_0902e23d40b844c889505dcb3d1059db",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 78,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "canonical_url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "main_heading": "json — JSON encoder and decoder",
+          "content_hash": "294a1359d53d16f88b91"
+        },
+        "selected_candidate_id": "link_7",
+        "prepared_candidate_id": "link_7",
+        "executor_target_candidate_id": "link_7"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_2902478a0488448480d4d9e988b141cd",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 79,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "action_id": "act_3d82bbbde8a44c6588572b38dc4bc46c",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_80863a806c134412983d308c97ae08f3",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 80,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "action_id": "act_dc73d9ebf8a94d0faddcf1a45bc15494",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_42aa7ec7d3d04b4289147101d60792b3",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 81,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:44:20.078297+00:00",
+      "data": {
+        "action_id": "act_dc73d9ebf8a94d0faddcf1a45bc15494",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2c515049c5c649b69da5a93167f8cc1e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 82,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "action_id": "act_dc73d9ebf8a94d0faddcf1a45bc15494",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8464447765664a269f3faa86e3e68ca8",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 83,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4de72e88419449ab8261b34325d61b48",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 84,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "canonical_url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation",
+          "main_heading": "json — JSON encoder and decoder",
+          "content_hash": "294a1359d53d16f88b91"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_7fed6d3e67154fcabf601b9f16f2efe9",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 85,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 119411,
+          "normalized_text_size": 24278,
+          "total_links": 194,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "json — JSON encoder and decoder",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_a90c3b0c258d4f6ea724767077108e15",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 86,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_167",
+          "link_42",
+          "link_69",
+          "link_70",
+          "link_120",
+          "link_173",
+          "link_51",
+          "link_52",
+          "link_53",
+          "link_54",
+          "link_55",
+          "link_71",
+          "link_94",
+          "link_114",
+          "link_123",
+          "link_124",
+          "link_125",
+          "link_126",
+          "link_127",
+          "link_131"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8b5f1d8664ab4251b3a4709c1750968b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 87,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "action_id": "act_dc73d9ebf8a94d0faddcf1a45bc15494",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://docs.python.org/3/library/json.html",
+          "title": "json — JSON encoder and decoder — Python 3.14.8 documentation"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_a6d2793bf1c14a5abda1d653153bb0c0",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 88,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "target": "sort_keys parameter.behavior_change",
+        "fragment_ids": [
+          "fragment_127",
+          "fragment_229",
+          "fragment_31",
+          "fragment_49",
+          "fragment_153",
+          "fragment_9",
+          "fragment_13",
+          "fragment_30",
+          "fragment_36",
+          "fragment_53",
+          "fragment_57",
+          "fragment_80"
+        ],
+        "excerpt_chars": 9738
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_80c09ae24a01479899e15ff8782b0447",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 89,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "target": "sort_keys parameter.behavior_change"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_33660e939a944e319b67aa1cb2cec1a3",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 90,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:20.121523+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "sort_keys parameter.behavior_change"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_83753f9ea19a4b8db452b10ff7b93d34",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 91,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:23.153791+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "sort_keys parameter.behavior_change",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_153",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_386bde96a84b4eddbcdd478adca2e5be",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 92,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:44:23.153791+00:00",
+      "data": {
+        "target": "sort_keys parameter.behavior_change",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_153"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_377e0eac860b46a4b2f2890a5271ef3b",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 93,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:44:23.153791+00:00",
+      "data": {
+        "evidence_id": "ev_d47fc56093bf455cbf0f600902a5f7be",
+        "subject": "sort_keys parameter",
+        "predicate": "behavior_change",
+        "source_url": "https://docs.python.org/3/library/json.html"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ed70b288baaa49748eea456cdf17540c",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 94,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:44:23.153791+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 2
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 2
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b0280055fc704a23b6fe1407ac8c023d",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 95,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:44:23.157302+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_852213c819434b1980847990b4e7e42e",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 96,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:44:23.985960+00:00",
+      "data": {
+        "result": {
+          "answer": "The default value of the sort_keys argument in json.dumps is False; enabling it causes the output of dictionaries to be sorted by key.",
+          "evidence_ids": [
+            "ev_844e0caa016b48cd9fb62ab2e86913ce",
+            "ev_d47fc56093bf455cbf0f600902a5f7be"
+          ],
+          "sources": [
+            "https://docs.python.org/3/library/json.html#json.dumps",
+            "https://docs.python.org/3/library/json.html"
+          ],
+          "evidence_coverage": {
+            "satisfied": 2,
+            "total": 2
+          },
+          "aggregation": "SYNTHESIZE"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_12505543b62e479e8e79d40b51e524c2",
+      "run_id": "run_ba5d5d8f0bdb4afbaa633657a3d65878",
+      "sequence": 97,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:44:23.985960+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

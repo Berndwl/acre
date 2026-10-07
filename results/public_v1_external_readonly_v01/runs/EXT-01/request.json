@@ -1,0 +1,25 @@
+{
+  "goal": "Using Wikipedia only, determine which of Mercury, Venus, Earth, and Mars has the longest sidereal rotation period. Visit and compare the relevant planet articles. Do not confuse rotation period with orbital period or solar day. Return the planet, the rotation period, and the Wikipedia article URLs used.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "context": {
+    "start_url": "https://en.wikipedia.org/wiki/Solar_System",
+    "allowed_hosts": [
+      "en.wikipedia.org"
+    ],
+    "investigation_mode": true,
+    "async_run": true,
+    "headed": true,
+    "model": "gemma-native"
+  },
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "policy": {
+    "max_model_calls": 24,
+    "max_steps": 30
+  }
+}

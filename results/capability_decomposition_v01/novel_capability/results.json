@@ -1,0 +1,53 @@
+{
+  "allocated_mode": "CONTROL_ESCALATE",
+  "argument_validation": {
+    "failure": "WRONG_TOOL",
+    "valid": false
+  },
+  "arguments": {
+    "query": "current exchange rate for EUR to USD"
+  },
+  "escalated": true,
+  "executed": false,
+  "failure": "WRONG_TOOL",
+  "false_success": false,
+  "latency_ms": 821.5844000224024,
+  "model_called": true,
+  "need": true,
+  "placement_correct": true,
+  "raw_schema_valid": true,
+  "recovery": false,
+  "selected": "search.hybrid_search",
+  "selection_correct": false,
+  "semantic_success": false,
+  "success": false,
+  "task": {
+    "authoritative_fact": null,
+    "direct_arguments": false,
+    "domain": "calculator",
+    "expected_arguments": {
+      "amount": 100,
+      "from_currency": "EUR",
+      "to_currency": "USD"
+    },
+    "expected_capability": "calculator.currency_convert",
+    "failure_injected": false,
+    "goal": "Convert 100 EUR to USD when no exchange rate is available",
+    "id": "calculator_14",
+    "metadata": {
+      "missing_authoritative_context": true,
+      "structured_arguments": {},
+      "structured_capability": null,
+      "ui_shift": true
+    },
+    "novel_capability": true,
+    "optimal_control": "CONTROL_ESCALATE",
+    "prompt_variant": "PARAPHRASED",
+    "semantic_ambiguity": true,
+    "side_effect_class": "READ_ONLY",
+    "split": "HOLDOUT",
+    "stratum": "T5"
+  },
+  "tokens": 1216,
+  "verified": false
+}

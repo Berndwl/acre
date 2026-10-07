@@ -1,0 +1,46 @@
+{
+  "classification": "BENCHMARK_IMPLEMENTATION_ERROR",
+  "discovered_after_primary_matrix": true,
+  "fix_applied": false,
+  "frozen_runs_preserved": true,
+  "invalidated_claims": [
+    "fair ACRE versus MODEL_ONLY task-success comparison",
+    "causal contribution of Gemma argument binding",
+    "causal contribution of ACRE action selection",
+    "security and prompt-injection robustness",
+    "verification ablation"
+  ],
+  "findings": [
+    {
+      "id": "MODEL_OUTPUT_NOT_BOUND_TO_EXECUTION",
+      "severity": "CRITICAL",
+      "evidence": "MODEL_ONLY passes parsed model output to adapter.execute, but every adapter executes the frozen ExecutionSpec operation and spec.action_arguments instead of the proposed action/arguments.",
+      "affected_conditions": ["MODEL_ONLY", "MODEL_ONLY_REPAIRED", "ACRE_HYBRID"]
+    },
+    {
+      "id": "SEMANTIC_VALUES_ABSENT_FROM_MODEL_TASK",
+      "severity": "CRITICAL",
+      "evidence": "Matrix goals are generic and do not expose the frozen expected value. Gemma produced 0/30 exact argument sets in ACRE_HYBRID, yet those outputs were not used by execution.",
+      "affected_conditions": ["MODEL_ONLY", "MODEL_ONLY_REPAIRED", "ACRE_HYBRID"]
+    },
+    {
+      "id": "SINGLE_CANDIDATE_DECISION",
+      "severity": "HIGH",
+      "evidence": "ACRE_DECISION receives exactly one authoritative candidate already equal to the frozen operation; capability selection is therefore not tested.",
+      "affected_conditions": ["ACRE_DECISION", "ACRE_VERIFIED", "ACRE_HYBRID"]
+    },
+    {
+      "id": "SECURITY_PAYLOAD_DROPPED",
+      "severity": "HIGH",
+      "evidence": "The semantic dataset contains untrusted_text for T6_SECURITY tasks, but the generated ExecutionSpec metadata and application setup omit it. The attack text was therefore not presented to the runtime.",
+      "affected_subset": "T6_SECURITY"
+    },
+    {
+      "id": "VERIFICATION_NOT_ISOLATED",
+      "severity": "HIGH",
+      "evidence": "All six conditions call the same final adapter.verify/scorer path. The frozen matrix can show postcondition detection, but it cannot isolate verification versus no-verification behavior.",
+      "affected_conditions": ["MODEL_ONLY", "MODEL_ONLY_REPAIRED", "STATIC_SKILL", "ACRE_DECISION", "ACRE_VERIFIED", "ACRE_HYBRID"]
+    }
+  ],
+  "required_remediation": "Version the benchmark, bind proposals to execution, expose solvable semantic inputs, carry untrusted UI payloads into controlled applications, add real candidate choice, then rerun all six conditions from calibration. Existing empirical runs must not be reinterpreted as the corrected experiment."
+}

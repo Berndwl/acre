@@ -1,0 +1,25 @@
+{
+  "goal": "Using the official Python documentation only, determine in which Python version asyncio.TaskGroup was added. Return the source URL.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "context": {
+    "start_url": "https://docs.python.org/3/",
+    "allowed_hosts": [
+      "docs.python.org"
+    ],
+    "investigation_mode": true,
+    "async_run": true,
+    "headed": true,
+    "model": "gemma-native"
+  },
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "policy": {
+    "max_model_calls": 24,
+    "max_steps": 30
+  }
+}

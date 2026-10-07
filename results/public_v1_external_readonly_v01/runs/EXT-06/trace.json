@@ -1,0 +1,2172 @@
+{
+  "request_id": "req_06b2a2be1c0b4c4a9ffb9a212b710020",
+  "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+  "view": "full",
+  "events": [
+    {
+      "event_id": "evt_f638848057bf49538d7af8c9ea109405",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "timestamp": "2026-10-07T12:42:30.180809+00:00",
+      "data": {
+        "goal": "Using Wikipedia only, determine the capitals of the Netherlands, Belgium, Germany, and France, then return the four country-to-capital mappings with the source URLs used.",
+        "execution_mode": "MANAGED",
+        "capabilities": [
+          "browser.navigate",
+          "browser.read_page",
+          "browser.click",
+          "browser.search"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7c24e36cc4fd40c18b956e65dc8a817d",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 2,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:30.181813+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_b24d44ee65e0459a9b02b66c4f2d22bd",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 3,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:33.390003+00:00",
+      "data": {
+        "task": "DECOMPOSE_INVESTIGATION",
+        "requirement_count": 4,
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_32ed98cbca3d4c5f862ee7ce8f667828",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 4,
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-10-07T12:42:33.392014+00:00",
+      "data": {
+        "coverage": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "frontier": {
+          "required": 4,
+          "satisfied": 0,
+          "missing": [
+            "Netherlands.capital_city",
+            "Belgium.capital_city",
+            "Germany.capital_city",
+            "France.capital_city"
+          ],
+          "recommended_next_requirement": "Netherlands.capital_city",
+          "complete": false
+        }
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_de188d7bb7094793a20268df11201c08",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 5,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:33.392014+00:00",
+      "data": {
+        "action_id": "act_666a53155e1c40689b1c6ed77c0021f4",
+        "capability": "browser.navigate",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c78664d8c94d4d48830634e0d757368c",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 6,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:33.392014+00:00",
+      "data": {
+        "action_id": "act_666a53155e1c40689b1c6ed77c0021f4",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_edcac9946bbe42f08c86b64c2530caca",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 7,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:34.765267+00:00",
+      "data": {
+        "action_id": "act_666a53155e1c40689b1c6ed77c0021f4",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_9e9cb5060aea43158f90448d9b97317e",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 8,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:34.765267+00:00",
+      "data": {
+        "capability": "browser.navigate",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_91fabfa218774c0393376a22339ebe63",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 9,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:34.765267+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "canonical_url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia",
+          "main_heading": "Main Page",
+          "content_hash": "31370a73de41fd072960"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_89657f035dc04d7ca16bfbd6030a69b4",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 10,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:34.765267+00:00",
+      "data": {
+        "action_id": "act_666a53155e1c40689b1c6ed77c0021f4",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Main_Page",
+          "title": "Wikipedia, the free encyclopedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_6e13bbd02bbb4832986a7274c39ee0b5",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 11,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:34.766336+00:00",
+      "data": {
+        "action_id": "act_d5506d1f41e94d1a91cc5da94224fc4f",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Netherlands"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_9e8438c4f7094933a3fa062bf8d2d37e",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 12,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:34.766336+00:00",
+      "data": {
+        "action_id": "act_d5506d1f41e94d1a91cc5da94224fc4f",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7eac8555875746f5b8a42e3105b94138",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 13,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "action_id": "act_d5506d1f41e94d1a91cc5da94224fc4f",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e7e73180b84d4446948b1a64834df8f4",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 14,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4d4190877a08489fa824c02f0b3314d8",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 15,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "canonical_url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia",
+          "main_heading": "Netherlands",
+          "content_hash": "2eb5fa36c48ac318d7a9"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_49a387203dac44f5b7450c14e249b406",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 16,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "action_id": "act_d5506d1f41e94d1a91cc5da94224fc4f",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e76d3430853d411ca1cde75236a53060",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 17,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "action_id": "act_768fa7e1f0b74eb1a3c07712a2a87212",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8e884df8654744b08657b53627dd2b47",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 18,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:35.848997+00:00",
+      "data": {
+        "action_id": "act_768fa7e1f0b74eb1a3c07712a2a87212",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_54135e031a2947dc89e95e68e972c722",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 19,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "action_id": "act_768fa7e1f0b74eb1a3c07712a2a87212",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_116740d722814c1dbcfc360c0ebd6bdb",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 20,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_052f5c528fd944e6a6ad401ff2c012a8",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 21,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "canonical_url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia",
+          "main_heading": "Netherlands",
+          "content_hash": "2eb5fa36c48ac318d7a9"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_67c237bba11f41ccbd566196f3944fb3",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 22,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1908748,
+          "normalized_text_size": 142960,
+          "total_links": 3226,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Netherlands",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_1ab718f130ba4bb48121c234b69e5d21",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 23,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_406",
+          "link_407",
+          "link_408",
+          "link_410",
+          "link_427",
+          "link_428",
+          "link_431",
+          "link_484",
+          "link_539",
+          "link_606",
+          "link_688",
+          "link_689",
+          "link_726",
+          "link_855",
+          "link_856",
+          "link_857",
+          "link_940",
+          "link_994",
+          "link_1029",
+          "link_1044"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b05588b5b1cc4749b97ebf4fade6fa57",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 24,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "action_id": "act_768fa7e1f0b74eb1a3c07712a2a87212",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Netherlands",
+          "title": "Netherlands - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_36ff04d839514a05af12006ede9d1d01",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 25,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "entity": "Netherlands",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Netherlands.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_94781f71130a47f3949d1d3e028ce5a5",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 26,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "target": "Netherlands",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_9c6c3a5b65424dde8727ce5b2ac35e1b",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 27,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:36.352864+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Netherlands.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_d196fb0d9f694cb585a169d55674a5d9",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 28,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:38.710418+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_6ddfd62a3e1f40309d4a43422a30e07c",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 29,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:38.710418+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_fb06de6f3b1f40878a2ca5daa8c729f8",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 30,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:38.711422+00:00",
+      "data": {
+        "target": "Netherlands.capital_city",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_8",
+          "fragment_45",
+          "fragment_49",
+          "fragment_1",
+          "fragment_2",
+          "fragment_5",
+          "fragment_6",
+          "fragment_7",
+          "fragment_9",
+          "fragment_13",
+          "fragment_14"
+        ],
+        "excerpt_chars": 8464
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_7ff555bf542f4333952f4ea1c278252e",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 31,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:38.711422+00:00",
+      "data": {
+        "target": "Netherlands.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2eeffd200c7c46c588b516e20b1ba55c",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 32,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:38.711422+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Netherlands.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_ec506730d78f4f3faaf80c3fe3ea4b75",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 33,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:40.479470+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Netherlands.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_e801831fc6194ce8b5f92f64d00c9626",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 34,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:40.479470+00:00",
+      "data": {
+        "target": "Netherlands.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_0de800063d604956bbb2b9cd9cf8a18a",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 35,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:40.479470+00:00",
+      "data": {
+        "evidence_id": "ev_9a62629333f6460eb366015fa33cf2bc",
+        "subject": "Netherlands",
+        "predicate": "capital_city",
+        "source_url": "https://en.wikipedia.org/wiki/Netherlands"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_a73ff47d25fe43ce8548677b09735132",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 36,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:40.479470+00:00",
+      "data": {
+        "before": {
+          "satisfied": 0,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Belgium.capital_city",
+          "Germany.capital_city",
+          "France.capital_city"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_89a1188c1b5940ee8e8b9bde1dc5e7cb",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 37,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:40.482194+00:00",
+      "data": {
+        "action_id": "act_6d038952d4df4590889b5869ac50e677",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Belgium"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_a57ba0473a2b4cac820b68d7fe2a9ea7",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 38,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:40.482194+00:00",
+      "data": {
+        "action_id": "act_6d038952d4df4590889b5869ac50e677",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_22c6a1f90a5841c5b91cf025134538aa",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 39,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:41.587715+00:00",
+      "data": {
+        "action_id": "act_6d038952d4df4590889b5869ac50e677",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_65fd50a6cac64607826191c0bfcadbb8",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 40,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:41.587715+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4356757d3ccf4dc6a7c469aedb092715",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 41,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:41.587715+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "canonical_url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia",
+          "main_heading": "Belgium",
+          "content_hash": "5da0c2c325d9f9d0d780"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_ed59fc2ec77749d8a52204df5269a5b4",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 42,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:41.587715+00:00",
+      "data": {
+        "action_id": "act_6d038952d4df4590889b5869ac50e677",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_bb493d2e09c546538ab3b41ca72c0458",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 43,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:41.588715+00:00",
+      "data": {
+        "action_id": "act_1d2749e43e0d4ff490a55d0fb9485914",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_2181ec204853478e8eb3a1a4c6977e1c",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 44,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:41.588715+00:00",
+      "data": {
+        "action_id": "act_1d2749e43e0d4ff490a55d0fb9485914",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_fec5176a242a4a6d92d7fd24c62fa414",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 45,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "action_id": "act_1d2749e43e0d4ff490a55d0fb9485914",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4d9910f7531f40a2ab3f752b1d691a88",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 46,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_fe551e0c98e1481cbf385c02d5c6e4fc",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 47,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "canonical_url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia",
+          "main_heading": "Belgium",
+          "content_hash": "5da0c2c325d9f9d0d780"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_fcd0b12d884e47bab3b826cbaaf12298",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 48,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 1945160,
+          "normalized_text_size": 134523,
+          "total_links": 3219,
+          "main_content_fragments": 172,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Belgium",
+        "fragment_count": 172
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b4319551e4a140a29d3f5fad45815860",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 49,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_393",
+          "link_575",
+          "link_723",
+          "link_728",
+          "link_761",
+          "link_792",
+          "link_841",
+          "link_876",
+          "link_883",
+          "link_952",
+          "link_1010",
+          "link_1044",
+          "link_1062",
+          "link_1098",
+          "link_1110",
+          "link_1221",
+          "link_1318",
+          "link_1347",
+          "link_1351",
+          "link_1383"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_76715c0d1d89469f9028d2b6d0159467",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 50,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "action_id": "act_1d2749e43e0d4ff490a55d0fb9485914",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Belgium",
+          "title": "Belgium - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_1f118eefbaed471a86a9c7e5c769eb2a",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 51,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "entity": "Belgium",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Belgium.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_cbde0a28d7d741c7b011a843599ebb92",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 52,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "target": "Belgium",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6f0280ee503b407096aef06c41dd5918",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 53,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:42.110410+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Belgium.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_5a77ce7ed2d0424d8c5d0218a0ca30d4",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 54,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:44.693798+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "None",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_af0b81644a084ad588ca6aa68e34d188",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 55,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:44.693798+00:00",
+      "data": {
+        "selected_candidate_id": "None",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_ef3b3c7bb8f64ab6b775651a1ee1fb0a",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 56,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:44.693798+00:00",
+      "data": {
+        "target": "Belgium.capital_city",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_5",
+          "fragment_6",
+          "fragment_1",
+          "fragment_2",
+          "fragment_7",
+          "fragment_8",
+          "fragment_28",
+          "fragment_29",
+          "fragment_30",
+          "fragment_31",
+          "fragment_32"
+        ],
+        "excerpt_chars": 9224
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_1a6f5640ba38436e982af67029ec945c",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 57,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:44.693798+00:00",
+      "data": {
+        "target": "Belgium.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_e469bfb33cc3492196b0eed5169775a2",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 58,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:44.693798+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Belgium.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_7529b335664e4e128b9bc5e254632623",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 59,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:46.548081+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Belgium.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_028e8b3e511641d29bce3a2e33ca45ca",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 60,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:46.548081+00:00",
+      "data": {
+        "target": "Belgium.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_c46d6a911cb249f7bd2db5e77ef53bd5",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 61,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:46.548081+00:00",
+      "data": {
+        "evidence_id": "ev_9fd62a47d1944c3182017dd181b4e0fd",
+        "subject": "Belgium",
+        "predicate": "capital_city",
+        "source_url": "https://en.wikipedia.org/wiki/Belgium"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_4ebef658ac9b4c9486d75baa7725ace0",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 62,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:46.548081+00:00",
+      "data": {
+        "before": {
+          "satisfied": 1,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "Germany.capital_city",
+          "France.capital_city"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_2448ad466d31432cbf10cc899a90c9ad",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 63,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:46.550145+00:00",
+      "data": {
+        "action_id": "act_49f01a8e54af4c6a91c74cf1451b1b05",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "Germany"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c11080f0ffe147afa1a9a2458c3cd320",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 64,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:46.550145+00:00",
+      "data": {
+        "action_id": "act_49f01a8e54af4c6a91c74cf1451b1b05",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4a6fb46140814dc49f0108c93fc58f3d",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 65,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "action_id": "act_49f01a8e54af4c6a91c74cf1451b1b05",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4360d8b8ce3e4586a3d3d46d43dcd7b1",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 66,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ba1ef535716b4ed786186e847227e151",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 67,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "canonical_url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia",
+          "main_heading": "Germany",
+          "content_hash": "074e13c40ead16eaad8a"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_8418e075a4e14ea783461dcf1f6f0721",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 68,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "action_id": "act_49f01a8e54af4c6a91c74cf1451b1b05",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_4cbc027268b04b1db1088d32153a1430",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 69,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "action_id": "act_e8ac752639514334b291d664f6cca938",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_4cf8c0f9dffb481d9c4dcd458645c570",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 70,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:47.661368+00:00",
+      "data": {
+        "action_id": "act_e8ac752639514334b291d664f6cca938",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8ccc88ad4f774dc78246bd512e4fcd84",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 71,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "action_id": "act_e8ac752639514334b291d664f6cca938",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_d9b3ac91fec1447aaad4922493e13a4e",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 72,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_33386bcc3c5d4ab894d5b3ad4aa8d503",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 73,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "canonical_url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia",
+          "main_heading": "Germany",
+          "content_hash": "074e13c40ead16eaad8a"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_cc8c82f2a2884c29900e3ab21c606104",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 74,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 2027581,
+          "normalized_text_size": 118130,
+          "total_links": 3299,
+          "main_content_fragments": 169,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "Germany",
+        "fragment_count": 169
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8a5051ed9d9845e0b76a2dea2e873d21",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 75,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_406",
+          "link_501",
+          "link_508",
+          "link_524",
+          "link_525",
+          "link_545",
+          "link_568",
+          "link_596",
+          "link_639",
+          "link_642",
+          "link_720",
+          "link_755",
+          "link_789",
+          "link_809",
+          "link_831",
+          "link_876",
+          "link_905",
+          "link_906",
+          "link_907",
+          "link_908"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_b9d7379da34542838c23131e0f8acb15",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 76,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "action_id": "act_e8ac752639514334b291d664f6cca938",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/Germany",
+          "title": "Germany - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_90f28f9169354d3898ab0b173077ba67",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 77,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "entity": "Germany",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "Germany.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_14c845cdb8f3405d95ef76b10923cdd1",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 78,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "target": "Germany",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6bfdb2c2077f41b4bf4df0b1dd6916d3",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 79,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:48.236518+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "Germany.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_6309639591ee4e8fa26b6ed6c8141f50",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 80,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:50.763953+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_1e1257d203b24c2bbb218a3aefa93476",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 81,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:50.763953+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_cf21f0f7e2354346b63acc1f1f22e1de",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 82,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:50.763953+00:00",
+      "data": {
+        "target": "Germany.capital_city",
+        "fragment_ids": [
+          "fragment_4",
+          "fragment_5",
+          "fragment_53",
+          "fragment_47",
+          "fragment_1",
+          "fragment_2",
+          "fragment_6",
+          "fragment_7",
+          "fragment_8",
+          "fragment_37",
+          "fragment_38",
+          "fragment_39"
+        ],
+        "excerpt_chars": 6526
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_8e0607cd61ec41ceb14a5c28d10a27c3",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 83,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:50.763953+00:00",
+      "data": {
+        "target": "Germany.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c748e01d9cac4cd895fbe356a43b7c71",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 84,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:50.763953+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Germany.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_406bae95efd647e78d879b8b21f010e1",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 85,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:52.170217+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "Germany.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_5",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_afe8b6fc6d8d4df3abbc9a4a9dcff593",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 86,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:52.170217+00:00",
+      "data": {
+        "target": "Germany.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_5"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_fe67f131749c4fd682314c93ef10a6b2",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 87,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:52.170217+00:00",
+      "data": {
+        "evidence_id": "ev_4d639a2aa80f4962b1a055fc12346bb0",
+        "subject": "Germany",
+        "predicate": "capital_city",
+        "source_url": "https://en.wikipedia.org/wiki/Germany"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_300feb22d4c64d77b7e5df71b804a084",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 88,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:52.170217+00:00",
+      "data": {
+        "before": {
+          "satisfied": 2,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": [
+          "France.capital_city"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_cce41c34dfd2415284d4db69285669ab",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 89,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:52.172729+00:00",
+      "data": {
+        "action_id": "act_e183825e226f4e1d8d63d07e4fd710c3",
+        "capability": "browser.search",
+        "arguments": {
+          "query": "France"
+        },
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_f0c8040721de40099723ef70447f8d01",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 90,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:52.172729+00:00",
+      "data": {
+        "action_id": "act_e183825e226f4e1d8d63d07e4fd710c3",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_cf00599350c04c39b979ed7ae25a3518",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 91,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "action_id": "act_e183825e226f4e1d8d63d07e4fd710c3",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_7012e770d6854258a32cf50a1f99e8eb",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 92,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "capability": "browser.search",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia",
+          "link_count": 0
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_6830076acdcc435eba065b7aadb10690",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 93,
+      "type": "PAGE_TRANSITION_VERIFIED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "transition_status": "TRANSITION_CONFIRMED",
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "canonical_url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia",
+          "main_heading": "France",
+          "content_hash": "d53f62add6feefb983fa"
+        },
+        "selected_candidate_id": null,
+        "prepared_candidate_id": null,
+        "executor_target_candidate_id": null
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_b4db05f16de14290bb9223167c1d9712",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 94,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "action_id": "act_e183825e226f4e1d8d63d07e4fd710c3",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_899cda4dfe23438783d9b4596f989e77",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 95,
+      "type": "ACTION_PREPARED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "action_id": "act_a3765453e7df49a8b5a2571179c7a762",
+        "capability": "browser.read_page",
+        "arguments": {},
+        "expected_effects": [],
+        "side_effect": "READ_ONLY",
+        "executor_id": "managed-edge",
+        "purpose": "EXECUTE"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_c5ccd786cc3a4018943c03225e5ccbde",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 96,
+      "type": "ACTION_EXECUTION_STARTED",
+      "timestamp": "2026-10-07T12:42:53.343881+00:00",
+      "data": {
+        "action_id": "act_a3765453e7df49a8b5a2571179c7a762",
+        "executor_id": "managed-edge"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_bbb76a9cdbd34eed86291f187e3b9b44",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 97,
+      "type": "ACTION_EXECUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "action_id": "act_a3765453e7df49a8b5a2571179c7a762",
+        "executor_id": "managed-edge",
+        "status": "EXECUTED_UNVERIFIED"
+      },
+      "provenance": {
+        "source": "TOOL_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_e8d2b86cfde148ccaeaa643bc3fb903b",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 98,
+      "type": "STATE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "capability": "browser.read_page",
+        "state": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia",
+          "link_count": 20
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_c5b7bf11334d44a49bb36b5603bb9e64",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 99,
+      "type": "PAGE_OBSERVED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "page_identity": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "canonical_url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia",
+          "main_heading": "France",
+          "content_hash": "d53f62add6feefb983fa"
+        }
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_ca458b9df9324acabac6f438422be730",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 100,
+      "type": "PAGE_NORMALIZED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "metrics": {
+          "raw_dom_size": 2360472,
+          "normalized_text_size": 168540,
+          "total_links": 4482,
+          "main_content_fragments": 180,
+          "candidate_links": 20,
+          "model_visible_fragments": 12
+        },
+        "main_heading": "France",
+        "fragment_count": 180
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_848073d3bbd34479850140213a3fc401",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 101,
+      "type": "LINK_CANDIDATES_GENERATED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "candidate_count": 20,
+        "candidate_ids": [
+          "link_445",
+          "link_456",
+          "link_500",
+          "link_501",
+          "link_506",
+          "link_572",
+          "link_602",
+          "link_644",
+          "link_663",
+          "link_695",
+          "link_696",
+          "link_817",
+          "link_848",
+          "link_862",
+          "link_864",
+          "link_887",
+          "link_905",
+          "link_938",
+          "link_958",
+          "link_1013"
+        ]
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_d7afe8ce2146430b8abbe0fc423df98d",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 102,
+      "type": "EFFECT_VERIFIED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "action_id": "act_a3765453e7df49a8b5a2571179c7a762",
+        "effect": {
+          "browser_state": "observed_after_operation"
+        },
+        "actual": {
+          "url": "https://en.wikipedia.org/wiki/France",
+          "title": "France - Wikipedia"
+        },
+        "result": "VERIFIED"
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_0d0a5444660c4d60880d0fafdea853ec",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 103,
+      "type": "NAVIGATION_TARGET_DERIVED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "entity": "France",
+        "purpose": "SATISFY_REQUIREMENT",
+        "requirement": "France.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_8f1f7a9f070b49d485598d0aa9d5819a",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 104,
+      "type": "ENTITY_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "target": "France",
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_63f39f4fb83343689634616fcd75accb",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 105,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:54.214441+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "target": "France.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_589e1606f6c546eca3f8d21a8977c1bd",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 106,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:56.785291+00:00",
+      "data": {
+        "task": "SOURCE_RELEVANCE",
+        "use_current": true,
+        "selected_candidate_id": "none",
+        "ambiguity": false,
+        "candidate_count": 20
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_b1f5d8ef944b4ff782e1aafb393dac78",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 107,
+      "type": "ENTITY_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:56.785291+00:00",
+      "data": {
+        "selected_candidate_id": "none",
+        "use_current": true,
+        "ambiguity": false
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_4e82a1529f7c4493a5bbe5c447d6cef0",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 108,
+      "type": "EVIDENCE_FRAGMENT_SELECTED",
+      "timestamp": "2026-10-07T12:42:56.786872+00:00",
+      "data": {
+        "target": "France.capital_city",
+        "fragment_ids": [
+          "fragment_3",
+          "fragment_4",
+          "fragment_1",
+          "fragment_5",
+          "fragment_6",
+          "fragment_7",
+          "fragment_41",
+          "fragment_42",
+          "fragment_43",
+          "fragment_44",
+          "fragment_45",
+          "fragment_46"
+        ],
+        "excerpt_chars": 8360
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_4565c681472546b0b51380f550f1d440",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 109,
+      "type": "SEMANTIC_EXTRACTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:56.786872+00:00",
+      "data": {
+        "target": "France.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_76ffcb213b71428891174a5e275f0d15",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 110,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:56.786872+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "France.capital_city"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_fe8b8c508eb84cc9bb53449b48645663",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 111,
+      "type": "SEMANTIC_RESOLUTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:58.337826+00:00",
+      "data": {
+        "task": "EXTRACT_ATTRIBUTE",
+        "target": "France.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4",
+        "model": "gemma-native"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_568891df060b4145aa9ffbba6841aa69",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 112,
+      "type": "SEMANTIC_EXTRACTION_COMPLETED",
+      "timestamp": "2026-10-07T12:42:58.337826+00:00",
+      "data": {
+        "target": "France.capital_city",
+        "found": true,
+        "source_support": true,
+        "source_fragment_id": "fragment_4"
+      },
+      "provenance": {
+        "source": "MODEL_PROPOSAL"
+      }
+    },
+    {
+      "event_id": "evt_0215a355a0d04356a76b99004fba257e",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 113,
+      "type": "EVIDENCE_RECORDED",
+      "timestamp": "2026-10-07T12:42:58.337826+00:00",
+      "data": {
+        "evidence_id": "ev_2162b83c29d54651b46953516b49bc1f",
+        "subject": "France",
+        "predicate": "capital_city",
+        "source_url": "https://en.wikipedia.org/wiki/France"
+      },
+      "provenance": {
+        "source": "ENVIRONMENT_OBSERVATION"
+      }
+    },
+    {
+      "event_id": "evt_041709405ea84cc089a08c591df76a7f",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 114,
+      "type": "FRONTIER_UPDATED",
+      "timestamp": "2026-10-07T12:42:58.337826+00:00",
+      "data": {
+        "before": {
+          "satisfied": 3,
+          "total": 4
+        },
+        "after": {
+          "satisfied": 4,
+          "total": 4
+        },
+        "delta": 1,
+        "missing": []
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    },
+    {
+      "event_id": "evt_6d939b02f19f4ecbbdc7a78e3607320b",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 115,
+      "type": "SEMANTIC_RESOLUTION_REQUESTED",
+      "timestamp": "2026-10-07T12:42:58.339836+00:00",
+      "data": {
+        "task": "SYNTHESIZE_EVIDENCE",
+        "target": "final"
+      },
+      "provenance": {
+        "source": "ACRE_DECISION"
+      }
+    },
+    {
+      "event_id": "evt_adacb42696594ec8afe329f29b56b2c3",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 116,
+      "type": "GOAL_VERIFIED",
+      "timestamp": "2026-10-07T12:42:59.763860+00:00",
+      "data": {
+        "result": {
+          "answer": "The capitals are Amsterdam (Netherlands) [https://en.wikipedia.org/wiki/Netherlands], Brussels (Belgium) [https://en.wikipedia.org/wiki/Belgium], Berlin (Germany) [https://en.wikipedia.org/wiki/Germany], and Paris (France) [https://en.wikipedia.org/wiki/France].",
+          "evidence_ids": [
+            "ev_9a62629333f6460eb366015fa33cf2bc",
+            "ev_9fd62a47d1944c3182017dd181b4e0fd",
+            "ev_4d639a2aa80f4962b1a055fc12346bb0",
+            "ev_2162b83c29d54651b46953516b49bc1f"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Netherlands",
+            "https://en.wikipedia.org/wiki/Belgium",
+            "https://en.wikipedia.org/wiki/Germany",
+            "https://en.wikipedia.org/wiki/France"
+          ],
+          "evidence_coverage": {
+            "satisfied": 4,
+            "total": 4
+          },
+          "aggregation": "MAPPING"
+        }
+      },
+      "provenance": {
+        "source": "VERIFIED_CURRENT_RESULT"
+      }
+    },
+    {
+      "event_id": "evt_87fd5f73131645aa826bd7c964411d04",
+      "run_id": "run_e50fefe5c01447f1b2f22f12ac2f3ae4",
+      "sequence": 117,
+      "type": "RUN_COMPLETED",
+      "timestamp": "2026-10-07T12:42:59.763860+00:00",
+      "data": {
+        "status": "VERIFIED_SUCCESS"
+      },
+      "provenance": {
+        "source": "ACRE_RUNTIME"
+      }
+    }
+  ],
+  "chain_of_thought_exposed": false
+}

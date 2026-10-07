@@ -1,0 +1,312 @@
+{
+  "investigation_id": "inv_c55a78cd3d4944b5aa92113b88a5c594",
+  "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+  "requirements": [
+    {
+      "subject": "C programming language",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_6eb6110869544f888cf25d7177549f84"
+      ]
+    },
+    {
+      "subject": "Python programming language",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_1f733d9bec0c48598aa8ae337292db22"
+      ]
+    },
+    {
+      "subject": "Rust programming language",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_256539d32f5745ada320bed20e9ddd94"
+      ]
+    },
+    {
+      "subject": "Go programming language",
+      "predicate": "first_appearance_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_b07389dba1924e21b59fd3c6775714fb"
+      ]
+    }
+  ],
+  "aggregation": "MAX",
+  "attribute": "mixed",
+  "evidence": [
+    {
+      "evidence_id": "ev_6eb6110869544f888cf25d7177549f84",
+      "subject": "C programming language",
+      "predicate": "first_appearance_year",
+      "value": "1972",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+        "page_title": "C (programming language) - Wikipedia",
+        "observation_id": "obs_3a7c40350a8f4deb9f6e02f8683f291b",
+        "retrieved_at": "2026-10-07T12:35:47.150499+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "1972",
+        "unit": null
+      },
+      "canonical": {
+        "value": 1972.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "First appeared 1972; 54 years ago",
+      "created_at": "2026-10-07T12:35:47.150499+00:00"
+    },
+    {
+      "evidence_id": "ev_1f733d9bec0c48598aa8ae337292db22",
+      "subject": "Python programming language",
+      "predicate": "first_appearance_year",
+      "value": "1991",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "page_title": "Python (programming language) - Wikipedia",
+        "observation_id": "obs_15866dc5276a4715b91940188c381e6c",
+        "retrieved_at": "2026-10-07T12:35:54.392861+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "1991",
+        "unit": null
+      },
+      "canonical": {
+        "value": 1991.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "First appeared 20 February 1991",
+      "created_at": "2026-10-07T12:35:54.392861+00:00"
+    },
+    {
+      "evidence_id": "ev_256539d32f5745ada320bed20e9ddd94",
+      "subject": "Rust programming language",
+      "predicate": "first_appearance_year",
+      "value": "2012",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "page_title": "Rust (programming language) - Wikipedia",
+        "observation_id": "obs_bdc9153ab2b84cdeba2406b5459491ce",
+        "retrieved_at": "2026-10-07T12:36:02.024773+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "2012",
+        "unit": null
+      },
+      "canonical": {
+        "value": 2012.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "First appeared January 20, 2012",
+      "created_at": "2026-10-07T12:36:02.024773+00:00"
+    },
+    {
+      "evidence_id": "ev_b07389dba1924e21b59fd3c6775714fb",
+      "subject": "Go programming language",
+      "predicate": "first_appearance_year",
+      "value": "2009",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+        "page_title": "Go (programming language) - Wikipedia",
+        "observation_id": "obs_baeda7ea0a1441128d1054dd74b8bcff",
+        "retrieved_at": "2026-10-07T12:36:09.016106+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "2009",
+        "unit": null
+      },
+      "canonical": {
+        "value": 2009.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "First appeared November 10, 2009",
+      "created_at": "2026-10-07T12:36:09.016106+00:00"
+    }
+  ],
+  "entities": [
+    "C programming language",
+    "Python programming language",
+    "Rust programming language",
+    "Go programming language"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/C_(programming_language)",
+      "entity": "C programming language",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_6eb6110869544f888cf25d7177549f84"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+      "entity": "Python programming language",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_1f733d9bec0c48598aa8ae337292db22"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "entity": "Rust programming language",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_256539d32f5745ada320bed20e9ddd94"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+      "entity": "Go programming language",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_b07389dba1924e21b59fd3c6775714fb"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 4,
+    "progress_steps": 4,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 8,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": true,
+    "reason": "EVIDENCE_COMPLETE"
+  },
+  "resume_config": {
+    "goal": "Using Wikipedia only, compare the first-appearance years of C, Python, Rust, and Go and determine which appeared most recently. Return the year for every language and the source URLs.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+      "allowed_hosts": [
+        "en.wikipedia.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "C programming language",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "C programming language first appearance"
+          },
+          {
+            "subject": "Python programming language",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "Python programming language first appearance"
+          },
+          {
+            "subject": "Rust programming language",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "Rust programming language first appearance"
+          },
+          {
+            "subject": "Go programming language",
+            "predicate": "first_appearance_year",
+            "attribute": "first appearance year",
+            "query": "Go programming language first appearance"
+          }
+        ],
+        "aggregation": "MAX"
+      },
+      "_browser_metrics": {
+        "raw_dom_size": 4677350,
+        "normalized_text_size": 291123,
+        "total_links": 6934,
+        "main_content_fragments": 603,
+        "candidate_links": 80,
+        "model_visible_fragments": 48
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T12:35:39.474123+00:00",
+  "updated_at": "2026-10-07T12:36:09.018280+00:00"
+}

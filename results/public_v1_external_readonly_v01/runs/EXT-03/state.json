@@ -1,0 +1,61 @@
+{
+  "run_id": "run_bcb88f97c9a6466fadb01c1eb10fda30",
+  "status": "VERIFIED_FAILURE",
+  "goal": "Using Wikipedia only, identify the person who created the Python programming language, visit that person's article, and determine their country of birth. Return both article URLs used.",
+  "investigation": {
+    "investigation_id": "inv_233002a0d9564e5cbd6058c5696e8ce6",
+    "requirements": [
+      {
+        "subject": "Python (programming language)",
+        "predicate": "creator",
+        "required": true,
+        "status": "MISSING",
+        "evidence_ids": [],
+        "key": "Python (programming language).creator"
+      },
+      {
+        "subject": "Guido van Rossum",
+        "predicate": "birth_country",
+        "required": true,
+        "status": "MISSING",
+        "evidence_ids": [],
+        "key": "Guido van Rossum.birth_country"
+      }
+    ],
+    "coverage": {
+      "satisfied": 0,
+      "total": 2
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 2,
+      "satisfied": 0,
+      "missing": [
+        "Python (programming language).creator",
+        "Guido van Rossum.birth_country"
+      ],
+      "recommended_next_requirement": "Python (programming language).creator",
+      "complete": false
+    },
+    "progress": {
+      "frontier_updates": 0,
+      "progress_steps": 0,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 0,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": false,
+      "reason": "INCOMPLETE_EVIDENCE"
+    },
+    "visited_sources": [],
+    "rejected_sources": []
+  }
+}

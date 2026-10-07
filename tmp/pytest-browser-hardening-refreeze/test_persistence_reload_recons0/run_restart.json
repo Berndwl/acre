@@ -1,0 +1,146 @@
+{
+  "investigation_id": "inv_fbb7784f20be497894d46a8702b49a74",
+  "goal": "Which of Mercury, Venus, Earth and Mars has the longest sidereal rotation period?",
+  "requirements": [
+    {
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_efeb8a8f31b84070a0a3409c6da97d0b"
+      ]
+    },
+    {
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_5c12567e4de34bd9b725ea1d66b40225"
+      ]
+    },
+    {
+      "subject": "Earth",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Mars",
+      "predicate": "sidereal_rotation_period",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "MAX",
+  "attribute": "sidereal_rotation_period",
+  "evidence": [
+    {
+      "evidence_id": "ev_efeb8a8f31b84070a0a3409c6da97d0b",
+      "subject": "Mercury",
+      "predicate": "sidereal_rotation_period",
+      "value": 58.6,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "CONTROLLED_FIXTURE",
+        "url": "fixture://mercury",
+        "page_title": "Mercury",
+        "observation_id": "obs_mercury",
+        "retrieved_at": "2026-10-07T00:00:00Z"
+      },
+      "raw": {
+        "value": 58.6,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 5063040.0,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "fixture-model",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Rotation period 58.6 days",
+      "created_at": "2026-10-07T12:40:02.235150+00:00"
+    },
+    {
+      "evidence_id": "ev_5c12567e4de34bd9b725ea1d66b40225",
+      "subject": "Venus",
+      "predicate": "sidereal_rotation_period",
+      "value": 243,
+      "unit": "days",
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "CONTROLLED_FIXTURE",
+        "url": "fixture://venus",
+        "page_title": "Venus",
+        "observation_id": "obs_venus",
+        "retrieved_at": "2026-10-07T00:00:00Z"
+      },
+      "raw": {
+        "value": 243,
+        "unit": "days"
+      },
+      "canonical": {
+        "value": 20995200.0,
+        "unit": "seconds"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "fixture-model",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Rotation period 243 days",
+      "created_at": "2026-10-07T12:40:02.235150+00:00"
+    }
+  ],
+  "entities": [
+    "Mercury",
+    "Venus",
+    "Earth",
+    "Mars"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "fixture://mercury",
+      "entity": "Mercury",
+      "source_class": "ENTITY_ARTICLE",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_efeb8a8f31b84070a0a3409c6da97d0b"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 2,
+    "progress_steps": 2,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {},
+  "created_at": "2026-10-07T12:40:02.235150+00:00",
+  "updated_at": "2026-10-07T12:40:02.235150+00:00"
+}

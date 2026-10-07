@@ -1,0 +1,184 @@
+{
+  "capabilities": {
+    "browser.read": {
+      "full_model": 0.0
+    },
+    "browser.search": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "calculator.calculate": {
+      "full_model": 0.0
+    },
+    "calculator.convert_unit": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "calendar.check_availability": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "calendar.create_event": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "semantic_action": 0.0
+    },
+    "calendar.find_event": {
+      "full_model": 1.0
+    },
+    "db.lookup_customer": {
+      "argument_only": 1.0,
+      "full_model": 0.0,
+      "semantic_action": 0.0
+    },
+    "db.lookup_order": {
+      "argument_only": 1.0,
+      "full_model": 1.0,
+      "model_select": 1.0,
+      "semantic_action": 1.0
+    },
+    "email.search_messages": {
+      "argument_only": 1.0,
+      "full_model": 0.6666666666666666,
+      "model_select": 1.0,
+      "semantic_action": 0.5
+    },
+    "files.move_file": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "semantic_action": 0.0
+    },
+    "files.read_file": {
+      "full_model": 1.0
+    },
+    "files.search_file": {
+      "argument_only": 1.0,
+      "full_model": 0.0,
+      "model_select": 1.0,
+      "semantic_action": 1.0
+    },
+    "rag.check_freshness": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "rag.retrieve_document": {
+      "full_model": 1.0
+    },
+    "rag.search_collection": {
+      "argument_only": 1.0,
+      "full_model": 0.0,
+      "semantic_action": 1.0
+    },
+    "search.embedding_search": {
+      "argument_only": 1.0,
+      "full_model": 1.0,
+      "semantic_action": 0.0
+    },
+    "search.keyword_search": {
+      "argument_only": 1.0,
+      "full_model": 0.5,
+      "model_select": 1.0,
+      "semantic_action": 1.0
+    }
+  },
+  "domains": {
+    "browser": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "calculator": {
+      "argument_only": 0.0,
+      "full_model": 0.0,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "calendar": {
+      "argument_only": 0.0,
+      "full_model": 0.3333333333333333,
+      "model_select": 0.0,
+      "semantic_action": 0.0
+    },
+    "database": {
+      "argument_only": 1.0,
+      "full_model": 0.6666666666666666,
+      "model_select": 1.0,
+      "semantic_action": 0.5
+    },
+    "email": {
+      "argument_only": 1.0,
+      "full_model": 0.6666666666666666,
+      "model_select": 1.0,
+      "semantic_action": 0.5
+    },
+    "files": {
+      "argument_only": 0.5,
+      "full_model": 0.3333333333333333,
+      "model_select": 1.0,
+      "semantic_action": 0.5
+    },
+    "rag": {
+      "argument_only": 0.5,
+      "full_model": 0.3333333333333333,
+      "model_select": 0.0,
+      "semantic_action": 0.5
+    },
+    "search": {
+      "argument_only": 1.0,
+      "full_model": 0.6666666666666666,
+      "model_select": 1.0,
+      "semantic_action": 0.5
+    }
+  },
+  "frozen_from_split": "CALIBRATION",
+  "global_metrics": {
+    "argument_only": 0.5,
+    "full_model": 0.375,
+    "model_select": 0.5,
+    "semantic_action": 0.3125
+  },
+  "hash": "7af75b10af1687cbfb9e7acd300838b5b725b5fe1c4dbf2c311fb84965cb1317",
+  "model": "qwen",
+  "profile_version": "profile-v0.1-frozen",
+  "provider": "LM_STUDIO",
+  "source_task_ids": [
+    "browser_00",
+    "browser_04",
+    "browser_07",
+    "files_00",
+    "files_04",
+    "files_07",
+    "calendar_00",
+    "calendar_04",
+    "calendar_07",
+    "email_00",
+    "email_04",
+    "email_07",
+    "database_00",
+    "database_04",
+    "database_07",
+    "search_00",
+    "search_04",
+    "search_07",
+    "calculator_00",
+    "calculator_04",
+    "calculator_07",
+    "rag_00",
+    "rag_04",
+    "rag_07"
+  ],
+  "thresholds": {
+    "argument": 0.6,
+    "selection": 0.55,
+    "semantic": 0.45
+  }
+}

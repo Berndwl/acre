@@ -1,0 +1,263 @@
+{
+  "investigation_id": "inv_d4789149dd8649cbb81adc7213e878c0",
+  "goal": "Compare the first public appearance or release years of Python, Go, Rust and Java using the allowed sources and determine which appeared most recently.",
+  "requirements": [
+    {
+      "subject": "Python",
+      "predicate": "release_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_85f40960835049e9923742d5e6984a06"
+      ]
+    },
+    {
+      "subject": "Go",
+      "predicate": "release_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_9ee202091b9044ff901b57affc96cae9"
+      ]
+    },
+    {
+      "subject": "Rust",
+      "predicate": "release_year",
+      "required": true,
+      "status": "SATISFIED",
+      "evidence_ids": [
+        "ev_799c4f2f46b94a779c1f9d3e8000b559"
+      ]
+    },
+    {
+      "subject": "Java",
+      "predicate": "release_year",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "MAX",
+  "attribute": "mixed",
+  "evidence": [
+    {
+      "evidence_id": "ev_85f40960835049e9923742d5e6984a06",
+      "subject": "Python",
+      "predicate": "release_year",
+      "value": "1991",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+        "page_title": "Python (programming language) - Wikipedia",
+        "observation_id": "obs_80c372235a9442529b53cda62b1a34e5",
+        "retrieved_at": "2026-10-07T14:03:27.183710+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "1991",
+        "unit": null
+      },
+      "canonical": {
+        "value": 1991.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "Van Rossum first released it in 1991 as Python 0.9.0.",
+      "created_at": "2026-10-07T14:03:27.183710+00:00"
+    },
+    {
+      "evidence_id": "ev_9ee202091b9044ff901b57affc96cae9",
+      "subject": "Go",
+      "predicate": "release_year",
+      "value": "2009",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+        "page_title": "Go (programming language) - Wikipedia",
+        "observation_id": "obs_067b00ee6578467db7698a1a235deea6",
+        "retrieved_at": "2026-10-07T14:03:32.534433+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "2009",
+        "unit": null
+      },
+      "canonical": {
+        "value": 2009.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "First appeared November 10, 2009",
+      "created_at": "2026-10-07T14:03:32.534433+00:00"
+    },
+    {
+      "evidence_id": "ev_799c4f2f46b94a779c1f9d3e8000b559",
+      "subject": "Rust",
+      "predicate": "release_year",
+      "value": "2012",
+      "unit": null,
+      "status": "OBSERVED",
+      "provenance": {
+        "source_type": "WEB_PAGE",
+        "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+        "page_title": "Rust (programming language) - Wikipedia",
+        "observation_id": "obs_7fd5320f425e40fc82026d203d0d760e",
+        "retrieved_at": "2026-10-07T14:03:39.276281+00:00",
+        "authority": "task-approved-origin"
+      },
+      "raw": {
+        "value": "2012",
+        "unit": null
+      },
+      "canonical": {
+        "value": 2012.0,
+        "unit": "count"
+      },
+      "semantic_interpretation": {
+        "model_used": true,
+        "model": "gemma-native",
+        "operation": "EXTRACT_ATTRIBUTE"
+      },
+      "evidence_text_reference": "On January 20, 2012, Rust 0.1 became the first public release",
+      "created_at": "2026-10-07T14:03:39.276281+00:00"
+    }
+  ],
+  "entities": [
+    "Python",
+    "Go",
+    "Rust",
+    "Java"
+  ],
+  "sources": [],
+  "visited_sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+      "entity": "Python",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_85f40960835049e9923742d5e6984a06"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Go_(programming_language)",
+      "entity": "Go",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_9ee202091b9044ff901b57affc96cae9"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)",
+      "entity": "Rust",
+      "source_class": "EXTERNAL_DOCUMENT",
+      "visit_count": 1,
+      "evidence_added": [
+        "ev_799c4f2f46b94a779c1f9d3e8000b559"
+      ],
+      "last_frontier_delta": 1,
+      "exhausted": true
+    }
+  ],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 3,
+    "progress_steps": 3,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 7,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Compare the first public appearance or release years of Python, Go, Rust and Java using the allowed sources and determine which appeared most recently.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.read_page",
+      "browser.click",
+      "browser.navigate",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://www.wikipedia.org/",
+      "investigation_mode": true,
+      "async_run": true,
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "Python",
+            "predicate": "release_year",
+            "attribute": "first public release year",
+            "query": "Python programming language first release year"
+          },
+          {
+            "subject": "Go",
+            "predicate": "release_year",
+            "attribute": "first public release year",
+            "query": "Go programming language first release year"
+          },
+          {
+            "subject": "Rust",
+            "predicate": "release_year",
+            "attribute": "first public release year",
+            "query": "Rust programming language first release year"
+          },
+          {
+            "subject": "Java",
+            "predicate": "release_year",
+            "attribute": "first public release year",
+            "query": "Java programming language first release year"
+          }
+        ],
+        "aggregation": "MAX"
+      },
+      "_browser_metrics": {
+        "raw_dom_size": 6123776,
+        "normalized_text_size": 346312,
+        "total_links": 8325,
+        "main_content_fragments": 712,
+        "candidate_links": 140,
+        "model_visible_fragments": 77
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 20,
+      "max_model_calls": 8
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T14:03:19.898351+00:00",
+  "updated_at": "2026-10-07T14:03:39.278333+00:00"
+}

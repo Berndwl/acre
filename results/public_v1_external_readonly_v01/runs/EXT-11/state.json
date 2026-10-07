@@ -1,0 +1,64 @@
+{
+  "run_id": "run_78617242354644618c69df1535f8356e",
+  "status": "VERIFIED_SUCCESS",
+  "goal": "Using the official Python documentation only, determine in which Python version asyncio.TaskGroup was added. Return the source URL.",
+  "investigation": {
+    "investigation_id": "inv_7fa2758f3e474664af3398fae134863d",
+    "requirements": [
+      {
+        "subject": "asyncio.TaskGroup",
+        "predicate": "introduced_in_version",
+        "required": true,
+        "status": "SATISFIED",
+        "evidence_ids": [
+          "ev_c47a0cb7f96f4529a3f3b98b97e336c8"
+        ],
+        "key": "asyncio.TaskGroup.introduced_in_version"
+      }
+    ],
+    "coverage": {
+      "satisfied": 1,
+      "total": 1
+    },
+    "open_questions": [],
+    "conflicts": [],
+    "frontier": {
+      "required": 1,
+      "satisfied": 1,
+      "missing": [],
+      "recommended_next_requirement": null,
+      "complete": true
+    },
+    "progress": {
+      "frontier_updates": 1,
+      "progress_steps": 1,
+      "no_progress_steps": 0,
+      "consecutive_no_progress_steps": 0,
+      "model_calls_with_progress": 2,
+      "model_calls_without_progress": 0
+    },
+    "loop_state": {
+      "loops_detected": 0,
+      "replans": 0,
+      "revisits_prevented": 0
+    },
+    "completion_state": {
+      "complete": true,
+      "reason": "EVIDENCE_COMPLETE"
+    },
+    "visited_sources": [
+      {
+        "url": "https://docs.python.org/3/whatsnew/3.11.html",
+        "entity": "asyncio.TaskGroup",
+        "source_class": "EXTERNAL_DOCUMENT",
+        "visit_count": 1,
+        "evidence_added": [
+          "ev_c47a0cb7f96f4529a3f3b98b97e336c8"
+        ],
+        "last_frontier_delta": 1,
+        "exhausted": true
+      }
+    ],
+    "rejected_sources": []
+  }
+}

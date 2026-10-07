@@ -1,0 +1,250 @@
+{
+  "version": "acre-developer-platform-v0.1",
+  "generated_at": 1791365758.550418,
+  "cases": {
+    "managed": {
+      "status": "VERIFIED_SUCCESS",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 1,
+        "actions": 1,
+        "verification_observations": 1,
+        "repair_actions": 0
+      },
+      "timing": {
+        "total_ms": 0.13870000020688167,
+        "model_ms": 0,
+        "execution_ms": 0.028599999495781958,
+        "verification_ms": 0.025899999855028,
+        "trace_overhead_ms": 0.096000000667118
+      },
+      "events": [
+        "RUN_CREATED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "STATE_OBSERVED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "VERIFICATION_STARTED",
+        "EFFECT_VERIFIED",
+        "GOAL_VERIFIED",
+        "RUN_COMPLETED"
+      ],
+      "result": {
+        "order.id": 1842,
+        "order.status": "SHIPPED",
+        "customer.shipping_address.city": "Deventer",
+        "customer.shipping_address.postcode": "5610AA",
+        "draft.attachments": []
+      }
+    },
+    "managed_false_success": {
+      "status": "VERIFIED_SUCCESS",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 1,
+        "actions": 2,
+        "verification_observations": 2,
+        "repair_actions": 1
+      },
+      "timing": {
+        "total_ms": 0.1840999984779046,
+        "model_ms": 0,
+        "execution_ms": 0.02930000027845381,
+        "verification_ms": 0.0473000000056345,
+        "trace_overhead_ms": 0.11729999823728576
+      },
+      "events": [
+        "RUN_CREATED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "STATE_OBSERVED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "VERIFICATION_STARTED",
+        "VERIFICATION_FAILED",
+        "REPAIR_PLANNED",
+        "ACTION_PREPARED",
+        "REPAIR_EXECUTED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "VERIFICATION_STARTED",
+        "EFFECT_VERIFIED",
+        "GOAL_VERIFIED",
+        "RUN_COMPLETED"
+      ],
+      "result": {
+        "order.id": 1842,
+        "order.status": "SHIPPED",
+        "customer.shipping_address.city": "Deventer",
+        "customer.shipping_address.postcode": "5610AA",
+        "draft.attachments": []
+      }
+    },
+    "managed_partial": {
+      "status": "VERIFIED_SUCCESS",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 1,
+        "actions": 2,
+        "verification_observations": 2,
+        "repair_actions": 1
+      },
+      "timing": {
+        "total_ms": 0.19009999778063502,
+        "model_ms": 0,
+        "execution_ms": 0.03400000059627928,
+        "verification_ms": 0.04739999985758914,
+        "trace_overhead_ms": 0.11869999798364006
+      },
+      "events": [
+        "RUN_CREATED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "STATE_OBSERVED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "VERIFICATION_STARTED",
+        "EFFECT_VERIFIED",
+        "VERIFICATION_FAILED",
+        "PARTIAL_SUCCESS_DETECTED",
+        "REPAIR_PLANNED",
+        "ACTION_PREPARED",
+        "REPAIR_EXECUTED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "VERIFICATION_STARTED",
+        "EFFECT_VERIFIED",
+        "GOAL_VERIFIED",
+        "RUN_COMPLETED"
+      ],
+      "result": {
+        "order.id": 1842,
+        "order.status": "PROCESSING",
+        "customer.shipping_address.city": "Eindhoven",
+        "customer.shipping_address.postcode": "5611AA",
+        "draft.attachments": []
+      }
+    },
+    "byo": {
+      "status": "VERIFIED_SUCCESS",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 1,
+        "actions": 1,
+        "verification_observations": 1,
+        "repair_actions": 0
+      },
+      "timing": {
+        "total_ms": 0.07230000210256549,
+        "model_ms": 0,
+        "execution_ms": 0,
+        "verification_ms": 0,
+        "trace_overhead_ms": 0.07960000220919028
+      },
+      "events": [
+        "RUN_CREATED",
+        "ACTION_PREPARED",
+        "INFORMATION_REQUIRED",
+        "ACTION_EXECUTION_COMPLETED",
+        "STATE_OBSERVED",
+        "ACTION_PREPARED",
+        "ACTION_EXECUTION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "ACTION_PREPARED",
+        "VERIFICATION_STARTED",
+        "ACTION_EXECUTION_COMPLETED",
+        "EFFECT_VERIFIED",
+        "GOAL_VERIFIED",
+        "RUN_COMPLETED"
+      ],
+      "result": {
+        "order.status": "SHIPPED"
+      }
+    },
+    "ask_user": {
+      "status": "WAITING_FOR_USER",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 0,
+        "actions": 0,
+        "verification_observations": 0,
+        "repair_actions": 0
+      },
+      "timing": {
+        "total_ms": 0,
+        "model_ms": 0,
+        "execution_ms": 0,
+        "verification_ms": 0,
+        "trace_overhead_ms": 0.012299999980314169
+      },
+      "events": [
+        "RUN_CREATED",
+        "USER_INPUT_REQUIRED"
+      ],
+      "result": {}
+    },
+    "authorization": {
+      "status": "WAITING_FOR_AUTHORIZATION",
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "observations": 0,
+        "actions": 0,
+        "verification_observations": 0,
+        "repair_actions": 0
+      },
+      "timing": {
+        "total_ms": 0,
+        "model_ms": 0,
+        "execution_ms": 0,
+        "verification_ms": 0,
+        "trace_overhead_ms": 0.018599999748403206
+      },
+      "events": [
+        "RUN_CREATED",
+        "ACTION_PREPARED",
+        "AUTHORIZATION_REQUIRED"
+      ],
+      "result": {}
+    }
+  },
+  "checks": {
+    "managed_verified": true,
+    "managed_false_success_repaired": true,
+    "partial_detected_and_repaired": true,
+    "byo_verified": true,
+    "ask_user_waits": true,
+    "authorization_waits": true,
+    "trace_safe": true
+  },
+  "hashes": {
+    "acre_core": "1d1d29516a46c6adba384507664d2bc66c0f1c26f18e75a5a15adb56790583d3",
+    "platform": {
+      "__init__.py": "b8743aff4da0437fb220492b6b4ecd15882fef0985d3396dbe319e67e67b86d0",
+      "app.py": "695ff5813594660ff7530082cccfcaf87068c1d4928c145a785be4011c8f38c6",
+      "contracts.py": "779c96ea8b068c0814ec74033961411d5c488b9d6c9e8e59e02d441911896f29",
+      "evidence.py": "9e0450aa5d43db4471dfbb1298bc4d832a66c6c5c457789cc48b248a8f21010e",
+      "registry.py": "48a7808688ce82aaa28bbd88d348c9459a7fbe6d008bdd86f8c333864b1007d3",
+      "runtime.py": "2a2db4f84c95d9b35f524eddda3cc5f26a1cdd2978ce940aa8d75cf0e8dca168"
+    }
+  },
+  "wall_ms": 3.436400000282447
+}

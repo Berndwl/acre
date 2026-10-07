@@ -1,0 +1,98 @@
+{
+  "investigation_id": "inv_a68785e5404049e58e5a5be5e127a3a2",
+  "goal": "Using the official Python documentation only, determine the default value of the sort_keys argument of json.dumps and explain what enabling it changes. Return the source URL.",
+  "requirements": [
+    {
+      "subject": "json.dumps",
+      "predicate": "default_value",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "sort_keys parameter",
+      "predicate": "behavior_change",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "json.dumps",
+    "sort_keys parameter"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using the official Python documentation only, determine the default value of the sort_keys argument of json.dumps and explain what enabling it changes. Return the source URL.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.navigate",
+      "browser.read_page",
+      "browser.click",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://docs.python.org/3/",
+      "allowed_hosts": [
+        "docs.python.org"
+      ],
+      "investigation_mode": true,
+      "async_run": true,
+      "headed": true,
+      "model": "gemma-native",
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "json.dumps",
+            "predicate": "default_value",
+            "attribute": "sort_keys default value",
+            "query": "python  json.dumps sort_keys"
+          },
+          {
+            "subject": "sort_keys parameter",
+            "predicate": "behavior_change",
+            "attribute": "effect of enabling sort_keys",
+            "query": "python  json.dumps sort_keys behavior"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 30,
+      "max_model_calls": 24
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T12:37:46.624640+00:00",
+  "updated_at": "2026-10-07T12:37:46.624640+00:00"
+}

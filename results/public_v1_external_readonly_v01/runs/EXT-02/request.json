@@ -1,0 +1,25 @@
+{
+  "goal": "Using Wikipedia, find Mercury the planet, not the chemical element. Determine its approximate distance from the Sun in astronomical units and return the article URL used.",
+  "execution_mode": "MANAGED",
+  "semantic_policy": "AUTO",
+  "context": {
+    "start_url": "https://en.wikipedia.org/wiki/Main_Page",
+    "allowed_hosts": [
+      "en.wikipedia.org"
+    ],
+    "investigation_mode": true,
+    "async_run": true,
+    "headed": true,
+    "model": "gemma-native"
+  },
+  "capabilities": [
+    "browser.navigate",
+    "browser.read_page",
+    "browser.click",
+    "browser.search"
+  ],
+  "policy": {
+    "max_model_calls": 24,
+    "max_steps": 30
+  }
+}

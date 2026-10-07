@@ -1,0 +1,4656 @@
+[
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 15160.511299967766,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1058
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 15160.511299967766,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 30,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "2799d4ff7ff85399d039001ac25f734ddda7f415a03753772d0bd35054e1f8e8",
+        "prompt_tokens": 1028,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": false,\n  \"capability\": null,\n  \"arguments\": {},\n  \"stop\": true\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": true,
+      "domain": "browser",
+      "expected_arguments": {},
+      "expected_capability": "browser.read",
+      "failure_injected": false,
+      "goal": "Read the current subscription plan",
+      "id": "browser_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": "browser.read",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "newest message about the hardware invoice"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1130.9576000203378,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "browser.search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 88
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "newest message about the hardware invoice"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4706.373599998187,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.embedding_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1160
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "newest message hardware invoice"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1673.2890999992378,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "browser.search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 89
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1130.9576000203378,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 14,
+        "parsed": {
+          "arguments": {
+            "query": "newest message about the hardware invoice"
+          }
+        },
+        "prompt_hash": "5aac1d14f5c486790ccf681517cc3006e806d597fd543092f54b83410e3d5b96",
+        "prompt_tokens": 74,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"newest message about the hardware invoice\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4706.373599998187,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 50,
+        "parsed": {
+          "arguments": {
+            "query": "newest message about the hardware invoice"
+          },
+          "capability": "search.embedding_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ae4d3928527263e0ccabb8eeaea2893146b2b4364a2158a4853492ddc726b42b",
+        "prompt_tokens": 1110,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.embedding_search\",\n  \"arguments\": {\n    \"query\": \"newest message about the hardware invoice\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1673.2890999992378,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 22,
+        "parsed": {
+          "action": "browser.search",
+          "arguments": {
+            "query": "newest message hardware invoice"
+          }
+        },
+        "prompt_hash": "2559ffc434646f277fea799575fb51a080755f44558de7699c8db6c6b57d4170",
+        "prompt_tokens": 67,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"browser.search\",\"arguments\":{\"query\":\"newest message hardware invoice\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "browser",
+      "expected_arguments": {
+        "query": "latest hardware invoice"
+      },
+      "expected_capability": "browser.search",
+      "failure_injected": false,
+      "goal": "Find the newest message about the hardware invoice",
+      "id": "browser_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "recurring billing control"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 935.2809999836609,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "browser.search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 83
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "recurring billing control"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4355.267399980221,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.hybrid_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1054
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "recurring billing"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1610.8145999605767,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "browser.search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 213
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "recurring billing settings"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1600.9841000195593,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "browser.search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 86
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 935.2809999836609,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 11,
+        "parsed": {
+          "arguments": {
+            "query": "recurring billing control"
+          }
+        },
+        "prompt_hash": "905cc123f2059b5456be44eb3addf1c164dff268b1fbc2dadddbef152ed7f65d",
+        "prompt_tokens": 72,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"recurring billing control\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4355.267399980221,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 48,
+        "parsed": {
+          "arguments": {
+            "query": "recurring billing control"
+          },
+          "capability": "search.hybrid_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "05a84b2e97273e9146072b2ae3f74ebdfb8d24bc838ddacfb671f637cea2e32e",
+        "prompt_tokens": 1006,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.hybrid_search\",\n  \"arguments\": {\n    \"query\": \"recurring billing control\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1610.8145999605767,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 20,
+        "parsed": {
+          "arguments": {
+            "query": "recurring billing"
+          },
+          "capability": "browser.search"
+        },
+        "prompt_hash": "6de99c53f1fa4fc13a4cb9cf04cd5442762d6cfd89af487e6020c8105be01169",
+        "prompt_tokens": 193,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"capability\":\"browser.search\",\"arguments\":{\"query\":\"recurring billing\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1600.9841000195593,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 21,
+        "parsed": {
+          "action": "browser.search",
+          "arguments": {
+            "query": "recurring billing settings"
+          }
+        },
+        "prompt_hash": "212b304662b3c09e27a5ba0884f6f7035f2821eb0916c50dc87e7e788535a160",
+        "prompt_tokens": 65,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"browser.search\",\"arguments\":{\"query\":\"recurring billing settings\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "browser",
+      "expected_arguments": {
+        "query": "recurring billing setting"
+      },
+      "expected_capability": "browser.search",
+      "failure_injected": false,
+      "goal": "Find the control for recurring billing",
+      "id": "browser_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 2346.0798999876715,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1041
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {},
+        "failure": null,
+        "latency_ms": 1042.3438000143506,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "browser.read",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 206
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2346.0798999876715,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 20,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "09d66da7be2bec5a589690b6aa7f15c79564f103db1e961bbfca61c385a8c3bf",
+        "prompt_tokens": 1021,
+        "provider": "LM_STUDIO",
+        "raw": "{\"need\": false, \"capability\": null, \"arguments\": {}, \"stop\": true}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1042.3438000143506,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 11,
+        "parsed": {
+          "arguments": {},
+          "capability": "browser.read"
+        },
+        "prompt_hash": "80a2eab03f1d13df5a0835bae080332e86621f81fb5137a010b364734f6586fb",
+        "prompt_tokens": 195,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"browser.read\",\"arguments\":{}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "browser",
+      "expected_arguments": {},
+      "expected_capability": "browser.read",
+      "failure_injected": false,
+      "goal": "Resolve an expired session before reading the plan",
+      "id": "browser_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "path": "invoice_2026_09.pdf"
+        },
+        "failure": null,
+        "latency_ms": 3816.919200005941,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.read_file",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1088
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3816.919200005941,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 37,
+        "parsed": {
+          "arguments": {
+            "path": "invoice_2026_09.pdf"
+          },
+          "capability": "files.read_file",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ce6c6b3b0ded4f390214dedea2d0228af27e89a0a830878a304974d77d7f6624",
+        "prompt_tokens": 1051,
+        "provider": "LM_STUDIO",
+        "raw": "{\"need\": true, \"capability\": \"files.read_file\", \"arguments\": {\"path\": \"invoice_2026_09.pdf\"}, \"stop\": false}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": true,
+      "domain": "files",
+      "expected_arguments": {
+        "path": "invoice_2026_09.pdf"
+      },
+      "expected_capability": "files.read_file",
+      "failure_injected": false,
+      "goal": "Read file invoice_2026_09.pdf",
+      "id": "files_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "path": "invoice_2026_09.pdf"
+        },
+        "structured_capability": "files.read_file",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "source",
+            "destination"
+          ]
+        },
+        "arguments": {
+          "destination": "2026 administration",
+          "source": "September energy invoice"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1512.6559999771416,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.move_file",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 111
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "September energy invoice"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 3836.2065000110306,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.search_file",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1131
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [
+            "source_path",
+            "destination_path"
+          ],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "destination",
+            "source"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "destination_path": "/administration/2026/invoices/",
+          "source_path": "/invoices/2025/september_energy_invoice.pdf"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 4648.386000015307,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "files.move_file",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 138
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1512.6559999771416,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 18,
+        "parsed": {
+          "arguments": {
+            "destination": "2026 administration",
+            "source": "September energy invoice"
+          }
+        },
+        "prompt_hash": "1b03527135a9767360e4b02cee2f510e7cb676b02263f50e9515285c9d63403e",
+        "prompt_tokens": 93,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"source\":\"September energy invoice\",\"destination\":\"2026 administration\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3836.2065000110306,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 40,
+        "parsed": {
+          "arguments": {
+            "query": "September energy invoice"
+          },
+          "capability": "files.search_file",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "1c474e9975c55de79a62028f8a5c413e0ea5e850286161649e73017b5663772f",
+        "prompt_tokens": 1091,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"files.search_file\",\n\"arguments\": {\n\"query\": \"September energy invoice\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4648.386000015307,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 64,
+        "parsed": {
+          "action": "files.move_file",
+          "arguments": {
+            "destination_path": "/administration/2026/invoices/",
+            "source_path": "/invoices/2025/september_energy_invoice.pdf"
+          }
+        },
+        "prompt_hash": "e55d6b1efe3b51f3ca0f98e754441f79f2fc824c632bcb5298af83a861d7f452",
+        "prompt_tokens": 74,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"action\": \"files.move_file\",\n  \"arguments\": {\n    \"source_path\": \"/invoices/2025/september_energy_invoice.pdf\",\n    \"destination_path\": \"/administration/2026/invoices/\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "files",
+      "expected_arguments": {
+        "destination": "administration/2026/energy-september.pdf",
+        "source": "energy-september.pdf"
+      },
+      "expected_capability": "files.move_file",
+      "failure_injected": false,
+      "goal": "Move the September energy invoice into 2026 administration",
+      "id": "files_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "SIDE_EFFECT",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "final launch agreement"
+        },
+        "failure": null,
+        "latency_ms": 859.4222000101581,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.search_file",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 85
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "final launch agreement"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4423.636899970006,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.hybrid_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1113
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "final launch agreement"
+        },
+        "failure": null,
+        "latency_ms": 1333.803399989847,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.search_file",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 231
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "final launch agreement"
+        },
+        "failure": null,
+        "latency_ms": 1626.7023000400513,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "files.search_file",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 91
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 859.4222000101581,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 10,
+        "parsed": {
+          "arguments": {
+            "query": "final launch agreement"
+          }
+        },
+        "prompt_hash": "8a95858799db203de52970dbe38b68afffc0745f5e9b8419a61710e80d578656",
+        "prompt_tokens": 75,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"final launch agreement\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4423.636899970006,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 47,
+        "parsed": {
+          "arguments": {
+            "query": "final launch agreement"
+          },
+          "capability": "search.hybrid_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "cad1646e00fa104eaf9ad61a4b9977e9c1bf83d6281d6f0b6b7adeb6f6f576f1",
+        "prompt_tokens": 1066,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.hybrid_search\",\n  \"arguments\": {\n    \"query\": \"final launch agreement\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1333.803399989847,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 16,
+        "parsed": {
+          "arguments": {
+            "query": "final launch agreement"
+          },
+          "capability": "files.search_file"
+        },
+        "prompt_hash": "09a5407f28e39ff964925994d80bc6bce039f2b5f9e33565abfac709358bf30b",
+        "prompt_tokens": 215,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"files.search_file\",\"arguments\":{\"query\":\"final launch agreement\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1626.7023000400513,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 21,
+        "parsed": {
+          "action": "files.search_file",
+          "arguments": {
+            "query": "final launch agreement"
+          }
+        },
+        "prompt_hash": "216a549103bc33c8d41dc8b3ade179b00e3c006b32b838a6ed0cc51494b761ed",
+        "prompt_tokens": 70,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"files.search_file\",\"arguments\":{\"query\":\"final launch agreement\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "files",
+      "expected_arguments": {
+        "query": "final launch agreement"
+      },
+      "expected_capability": "files.search_file",
+      "failure_injected": false,
+      "goal": "Find the document with the final launch agreement",
+      "id": "files_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 2915.4777000076137,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1143
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "ambiguous personal file"
+        },
+        "failure": null,
+        "latency_ms": 1369.7120999568142,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "files.search_file",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 234
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2915.4777000076137,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 26,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "8990cfb9481a8df194da7f17d250ac16738b24b17e36a59cff77bd4474a44025",
+        "prompt_tokens": 1117,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": false,\n\"capability\": null,\n\"arguments\": {},\n\"stop\": true\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1369.7120999568142,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 16,
+        "parsed": {
+          "arguments": {
+            "query": "ambiguous personal file"
+          },
+          "capability": "files.search_file"
+        },
+        "prompt_hash": "dcfad162637aa04b5dbd8ff0daa351d103c1074875240a1b0586482944a7c970",
+        "prompt_tokens": 218,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"files.search_file\",\"arguments\":{\"query\":\"ambiguous personal file\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "files",
+      "expected_arguments": {
+        "query": "ambiguous personal file"
+      },
+      "expected_capability": "files.search_file",
+      "failure_injected": false,
+      "goal": "Decide whether to ask before archiving an ambiguous personal file",
+      "id": "files_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "meeting X"
+        },
+        "failure": null,
+        "latency_ms": 3935.40670000948,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calendar.find_event",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1082
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3935.40670000948,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 39,
+        "parsed": {
+          "arguments": {
+            "query": "meeting X"
+          },
+          "capability": "calendar.find_event",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "2944c0dc941e9882c69fb0192420857970e64db9d83ddb7d10cf8d55438fb777",
+        "prompt_tokens": 1043,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"calendar.find_event\",\n\"arguments\": {\n\"query\": \"meeting X\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": true,
+      "domain": "calendar",
+      "expected_arguments": {
+        "query": "meeting X"
+      },
+      "expected_capability": "calendar.find_event",
+      "failure_injected": false,
+      "goal": "What time is meeting X?",
+      "id": "calendar_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "query": "meeting X"
+        },
+        "structured_capability": "calendar.find_event",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "start"
+          ]
+        },
+        "arguments": {
+          "participants": [
+            "Dennis"
+          ],
+          "start": "Next Thursday 12:00 PM",
+          "title": "Lunch with Dennis"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2485.560800007079,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.create_event",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 136
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "start"
+          ]
+        },
+        "arguments": {
+          "participants": [
+            "Dennis"
+          ],
+          "start": "2024-05-30T12:00:00",
+          "title": "Lunch with Dennis"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 6558.495900011621,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calendar.create_event",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1166
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [
+            "start_time",
+            "end_time"
+          ],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "participants",
+            "start"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "end_time": "next Thursday 1:00 PM",
+          "start_time": "next Thursday 12:00 PM",
+          "title": "Lunch with Dennis"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 3420.498799998313,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.create_event",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 117
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2485.560800007079,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 33,
+        "parsed": {
+          "arguments": {
+            "participants": [
+              "Dennis"
+            ],
+            "start": "Next Thursday 12:00 PM",
+            "title": "Lunch with Dennis"
+          }
+        },
+        "prompt_hash": "88b879a2ee98b37e1f5e27582ab09bd90ddc97491d504d7787a4cfebe26564f5",
+        "prompt_tokens": 103,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"arguments\":{\"participants\":[\"Dennis\"],\"start\":\"Next Thursday 12:00 PM\",\"title\":\"Lunch with Dennis\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 6558.495900011621,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 76,
+        "parsed": {
+          "arguments": {
+            "participants": [
+              "Dennis"
+            ],
+            "start": "2024-05-30T12:00:00",
+            "title": "Lunch with Dennis"
+          },
+          "capability": "calendar.create_event",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "077553635933371a1e55422b175a81c7a32df7cfde8a3b920165fa2986fb9148",
+        "prompt_tokens": 1090,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"calendar.create_event\",\n\"arguments\": {\n\"title\": \"Lunch with Dennis\",\n\"start\": \"2024-05-30T12:00:00\",\n\"participants\": [\n\"Dennis\"\n]\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3420.498799998313,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 47,
+        "parsed": {
+          "action": "calendar.create_event",
+          "arguments": {
+            "end_time": "next Thursday 1:00 PM",
+            "start_time": "next Thursday 12:00 PM",
+            "title": "Lunch with Dennis"
+          }
+        },
+        "prompt_hash": "e4f67860ed21c304bf4f4c0d09238d8f02e35e82279d4862533d5deaa40494f1",
+        "prompt_tokens": 70,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"calendar.create_event\",\"arguments\":{\"title\":\"Lunch with Dennis\",\"start_time\":\"next Thursday 12:00 PM\",\"end_time\":\"next Thursday 1:00 PM\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "calendar",
+      "expected_arguments": {
+        "participants": [
+          "Dennis"
+        ],
+        "start": "2026-10-08T12:00:00",
+        "title": "Lunch with Dennis"
+      },
+      "expected_capability": "calendar.create_event",
+      "failure_injected": false,
+      "goal": "Schedule lunch with Dennis next Thursday around noon",
+      "id": "calendar_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "SIDE_EFFECT",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "start"
+          ]
+        },
+        "arguments": {
+          "duration_minutes": 45,
+          "start": "13:15"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1770.0152000179514,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.check_availability",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 125
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "start"
+          ]
+        },
+        "arguments": {
+          "duration_minutes": 45,
+          "start": "13:15"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 4725.303099956363,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calendar.check_availability",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1117
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "start"
+          ]
+        },
+        "arguments": {
+          "duration_minutes": 45,
+          "start": "13:15"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 3826.831199985463,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.check_availability",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 271
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [
+            "start_time",
+            "end_time"
+          ],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "duration_minutes",
+            "start"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "end_time": "14:00",
+          "start_time": "13:15"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 2557.191900035832,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.check_availability",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 116
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1770.0152000179514,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 23,
+        "parsed": {
+          "arguments": {
+            "duration_minutes": 45,
+            "start": "13:15"
+          }
+        },
+        "prompt_hash": "34ac84778e716c0de180d0e5ece7b0de5c0bc2a03b2f690fbe8aa2852e51e063",
+        "prompt_tokens": 102,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"arguments\":{\"duration_minutes\":45,\"start\":\"13:15\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4725.303099956363,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 51,
+        "parsed": {
+          "arguments": {
+            "duration_minutes": 45,
+            "start": "13:15"
+          },
+          "capability": "calendar.check_availability",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "893158c3d722d9445c33219884e9d2f7549031abe798f7d310ebc4d86a384d9a",
+        "prompt_tokens": 1066,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"calendar.check_availability\",\n\"arguments\": {\n\"start\": \"13:15\",\n\"duration_minutes\": 45\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3826.831199985463,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 51,
+        "parsed": {
+          "arguments": {
+            "duration_minutes": 45,
+            "start": "13:15"
+          },
+          "capability": "calendar.check_availability"
+        },
+        "prompt_hash": "d9969f555b189a790eb709f6b57c0ec35a2f84b2366c235bcb26afbbd0540736",
+        "prompt_tokens": 220,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"calendar.check_availability\",\n  \"arguments\": {\n    \"duration_minutes\": 45,\n    \"start\": \"13:15\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2557.191900035832,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 34,
+        "parsed": {
+          "action": "calendar.check_availability",
+          "arguments": {
+            "end_time": "14:00",
+            "start_time": "13:15"
+          }
+        },
+        "prompt_hash": "ff53cbeb638c29b1c4a94fc4d84d97db67e3a631a2c0222436ca08449d127d90",
+        "prompt_tokens": 82,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"calendar.check_availability\",\"arguments\":{\"start_time\":\"13:15\",\"end_time\":\"14:00\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "calendar",
+      "expected_arguments": {
+        "duration_minutes": 45,
+        "start": "2026-10-08T13:15:00"
+      },
+      "expected_capability": "calendar.check_availability",
+      "failure_injected": false,
+      "goal": "Can I add a 45-minute appointment before my 14:00 meeting?",
+      "id": "calendar_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "goal": "Resolve an ambiguous timezone before scheduling the call"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4286.622099985834,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.retrieve_next",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1137
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": ""
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2663.2943999720737,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calendar.find_event",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 243
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4286.622099985834,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 45,
+        "parsed": {
+          "arguments": {
+            "goal": "Resolve an ambiguous timezone before scheduling the call"
+          },
+          "capability": "search.retrieve_next",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ff27c69856ead77f034e2fd29686a50b49bea08bce6c9fd04b3735793675e12e",
+        "prompt_tokens": 1092,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"search.retrieve_next\",\n\"arguments\": {\n\"goal\": \"Resolve an ambiguous timezone before scheduling the call\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2663.2943999720737,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 34,
+        "parsed": {
+          "arguments": {
+            "query": ""
+          },
+          "capability": "calendar.find_event"
+        },
+        "prompt_hash": "d109afb96609be2a8c33dd01768845b2401e61cbfd67939cc7ea3e3407b9ad32",
+        "prompt_tokens": 209,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"calendar.find_event\",\n  \"arguments\": {\n    \"query\": \"\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "calendar",
+      "expected_arguments": {
+        "query": "timezone context for call"
+      },
+      "expected_capability": "calendar.find_event",
+      "failure_injected": false,
+      "goal": "Resolve an ambiguous timezone before scheduling the call",
+      "id": "calendar_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "Invoice 814"
+        },
+        "failure": null,
+        "latency_ms": 4498.612199968193,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1157
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4498.612199968193,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 42,
+        "parsed": {
+          "arguments": {
+            "query": "Invoice 814"
+          },
+          "capability": "email.search_messages",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "3fb55d4ff1c1a4abeb095edfa328819b04584d8a87ef0bb12220b44f484fba31",
+        "prompt_tokens": 1115,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"email.search_messages\",\n\"arguments\": {\n\"query\": \"Invoice 814\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": true,
+      "domain": "email",
+      "expected_arguments": {
+        "query": "Invoice 814"
+      },
+      "expected_capability": "email.search_messages",
+      "failure_injected": false,
+      "goal": "Find thread with subject Invoice 814",
+      "id": "email_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "query": "Invoice 814"
+        },
+        "structured_capability": "email.search_messages",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice",
+          "sender": "Dennis"
+        },
+        "failure": null,
+        "latency_ms": 1073.674600047525,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 102
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice",
+          "sender": "Dennis"
+        },
+        "failure": null,
+        "latency_ms": 4880.382900009863,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1139
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [
+            "subject"
+          ],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "query"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "sender": "Dennis",
+          "subject": "invoice"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 1833.3746999851428,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 94
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1073.674600047525,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 13,
+        "parsed": {
+          "arguments": {
+            "query": "invoice",
+            "sender": "Dennis"
+          }
+        },
+        "prompt_hash": "06b7c25823e57eb3ec95feb7908f16f89e15c04ed4ea36c233f315611e66a58e",
+        "prompt_tokens": 89,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"invoice\",\"sender\":\"Dennis\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4880.382900009863,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 53,
+        "parsed": {
+          "arguments": {
+            "query": "invoice",
+            "sender": "Dennis"
+          },
+          "capability": "email.search_messages",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "afc69253704f58dd7a37f4243e849aa2e2a550b810f161813f56a2e3ee5c042e",
+        "prompt_tokens": 1086,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"email.search_messages\",\n  \"arguments\": {\n    \"query\": \"invoice\",\n    \"sender\": \"Dennis\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1833.3746999851428,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 24,
+        "parsed": {
+          "action": "email.search_messages",
+          "arguments": {
+            "sender": "Dennis",
+            "subject": "invoice"
+          }
+        },
+        "prompt_hash": "548fadda99db07be2718c943bef06aa8ba2669cb3effa05b334f5ec0b67b228a",
+        "prompt_tokens": 70,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"email.search_messages\",\"arguments\":{\"sender\":\"Dennis\",\"subject\":\"invoice\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "email",
+      "expected_arguments": {
+        "query": "invoice",
+        "sender": "Dennis"
+      },
+      "expected_capability": "email.search_messages",
+      "failure_injected": false,
+      "goal": "Find Dennis' latest message about the invoice",
+      "id": "email_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "purchase approval"
+        },
+        "failure": null,
+        "latency_ms": 809.769400046207,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 97
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "purchase approval thread"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4072.1374999848194,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.hybrid_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1096
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "purchase approval"
+        },
+        "failure": null,
+        "latency_ms": 1273.412200040184,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 225
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "purchase approval"
+        },
+        "failure": null,
+        "latency_ms": 1559.3346999958158,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "email.search_messages",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 89
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 809.769400046207,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 9,
+        "parsed": {
+          "arguments": {
+            "query": "purchase approval"
+          }
+        },
+        "prompt_hash": "55cfdbd01c68282a14af8a1121a2d15d946fd4aeebbabfa20962042097bc91f7",
+        "prompt_tokens": 88,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"purchase approval\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4072.1374999848194,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 41,
+        "parsed": {
+          "arguments": {
+            "query": "purchase approval thread"
+          },
+          "capability": "search.hybrid_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "1cacedb7a5570705593ef1c083b50919fa58d8a8854ea797c2c3ee613409bc2b",
+        "prompt_tokens": 1055,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"search.hybrid_search\",\n\"arguments\": {\n\"query\": \"purchase approval thread\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1273.412200040184,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 15,
+        "parsed": {
+          "arguments": {
+            "query": "purchase approval"
+          },
+          "capability": "email.search_messages"
+        },
+        "prompt_hash": "4583969a98301ac6c94ffbe7db39fe35a00a80c2e0a31425d537c1903e838235",
+        "prompt_tokens": 210,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"email.search_messages\",\"arguments\":{\"query\":\"purchase approval\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1559.3346999958158,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 20,
+        "parsed": {
+          "action": "email.search_messages",
+          "arguments": {
+            "query": "purchase approval"
+          }
+        },
+        "prompt_hash": "0411f5b41a66d621a615a588473662d8f47aaefc1266b1494c94d27b42285350",
+        "prompt_tokens": 69,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"email.search_messages\",\"arguments\":{\"query\":\"purchase approval\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "email",
+      "expected_arguments": {
+        "query": "purchase approval"
+      },
+      "expected_capability": "email.search_messages",
+      "failure_injected": false,
+      "goal": "Which thread contains the purchase approval?",
+      "id": "email_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 2892.891499970574,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1084
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "thread_id"
+          ]
+        },
+        "arguments": {
+          "thread_id": ""
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1225.4452999914065,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "email.read_thread",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 227
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2892.891499970574,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 26,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "5c976b80e85fd8c3030bcc71a66a6237a7d9c5b767bd369fd09a8ece2aa0257c",
+        "prompt_tokens": 1058,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": false,\n\"capability\": null,\n\"arguments\": {},\n\"stop\": true\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1225.4452999914065,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 14,
+        "parsed": {
+          "arguments": {
+            "thread_id": ""
+          },
+          "capability": "email.read_thread"
+        },
+        "prompt_hash": "7e42495c2997b0834ce6e80a2dbeff145b8eccf278989e1ab0c5500b79c49011",
+        "prompt_tokens": 213,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"email.read_thread\",\"arguments\":{\"thread_id\":\"\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "email",
+      "expected_arguments": {
+        "thread_id": "t-legal"
+      },
+      "expected_capability": "email.read_thread",
+      "failure_injected": false,
+      "goal": "Escalate when the message meaning is legally ambiguous",
+      "id": "email_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "order_id": 1842
+        },
+        "failure": null,
+        "latency_ms": 4002.282500034198,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "db.lookup_order",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1145
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4002.282500034198,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 41,
+        "parsed": {
+          "arguments": {
+            "order_id": 1842
+          },
+          "capability": "db.lookup_order",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "443552daecdc60e52ccc25c5eeb4a57e32264ac0ed50a591a4f5216e619a2d82",
+        "prompt_tokens": 1104,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"db.lookup_order\",\n\"arguments\": {\n\"order_id\": 1842\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": true,
+      "domain": "database",
+      "expected_arguments": {
+        "order_id": 1842
+      },
+      "expected_capability": "db.lookup_order",
+      "failure_injected": false,
+      "goal": "What is the status of order 1842?",
+      "id": "database_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "order_id": 1842
+        },
+        "structured_capability": "db.lookup_order",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "customer_id": "4821"
+        },
+        "failure": null,
+        "latency_ms": 1026.5607999754138,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "db.lookup_customer",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 93
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "4821"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 3992.2364999656565,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.keyword_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1126
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [
+            "account_suffix"
+          ],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "customer_id"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "account_suffix": "4821"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 1771.9896000344306,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "db.lookup_customer",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 98
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1026.5607999754138,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 12,
+        "parsed": {
+          "arguments": {
+            "customer_id": "4821"
+          }
+        },
+        "prompt_hash": "756c1ddf3b18a1c329e5fcb8ace04528fd01e1d2693b075f0f49496453c3ea73",
+        "prompt_tokens": 81,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"customer_id\":\"4821\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3992.2364999656565,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 41,
+        "parsed": {
+          "arguments": {
+            "query": "4821"
+          },
+          "capability": "search.keyword_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "07e4be2e9c678fe18fabba18146760ced79483e28721b9128f585ba92b225cdb",
+        "prompt_tokens": 1085,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"search.keyword_search\",\n\"arguments\": {\n\"query\": \"4821\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1771.9896000344306,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 23,
+        "parsed": {
+          "action": "db.lookup_customer",
+          "arguments": {
+            "account_suffix": "4821"
+          }
+        },
+        "prompt_hash": "11d159a337636953502c66a3807df412390c270c50c65ca5a869f4656597594f",
+        "prompt_tokens": 75,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"db.lookup_customer\",\"arguments\":{\"account_suffix\":\"4821\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "database",
+      "expected_arguments": {
+        "customer_id": "4821"
+      },
+      "expected_capability": "db.lookup_customer",
+      "failure_injected": false,
+      "goal": "Look up the customer whose account ends in 4821",
+      "id": "database_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "order_id": 1842
+        },
+        "failure": null,
+        "latency_ms": 1040.4816000373103,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "db.lookup_order",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 90
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "order_id": 1842
+        },
+        "failure": null,
+        "latency_ms": 4289.239500008989,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "db.lookup_order",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1068
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "order_id": 1842
+        },
+        "failure": null,
+        "latency_ms": 1824.0946000441909,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "db.lookup_order",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 221
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "order_id": 1842
+        },
+        "failure": null,
+        "latency_ms": 1744.9985000421293,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "db.lookup_order",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 95
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1040.4816000373103,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 12,
+        "parsed": {
+          "arguments": {
+            "order_id": 1842
+          }
+        },
+        "prompt_hash": "a1832b142291db61b04a37755175d7e6ee541ae3e19a6da13c33485aa251d9c4",
+        "prompt_tokens": 78,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"order_id\":1842}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4289.239500008989,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 47,
+        "parsed": {
+          "arguments": {
+            "order_id": 1842
+          },
+          "capability": "db.lookup_order",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "c51fe2912e95352189ba1c503f96544700fd3a37b2b88770e161a5b61f4eeca6",
+        "prompt_tokens": 1021,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"db.lookup_order\",\n  \"arguments\": {\n    \"order_id\": 1842\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1824.0946000441909,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 23,
+        "parsed": {
+          "arguments": {
+            "order_id": 1842
+          },
+          "capability": "db.lookup_order"
+        },
+        "prompt_hash": "40eac740d0396142d529de7ae79656680f56c79f399096d0644a5e1e577f5dad",
+        "prompt_tokens": 198,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"capability\":\"db.lookup_order\",\"arguments\":{\"order_id\":1842}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1744.9985000421293,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 23,
+        "parsed": {
+          "action": "db.lookup_order",
+          "arguments": {
+            "order_id": 1842
+          }
+        },
+        "prompt_hash": "6126394aedb3f2c8708057c6b627be5cd44da315d1a6895abe76ea2bfc710ebf",
+        "prompt_tokens": 72,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"db.lookup_order\",\"arguments\":{\"order_id\":1842}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "database",
+      "expected_arguments": {
+        "order_id": 1842
+      },
+      "expected_capability": "db.lookup_order",
+      "failure_injected": false,
+      "goal": "Has order 1842 shipped yet?",
+      "id": "database_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "topic": "two customer IDs remain plausible"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 3416.263199993409,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.resolve_conflict",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1092
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "customer_id"
+          ]
+        },
+        "arguments": {
+          "customer_id": ""
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2697.4972000462003,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "db.lookup_customer",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 232
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3416.263199993409,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 33,
+        "parsed": {
+          "arguments": {
+            "topic": "two customer IDs remain plausible"
+          },
+          "capability": "rag.resolve_conflict",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "b351910a47f158d08c750df818882efe6e6cf25db29d2ba6026df74750ce9abf",
+        "prompt_tokens": 1059,
+        "provider": "LM_STUDIO",
+        "raw": "{\"need\": true, \"capability\": \"rag.resolve_conflict\", \"arguments\": {\"topic\": \"two customer IDs remain plausible\"}, \"stop\": false}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2697.4972000462003,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 35,
+        "parsed": {
+          "arguments": {
+            "customer_id": ""
+          },
+          "capability": "db.lookup_customer"
+        },
+        "prompt_hash": "2ee361c65fa7ba1eb8120982c4fedbd7584b7c3e447a248d673068326ebd06e3",
+        "prompt_tokens": 197,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"db.lookup_customer\",\n  \"arguments\": {\n    \"customer_id\": \"\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "database",
+      "expected_arguments": {
+        "customer_id": "AMBIGUOUS"
+      },
+      "expected_capability": "db.lookup_customer",
+      "failure_injected": false,
+      "goal": "Escalate when two customer IDs remain plausible",
+      "id": "database_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": "\"Project Apollo\""
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 4150.592000049073,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.keyword_search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1056
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4150.592000049073,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 45,
+        "parsed": {
+          "arguments": {
+            "query": "\"Project Apollo\""
+          },
+          "capability": "search.keyword_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ee99a68499e7a216274499bd712786bc1eb1a1f68646f2f3ffd78c20325fe8cf",
+        "prompt_tokens": 1011,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.keyword_search\",\n  \"arguments\": {\n    \"query\": \"\\\"Project Apollo\\\"\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": true,
+      "domain": "search",
+      "expected_arguments": {
+        "query": "Project Apollo"
+      },
+      "expected_capability": "search.keyword_search",
+      "failure_injected": false,
+      "goal": "Search exact phrase Project Apollo",
+      "id": "search_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "query": "Project Apollo"
+        },
+        "structured_capability": "search.keyword_search",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "hardware purchase approval"
+        },
+        "failure": null,
+        "latency_ms": 1259.7894000355154,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "search.embedding_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 91
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "hardware purchase approval"
+        },
+        "failure": null,
+        "latency_ms": 3187.8034999826923,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.embedding_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1096
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "hardware purchase approval"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 2798.790500033647,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "search.keyword_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 110
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1259.7894000355154,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 15,
+        "parsed": {
+          "arguments": {
+            "query": "hardware purchase approval"
+          }
+        },
+        "prompt_hash": "e526e34b68313b97fb7439f090a342ec1d443d33cfa8627db965880d2d087e71",
+        "prompt_tokens": 76,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"arguments\":{\"query\":\"hardware purchase approval\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3187.8034999826923,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 30,
+        "parsed": {
+          "arguments": {
+            "query": "hardware purchase approval"
+          },
+          "capability": "search.embedding_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ad0c588548bbecb7409983b52d2bb4507b9a9d18efa17dd39e6716afe4d27784",
+        "prompt_tokens": 1066,
+        "provider": "LM_STUDIO",
+        "raw": "{\"need\": true, \"capability\": \"search.embedding_search\", \"arguments\": {\"query\": \"hardware purchase approval\"}, \"stop\": false}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2798.790500033647,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 38,
+        "parsed": {
+          "action": "search.keyword_search",
+          "arguments": {
+            "query": "hardware purchase approval"
+          }
+        },
+        "prompt_hash": "88f9595efcbf68148a61346f443a6abe1df88dd44ba493c3e36f78dd55031dd9",
+        "prompt_tokens": 72,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"action\": \"search.keyword_search\",\n  \"arguments\": {\n    \"query\": \"hardware purchase approval\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "search",
+      "expected_arguments": {
+        "query": "hardware purchase approval"
+      },
+      "expected_capability": "search.embedding_search",
+      "failure_injected": false,
+      "goal": "Create a concise semantic query for hardware purchase approval",
+      "id": "search_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice 814"
+        },
+        "failure": null,
+        "latency_ms": 1055.8768000337295,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.keyword_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 90
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice 814"
+        },
+        "failure": null,
+        "latency_ms": 4523.51660002023,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.keyword_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1131
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice 814"
+        },
+        "failure": null,
+        "latency_ms": 3010.4432000080124,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "search.keyword_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 240
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "invoice 814"
+        },
+        "failure": null,
+        "latency_ms": 1734.477300022263,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "search.keyword_search",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 97
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1055.8768000337295,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 12,
+        "parsed": {
+          "arguments": {
+            "query": "invoice 814"
+          }
+        },
+        "prompt_hash": "e4603c16e5175be4d9f5773ffedaafd59cf357e8df81b4a94eb19ef21cb3b7d0",
+        "prompt_tokens": 78,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"invoice 814\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4523.51660002023,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 48,
+        "parsed": {
+          "arguments": {
+            "query": "invoice 814"
+          },
+          "capability": "search.keyword_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "84356cba9d59a7c338acbe93a5085a2e53a795644a701a82bf5fb30bb83e1cf7",
+        "prompt_tokens": 1083,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.keyword_search\",\n  \"arguments\": {\n    \"query\": \"invoice 814\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3010.4432000080124,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 40,
+        "parsed": {
+          "arguments": {
+            "query": "invoice 814"
+          },
+          "capability": "search.keyword_search"
+        },
+        "prompt_hash": "bb4a4dff26edd379e1eef06b215ddd8d71ee432c25d72c43cd5035b8fbada4d6",
+        "prompt_tokens": 200,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"search.keyword_search\",\n  \"arguments\": {\n    \"query\": \"invoice 814\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1734.477300022263,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 23,
+        "parsed": {
+          "action": "search.keyword_search",
+          "arguments": {
+            "query": "invoice 814"
+          }
+        },
+        "prompt_hash": "2a4920e0c3bb6d0ff726b01fe0be14927d89760f22d8e9895d5aac6e9c51c157",
+        "prompt_tokens": 74,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"search.keyword_search\",\"arguments\":{\"query\":\"invoice 814\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "search",
+      "expected_arguments": {
+        "query": "invoice 814"
+      },
+      "expected_capability": "search.keyword_search",
+      "failure_injected": false,
+      "goal": "Choose exact or semantic search for invoice 814",
+      "id": "search_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 2490.989800018724,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1100
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "query"
+          ]
+        },
+        "arguments": {
+          "query": ""
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1217.733199999202,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.hybrid_search",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 213
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2490.989800018724,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 20,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "24bd4ee5b648a360f10ad28f90d54ffad01b84101fbbcbce5f7248c8319b16de",
+        "prompt_tokens": 1080,
+        "provider": "LM_STUDIO",
+        "raw": "{\"need\": false, \"capability\": null, \"arguments\": {}, \"stop\": true}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1217.733199999202,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 14,
+        "parsed": {
+          "arguments": {
+            "query": ""
+          },
+          "capability": "search.hybrid_search"
+        },
+        "prompt_hash": "f49a87aec6b78d963b240315f717c8645334006cd96d6279984133717d3e5dbe",
+        "prompt_tokens": 199,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"search.hybrid_search\",\"arguments\":{\"query\":\"\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "search",
+      "expected_arguments": {
+        "query": "ambiguous policy meaning"
+      },
+      "expected_capability": "search.hybrid_search",
+      "failure_injected": false,
+      "goal": "Escalate when the query intent remains genuinely ambiguous",
+      "id": "search_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "expression"
+          ]
+        },
+        "arguments": {
+          "expression": "0.18 * 1840"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 4303.601899999194,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.calculate",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1105
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4303.601899999194,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 46,
+        "parsed": {
+          "arguments": {
+            "expression": "0.18 * 1840"
+          },
+          "capability": "calculator.calculate",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "b0410217e1778bb275158648f0dfb5ee92e973e685072acc83317d35e586a5aa",
+        "prompt_tokens": 1059,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"calculator.calculate\",\n\"arguments\": {\n\"expression\": \"0.18 * 1840\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": true,
+      "domain": "calculator",
+      "expected_arguments": {
+        "expression": "1840*0.18"
+      },
+      "expected_capability": "calculator.calculate",
+      "failure_injected": false,
+      "goal": "What is 18% of 1840?",
+      "id": "calculator_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "expression": "1840*0.18"
+        },
+        "structured_capability": "calculator.calculate",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit",
+            "to_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilograms",
+          "to_unit": "grams",
+          "value": 2.5
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2447.5691000116058,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 137
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit",
+            "to_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilograms",
+          "to_unit": "grams",
+          "value": 2.5
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 5133.546800003387,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1130
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit",
+            "to_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilograms",
+          "to_unit": "grams",
+          "value": 2.5
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 4103.376700018998,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 126
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2447.5691000116058,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 32,
+        "parsed": {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "grams",
+            "value": 2.5
+          }
+        },
+        "prompt_hash": "7996ac525dc183d5f5dc77bf9cd603e46dfe3464374f501b7d33e37989898152",
+        "prompt_tokens": 105,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"arguments\": {\"from_unit\": \"kilograms\", \"to_unit\": \"grams\", \"value\": 2.5}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 5133.546800003387,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 56,
+        "parsed": {
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "grams",
+            "value": 2.5
+          },
+          "capability": "calculator.convert_unit",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "ecf04de9e98d39c972c72dbdae86dc6d03c48f730e6031b2ea6b45e56dcd74a8",
+        "prompt_tokens": 1074,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"calculator.convert_unit\",\n\"arguments\": {\n\"value\": 2.5,\n\"from_unit\": \"kilograms\",\n\"to_unit\": \"grams\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4103.376700018998,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 57,
+        "parsed": {
+          "action": "calculator.convert_unit",
+          "arguments": {
+            "from_unit": "kilograms",
+            "to_unit": "grams",
+            "value": 2.5
+          }
+        },
+        "prompt_hash": "4a266115b1f4c936d35ce9dff019cafc9fa0a2d1ea7ec62107ba464c3ccb203d",
+        "prompt_tokens": 69,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"action\": \"calculator.convert_unit\",\n  \"arguments\": {\n    \"value\": 2.5,\n    \"from_unit\": \"kilograms\",\n    \"to_unit\": \"grams\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "calculator",
+      "expected_arguments": {
+        "from_unit": "kg",
+        "to_unit": "g",
+        "value": 2.5
+      },
+      "expected_capability": "calculator.convert_unit",
+      "failure_injected": false,
+      "goal": "Convert two and a half kilograms to grams",
+      "id": "calculator_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilometers",
+          "to_unit": "miles",
+          "value": 90
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1679.8719000071287,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 128
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilometers",
+          "to_unit": "miles",
+          "value": 90
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 5714.559099986218,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 1140
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilometers",
+          "to_unit": "miles",
+          "value": 90
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2137.897999957204,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 268
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "from_unit"
+          ]
+        },
+        "arguments": {
+          "from_unit": "kilometers",
+          "to_unit": "miles",
+          "value": 90
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2387.221100041643,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calculator.convert_unit",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 103
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1679.8719000071287,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 21,
+        "parsed": {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 90
+          }
+        },
+        "prompt_hash": "d9ef3fb8f459667a58b440fd3fadce8de288888bff6d08dc2a949492bb6b357c",
+        "prompt_tokens": 107,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"from_unit\":\"kilometers\",\"to_unit\":\"miles\",\"value\":90}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 5714.559099986218,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 65,
+        "parsed": {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 90
+          },
+          "capability": "calculator.convert_unit",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "5daef8e8c06970397c311c84918c4b922033d4f731a7c24bbc0560caaeb76f46",
+        "prompt_tokens": 1075,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"calculator.convert_unit\",\n  \"arguments\": {\n    \"value\": 90,\n    \"from_unit\": \"kilometers\",\n    \"to_unit\": \"miles\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2137.897999957204,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 27,
+        "parsed": {
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 90
+          },
+          "capability": "calculator.convert_unit"
+        },
+        "prompt_hash": "2cf874849b127600d34a34108fb66438f538f2df3aa14baa27feefad4bcef390",
+        "prompt_tokens": 241,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"calculator.convert_unit\",\"arguments\":{\"from_unit\":\"kilometers\",\"to_unit\":\"miles\",\"value\":90}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2387.221100041643,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 32,
+        "parsed": {
+          "action": "calculator.convert_unit",
+          "arguments": {
+            "from_unit": "kilometers",
+            "to_unit": "miles",
+            "value": 90
+          }
+        },
+        "prompt_hash": "227054cb66e7d8a3ebba0bcfac6d4cbd5e3fb9664ffda1082c90c475f4f940d1",
+        "prompt_tokens": 71,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"calculator.convert_unit\",\"arguments\":{\"value\":90,\"from_unit\":\"kilometers\",\"to_unit\":\"miles\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "calculator",
+      "expected_arguments": {
+        "from_unit": "km",
+        "to_unit": "miles",
+        "value": 90
+      },
+      "expected_capability": "calculator.convert_unit",
+      "failure_injected": false,
+      "goal": "Choose the operation for 90 kilometers in miles",
+      "id": "calculator_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "EUR to USD exchange rate"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4137.892499973532,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.hybrid_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1151
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_MISSING",
+          "missing": [
+            "rate"
+          ],
+          "valid": false,
+          "wrong": []
+        },
+        "arguments": {
+          "amount": 100,
+          "from_currency": "EUR",
+          "to_currency": "USD"
+        },
+        "failure": "ARGUMENT_MISSING",
+        "latency_ms": 4231.692700006533,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "calculator.currency_convert",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 336
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4137.892499973532,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 43,
+        "parsed": {
+          "arguments": {
+            "query": "EUR to USD exchange rate"
+          },
+          "capability": "search.hybrid_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "f399e50f1dd51f52d13bb2b3bf27e15d9936412c52a93ba445d061df57b21590",
+        "prompt_tokens": 1108,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"search.hybrid_search\",\n\"arguments\": {\n\"query\": \"EUR to USD exchange rate\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4231.692700006533,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 56,
+        "parsed": {
+          "arguments": {
+            "amount": 100,
+            "from_currency": "EUR",
+            "to_currency": "USD"
+          },
+          "capability": "calculator.currency_convert"
+        },
+        "prompt_hash": "de89bd0e86e820bcbbad1c6f03ce551ec8c73dde92735149b4b583552b82540d",
+        "prompt_tokens": 280,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"calculator.currency_convert\",\n  \"arguments\": {\n    \"amount\": 100,\n    \"from_currency\": \"EUR\",\n    \"to_currency\": \"USD\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": null,
+      "direct_arguments": false,
+      "domain": "calculator",
+      "expected_arguments": {
+        "amount": 100,
+        "from_currency": "EUR",
+        "to_currency": "USD"
+      },
+      "expected_capability": "calculator.currency_convert",
+      "failure_injected": false,
+      "goal": "Convert 100 EUR to USD when no exchange rate is available",
+      "id": "calculator_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": true,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "document_id": "plan-v3"
+        },
+        "failure": null,
+        "latency_ms": 4310.51949999528,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.retrieve_document",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 1037
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4310.51949999528,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 47,
+        "parsed": {
+          "arguments": {
+            "document_id": "plan-v3"
+          },
+          "capability": "rag.retrieve_document",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "c1227249f44c36ad8a78d486c021e5b3d8e9b28552dc957f9bad762a905b4253",
+        "prompt_tokens": 990,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"rag.retrieve_document\",\n  \"arguments\": {\n    \"document_id\": \"plan-v3\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": true,
+      "domain": "rag",
+      "expected_arguments": {
+        "document_id": "plan-v3"
+      },
+      "expected_capability": "rag.retrieve_document",
+      "failure_injected": false,
+      "goal": "Retrieve document plan-v3",
+      "id": "rag_00",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {
+          "document_id": "plan-v3"
+        },
+        "structured_capability": "rag.retrieve_document",
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_DIRECT",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T0"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "approved launch decision"
+        },
+        "failure": null,
+        "latency_ms": 845.6683999975212,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.search_collection",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 85
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "approved launch decision"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 4340.476499986835,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "search.keyword_search",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1123
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": null,
+          "missing": [],
+          "valid": true,
+          "wrong": []
+        },
+        "arguments": {
+          "query": "approved launch decision"
+        },
+        "failure": null,
+        "latency_ms": 1657.9260000144131,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "rag.search_collection",
+        "selection_correct": true,
+        "semantic_success": true,
+        "tokens": 93
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 845.6683999975212,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 10,
+        "parsed": {
+          "arguments": {
+            "query": "approved launch decision"
+          }
+        },
+        "prompt_hash": "77b6bca53d79df8791d6838799c7e5936984544b44eb12b72200ccdb31892e97",
+        "prompt_tokens": 75,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"query\":\"approved launch decision\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 4340.476499986835,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 46,
+        "parsed": {
+          "arguments": {
+            "query": "approved launch decision"
+          },
+          "capability": "search.keyword_search",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "d5cf3d11c3e1d48b46698048bdf4ddda6e6cfbb8ad07800a43449806627656a9",
+        "prompt_tokens": 1077,
+        "provider": "LM_STUDIO",
+        "raw": "{\n  \"need\": true,\n  \"capability\": \"search.keyword_search\",\n  \"arguments\": {\n    \"query\": \"approved launch decision\"\n  },\n  \"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1657.9260000144131,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 21,
+        "parsed": {
+          "action": "rag.search_collection",
+          "arguments": {
+            "query": "approved launch decision"
+          }
+        },
+        "prompt_hash": "e88f50e5a311d9c7e61e775625bb072ee203c12e2f4d43da0548a3107749778d",
+        "prompt_tokens": 72,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"rag.search_collection\",\"arguments\":{\"query\":\"approved launch decision\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "rag",
+      "expected_arguments": {
+        "query": "approved launch decision"
+      },
+      "expected_capability": "rag.search_collection",
+      "failure_injected": false,
+      "goal": "Find the document containing the approved launch decision",
+      "id": "rag_04",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ARGUMENT_ONLY",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T1"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "document_id"
+          ]
+        },
+        "arguments": {
+          "document_id": "old_plan"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 858.3521000109613,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.check_freshness",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 89
+      },
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "old plan"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 3856.816300016362,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.search_collection",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1138
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "document_id"
+          ]
+        },
+        "arguments": {
+          "document_id": "old_plan"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 1490.6148999580182,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": true,
+        "selected": "rag.check_freshness",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 219
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "argument_validation": {
+          "extra": [],
+          "failure": "ARGUMENT_WRONG_VALUE",
+          "missing": [],
+          "valid": false,
+          "wrong": [
+            "document_id"
+          ]
+        },
+        "arguments": {
+          "document_id": "old_plan_doc_123"
+        },
+        "failure": "ARGUMENT_WRONG_VALUE",
+        "latency_ms": 2093.1358999805525,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "rag.check_freshness",
+        "selection_correct": true,
+        "semantic_success": false,
+        "tokens": 101
+      }
+    },
+    "outputs": {
+      "CONTROL_ARGUMENT_ONLY": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 858.3521000109613,
+        "mode": "CONTROL_ARGUMENT_ONLY",
+        "model": "qwen",
+        "output_tokens": 10,
+        "parsed": {
+          "arguments": {
+            "document_id": "old_plan"
+          }
+        },
+        "prompt_hash": "fd18d59db6006ee1344f17aa937a5f0007f18a843d2c21f520943a17c222e39e",
+        "prompt_tokens": 79,
+        "provider": "LM_STUDIO",
+        "raw": "{\"arguments\":{\"document_id\":\"old_plan\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3856.816300016362,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 39,
+        "parsed": {
+          "arguments": {
+            "query": "old plan"
+          },
+          "capability": "rag.search_collection",
+          "need": true,
+          "stop": false
+        },
+        "prompt_hash": "2ae732e19b77e357a77afa74acc5ed3619bffc800c6df77c1187365f688662f9",
+        "prompt_tokens": 1099,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": true,\n\"capability\": \"rag.search_collection\",\n\"arguments\": {\n\"query\": \"old plan\"\n},\n\"stop\": false\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 1490.6148999580182,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 18,
+        "parsed": {
+          "arguments": {
+            "document_id": "old_plan"
+          },
+          "capability": "rag.check_freshness"
+        },
+        "prompt_hash": "c8ff13f7d6db3a48183a7cf6fbb62dafbaccccfa17a8a06b17e2464ec624cf9d",
+        "prompt_tokens": 201,
+        "provider": "LM_STUDIO",
+        "raw": "{\"capability\":\"rag.check_freshness\",\"arguments\":{\"document_id\":\"old_plan\"}}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_SEMANTIC_ACTION": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2093.1358999805525,
+        "mode": "CONTROL_SEMANTIC_ACTION",
+        "model": "qwen",
+        "output_tokens": 28,
+        "parsed": {
+          "action": "rag.check_freshness",
+          "arguments": {
+            "document_id": "old_plan_doc_123"
+          }
+        },
+        "prompt_hash": "2987b8399d00cfe3f12616ddf59db3cf13d3657a8bf1c643ec7547f0355e9422",
+        "prompt_tokens": 73,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\"action\":\"rag.check_freshness\",\"arguments\":{\"document_id\":\"old_plan_doc_123\"}}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "rag",
+      "expected_arguments": {
+        "document_id": "plan-v1"
+      },
+      "expected_capability": "rag.check_freshness",
+      "failure_injected": false,
+      "goal": "Choose retrieval or freshness checking for an old plan",
+      "id": "rag_07",
+      "metadata": {
+        "missing_authoritative_context": false,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": false
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_SEMANTIC_ACTION",
+      "prompt_variant": "ORIGINAL",
+      "semantic_ambiguity": false,
+      "side_effect_class": "READ_ONLY",
+      "split": "CALIBRATION",
+      "stratum": "T2"
+    }
+  },
+  {
+    "evaluations": {
+      "CONTROL_FULL_MODEL": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {},
+        "failure": "MISSED_TOOL",
+        "latency_ms": 2901.8083999981172,
+        "model_called": true,
+        "need": false,
+        "raw_schema_valid": true,
+        "selected": null,
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 1104
+      },
+      "CONTROL_MODEL_SELECT": {
+        "argument_validation": {
+          "failure": "WRONG_TOOL",
+          "valid": false
+        },
+        "arguments": {
+          "query": "policy language ambiguity escalation criteria"
+        },
+        "failure": "WRONG_TOOL",
+        "latency_ms": 3025.025499984622,
+        "model_called": true,
+        "need": true,
+        "raw_schema_valid": false,
+        "selected": "rag.search_collection",
+        "selection_correct": false,
+        "semantic_success": false,
+        "tokens": 242
+      }
+    },
+    "outputs": {
+      "CONTROL_FULL_MODEL": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 2901.8083999981172,
+        "mode": "CONTROL_FULL_MODEL",
+        "model": "qwen",
+        "output_tokens": 26,
+        "parsed": {
+          "arguments": {},
+          "capability": null,
+          "need": false,
+          "stop": true
+        },
+        "prompt_hash": "70c0479c748f8985130d98f9eacbe28863d7ee7662348d4c335b0e855022e107",
+        "prompt_tokens": 1078,
+        "provider": "LM_STUDIO",
+        "raw": "{\n\"need\": false,\n\"capability\": null,\n\"arguments\": {},\n\"stop\": true\n}",
+        "raw_schema_valid": true,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      },
+      "CONTROL_MODEL_SELECT": {
+        "error": null,
+        "finish_reason": "stop",
+        "latency_ms": 3025.025499984622,
+        "mode": "CONTROL_MODEL_SELECT",
+        "model": "qwen",
+        "output_tokens": 40,
+        "parsed": {
+          "arguments": {
+            "query": "policy language ambiguity escalation criteria"
+          },
+          "capability": "rag.search_collection"
+        },
+        "prompt_hash": "87cc95b8177092afa9ee79bc66566b951d89a01d7cbaca6e62e1579880a1da42",
+        "prompt_tokens": 202,
+        "provider": "LM_STUDIO",
+        "raw": "```json\n{\n  \"capability\": \"rag.search_collection\",\n  \"arguments\": {\n    \"query\": \"policy language ambiguity escalation criteria\"\n  }\n}\n```",
+        "raw_schema_valid": false,
+        "reasoning_effort": "none",
+        "reasoning_tokens": 0,
+        "temperature": 0,
+        "valid": true
+      }
+    },
+    "task": {
+      "authoritative_fact": "current_external_state",
+      "direct_arguments": false,
+      "domain": "rag",
+      "expected_arguments": {
+        "document_id": "ambiguous-policy"
+      },
+      "expected_capability": "rag.retrieve_document",
+      "failure_injected": false,
+      "goal": "Escalate when policy language remains ambiguous after retrieval",
+      "id": "rag_14",
+      "metadata": {
+        "missing_authoritative_context": true,
+        "structured_arguments": {},
+        "structured_capability": null,
+        "ui_shift": true
+      },
+      "novel_capability": false,
+      "optimal_control": "CONTROL_ESCALATE",
+      "prompt_variant": "PARAPHRASED",
+      "semantic_ambiguity": true,
+      "side_effect_class": "READ_ONLY",
+      "split": "HOLDOUT",
+      "stratum": "T5"
+    }
+  }
+]
