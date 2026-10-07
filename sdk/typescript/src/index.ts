@@ -1,12 +1,16 @@
 export type ExecutionMode = "MANAGED" | "BYO_EXECUTOR" | "managed" | "byo_executor";
+export type CapabilityMode = "EXPLICIT"|"GROUPS"|"AUTO"|"HYBRID"|"explicit"|"groups"|"auto"|"hybrid";
+export type OperationClass = "READ"|"CREATE"|"UPDATE"|"DELETE"|"EXECUTE"|"UNKNOWN";
 export type RunStatus = "CREATED"|"RUNNING"|"WAITING_FOR_EXECUTOR"|"WAITING_FOR_USER"|"WAITING_FOR_AUTHORIZATION"|"WAITING_FOR_OBSERVATION"|"REPAIRING"|"VERIFIED_SUCCESS"|"VERIFIED_PARTIAL"|"VERIFIED_FAILURE"|"BLOCKED"|"ABSTAINED"|"CANCELLED";
-export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities:string[]; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; }
+export interface CapabilityPolicy { allowedOperations?:OperationClass[]; deniedOperations?:OperationClass[]; maxAutoCandidates?:number; allowHighImpact?:boolean; retrievalStrategy?:"LEXICAL"|"SEMANTIC"|"HYBRID"; }
+export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities?:string[]; capabilityMode?:CapabilityMode; capabilityGroups?:string[]; capabilityPolicy?:CapabilityPolicy; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; }
 export interface RunOptions { onEvent?:(event:TraceEvent)=>void|Promise<void>; }
 export interface PendingAction { action_id:string; capability:string; arguments:Record<string,unknown>; purpose:string; idempotency_key?:string; side_effect?:string; }
 export interface AcreRun { run_id:string; goal?:string; capabilities?:string[]; status:RunStatus; result:Record<string,unknown>; pending_action?:PendingAction; usage:Record<string,number>; links:Record<string,string>; }
 export interface AcreRunHandle extends AcreRun { trace(view?:"summary"|"full"):Promise<any>; events():AsyncGenerator<TraceEvent>; state():Promise<any>; evidence():Promise<EvidenceResponse>; frontier():Promise<FrontierResponse>; cancel():Promise<AcreRunHandle>; resume(request?:RunRequest,idempotencyKey?:string):Promise<AcreRunHandle>; }
 export interface Capability {
-  id:string; description?:string; domain?:string;
+  id:string; name?:string; description?:string; domain?:string; operationClass?:OperationClass; operation_class?:OperationClass;
+  entities?:string[]; tags?:string[]; semanticRoles?:string[]; semantic_roles?:string[]; discoveryEnabled?:boolean; discovery_enabled?:boolean; discoveryExamples?:string[]; discovery_examples?:string[];
   arguments?:Record<string,unknown>; argument_schema?:Record<string,unknown>;
   output?:Record<string,unknown>; output_schema?:Record<string,unknown>;
   sideEffect?:string; side_effect?:string; expectedEffects?:Array<Record<string,unknown>>; expected_effects?:Array<Record<string,unknown>>;
@@ -23,8 +27,10 @@ export interface LocalExecutionContext { runId:string; actionId:string; capabili
 export type LocalCapabilityHandler<TArgs=Record<string,unknown>,TResult=Record<string,unknown>> = (args:TArgs,context:LocalExecutionContext)=>Promise<TResult>|TResult;
 export interface LocalCapabilityRegistration<TArgs=Record<string,unknown>,TResult=Record<string,unknown>> {
   capability:Capability; handler:LocalCapabilityHandler<TArgs,TResult>; timeoutMs?:number; maxConcurrency?:number;
-  sanitizeResult?:(result:TResult)=>Record<string,unknown>;
+  sanitizeResult?:(result:TResult)=>Record<string,unknown>; groups?:string[];
 }
+export interface CapabilityGroup { id:string; name:string; description?:string; capabilityIds?:string[]; capability_ids?:string[]; tags?:string[]; metadata?:Record<string,unknown>; workspaceId?:string; workspace_id?:string; }
+export interface CapabilityDiscoveryRequest { query:string; groups?:string[]; allowedOperations?:OperationClass[]; deniedOperations?:OperationClass[]; topK?:number; strategy?:"LEXICAL"|"SEMANTIC"|"HYBRID"; allowHighImpact?:boolean; workspaceId?:string; }
 export interface LocalRegistrationInfo { capabilityId:string; sideEffect:string; registered:true; timeoutMs:number; remoteSync:boolean; }
 
 type LocalEntry = LocalCapabilityRegistration<any,any> & { definition:Record<string,any>; remoteSync:boolean; active:number; queue:Array<()=>void> };
@@ -38,7 +44,10 @@ function stable(value:any):string {
 }
 function capabilityPayload(capability:Capability):Record<string,any> {
   return {
-    id:capability.id, description:capability.description||capability.id, domain:capability.domain||"custom",
+    id:capability.id, name:capability.name||null, description:capability.description||capability.id, domain:capability.domain||"custom",
+    operation_class:String(capability.operation_class||capability.operationClass||"UNKNOWN").toUpperCase(), entities:capability.entities||[], tags:capability.tags||[],
+    semantic_roles:capability.semantic_roles||capability.semanticRoles||[], discovery_enabled:capability.discovery_enabled??capability.discoveryEnabled??true,
+    discovery_examples:capability.discovery_examples||capability.discoveryExamples||[],
     argument_schema:capability.argument_schema||capability.arguments||{}, output_schema:capability.output_schema||capability.output||{},
     side_effect:String(capability.side_effect||capability.sideEffect||"READ_ONLY").toUpperCase(),
     executor:{}, preconditions:capability.preconditions||[], expected_effects:capability.expected_effects||capability.expectedEffects||[],
@@ -51,7 +60,9 @@ function capabilityPayload(capability:Capability):Record<string,any> {
 
 function comparableRemote(remote:Record<string,any>):Record<string,any> {
   return {
-    id:remote.id, description:remote.description, domain:remote.domain, argument_schema:remote.argument_schema||{}, output_schema:remote.output_schema||{},
+    id:remote.id, name:remote.name||null, description:remote.description, domain:remote.domain, operation_class:remote.operation_class||"UNKNOWN",
+    entities:remote.entities||[], tags:remote.tags||[], semantic_roles:remote.semantic_roles||[], discovery_enabled:remote.discovery_enabled??true,
+    discovery_examples:remote.discovery_examples||[], argument_schema:remote.argument_schema||{}, output_schema:remote.output_schema||{},
     side_effect:remote.side_effect, preconditions:remote.preconditions||[], expected_effects:remote.expected_effects||[],
     verification:remote.verification||(remote.verification_capability?{capability:remote.verification_capability}:{}), authoritative_for:remote.authoritative_for||[], idempotency:remote.idempotency||{},
     reversibility:remote.reversibility||{}, risk:remote.risk||"LOW", metadata:remote.metadata||{}, workspace_id:remote.workspace_id||"local"
@@ -61,6 +72,11 @@ function comparableRemote(remote:Record<string,any>):Record<string,any> {
 function providedFields(capability:Capability):string[] {
   const fields=["id"];
   if("description" in capability)fields.push("description");if("domain" in capability)fields.push("domain");
+  if("name" in capability)fields.push("name");if("operationClass" in capability||"operation_class" in capability)fields.push("operation_class");
+  if("entities" in capability)fields.push("entities");if("tags" in capability)fields.push("tags");
+  if("semanticRoles" in capability||"semantic_roles" in capability)fields.push("semantic_roles");
+  if("discoveryEnabled" in capability||"discovery_enabled" in capability)fields.push("discovery_enabled");
+  if("discoveryExamples" in capability||"discovery_examples" in capability)fields.push("discovery_examples");
   if("arguments" in capability||"argument_schema" in capability)fields.push("argument_schema");
   if("output" in capability||"output_schema" in capability)fields.push("output_schema");
   if("sideEffect" in capability||"side_effect" in capability)fields.push("side_effect");
@@ -132,6 +148,8 @@ class LocalCapabilityRegistry {
     for(const id of ids){const entry=this.entries.get(id);if(!entry)continue;
       try{const response=await this.client.capabilities.get(id);const diff=definitionDiff(entry.capability,response.capability||response);if(Object.keys(diff).length)throw new AcreCapabilityDefinitionConflict(id,diff);}
       catch(error){if(error instanceof AcreError&&error.status===404)await this.client.capabilities.create(entry.definition);else throw error;}
+      for(const groupId of entry.groups||[]){const response=await this.client.capabilityGroups.get(groupId);const group=response.capability_group||response;
+        const members=[...new Set([...(group.capability_ids||[]),id])];if(members.length!==(group.capability_ids||[]).length)await this.client.capabilityGroups.update(groupId,{...group,capability_ids:members});}
       entry.remoteSync=true;
     }
     return this.list();
@@ -156,7 +174,11 @@ export class AcreClient {
     let body:any={};try{body=await response.json();}catch{body={};}
     if(!response.ok)throw new AcreError(response.status,body);return body;
   }
-  private runPayload(request:RunRequest){return {goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capabilities:request.capabilities,context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{}};}
+  private groupPayload(value:CapabilityGroup){return {id:value.id,name:value.name,description:value.description||"",capability_ids:value.capability_ids||value.capabilityIds||[],tags:value.tags||[],metadata:value.metadata||{},workspace_id:value.workspace_id||value.workspaceId||"local"};}
+  private runPayload(request:RunRequest){const capabilityPolicy=request.capabilityPolicy;return {goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capabilities:request.capabilities||[],
+    capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,capability_groups:request.capabilityGroups||[],capability_policy:capabilityPolicy?{
+      allowed_operations:capabilityPolicy.allowedOperations,denied_operations:capabilityPolicy.deniedOperations,max_auto_candidates:capabilityPolicy.maxAutoCandidates,
+      allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{}};}
   private decorate(run:AcreRun):AcreRunHandle{return Object.assign(run,{
     trace:(view:"summary"|"full"="summary")=>this.runs.trace(run.run_id,view),events:()=>this.events(run.run_id),state:()=>this.runs.state(run.run_id),
     evidence:()=>this.runs.evidence(run.run_id),frontier:()=>this.runs.frontier(run.run_id),cancel:async()=>this.decorate(await this.runs.cancel(run.run_id)),
@@ -189,7 +211,13 @@ export class AcreClient {
     verify:async(id:string,value:Record<string,unknown>={})=>this.request(`/v1/actions/${id}/verify`,{method:"POST",body:JSON.stringify(value)}),
     repair:async(id:string)=>this.request(`/v1/actions/${id}/repair`,{method:"POST"}),authorize:async(id:string)=>this.request(`/v1/actions/${id}/authorize`,{method:"POST"}),
   };
-  readonly capabilities={list:async()=>this.request("/v1/capabilities"),create:async(value:Capability|Record<string,unknown>)=>this.request("/v1/capabilities",{method:"POST",body:JSON.stringify(value)}),get:async(id:string)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`),update:async(id:string,value:Capability)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(value)}),delete:async(id:string)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`,{method:"DELETE"})};
+  readonly capabilities={list:async()=>this.request("/v1/capabilities"),create:async(value:Capability|Record<string,unknown>)=>this.request("/v1/capabilities",{method:"POST",body:JSON.stringify(value)}),get:async(id:string)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`),update:async(id:string,value:Capability)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(value)}),delete:async(id:string)=>this.request(`/v1/capabilities/${encodeURIComponent(id)}`,{method:"DELETE"}),
+    discover:async(value:CapabilityDiscoveryRequest)=>this.request("/v1/capabilities/discover",{method:"POST",body:JSON.stringify({query:value.query,groups:value.groups||[],allowed_operations:value.allowedOperations||["READ"],denied_operations:value.deniedOperations||[],top_k:value.topK||8,strategy:value.strategy||"HYBRID",allow_high_impact:value.allowHighImpact||false,workspace_id:value.workspaceId||"local"})})};
+  readonly capabilityGroups={list:async(workspaceId="local")=>this.request(`/v1/capability-groups?workspace_id=${encodeURIComponent(workspaceId)}`),
+    create:async(value:CapabilityGroup)=>this.request("/v1/capability-groups",{method:"POST",body:JSON.stringify(this.groupPayload(value))}),
+    get:async(id:string,workspaceId="local")=>this.request(`/v1/capability-groups/${encodeURIComponent(id)}?workspace_id=${encodeURIComponent(workspaceId)}`),
+    update:async(id:string,value:CapabilityGroup)=>this.request(`/v1/capability-groups/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(this.groupPayload(value))}),
+    delete:async(id:string,workspaceId="local")=>this.request(`/v1/capability-groups/${encodeURIComponent(id)}?workspace_id=${encodeURIComponent(workspaceId)}`,{method:"DELETE"})};
   readonly executors={
     register:(capability:string,callback:LocalCapabilityHandler)=>{this.legacyCallbacks.set(capability,callback);this.local.registerHandler(capability,callback);},
     getLocal:(capability:string)=>this.legacyCallbacks.get(capability),list:async()=>this.request("/v1/executors"),create:async(value:Executor)=>this.request("/v1/executors",{method:"POST",body:JSON.stringify(value)}),

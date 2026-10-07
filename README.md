@@ -8,6 +8,17 @@ Give ACRE a goal and the capabilities available to your application. ACRE observ
 
 The primary API is `POST /v1/runs`. See the [Public API v1 quickstart](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), the [.NET SDK](docs/sdk/dotnet.md), the local `/playground`, and the executable `/examples` gallery.
 
+Public v1 can scope capabilities explicitly, through flat groups, automatically, or as a hybrid. AUTO defaults to READ-only and exposes a bounded shortlist instead of sending the complete registry to a model:
+
+```ts
+const run = await acre.runs.run({
+  goal: "Find out why order 381 has not arrived.",
+  capabilityMode: "auto"
+});
+```
+
+See [capability discovery](docs/sdk/capability-discovery.md) and the [v0.1 empirical results](docs/acre_capability_discovery_v01_results.md).
+
 ## Give ACRE your existing functions
 
 ```ts

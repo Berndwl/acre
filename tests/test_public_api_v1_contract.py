@@ -33,7 +33,7 @@ def test_public_route_snapshot_is_exactly_frozen_contract():
     schema = create_app(False).openapi()
     expected = json.loads((ROOT / "openapi/public-v1-routes.json").read_text(encoding="utf-8"))
     assert _operations(schema) == expected
-    assert len(expected) == 29
+    assert len(expected) == 35
 
 
 def test_openapi_31_tags_operation_ids_and_refs_are_valid():
@@ -42,7 +42,7 @@ def test_openapi_31_tags_operation_ids_and_refs_are_valid():
     operation_ids = [x["operationId"] for x in operations]
     assert len(operation_ids) == len(set(operation_ids))
     valid_tags = {x["name"] for x in schema["tags"]}
-    assert valid_tags == {"Runs","Trace","Investigation","Actions","Capabilities","Executors","Advanced","System"}
+    assert valid_tags == {"Runs","Trace","Investigation","Actions","Capabilities","Capability Groups","Executors","Advanced","System"}
     assert all(set(x.get("tags", [])) <= valid_tags for x in operations)
     raw = json.dumps(schema).lower()
     assert not any(term in raw for term in ("v4.1 static reasoning", "v5 world model", "/world", "/compile", "/reason", "/solve", "benchmark gold"))

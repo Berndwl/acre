@@ -1129,6 +1129,293 @@
         }
       }
     },
+    "/v1/capabilities/discover": {
+      "post": {
+        "tags": [
+          "Capabilities"
+        ],
+        "summary": "Retrieve a bounded safe capability candidate set without execution",
+        "operationId": "discover_capabilities_v1_capabilities_discover_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapabilityDiscoveryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Discover Capabilities V1 Capabilities Discover Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/capability-groups": {
+      "get": {
+        "tags": [
+          "Capability Groups"
+        ],
+        "summary": "List workspace capability groups",
+        "operationId": "list_capability_groups_v1_capability_groups_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "local",
+              "title": "Workspace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Capability Groups V1 Capability Groups Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Capability Groups"
+        ],
+        "summary": "Create a flat capability scope group",
+        "operationId": "create_capability_group_v1_capability_groups_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapabilityGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Capability Group V1 Capability Groups Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/capability-groups/{group_id}": {
+      "get": {
+        "tags": [
+          "Capability Groups"
+        ],
+        "summary": "Read a capability scope group",
+        "operationId": "get_capability_group_v1_capability_groups__group_id__get",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "local",
+              "title": "Workspace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Capability Group V1 Capability Groups  Group Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Capability Groups"
+        ],
+        "summary": "Replace a capability scope group",
+        "operationId": "update_capability_group_v1_capability_groups__group_id__put",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapabilityGroupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Update Capability Group V1 Capability Groups  Group Id  Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Capability Groups"
+        ],
+        "summary": "Delete a group without deleting its capabilities",
+        "operationId": "delete_capability_group_v1_capability_groups__group_id__delete",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "local",
+              "title": "Workspace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Capability Group V1 Capability Groups  Group Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/executors": {
       "get": {
         "tags": [
@@ -1565,6 +1852,134 @@
         ],
         "title": "CandidateType"
       },
+      "CapabilityDiscoveryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query"
+          },
+          "groups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Groups"
+          },
+          "allowed_operations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Operations"
+          },
+          "denied_operations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Denied Operations"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 8
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "LEXICAL",
+              "SEMANTIC",
+              "HYBRID"
+            ],
+            "title": "Strategy",
+            "default": "HYBRID"
+          },
+          "allow_high_impact": {
+            "type": "boolean",
+            "title": "Allow High Impact",
+            "default": false
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "local"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "CapabilityDiscoveryRequest",
+        "example": {
+          "allowed_operations": [
+            "READ"
+          ],
+          "groups": [
+            "logistics.shipping"
+          ],
+          "query": "Where did shipment SH-381 get stuck?",
+          "strategy": "HYBRID",
+          "top_k": 8
+        }
+      },
+      "CapabilityGroupRequest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "capability_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capability Ids"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "local"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "CapabilityGroupRequest",
+        "example": {
+          "capability_ids": [
+            "carrier.get_tracking"
+          ],
+          "description": "Shipment and carrier capabilities.",
+          "id": "logistics.shipping",
+          "name": "Shipping"
+        }
+      },
       "CapabilityRequest": {
         "properties": {
           "id": {
@@ -1575,10 +1990,59 @@
             "type": "string",
             "title": "Description"
           },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
           "domain": {
             "type": "string",
             "title": "Domain",
             "default": "custom"
+          },
+          "operation_class": {
+            "type": "string",
+            "title": "Operation Class",
+            "default": "UNKNOWN"
+          },
+          "entities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Entities"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "semantic_roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Semantic Roles"
+          },
+          "discovery_enabled": {
+            "type": "boolean",
+            "title": "Discovery Enabled",
+            "default": true
+          },
+          "discovery_examples": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Discovery Examples"
           },
           "argument_schema": {
             "additionalProperties": true,
@@ -2070,8 +2534,36 @@
               "type": "string"
             },
             "type": "array",
-            "minItems": 1,
             "title": "Capabilities"
+          },
+          "capability_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EXPLICIT",
+                  "GROUPS",
+                  "AUTO",
+                  "HYBRID"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability Mode"
+          },
+          "capability_groups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capability Groups"
+          },
+          "capability_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Capability Policy"
           },
           "context": {
             "additionalProperties": true,
@@ -2096,18 +2588,41 @@
         },
         "type": "object",
         "required": [
-          "goal",
-          "capabilities"
+          "goal"
         ],
         "title": "RunRequest",
-        "example": {
-          "capabilities": [
-            "orders.get",
-            "orders.mark_shipped"
-          ],
-          "execution_mode": "MANAGED",
-          "goal": "Mark order 1842 as shipped."
-        }
+        "examples": [
+          {
+            "capabilities": [
+              "orders.get",
+              "orders.mark_shipped"
+            ],
+            "execution_mode": "MANAGED",
+            "goal": "Mark order 1842 as shipped."
+          },
+          {
+            "capability_groups": [
+              "commerce.orders",
+              "logistics.shipping"
+            ],
+            "capability_mode": "GROUPS",
+            "goal": "Why is order 381 delayed?"
+          },
+          {
+            "capability_mode": "AUTO",
+            "goal": "Why is order 381 delayed?"
+          },
+          {
+            "capabilities": [
+              "orders.get"
+            ],
+            "capability_groups": [
+              "logistics.shipping"
+            ],
+            "capability_mode": "HYBRID",
+            "goal": "Resolve the shipping issue."
+          }
+        ]
       },
       "ValidationError": {
         "properties": {
@@ -2171,6 +2686,10 @@
     {
       "name": "Capabilities",
       "description": "Register the operations available to ACRE."
+    },
+    {
+      "name": "Capability Groups",
+      "description": "Organize flat capability scopes without granting authorization."
     },
     {
       "name": "Executors",

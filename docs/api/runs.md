@@ -1,5 +1,28 @@
 # Runs
 
+## Capability scope
+
+| Mode | Meaning | Recommended use |
+|---|---|---|
+| `EXPLICIT` | Only supplied capability IDs | Small, tightly controlled workflows |
+| `GROUPS` | Discover within supplied flat groups | Known business-domain boundaries |
+| `AUTO` | Discover across the authorized registry | Broad assistants; defaults to READ |
+| `HYBRID` | Policy-filtered pinned IDs plus discovery | Required primitives plus flexibility |
+
+If `capability_mode` is omitted and `capabilities` is supplied, behavior remains EXPLICIT. AUTO and HYBRID default to READ-only discovery. State-changing operation classes must be explicitly added through `capability_policy.allowed_operations`; deny rules always win. This policy never replaces normal authorization or verification.
+
+```json
+{
+  "goal": "Investigate order 381 and create a replacement if it is confirmed lost.",
+  "capability_mode": "AUTO",
+  "capability_policy": {
+    "allowed_operations": ["READ", "CREATE"],
+    "denied_operations": ["DELETE"],
+    "max_auto_candidates": 8
+  }
+}
+```
+
 `POST /v1/runs` is the primary API. It accepts a goal, execution mode, semantic policy, capabilities, optional context, and optional policy. `Idempotency-Key` returns the original run for repeated equivalent submissions.
 
 Use `GET /v1/runs/{run_id}` to inspect state, `POST .../cancel` to cancel, and `POST .../input` when ACRE requested a specific user choice.

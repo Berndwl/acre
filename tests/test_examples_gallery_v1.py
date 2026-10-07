@@ -96,7 +96,7 @@ def test_gallery_and_deep_links_are_internal_and_public_contract_stays_frozen():
     _, schema = _http("GET", "/openapi.json")
     operations = {(method.upper(), path) for path, row in schema["paths"].items() for method in row}
     assert operations - {("GET", "/health")} == PUBLIC_OPERATIONS
-    assert len(operations) == 29
+    assert len(operations) == 35
     assert "/examples" not in schema["paths"]
     assert "/sdk/acre-browser.js" not in schema["paths"]
 

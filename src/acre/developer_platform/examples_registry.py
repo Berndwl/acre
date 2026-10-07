@@ -14,12 +14,18 @@ BROWSER_CAPABILITIES = ["browser.read_page", "browser.click", "browser.navigate"
 
 
 def _request(goal: str, capabilities: List[str], *, mode: str = "MANAGED", semantic: str = "NO_MODEL",
-             state: Dict[str, Any] | None = None, context: Dict[str, Any] | None = None) -> Dict[str, Any]:
+             state: Dict[str, Any] | None = None, context: Dict[str, Any] | None = None,
+             capability_mode: str | None = None, capability_groups: List[str] | None = None,
+             capability_policy: Dict[str, Any] | None = None) -> Dict[str, Any]:
     merged = deepcopy(context or {})
     if state is not None:
         merged["fixture_state"] = deepcopy(state)
-    return {"goal": goal, "execution_mode": mode, "semantic_policy": semantic,
+    result = {"goal": goal, "execution_mode": mode, "semantic_policy": semantic,
             "context": merged, "capabilities": capabilities}
+    if capability_mode: result["capability_mode"] = capability_mode
+    if capability_groups: result["capability_groups"] = capability_groups
+    if capability_policy: result["capability_policy"] = capability_policy
+    return result
 
 
 def _example(number: int, slug: str, title: str, category: str, description: str,
@@ -132,10 +138,11 @@ EXAMPLES: List[Dict[str, Any]] = [
         why="The conclusion stays attached to exact policy and exception evidence.", model_role="Gemma performs bounded policy classification without inventing an exception."),
     _example(17, "shipping-delay", "Investigate a delayed shipment", "Business Operations",
         "Combine order, warehouse, carrier and exception timelines into a supported cause.",
-        _request("Determine why shipment SH-729 is delayed.", ["logistics.read_timeline"], semantic="AUTO", state={"order":"released 09:00","warehouse":"packed 10:15","carrier":"pickup missed 11:00","exceptions":["dock closure 10:45–12:00"]},
-            context={"semantic":{"question":"Which bounded cause is best supported by the observed timeline?","candidates":[{"id":"carrier_pickup","label":"Carrier pickup missed during dock closure"},{"id":"warehouse_pack","label":"Warehouse packed too late"},{"id":"order_release","label":"Order released too late"}],"capability":"logistics.read_timeline","argument":"cause_hypothesis"}}),
-        badges=["CONTROLLED DEMO","INVESTIGATION","GEMMA"], features=["EVIDENCE","FRONTIER","MODEL"],
-        why="Gemma selects among bounded causal hypotheses while the raw multi-source timeline remains visible."),
+        _request("Determine why shipment SH-729 is delayed.", [], semantic="AUTO", state={"order":"released 09:00","warehouse":"packed 10:15","carrier":"pickup missed 11:00","exceptions":["dock closure 10:45–12:00"]},
+            context={"semantic":{"question":"Which bounded cause is best supported by the observed timeline?","candidates":[{"id":"carrier_pickup","label":"Carrier pickup missed during dock closure"},{"id":"warehouse_pack","label":"Warehouse packed too late"},{"id":"order_release","label":"Order released too late"}],"capability":"logistics.read_timeline","argument":"cause_hypothesis"}},
+            capability_mode="AUTO", capability_policy={"allowed_operations":["READ"],"max_auto_candidates":8,"retrieval_strategy":"HYBRID"}),
+        badges=["CONTROLLED DEMO","AUTO DISCOVERY","INVESTIGATION","GEMMA"], features=["CAPABILITY_DISCOVERY","EVIDENCE","FRONTIER","MODEL"],
+        why="ACRE filters the registered capability universe to safe READ operations, retrieves a bounded shortlist, then uses the normal evidence and verification path."),
     _example(18, "inventory-stockout-risk", "Find products at risk of stockout", "Commerce",
         "Calculate seven-day stockout risk from stock, demand and incoming deliveries.",
         _request("Identify which products are likely to run out of stock within seven days based on current stock and expected demand.", ["inventory.read_forecast"], state={"inventory.horizon_days":7,"products":[{"sku":"A1","stock":12,"daily_demand":3,"incoming":0},{"sku":"B2","stock":40,"daily_demand":4,"incoming":10}]}),

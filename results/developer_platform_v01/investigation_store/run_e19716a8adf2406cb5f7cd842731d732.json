@@ -1,0 +1,93 @@
+{
+  "investigation_id": "inv_8bfa3826f89946349817e446539c7201",
+  "goal": "Using MDN only, determine whether fetch() rejects its promise merely because an HTTP response returns status 404.",
+  "requirements": [
+    {
+      "subject": "fetch()",
+      "predicate": "rejection_condition",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    },
+    {
+      "subject": "HTTP 404 status",
+      "predicate": "fetch_handling",
+      "required": true,
+      "status": "MISSING",
+      "evidence_ids": []
+    }
+  ],
+  "aggregation": "SYNTHESIZE",
+  "attribute": "mixed",
+  "evidence": [],
+  "entities": [
+    "fetch()",
+    "HTTP 404 status"
+  ],
+  "sources": [],
+  "visited_sources": [],
+  "rejected_sources": [],
+  "open_questions": [],
+  "conflicts": [],
+  "progress": {
+    "frontier_updates": 0,
+    "progress_steps": 0,
+    "no_progress_steps": 0,
+    "consecutive_no_progress_steps": 0,
+    "model_calls_with_progress": 0,
+    "model_calls_without_progress": 0
+  },
+  "loop_state": {
+    "signatures": {},
+    "loops_detected": 0,
+    "replans": 0,
+    "revisits_prevented": 0
+  },
+  "completion_state": {
+    "complete": false,
+    "reason": "INCOMPLETE_EVIDENCE"
+  },
+  "resume_config": {
+    "goal": "Using MDN only, determine whether fetch() rejects its promise merely because an HTTP response returns status 404.",
+    "execution_mode": "MANAGED",
+    "capabilities": [
+      "browser.read_page",
+      "browser.click",
+      "browser.navigate",
+      "browser.search"
+    ],
+    "context": {
+      "start_url": "https://developer.mozilla.org/",
+      "investigation_mode": true,
+      "async_run": true,
+      "_investigation_spec": {
+        "requirements": [
+          {
+            "subject": "fetch()",
+            "predicate": "rejection_condition",
+            "attribute": "conditions for promise rejection",
+            "query": "fetch() promise rejection"
+          },
+          {
+            "subject": "HTTP 404 status",
+            "predicate": "fetch_handling",
+            "attribute": "handling of 404 status code",
+            "query": "fetch() 404 status"
+          }
+        ],
+        "aggregation": "SYNTHESIZE"
+      }
+    },
+    "semantic_policy": "AUTO",
+    "policy": {
+      "allow_ask_user": true,
+      "allow_repair": true,
+      "max_repair_attempts": 2,
+      "max_steps": 20,
+      "max_model_calls": 8
+    },
+    "workspace_id": "local"
+  },
+  "created_at": "2026-10-07T21:47:32.794824+00:00",
+  "updated_at": "2026-10-07T21:47:32.794824+00:00"
+}

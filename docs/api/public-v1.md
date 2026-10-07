@@ -1,6 +1,8 @@
 # ACRE Public API v1
 
-Public API v1 is frozen as a 29-operation release candidate. Browser improvements remain executor implementation details behind `POST /v1/runs`; they do not add browser-specific public routes.
+Public API v1 is frozen at 35 operations after the intentional capability-discovery extension. Browser improvements remain executor implementation details behind `POST /v1/runs`; they do not add browser-specific public routes.
+
+The six final additions are five CRUD operations for `/v1/capability-groups` and `POST /v1/capabilities/discover`. Developers can register capabilities once and choose `EXPLICIT`, `GROUPS`, `AUTO` or `HYBRID` scope per run. Discovery narrows exposure; it does not grant authorization, dispatch actions or verify effects.
 
 ACRE is a verified control runtime for AI applications. The primary abstraction is a run: provide a goal and capabilities, then let ACRE observe, decide, execute, verify, repair, and stop.
 
@@ -32,7 +34,7 @@ The canonical OpenAPI 3.1 document is `/openapi.json`; Swagger is `/docs` and Re
 
 Open `/examples` for 25 executable use cases backed by the same frozen Public v1 API. The SDK-first gallery executes through `@acre/sdk/browser` and includes Managed and BYO execution, read-only investigations, verified writes, false-success detection, targeted partial repair, ASK_USER, zero-model paths, live SSE, and trace/state/evidence views. Each modal shows the actual TypeScript and browser SDK invocation while preserving copyable cURL, Fetch API, and .NET equivalents. Gallery, SDK asset, and deep-link routes are internal UI routes and do not add Public v1 operations.
 
-For customer-owned execution, the TypeScript SDK can register process-local handlers with `acre.local.register` and automatically drive the existing BYO lifecycle. This is client-side sugar over `/v1/runs`, `/v1/capabilities`, `/v1/runs/{id}/events`, and `/v1/actions/{id}/result`; Public v1 remains frozen at 29 operations.
+For customer-owned execution, the TypeScript SDK can register process-local handlers with `acre.local.register` and automatically drive the existing BYO lifecycle. This remains client-side sugar over the public run, capability, event and action-result contracts; after the intentional discovery extension, Public v1 is frozen at 35 operations.
 
 ## Investigation quickstart
 

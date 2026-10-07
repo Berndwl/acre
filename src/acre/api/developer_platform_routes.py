@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import json
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, Body, Header, HTTPException, Query
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.acre.developer_platform.contracts import ExecutorResource, PlatformCapability
-from src.acre.developer_platform.registry import CAPABILITIES, EXECUTORS
+from src.acre.developer_platform.contracts import CapabilityGroup, ExecutorResource, PlatformCapability
+from src.acre.developer_platform.registry import CAPABILITIES, CAPABILITY_DISCOVERY, CAPABILITY_GROUPS, EXECUTORS
 from src.acre.developer_platform.runtime import DEVELOPER_PLATFORM
 from src.acre.ui.developer_platform_playground import DEVELOPER_PLATFORM_PLAYGROUND
 
@@ -20,10 +20,18 @@ router = APIRouter()
 
 
 class RunRequest(BaseModel):
-    model_config = ConfigDict(json_schema_extra={"example":{"goal":"Mark order 1842 as shipped.","execution_mode":"MANAGED","capabilities":["orders.get","orders.mark_shipped"]}})
+    model_config = ConfigDict(json_schema_extra={"examples":[
+        {"goal":"Mark order 1842 as shipped.","execution_mode":"MANAGED","capabilities":["orders.get","orders.mark_shipped"]},
+        {"goal":"Why is order 381 delayed?","capability_mode":"GROUPS","capability_groups":["commerce.orders","logistics.shipping"]},
+        {"goal":"Why is order 381 delayed?","capability_mode":"AUTO"},
+        {"goal":"Resolve the shipping issue.","capability_mode":"HYBRID","capabilities":["orders.get"],"capability_groups":["logistics.shipping"]},
+    ]})
     goal: str = Field(min_length=1)
     execution_mode: str = "MANAGED"
-    capabilities: List[str] = Field(min_length=1)
+    capabilities: List[str] = Field(default_factory=list)
+    capability_mode: Optional[Literal["EXPLICIT", "GROUPS", "AUTO", "HYBRID"]] = None
+    capability_groups: List[str] = Field(default_factory=list)
+    capability_policy: Dict[str, Any] = Field(default_factory=dict)
     context: Dict[str, Any] = Field(default_factory=dict)
     semantic_policy: str = "AUTO"
     policy: Dict[str, Any] = Field(default_factory=dict)
@@ -40,7 +48,10 @@ class InputRequest(BaseModel): selection: str
 class PrepareRequest(BaseModel):
     run_id: Optional[str] = None; capability: str; arguments: Dict[str, Any] = Field(default_factory=dict); execution_mode: str = "MANAGED"
 class CapabilityRequest(BaseModel):
-    id: str; description: str; domain: str = "custom"; argument_schema: Dict[str, Any] = Field(default_factory=dict)
+    id: str; description: str; name: Optional[str] = None; domain: str = "custom"; operation_class: str = "UNKNOWN"
+    entities: List[str] = Field(default_factory=list); tags: List[str] = Field(default_factory=list)
+    semantic_roles: List[str] = Field(default_factory=list); discovery_enabled: bool = True
+    discovery_examples: List[str] = Field(default_factory=list); argument_schema: Dict[str, Any] = Field(default_factory=dict)
     output_schema: Dict[str, Any] = Field(default_factory=dict); side_effect: str = "READ_ONLY"; executor: Dict[str, Any] = Field(default_factory=dict)
     preconditions: List[Dict[str, Any]] = Field(default_factory=list); expected_effects: List[Dict[str, Any]] = Field(default_factory=list)
     verification: Dict[str, Any] = Field(default_factory=dict); authoritative_for: List[str] = Field(default_factory=list)
@@ -48,6 +59,16 @@ class CapabilityRequest(BaseModel):
     risk: str = "LOW"; metadata: Dict[str, Any] = Field(default_factory=dict); workspace_id: str = "local"
 class ExecutorRequest(BaseModel):
     id: str; type: str; configuration: Dict[str, Any] = Field(default_factory=dict); credential_ref: Optional[str] = None; workspace_id: str = "local"
+class CapabilityGroupRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example":{"id":"logistics.shipping","name":"Shipping","description":"Shipment and carrier capabilities.","capability_ids":["carrier.get_tracking"]}})
+    id: str; name: str; description: str = ""; capability_ids: List[str] = Field(default_factory=list)
+    tags: List[str] = Field(default_factory=list); metadata: Dict[str, Any] = Field(default_factory=dict); workspace_id: str = "local"
+class CapabilityDiscoveryRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"example":{"query":"Where did shipment SH-381 get stuck?","groups":["logistics.shipping"],"allowed_operations":["READ"],"top_k":8,"strategy":"HYBRID"}})
+    query: str = Field(min_length=1); groups: List[str] = Field(default_factory=list)
+    allowed_operations: List[str] = Field(default_factory=lambda:["READ"]); denied_operations: List[str] = Field(default_factory=list)
+    top_k: int = Field(8, ge=1, le=50); strategy: Literal["LEXICAL", "SEMANTIC", "HYBRID"] = "HYBRID"
+    allow_high_impact: bool = False; workspace_id: str = "local"
 
 
 def _request_id(value: Optional[str]) -> str: return value or "req_" + uuid4().hex
@@ -61,7 +82,8 @@ def create_run(request: RunRequest, idempotency_key: Optional[str] = Header(None
     request_id = _request_id(x_request_id)
     try:
         return _response(DEVELOPER_PLATFORM.create_run(request.goal, request.execution_mode.upper(), request.capabilities, request.context,
-            request.semantic_policy.upper(), request.policy, request.workspace_id, idempotency_key, request_id))
+            request.semantic_policy.upper(), request.policy, request.workspace_id, idempotency_key, request_id,
+            request.capability_mode, request.capability_groups, request.capability_policy))
     except KeyError as exc: _error(404, "CAPABILITY_NOT_FOUND", f"Capability {exc.args[0]!r} was not found.", request_id)
     except ValueError as exc: _error(422, "INVALID_REQUEST", str(exc), request_id)
 
@@ -223,8 +245,11 @@ def register_capability(request: CapabilityRequest) -> Dict[str, Any]:
     executor = request.executor or {}; verification = request.verification or {}
     item = PlatformCapability(request.id, request.description, request.domain, request.argument_schema, request.output_schema, request.side_effect,
         executor.get("executor_id"), executor.get("operation"), request.preconditions, request.expected_effects, verification.get("capability"),
-        request.authoritative_for, request.idempotency, request.reversibility, request.risk, request.workspace_id, request.metadata)
-    CAPABILITIES.register(item); return {"request_id":_request_id(None),"status":"REGISTERED","capability":item.to_dict()}
+        request.authoritative_for, request.idempotency, request.reversibility, request.risk, request.workspace_id, request.metadata,
+        request.name, request.operation_class, request.entities, request.tags, request.semantic_roles, request.discovery_enabled, request.discovery_examples)
+    try: CAPABILITIES.register(item)
+    except ValueError as exc: _error(422, "INVALID_CAPABILITY_METADATA", str(exc), _request_id(None))
+    return {"request_id":_request_id(None),"status":"REGISTERED","capability":item.to_dict()}
 
 
 @router.get("/v1/capabilities", tags=["Capabilities"], summary="List platform capabilities")
@@ -249,6 +274,49 @@ def update_capability(capability_id: str, request: CapabilityRequest) -> Dict[st
 def delete_capability(capability_id: str) -> Dict[str, Any]:
     if not CAPABILITIES.delete(capability_id): _error(404, "CAPABILITY_NOT_FOUND", f"Capability {capability_id!r} was not found.", _request_id(None))
     return {"request_id":_request_id(None),"status":"DELETED","capability_id":capability_id}
+
+
+@router.post("/v1/capabilities/discover", tags=["Capabilities"], summary="Retrieve a bounded safe capability candidate set without execution")
+def discover_capabilities(request: CapabilityDiscoveryRequest) -> Dict[str, Any]:
+    try:
+        return {"request_id":_request_id(None), **CAPABILITY_DISCOVERY.discover(request.query, workspace_id=request.workspace_id,
+            groups=request.groups, allowed_operations=request.allowed_operations, denied_operations=request.denied_operations,
+            top_k=request.top_k, strategy=request.strategy, allow_high_impact=request.allow_high_impact)}
+    except KeyError as exc: _error(404, "CAPABILITY_GROUP_NOT_FOUND", f"Capability group {exc.args[0]!r} was not found.", _request_id(None))
+    except ValueError as exc: _error(422, "INVALID_REQUEST", str(exc), _request_id(None))
+
+
+@router.get("/v1/capability-groups", tags=["Capability Groups"], summary="List workspace capability groups")
+def list_capability_groups(workspace_id: str = "local") -> Dict[str, Any]:
+    return {"request_id":_request_id(None),"capability_groups":CAPABILITY_GROUPS.list(workspace_id)}
+
+
+@router.post("/v1/capability-groups", tags=["Capability Groups"], summary="Create a flat capability scope group")
+def create_capability_group(request: CapabilityGroupRequest) -> Dict[str, Any]:
+    group = CapabilityGroup(request.id, request.name, request.description, request.capability_ids, request.tags, request.metadata, request.workspace_id)
+    try: CAPABILITY_GROUPS.register(group, CAPABILITIES)
+    except ValueError as exc: _error(422, "INVALID_GROUP_MEMBERSHIP", str(exc), _request_id(None))
+    return {"request_id":_request_id(None),"status":"REGISTERED","capability_group":group.to_dict()}
+
+
+@router.get("/v1/capability-groups/{group_id}", tags=["Capability Groups"], summary="Read a capability scope group")
+def get_capability_group(group_id: str, workspace_id: str = "local") -> Dict[str, Any]:
+    group = CAPABILITY_GROUPS.get(group_id, workspace_id)
+    if not group: _error(404, "CAPABILITY_GROUP_NOT_FOUND", f"Capability group {group_id!r} was not found.", _request_id(None))
+    return {"request_id":_request_id(None),"capability_group":group.to_dict()}
+
+
+@router.put("/v1/capability-groups/{group_id}", tags=["Capability Groups"], summary="Replace a capability scope group")
+def update_capability_group(group_id: str, request: CapabilityGroupRequest) -> Dict[str, Any]:
+    if group_id != request.id: _error(422, "INVALID_REQUEST", "Path and body group IDs must match.", _request_id(None))
+    return create_capability_group(request)
+
+
+@router.delete("/v1/capability-groups/{group_id}", tags=["Capability Groups"], summary="Delete a group without deleting its capabilities")
+def delete_capability_group(group_id: str, workspace_id: str = "local") -> Dict[str, Any]:
+    if not CAPABILITY_GROUPS.delete(group_id, workspace_id):
+        _error(404, "CAPABILITY_GROUP_NOT_FOUND", f"Capability group {group_id!r} was not found.", _request_id(None))
+    return {"request_id":_request_id(None),"status":"DELETED","capability_group_id":group_id}
 
 
 @router.post("/v1/executors", tags=["Executors"], summary="Register an executor by secret reference")

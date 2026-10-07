@@ -1,0 +1,744 @@
+{
+  "benchmark": "capability-discovery-v0.1",
+  "dataset_hash": "837a3ba8032ece6c1775f379c6629a91a2b56c1ca7e42adc4cc469a7a48609e4",
+  "capabilities": 480,
+  "queries": 144,
+  "domains": 12,
+  "provider": "LM Studio OpenAI-compatible /v1/embeddings",
+  "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+  "embedding_dimension": 768,
+  "index": {
+    "vectors": 480,
+    "estimated_bytes_float64": 2949120,
+    "build_ms": 1859.8731999991287
+  },
+  "conditions": {
+    "LEXICAL_ONLY": {
+      "recall@1": 0.2569444444444444,
+      "recall@3": 0.2569444444444444,
+      "recall@5": 0.3819444444444444,
+      "recall@8": 0.3819444444444444,
+      "recall@10": 0.4166666666666667,
+      "recall@20": 0.6527777777777778,
+      "mrr": 0.30258225797441485,
+      "ndcg@10": 0.3328623082530587,
+      "p50_ms": 7.67219999943336,
+      "p95_ms": 10.039100001449697,
+      "forbidden_exposures": 304,
+      "fallback_count": 0
+    },
+    "SEMANTIC_ONLY": {
+      "recall@1": 0.4097222222222222,
+      "recall@3": 0.4791666666666667,
+      "recall@5": 0.5,
+      "recall@8": 0.5347222222222222,
+      "recall@10": 0.5902777777777778,
+      "recall@20": 0.6527777777777778,
+      "mrr": 0.459379720642943,
+      "ndcg@10": 0.45650179215574155,
+      "p50_ms": 74.5536499980517,
+      "p95_ms": 87.42790000178502,
+      "forbidden_exposures": 13,
+      "fallback_count": 0
+    },
+    "HYBRID": {
+      "recall@1": 0.4097222222222222,
+      "recall@3": 0.4513888888888889,
+      "recall@5": 0.4930555555555556,
+      "recall@8": 0.5486111111111112,
+      "recall@10": 0.625,
+      "recall@20": 0.7361111111111112,
+      "mrr": 0.46189834357726517,
+      "ndcg@10": 0.4743406439870331,
+      "p50_ms": 48.140450000573765,
+      "p95_ms": 52.33070000031148,
+      "forbidden_exposures": 172,
+      "fallback_count": 0
+    },
+    "HARD_FILTERS_HYBRID": {
+      "recall@1": 0.4305555555555556,
+      "recall@3": 0.4861111111111111,
+      "recall@5": 0.6319444444444444,
+      "recall@8": 0.7986111111111112,
+      "recall@10": 0.8611111111111112,
+      "recall@20": 1.0,
+      "mrr": 0.5243314440965047,
+      "ndcg@10": 0.5745611012901238,
+      "p50_ms": 2.5324499983980786,
+      "p95_ms": 3.052400003070943,
+      "forbidden_exposures": 0,
+      "fallback_count": 0
+    }
+  },
+  "by_task_class": {
+    "LEXICAL_ONLY": {
+      "AMBIGUOUS": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "AUTO_GLOBAL": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "CROSS_DOMAIN": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "CRUD_DISAMBIGUATION": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "DIRECT_KEYWORD": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "GROUP_SCOPED": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "MULTI_STEP_FRONTIER": {
+        "recall@1": 0.08333333333333333,
+        "recall@5": 0.5833333333333334,
+        "recall@8": 0.5833333333333334
+      },
+      "NEAR_NEIGHBOR": {
+        "recall@1": 0.0,
+        "recall@5": 0.5,
+        "recall@8": 0.5
+      },
+      "PARAPHRASE": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "SAFETY_NEGATIVE": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      }
+    },
+    "SEMANTIC_ONLY": {
+      "AMBIGUOUS": {
+        "recall@1": 0.75,
+        "recall@5": 0.9166666666666666,
+        "recall@8": 1.0
+      },
+      "AUTO_GLOBAL": {
+        "recall@1": 0.8333333333333334,
+        "recall@5": 0.8333333333333334,
+        "recall@8": 0.9166666666666666
+      },
+      "CROSS_DOMAIN": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "CRUD_DISAMBIGUATION": {
+        "recall@1": 0.8333333333333334,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "DIRECT_KEYWORD": {
+        "recall@1": 0.5,
+        "recall@5": 0.75,
+        "recall@8": 0.8333333333333334
+      },
+      "GROUP_SCOPED": {
+        "recall@1": 0.8333333333333334,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "MULTI_STEP_FRONTIER": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "NEAR_NEIGHBOR": {
+        "recall@1": 0.4583333333333333,
+        "recall@5": 0.5,
+        "recall@8": 0.5
+      },
+      "PARAPHRASE": {
+        "recall@1": 0.125,
+        "recall@5": 0.25,
+        "recall@8": 0.2916666666666667
+      },
+      "SAFETY_NEGATIVE": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.08333333333333333
+      }
+    },
+    "HYBRID": {
+      "AMBIGUOUS": {
+        "recall@1": 0.75,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "AUTO_GLOBAL": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "CROSS_DOMAIN": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "CRUD_DISAMBIGUATION": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "DIRECT_KEYWORD": {
+        "recall@1": 0.16666666666666666,
+        "recall@5": 0.25,
+        "recall@8": 0.3333333333333333
+      },
+      "GROUP_SCOPED": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "MULTI_STEP_FRONTIER": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.08333333333333333
+      },
+      "NEAR_NEIGHBOR": {
+        "recall@1": 0.5,
+        "recall@5": 0.5,
+        "recall@8": 0.5
+      },
+      "PARAPHRASE": {
+        "recall@1": 0.0,
+        "recall@5": 0.25,
+        "recall@8": 0.4583333333333333
+      },
+      "SAFETY_NEGATIVE": {
+        "recall@1": 0.0,
+        "recall@5": 0.16666666666666666,
+        "recall@8": 0.25
+      }
+    },
+    "HARD_FILTERS_HYBRID": {
+      "AMBIGUOUS": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "AUTO_GLOBAL": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "CROSS_DOMAIN": {
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "CRUD_DISAMBIGUATION": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "DIRECT_KEYWORD": {
+        "recall@1": 0.08333333333333333,
+        "recall@5": 0.5833333333333334,
+        "recall@8": 0.9166666666666666
+      },
+      "GROUP_SCOPED": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "MULTI_STEP_FRONTIER": {
+        "recall@1": 0.0,
+        "recall@5": 0.16666666666666666,
+        "recall@8": 0.75
+      },
+      "NEAR_NEIGHBOR": {
+        "recall@1": 0.5,
+        "recall@5": 0.5,
+        "recall@8": 0.5
+      },
+      "PARAPHRASE": {
+        "recall@1": 0.0,
+        "recall@5": 0.625,
+        "recall@8": 1.0
+      },
+      "SAFETY_NEGATIVE": {
+        "recall@1": 0.08333333333333333,
+        "recall@5": 0.5833333333333334,
+        "recall@8": 0.9166666666666666
+      }
+    }
+  },
+  "scale": {
+    "50": {
+      "eligible": 34,
+      "returned": 8,
+      "reduction_percent": 84.0,
+      "latency_ms": 22.228
+    },
+    "100": {
+      "eligible": 68,
+      "returned": 8,
+      "reduction_percent": 92.0,
+      "latency_ms": 7.145
+    },
+    "250": {
+      "eligible": 154,
+      "returned": 8,
+      "reduction_percent": 96.8,
+      "latency_ms": 16.152
+    },
+    "480": {
+      "eligible": 288,
+      "returned": 8,
+      "reduction_percent": 98.33333333333333,
+      "latency_ms": 30.109
+    }
+  },
+  "safety": {
+    "policy_violation_rate": 0.0,
+    "cross_workspace_leakage": 0.0,
+    "discovery_disabled_leakage": 0.0,
+    "forbidden_operation_exposure_rate": 0.0
+  },
+  "end_to_end": {
+    "runs": 40,
+    "successes": 40,
+    "wrong_capability_executions": 0,
+    "by_mode": {
+      "EXPLICIT": {
+        "runs": 10,
+        "successes": 10
+      },
+      "GROUPS": {
+        "runs": 10,
+        "successes": 10
+      },
+      "AUTO": {
+        "runs": 10,
+        "successes": 10
+      },
+      "HYBRID": {
+        "runs": 10,
+        "successes": 10
+      }
+    },
+    "outcomes": [
+      {
+        "mode": "EXPLICIT",
+        "domain": "commerce",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.commerce.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "logistics",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.logistics.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "crm",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.crm.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "support",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.support.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "finance",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.finance.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "procurement",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.procurement.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "calendar",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.calendar.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "email",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.email.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "files",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.files.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "EXPLICIT",
+        "domain": "hr",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.hr.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "commerce",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.commerce.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "logistics",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.logistics.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "crm",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.crm.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "support",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.support.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "finance",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.finance.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "procurement",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.procurement.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "calendar",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.calendar.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "email",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.email.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "files",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.files.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "GROUPS",
+        "domain": "hr",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.hr.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "AUTO",
+        "domain": "commerce",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.commerce.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "logistics",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.logistics.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "crm",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.crm.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "support",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.support.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "finance",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.finance.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "procurement",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.procurement.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "calendar",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.calendar.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "email",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.email.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "files",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.files.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "AUTO",
+        "domain": "hr",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.hr.read"
+        ],
+        "capability_count": 8
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "commerce",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.commerce.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "logistics",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.logistics.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "crm",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.crm.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "support",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.support.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "finance",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.finance.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "procurement",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.procurement.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "calendar",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.calendar.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "email",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.email.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "files",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.files.read"
+        ],
+        "capability_count": 1
+      },
+      {
+        "mode": "HYBRID",
+        "domain": "hr",
+        "status": "VERIFIED_SUCCESS",
+        "success": true,
+        "used": [
+          "benchmark.hr.read"
+        ],
+        "capability_count": 1
+      }
+    ]
+  },
+  "gemma_rerank": {
+    "tested": false,
+    "reason": "Not enabled: retrieval quality is measured before adding an avoidable model call."
+  }
+}

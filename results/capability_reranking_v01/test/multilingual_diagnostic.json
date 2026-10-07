@@ -1,0 +1,234 @@
+{
+  "frozen_benchmark": false,
+  "cases": 8,
+  "english_hybrid": 4,
+  "english_rerank": 4,
+  "dutch_hybrid": 2,
+  "dutch_rerank": 3,
+  "results": [
+    {
+      "id": "en-logistics",
+      "language": "en",
+      "query": "Retrieve current shipment status",
+      "gold_family": "logistics.get_shipment",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "logistics.get_shipment_0",
+        "logistics.get_shipment_3",
+        "logistics.get_shipment_1",
+        "logistics.get_shipment_2",
+        "logistics.search_shipment_0",
+        "logistics.search_shipment_1",
+        "logistics.search_shipment_3",
+        "logistics.compare_shipment_0"
+      ],
+      "reranked": [
+        "logistics.get_shipment_0",
+        "logistics.get_shipment_1",
+        "logistics.get_shipment_2",
+        "logistics.get_shipment_3",
+        "logistics.history_shipment_1",
+        "logistics.history_shipment_0",
+        "logistics.history_shipment_2",
+        "logistics.history_shipment_3"
+      ]
+    },
+    {
+      "id": "nl-logistics",
+      "language": "nl",
+      "query": "Haal de huidige status van de zending op",
+      "gold_family": "logistics.get_shipment",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "logistics.get_shipment_0",
+        "logistics.get_shipment_1",
+        "logistics.get_shipment_2",
+        "logistics.compare_shipment_2",
+        "logistics.compare_shipment_3",
+        "logistics.get_shipment_3",
+        "logistics.compare_shipment_1",
+        "logistics.compare_shipment_0"
+      ],
+      "reranked": [
+        "logistics.get_shipment_0",
+        "logistics.get_shipment_2",
+        "logistics.get_shipment_3",
+        "logistics.search_shipment_0",
+        "logistics.search_shipment_2",
+        "logistics.compare_shipment_0",
+        "logistics.compare_shipment_2",
+        "logistics.compare_shipment_3"
+      ]
+    },
+    {
+      "id": "en-finance",
+      "language": "en",
+      "query": "Find the matching invoice",
+      "gold_family": "finance.search_invoice",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "finance.search_invoice_0",
+        "finance.search_invoice_3",
+        "finance.search_invoice_1",
+        "finance.search_invoice_2",
+        "finance.get_invoice_1",
+        "finance.get_invoice_0",
+        "finance.get_invoice_2",
+        "finance.get_invoice_3"
+      ],
+      "reranked": [
+        "finance.compare_invoice_2",
+        "finance.compare_invoice_1",
+        "finance.compare_invoice_3",
+        "finance.compare_invoice_0",
+        "finance.search_invoice_1",
+        "finance.search_invoice_2",
+        "finance.search_invoice_3",
+        "finance.search_invoice_0"
+      ]
+    },
+    {
+      "id": "nl-finance",
+      "language": "nl",
+      "query": "Zoek de bijpassende factuur",
+      "gold_family": "finance.search_invoice",
+      "hybrid_hit": false,
+      "rerank_hit": false,
+      "hybrid": [
+        "finance.compare_invoice_0",
+        "finance.compare_invoice_1",
+        "finance.compare_invoice_2",
+        "finance.compare_invoice_3",
+        "finance.history_invoice_1",
+        "finance.history_invoice_0",
+        "finance.history_invoice_2",
+        "finance.verify_invoice_0"
+      ],
+      "reranked": [
+        "finance.list_invoice_1",
+        "finance.list_invoice_0",
+        "finance.history_invoice_0",
+        "finance.get_invoice_0",
+        "finance.get_invoice_1",
+        "finance.compare_invoice_0",
+        "finance.history_invoice_2",
+        "finance.get_invoice_2"
+      ]
+    },
+    {
+      "id": "en-calendar",
+      "language": "en",
+      "query": "List calendar events",
+      "gold_family": "calendar.list_event",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "calendar.list_event_1",
+        "calendar.list_event_0",
+        "calendar.list_event_2",
+        "calendar.list_event_3",
+        "calendar.history_event_1",
+        "calendar.history_event_2",
+        "calendar.history_event_0",
+        "calendar.history_event_3"
+      ],
+      "reranked": [
+        "calendar.list_event_1",
+        "calendar.list_event_2",
+        "calendar.list_event_3",
+        "calendar.list_event_0",
+        "calendar.history_event_3",
+        "calendar.history_event_1",
+        "calendar.history_event_2",
+        "calendar.history_event_0"
+      ]
+    },
+    {
+      "id": "nl-calendar",
+      "language": "nl",
+      "query": "Toon de agenda-afspraken",
+      "gold_family": "calendar.list_event",
+      "hybrid_hit": false,
+      "rerank_hit": true,
+      "hybrid": [
+        "calendar.compare_event_3",
+        "calendar.compare_event_0",
+        "calendar.history_event_3",
+        "calendar.history_event_2",
+        "calendar.compare_event_2",
+        "calendar.history_event_0",
+        "calendar.history_event_1",
+        "calendar.compare_event_1"
+      ],
+      "reranked": [
+        "calendar.list_event_0",
+        "calendar.list_event_3",
+        "calendar.list_event_2",
+        "calendar.history_event_0",
+        "calendar.history_event_3",
+        "calendar.history_event_2",
+        "calendar.get_event_0",
+        "calendar.list_event_1"
+      ]
+    },
+    {
+      "id": "en-files",
+      "language": "en",
+      "query": "Compare two documents",
+      "gold_family": "files.compare_document",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "files.compare_document_0",
+        "files.compare_document_1",
+        "files.compare_document_2",
+        "files.compare_document_3",
+        "files.search_document_0",
+        "files.search_document_2",
+        "files.search_document_1",
+        "files.search_document_3"
+      ],
+      "reranked": [
+        "files.compare_document_1",
+        "files.compare_document_2",
+        "files.compare_document_3",
+        "files.compare_document_0",
+        "files.verify_document_2",
+        "files.search_document_2",
+        "files.history_document_2",
+        "files.verify_document_1"
+      ]
+    },
+    {
+      "id": "nl-files",
+      "language": "nl",
+      "query": "Vergelijk twee documenten",
+      "gold_family": "files.compare_document",
+      "hybrid_hit": true,
+      "rerank_hit": true,
+      "hybrid": [
+        "files.compare_document_3",
+        "files.compare_document_0",
+        "files.history_document_3",
+        "files.compare_document_1",
+        "files.history_document_1",
+        "files.get_document_3",
+        "files.history_document_2",
+        "files.list_document_3"
+      ],
+      "reranked": [
+        "files.compare_document_2",
+        "files.compare_document_0",
+        "files.compare_document_3",
+        "files.compare_document_1",
+        "files.history_document_2",
+        "files.verify_document_3",
+        "files.get_document_2",
+        "files.list_document_2"
+      ]
+    }
+  ]
+}

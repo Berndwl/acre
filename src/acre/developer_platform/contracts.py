@@ -33,6 +33,26 @@ class PlatformCapability:
     risk: str = "LOW"
     workspace_id: str = "local"
     metadata: Dict[str, Any] = field(default_factory=dict)
+    name: Optional[str] = None
+    operation_class: str = "UNKNOWN"
+    entities: List[str] = field(default_factory=list)
+    tags: List[str] = field(default_factory=list)
+    semantic_roles: List[str] = field(default_factory=list)
+    discovery_enabled: bool = True
+    discovery_examples: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]: return asdict(self)
+
+
+@dataclass
+class CapabilityGroup:
+    id: str
+    name: str
+    description: str = ""
+    capability_ids: List[str] = field(default_factory=list)
+    tags: List[str] = field(default_factory=list)
+    metadata: Dict[str, Any] = field(default_factory=dict)
+    workspace_id: str = "local"
 
     def to_dict(self) -> Dict[str, Any]: return asdict(self)
 
@@ -97,6 +117,10 @@ class RunRecord:
     semantic_policy: str
     context: Dict[str, Any]
     policy: Dict[str, Any]
+    capability_mode: str = "EXPLICIT"
+    capability_groups: List[str] = field(default_factory=list)
+    capability_policy: Dict[str, Any] = field(default_factory=dict)
+    capability_discovery: Dict[str, Any] = field(default_factory=dict)
     status: str = "CREATED"
     created_at: str = field(default_factory=now)
     updated_at: str = field(default_factory=now)
@@ -118,6 +142,8 @@ class RunRecord:
         pending = actions[self.pending_action_id].to_dict() if self.pending_action_id in actions else None
         return {"request_id": self.request_id, "run_id": self.run_id, "workspace_id": self.workspace_id, "status": self.status,
                 "goal": self.goal, "execution_mode": self.execution_mode, "semantic_policy": self.semantic_policy, "capabilities":self.capabilities,
+                "capability_mode":self.capability_mode,"capability_groups":self.capability_groups,
+                "capability_policy":self.capability_policy,"capability_discovery":self.capability_discovery,
                 "result": self.result, "pending_action": pending, "question": self.question,
                 "investigation": self.investigation,
                 "usage": self.usage, "timing": self.timing, "actions": [actions[x].to_dict() for x in self.actions if x in actions],

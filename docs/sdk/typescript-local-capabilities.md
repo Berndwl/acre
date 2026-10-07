@@ -1,5 +1,9 @@
 # TypeScript local capabilities
 
+Local registration accepts the same discovery metadata as Public v1: `operationClass`, `domain`, `entities`, `tags`, `semanticRoles`, `discoveryEnabled` and `discoveryExamples`. Optional `groups` assigns the capability to existing groups during metadata synchronization; unknown groups are rejected rather than silently created.
+
+For AUTO local execution, call `acre.runs.run()` with `executionMode: "BYO_EXECUTOR"` and `capabilityMode: "auto"`. The SDK synchronizes all local metadata before the run, then dispatches only the callback selected through normal discovery and ACRE decision logic.
+
 Local capabilities let an application expose existing TypeScript functions to ACRE without handing ACRE its credentials or network clients. Register the functions with `acre.local.register(...)`, then use the normal `acre.runs.run(...)`. A BYO run automatically dispatches every `WAITING_FOR_EXECUTOR` action to the matching handler and reports its result through the existing action-result API.
 
 ## Registration

@@ -1,5 +1,9 @@
 # .NET SDK
 
+The experimental contract now includes `CapabilityMode`, `CapabilityPolicy`, `CapabilityGroup`, `CapabilityDiscoveryRequest`, `client.CapabilityGroups` and `client.Capabilities.DiscoverAsync(...)`. Run serialization supports EXPLICIT, GROUPS, AUTO and HYBRID scope.
+
+Status remains **EXPERIMENTAL_UNCOMPILED**: no .NET toolchain was available in this environment, so these additions were not promoted to BETA.
+
 `sdk/dotnet/Acre.Client` targets .NET 8. `Runs`, `Actions`, `Capabilities`, and `Executors` mirror the public resources. `LocalExecutors` holds BYO callbacks. Run trace, events, state, evidence, frontier, input, and cancellation helpers support cancellation tokens.
 
 An eventual parity API should combine capability metadata and a typed callback under `client.Local.Register<TArgs,TResult>(...)`, then let `Runs.RunAsync` drive BYO actions with argument validation, deduplication and independent verification. The current .NET client only has the earlier minimal `LocalExecutors` callback loop. It remains `EXPERIMENTAL_UNCOMPILED`; no working parity claim is made without a .NET toolchain and tests.

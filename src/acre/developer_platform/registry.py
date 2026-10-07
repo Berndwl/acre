@@ -12,6 +12,7 @@ from src.acre.capability_lab.registry import CAPABILITY_REGISTRY
 
 from .contracts import ExecutorResource, PlatformCapability
 from .browser_executor import MANAGED_BROWSER
+from .discovery import CAPABILITY_GROUPS, CapabilityDiscoveryService, OPERATIONS, SEMANTIC_ROLES
 
 
 class ControlledDemoWorld:
@@ -148,6 +149,18 @@ class ExecutorRegistry:
 class PlatformCapabilityRegistry:
     def __init__(self) -> None: self.items: Dict[str, PlatformCapability] = {}; self._lock = RLock()
     def register(self, item: PlatformCapability) -> PlatformCapability:
+        item.operation_class = str(item.operation_class or "UNKNOWN").upper()
+        if item.operation_class == "UNKNOWN":
+            if item.side_effect == "READ_ONLY": item.operation_class = "READ"
+            elif any(word in item.id.lower() for word in ("delete", "remove")): item.operation_class = "DELETE"
+            elif any(word in item.id.lower() for word in ("create", "add", "send")): item.operation_class = "CREATE"
+            elif item.side_effect != "READ_ONLY": item.operation_class = "UPDATE"
+        if item.operation_class not in OPERATIONS: raise ValueError(f"Unsupported operation_class {item.operation_class!r}")
+        item.semantic_roles = [str(value).upper() for value in item.semantic_roles]
+        if any(value not in SEMANTIC_ROLES for value in item.semantic_roles): raise ValueError("Unsupported semantic role")
+        if len(item.discovery_examples) > 5 or any(len(value) > 240 for value in item.discovery_examples):
+            raise ValueError("discovery_examples permits at most 5 values of 240 characters")
+        if item.discovery_enabled and not item.description.strip(): raise ValueError("Discoverable capabilities require a description")
         with self._lock: self.items[item.id] = item
         arg_schema = item.argument_schema.get("properties", item.argument_schema)
         required = set(item.argument_schema.get("required", [])) if "properties" in item.argument_schema else {k for k, v in arg_schema.items() if v.get("required")}
@@ -157,17 +170,23 @@ class PlatformCapabilityRegistry:
             item.authoritative_for, item.side_effect, [x.get("key", x.get("path", x.get("id", "precondition"))) for x in item.preconditions],
             [x["key"] for x in effects], 0, "LOW", item.metadata, effects,
             {"strategy": "NONE" if item.side_effect == "READ_ONLY" else "READ_BACK", "strength": "INDEPENDENT"}, item.idempotency, item.reversibility))
+        service = globals().get("CAPABILITY_DISCOVERY")
+        if service: service.invalidate(item.id)
         return item
     def get(self, capability_id: str) -> Optional[PlatformCapability]: return self.items.get(capability_id)
     def delete(self, capability_id: str) -> bool:
         with self._lock:
             existed = capability_id in self.items; self.items.pop(capability_id, None)
-            return existed
+        service = globals().get("CAPABILITY_DISCOVERY")
+        if service: service.invalidate(capability_id)
+        return existed
     def list(self) -> List[Dict[str, Any]]: return [x.to_dict() for x in self.items.values()]
+    def objects(self) -> List[PlatformCapability]: return list(self.items.values())
 
 
 EXECUTORS = ExecutorRegistry()
 CAPABILITIES = PlatformCapabilityRegistry()
+CAPABILITY_DISCOVERY = CapabilityDiscoveryService(CAPABILITIES, CAPABILITY_GROUPS)
 
 
 def register_builtins() -> None:

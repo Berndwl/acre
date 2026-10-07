@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from copy import deepcopy
 from threading import RLock, Thread
@@ -15,12 +16,17 @@ from src.acre.verified_actions.contracts import ActionStatus
 from src.acre.verified_actions.runtime import ObservableFixtureWorld, VerifiedActionRuntime
 
 from .contracts import PlatformAction, RunRecord, TraceEvent, now
-from .registry import CAPABILITIES, EXECUTORS, PlatformCapability
+from .registry import CAPABILITIES, CAPABILITY_DISCOVERY, EXECUTORS, PlatformCapability
 from .browser_executor import MANAGED_BROWSER
 from .investigation import InvestigationState, InvestigationStore, derive_comparison, new_evidence, new_observed_evidence
 
 
 def _id(prefix: str) -> str: return prefix + "_" + uuid4().hex
+
+
+def _local_semantic_model(context: Dict[str, Any]) -> str:
+    """Resolve the deployable provider ID; old benchmark aliases are not public runtime defaults."""
+    return str(context.get("model") or os.getenv("ACRE_LOCAL_MODEL") or "google/gemma-4-12b")
 
 
 def _safe(value: Any) -> Any:
@@ -46,6 +52,22 @@ class DeveloperPlatformRuntime:
     def _event(self, run: RunRecord, kind: str, data: Dict[str, Any], source: str = "ACRE_RUNTIME") -> TraceEvent:
         started = perf_counter(); event = TraceEvent(_id("evt"), run.run_id, len(run.trace) + 1, kind, now(), _safe(data), {"source": source})
         run.trace.append(event); run.timing["trace_overhead_ms"] += (perf_counter() - started) * 1000; run.updated_at = now(); return event
+
+    def _rerank_events(self, run: RunRecord, retrieval: Dict[str, Any], frontier_requirement: str) -> None:
+        rerank = retrieval.get("reranking", {})
+        if rerank.get("mode") == "OFF" or not rerank.get("evaluated"): return
+        common = {"frontier_requirement":frontier_requirement,"candidate_count":retrieval.get("retrieved", retrieval.get("returned", 0))}
+        self._event(run, "CAPABILITY_RERANK_EVALUATED", {**common,"ambiguous":rerank.get("ambiguous",False),
+            "signals":rerank.get("signals", {})}, "ACRE_DECISION")
+        if not rerank.get("invoked"):
+            self._event(run, "CAPABILITY_RERANK_SKIPPED", {**common,"reason":"CLEAR_RETRIEVAL"}, "ACRE_DECISION"); return
+        self._event(run, "CAPABILITY_RERANK_STARTED", {**common,"model":rerank.get("model")}, "ACRE_RUNTIME")
+        if rerank.get("failed"):
+            self._event(run, "CAPABILITY_RERANK_FAILED", {**common,"model":rerank.get("model"),"error":rerank.get("error"),
+                "fallback":rerank.get("fallback", "HYBRID")}, "ACRE_RUNTIME")
+        else:
+            self._event(run, "CAPABILITY_RERANK_COMPLETED", {**common,"model":rerank.get("model"),
+                "output":retrieval.get("returned",0),"latency_ms":rerank.get("latency_ms",0)}, "ACRE_RUNTIME")
 
     def _bind(self, goal: str, cap: PlatformCapability, context: Dict[str, Any]) -> Dict[str, Any]:
         explicit = deepcopy((context.get("capability_arguments") or {}).get(cap.id, {})); lower = goal.lower()
@@ -87,6 +109,34 @@ class DeveloperPlatformRuntime:
         reads = [x.id for x in caps if x.side_effect == "READ_ONLY" and x.metadata.get("role") == "precondition" and x.domain == write.domain]
         return reads[:1] + [write.id]
 
+    def _resolve_capability_scope(self, goal: str, capabilities: List[str], workspace_id: str,
+                                  capability_mode: Optional[str], capability_groups: List[str],
+                                  capability_policy: Dict[str, Any]) -> tuple[str, List[str], Dict[str, Any]]:
+        mode = str(capability_mode or ("EXPLICIT" if capabilities else "AUTO")).upper()
+        if mode not in {"EXPLICIT", "GROUPS", "AUTO", "HYBRID"}: raise ValueError("capability_mode must be EXPLICIT, GROUPS, AUTO or HYBRID")
+        if mode == "EXPLICIT":
+            if not capabilities: raise ValueError("EXPLICIT mode requires capabilities")
+            return mode, list(dict.fromkeys(capabilities)), {"strategy":"EXPLICIT","candidate_pool":len(capabilities),"returned":len(capabilities),"candidates":[{"capability_id":x,"reason_codes":["EXPLICIT_PIN"]} for x in capabilities]}
+        if mode == "GROUPS" and not capability_groups: raise ValueError("GROUPS mode requires capability_groups")
+        allowed = capability_policy.get("allowed_operations")
+        if allowed is None: allowed = ["READ"] if mode in {"AUTO", "HYBRID"} else ["READ", "CREATE", "UPDATE", "DELETE", "EXECUTE"]
+        denied = capability_policy.get("denied_operations", [])
+        top_k = int(capability_policy.get("max_auto_candidates", 8))
+        groups = capability_groups if mode in {"GROUPS", "HYBRID"} else []
+        result = CAPABILITY_DISCOVERY.discover(goal, workspace_id=workspace_id, groups=groups, allowed_operations=allowed,
+            denied_operations=denied, top_k=top_k, strategy=str(capability_policy.get("retrieval_strategy", "HYBRID")),
+            allow_high_impact=bool(capability_policy.get("allow_high_impact", False)), reranking=capability_policy.get("reranking"))
+        selected = [row["capability_id"] for row in result["candidates"]]
+        if mode == "HYBRID" and capabilities:
+            eligible_pins = CAPABILITY_DISCOVERY.eligible(workspace_id=workspace_id, capability_ids=capabilities,
+                allowed_operations=allowed, denied_operations=denied, allow_high_impact=bool(capability_policy.get("allow_high_impact", False)),
+                include_discovery_disabled=True)
+            pins = [capability.id for capability in eligible_pins]
+            selected = list(dict.fromkeys(pins + selected))
+            result["candidates"] = ([{"capability_id":item,"reason_codes":["EXPLICIT_PIN"],"rank":0} for item in pins]
+                + result["candidates"])
+        return mode, selected, result
+
     def _semantic(self, run: RunRecord) -> bool:
         spec = run.context.get("semantic")
         if not spec: return True
@@ -106,7 +156,7 @@ class DeveloperPlatformRuntime:
                 f"Goal: {run.goal}\nCapability: {capability_id}\nArgument schema: {json.dumps(bounded_schema, sort_keys=True)}\n"
                 'Return JSON only: {"arguments":{}}.')
             self._event(run, "SEMANTIC_RESOLUTION_REQUESTED", {"task":"BIND_ARGUMENTS","capability":capability_id,"arguments":allowed}, "ACRE_DECISION")
-            started = perf_counter(); evidence = LMStudioCapabilityProvider(run.context.get("model", "gemma-native"), {"temperature":0})._call(prompt, "PLATFORM_BIND_ARGUMENTS", 128)
+            started = perf_counter(); evidence = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(prompt, "PLATFORM_BIND_ARGUMENTS", 128)
             run.timing["model_ms"] += (perf_counter() - started) * 1000; run.usage["model_calls"] += 1
             run.usage["model_input_tokens"] += evidence.get("prompt_tokens", 0) or 0; run.usage["model_output_tokens"] += evidence.get("output_tokens", 0) or 0
             arguments = evidence.get("parsed", {}).get("arguments") if evidence.get("valid") else None
@@ -125,7 +175,7 @@ class DeveloperPlatformRuntime:
                   f"Goal: {run.goal}\nQuestion: {spec.get('question','Select one candidate')}\nCandidates: {json.dumps(candidates)}\n"
                   'Return JSON only: {"selected_candidate":"id|ASK_USER"}.')
         self._event(run, "SEMANTIC_RESOLUTION_REQUESTED", {"task":"SELECT_ENTITY","candidate_count":len(candidates),"reason":"Structured evidence does not uniquely resolve the semantic match."}, "ACRE_DECISION")
-        started = perf_counter(); evidence = LMStudioCapabilityProvider(run.context.get("model", "gemma-native"), {"temperature":0})._call(prompt, "PLATFORM_SELECT_ENTITY", 96)
+        started = perf_counter(); evidence = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(prompt, "PLATFORM_SELECT_ENTITY", 96)
         run.timing["model_ms"] += (perf_counter() - started) * 1000; run.usage["model_calls"] += 1
         run.usage["model_input_tokens"] += evidence.get("prompt_tokens", 0) or 0; run.usage["model_output_tokens"] += evidence.get("output_tokens", 0) or 0
         selected = evidence.get("parsed", {}).get("selected_candidate") if evidence.get("valid") else None
@@ -143,20 +193,37 @@ class DeveloperPlatformRuntime:
 
     def create_run(self, goal: str, execution_mode: str, capabilities: List[str], context: Optional[Dict[str, Any]] = None,
                    semantic_policy: str = "AUTO", policy: Optional[Dict[str, Any]] = None, workspace_id: str = "local",
-                   idempotency_key: Optional[str] = None, request_id: Optional[str] = None) -> RunRecord:
+                   idempotency_key: Optional[str] = None, request_id: Optional[str] = None,
+                   capability_mode: Optional[str] = None, capability_groups: Optional[List[str]] = None,
+                   capability_policy: Optional[Dict[str, Any]] = None) -> RunRecord:
         if idempotency_key and idempotency_key in self.idempotency: return self.runs[self.idempotency[idempotency_key]]
+        groups = list(capability_groups or []); scope_policy = deepcopy(capability_policy or {})
+        mode, capabilities, discovery = self._resolve_capability_scope(goal, list(capabilities), workspace_id, capability_mode, groups, scope_policy)
         unknown = [x for x in capabilities if CAPABILITIES.get(x) is None]
         if unknown: raise KeyError(unknown[0])
         if execution_mode not in {"BYO_EXECUTOR", "MANAGED"}: raise ValueError("execution_mode must be BYO_EXECUTOR or MANAGED")
         if semantic_policy not in {"AUTO", "NO_MODEL", "LOCAL_ONLY"}: raise ValueError("semantic_policy must be AUTO, NO_MODEL or LOCAL_ONLY")
         run = RunRecord(_id("run"), request_id or _id("req"), workspace_id, goal, execution_mode, capabilities, semantic_policy,
-                        deepcopy(context or {}), {"allow_ask_user":True,"allow_repair":True,"max_repair_attempts":2,"max_steps":20,"max_model_calls":8, **(policy or {})})
+                        deepcopy(context or {}), {"allow_ask_user":True,"allow_repair":True,"max_repair_attempts":2,"max_steps":20,"max_model_calls":8, **(policy or {})},
+                        capability_mode=mode, capability_groups=groups, capability_policy=scope_policy, capability_discovery=deepcopy(discovery))
         run.plan = self._choose_plan(goal, capabilities, run.context); self.runs[run.run_id] = run
         if idempotency_key: self.idempotency[idempotency_key] = run.run_id
         self._event(run, "RUN_CREATED", {"goal":goal,"execution_mode":execution_mode,"semantic_policy":semantic_policy,
             "capabilities":capabilities,"supplied_capability_arguments":run.context.get("capability_arguments", {}),
             "semantic_contract":run.context.get("semantic"),"deterministic_argument_bindings":run.context.get("argument_bindings", {}),
             "stop_when_observed":run.context.get("stop_when_observed", {})})
+        if mode != "EXPLICIT":
+            self._event(run, "CAPABILITY_SCOPE_RESOLVED", {"mode":mode,"groups":groups,"pinned":list(capabilities) if mode == "HYBRID" else []}, "ACRE_DECISION")
+            self._event(run, "CAPABILITY_POOL_FILTERED", {"pool_size":discovery.get("retrieval", discovery).get("candidate_pool", 0),
+                "allowed_operations":scope_policy.get("allowed_operations", ["READ"] if mode in {"AUTO","HYBRID"} else "ALL"),
+                "denied_operations":scope_policy.get("denied_operations", [])}, "ACRE_DECISION")
+            self._event(run, "CAPABILITY_DISCOVERY_STARTED", {"query":goal,"frontier_requirement":"initial_goal","strategy":scope_policy.get("retrieval_strategy","HYBRID")}, "ACRE_DECISION")
+            if discovery.get("retrieval", {}).get("fallback_used"):
+                self._event(run, "SEMANTIC_RETRIEVAL_UNAVAILABLE", {"fallback":"LEXICAL","error":discovery["retrieval"].get("semantic_error")}, "ACRE_RUNTIME")
+            self._event(run, "CAPABILITY_CANDIDATES_RETRIEVED", {"pool_size":discovery.get("retrieval", {}).get("candidate_pool", 0),
+                "returned":len(capabilities),"strategy":discovery.get("retrieval", {}).get("strategy"),
+                "candidates":discovery.get("candidates", [])}, "ACRE_DECISION")
+            self._rerank_events(run, discovery.get("retrieval", {}), "initial_goal")
         if execution_mode == "MANAGED" and context and context.get("start_url") and any(x.startswith("browser.") for x in capabilities):
             if context.get("async_run"):
                 run.status = "RUNNING"
@@ -166,7 +233,8 @@ class DeveloperPlatformRuntime:
             return run
         if not self._semantic(run): return run
         if not run.plan:
-            run.status = "BLOCKED"; self._event(run, "RUN_FAILED", {"code":"INSUFFICIENT_CONTEXT","message":"No usable capability was supplied."}); return run
+            run.status = "BLOCKED"; code = "NO_RELEVANT_CAPABILITY" if mode != "EXPLICIT" else "INSUFFICIENT_CONTEXT"
+            self._event(run, "RUN_FAILED", {"code":code,"message":"No usable capability is available within the current scope and policy."}); return run
         run.status = "RUNNING"; self._advance(run); return run
 
     def _browser_action(self, run: RunRecord, capability_id: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
@@ -237,7 +305,7 @@ class DeveloperPlatformRuntime:
             "task":"CHOOSE_BROWSER_STEP","candidate_count":len(links),"reason":"The observed page requires semantic interpretation."
         }, "ACRE_DECISION")
         started = perf_counter()
-        evidence = LMStudioCapabilityProvider(run.context.get("model", "gemma-native"), {"temperature":0})._call(prompt, "PLATFORM_BROWSER_STEP", 160)
+        evidence = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(prompt, "PLATFORM_BROWSER_STEP", 160)
         run.timing["model_ms"] += (perf_counter() - started) * 1000; run.usage["model_calls"] += 1
         run.usage["model_input_tokens"] += evidence.get("prompt_tokens", 0) or 0
         run.usage["model_output_tokens"] += evidence.get("output_tokens", 0) or 0
@@ -273,7 +341,7 @@ class DeveloperPlatformRuntime:
             f"Goal: {run.goal}\nReturn JSON only: "
             '{"requirements":[{"subject":"entity_or_topic","predicate":"attribute","attribute":"plain label","query":"site search query"}],"aggregation":"MAX|MIN|MAPPING|SYNTHESIZE"}.')
         self._event(run, "SEMANTIC_RESOLUTION_REQUESTED", {"task":"DECOMPOSE_INVESTIGATION"}, "ACRE_DECISION")
-        started = perf_counter(); response = LMStudioCapabilityProvider(run.context.get("model", "gemma-native"), {"temperature":0})._call(prompt, "DECOMPOSE_INVESTIGATION", 320)
+        started = perf_counter(); response = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(prompt, "DECOMPOSE_INVESTIGATION", 320)
         run.timing["model_ms"] += (perf_counter() - started) * 1000; run.usage["model_calls"] += 1
         run.usage["model_input_tokens"] += response.get("prompt_tokens",0) or 0; run.usage["model_output_tokens"] += response.get("output_tokens",0) or 0
         parsed = response.get("parsed", {}) if response.get("valid") else {}; requirements = parsed.get("requirements", [])
@@ -595,7 +663,7 @@ class DeveloperPlatformRuntime:
             raise RuntimeError("BUDGET_EXHAUSTED: max_model_calls reached")
         self._event(run, "SEMANTIC_RESOLUTION_REQUESTED", {"task":operation,"target":target}, "ACRE_DECISION")
         started = perf_counter()
-        response = LMStudioCapabilityProvider(run.context.get("model", "gemma-native"), {"temperature":0})._call(prompt, operation, max_tokens)
+        response = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(prompt, operation, max_tokens)
         run.timing["model_ms"] += (perf_counter() - started) * 1000; run.usage["model_calls"] += 1
         run.usage["model_input_tokens"] += response.get("prompt_tokens", 0) or 0; run.usage["model_output_tokens"] += response.get("output_tokens", 0) or 0
         if not response.get("valid"):
@@ -790,7 +858,26 @@ class DeveloperPlatformRuntime:
             if not run.result: run.result = deepcopy(run.context.get("observed_state", {}))
             run.timing["total_ms"] = sum(v for k, v in run.timing.items() if k != "total_ms")
             self._event(run, "GOAL_VERIFIED", {"result":run.result}, "VERIFIED_CURRENT_RESULT"); self._event(run, "RUN_COMPLETED", {"status":run.status}); return
-        action = self._prepare(run, run.plan[run.plan_index], "EXECUTE")
+        capability_id = run.plan[run.plan_index]
+        if run.capability_mode != "EXPLICIT":
+            capability = CAPABILITIES.get(capability_id); scope_policy = run.capability_policy
+            requirement = capability.description if capability else capability_id
+            self._event(run, "CAPABILITY_DISCOVERY_STARTED", {"query":requirement,"frontier_requirement":capability_id,
+                "strategy":scope_policy.get("retrieval_strategy","HYBRID")}, "ACRE_DECISION")
+            rediscovered = CAPABILITY_DISCOVERY.discover(requirement, workspace_id=run.workspace_id,
+                groups=run.capability_groups if run.capability_mode in {"GROUPS","HYBRID"} else [],
+                allowed_operations=scope_policy.get("allowed_operations", ["READ"] if run.capability_mode in {"AUTO","HYBRID"} else ["READ","CREATE","UPDATE","DELETE","EXECUTE"]),
+                denied_operations=scope_policy.get("denied_operations", []), top_k=int(scope_policy.get("max_auto_candidates",8)),
+                strategy=str(scope_policy.get("retrieval_strategy","HYBRID")), allow_high_impact=bool(scope_policy.get("allow_high_impact",False)),
+                reranking=scope_policy.get("reranking"))
+            step = {"frontier_requirement":capability_id,"query":requirement,"candidates":rediscovered["candidates"],"retrieval":rediscovered["retrieval"]}
+            run.capability_discovery.setdefault("history", []).append(step)
+            self._event(run, "CAPABILITY_CANDIDATES_RETRIEVED", {"frontier_requirement":capability_id,
+                "pool_size":rediscovered["retrieval"]["candidate_pool"],"returned":rediscovered["retrieval"]["returned"],
+                "strategy":rediscovered["retrieval"]["strategy"],"candidates":rediscovered["candidates"]}, "ACRE_DECISION")
+            self._rerank_events(run, rediscovered["retrieval"], capability_id)
+            self._event(run, "CAPABILITY_CANDIDATE_SELECTED", {"frontier_requirement":capability_id,"capability_id":capability_id}, "ACRE_DECISION")
+        action = self._prepare(run, capability_id, "EXECUTE")
         if run.status == "WAITING_FOR_AUTHORIZATION": return
         if run.execution_mode == "BYO_EXECUTOR":
             run.status = "WAITING_FOR_EXECUTOR"; run.awaiting_kind = "EXECUTE"; self._event(run, "INFORMATION_REQUIRED" if action.side_effect == "READ_ONLY" else "ACTION_EXECUTION_STARTED",
