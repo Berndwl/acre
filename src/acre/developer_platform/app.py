@@ -144,6 +144,10 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
         path = Path(__file__).resolve().parents[3] / "sdk" / "typescript" / "browser" / "index.js"
         return FileResponse(path, media_type="application/javascript", headers={"Cache-Control":"no-cache"})
 
+    # A mounted sub-application keeps the frozen v1 OpenAPI and route selection
+    # byte-for-byte independent while serving the new versioned product surface.
+    from src.acre.v2.api import create_v2_app
+    app.mount("/v2", create_v2_app())
     if research_enabled: app.mount("/research", _research_app())
     return app
 
