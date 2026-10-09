@@ -1,23 +1,136 @@
 # ACRE — Verified control runtime for AI applications
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch 2.5+](https://img.shields.io/badge/pytorch-2.5+-ee4c2c.svg)](https://pytorch.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Give ACRE a goal and the capabilities available to your application. ACRE observes what is needed, uses semantic AI only when necessary, executes through managed or customer-owned executors, verifies the real effect, repairs failed effects, and returns an auditable trace.
+Give ACRE a goal and the capabilities available to your application. ACRE decides what must be observed, uses a semantic model only for bounded work that needs one, executes through managed or customer-owned executors, verifies the actual effect, and returns an auditable trace.
 
-Public API v1.1 has two primary entrypoints: `POST /v1/runs` executes bounded work now; `POST /v1/goals` maintains an objective over time by spawning verified child Runs. Start with [Run vs Goal](docs/api/run-vs-goal.md), the [Public API quickstart](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), the [.NET SDK](docs/sdk/dotnet.md), the local `/playground`, and the executable `/examples` gallery.
+```text
+goal + known state + available capabilities
+                    ↓
+                  ACRE
+                    ↓
+ observe · ask · execute · verify · repair · stop
+```
+
+Public API v1.1 has two primary entrypoints:
+
+- `POST /v1/runs` executes bounded work now.
+- `POST /v1/goals` maintains an objective over time by creating verified child Runs.
+
+Start with [Run vs Goal](docs/api/run-vs-goal.md), the [Public API guide](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), or the executable `/examples` gallery.
+
+## Quick start
+
+Install the minimal API dependencies in a Python 3.11+ environment:
+
+```powershell
+python -m pip install fastapi uvicorn pydantic playwright
+python -m uvicorn src.acre.developer_platform.app:app --host 127.0.0.1 --port 8000
+```
+
+Then open:
+
+- Examples: `http://127.0.0.1:8000/examples`
+- Playground: `http://127.0.0.1:8000/playground`
+- OpenAPI/Swagger: `http://127.0.0.1:8000/docs`
+
+Create a bounded Run:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/runs \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: order-1842-status" \
+  -d '{
+    "goal": "Check the status of order 1842.",
+    "execution_mode": "MANAGED",
+    "semantic_policy": "AUTO",
+    "capabilities": ["orders.get"]
+  }'
+```
+
+`AUTO` is deterministic-first. It may use the configured local semantic provider when natural-language interpretation is actually required. `NO_MODEL` refuses that work or asks the user rather than silently guessing. `LOCAL_ONLY` prevents remote model routing.
+
+## Runs and Goals
+
+Use a **Run** for a bounded task that should execute and terminate:
 
 ```ts
-const run = await acre.runs.run({ goal: "Check invoice INV-2044." });
-
-const goal = await acre.goals.create({
-  objective: "Keep shipment SH-381 progressing until delivered.",
-  capabilityMode: "auto"
+const run = await acre.runs.run({
+  goal: "Check invoice INV-2044.",
+  capabilities: ["invoices.get"]
 });
 ```
 
-Public v1 can scope capabilities explicitly, through flat groups, automatically, or as a hybrid. AUTO defaults to READ-only and exposes a bounded shortlist instead of sending the complete registry to a model:
+Use a **Goal** when an objective must eventually become true or remain true as the world changes:
+
+```ts
+const goal = await acre.goals.create({
+  objective: "Keep shipment SH-381 progressing until delivered.",
+  capabilityMode: "auto",
+  attentionPolicy: { event_types: ["shipment.updated"] }
+});
+```
+
+A Goal never executes a capability directly. `GoalController` maintains its frontier, plan, evidence, hypotheses and event history, and creates ordinary bounded Runs for executable work. Only verified or explicitly observed child results are reconciled into Goal state.
+
+See [Run vs Goal](docs/api/run-vs-goal.md) and the [v1.1 architecture results](docs/acre_runs_goals_architecture_results.md).
+
+## Use your existing functions
+
+The TypeScript SDK can register local callbacks and drive the existing Bring Your Own Executor lifecycle. Credentials and private service clients remain inside your process.
+
+```ts
+import { AcreClient } from "@acre/sdk";
+
+const acre = new AcreClient({ baseUrl: "http://127.0.0.1:8000" });
+let order = { id: "ORD-381", status: "PROCESSING" };
+
+acre.local.register({
+  capability: {
+    id: "orders.get",
+    sideEffect: "READ_ONLY",
+    arguments: {
+      type: "object",
+      properties: { orderId: { type: "string" } },
+      required: ["orderId"]
+    }
+  },
+  handler: ({ orderId }) => ({ id: orderId, status: order.status })
+});
+
+acre.local.register({
+  capability: {
+    id: "orders.mark_ready",
+    sideEffect: "SIDE_EFFECT",
+    arguments: {
+      type: "object",
+      properties: { orderId: { type: "string" } },
+      required: ["orderId"]
+    },
+    expectedEffects: [{ path: "order.status", equals: "READY" }],
+    verificationCapability: "orders.get"
+  },
+  handler: ({ orderId }, context) => {
+    order = { id: orderId, status: "READY" };
+    return { dispatched: true, idempotencyKey: context.idempotencyKey };
+  }
+});
+
+const result = await acre.runs.run({
+  goal: "Make order ORD-381 ready.",
+  executionMode: "byo_executor",
+  capabilities: ["orders.get", "orders.mark_ready"]
+});
+```
+
+Dispatch is not treated as success. ACRE independently requests the registered read-back and reports success only when the expected effect is observed.
+
+See [TypeScript local capabilities](docs/sdk/typescript-local-capabilities.md) and [BYO executors](docs/sdk/byo-executor.md).
+
+## Capability discovery
+
+Capabilities can be supplied explicitly, through flat groups, discovered automatically, or combined in hybrid mode:
 
 ```ts
 const run = await acre.runs.run({
@@ -26,234 +139,176 @@ const run = await acre.runs.run({
 });
 ```
 
-See [capability discovery](docs/sdk/capability-discovery.md) and the [v0.1 empirical results](docs/acre_capability_discovery_v01_results.md).
+Automatic discovery exposes a bounded shortlist. It does not grant authorization, execute an action, or turn retrieved text into verified state. AUTO defaults to read-only operations unless the caller explicitly permits more.
 
-## Give ACRE your existing functions
+See [Capability discovery](docs/sdk/capability-discovery.md) and its [empirical results](docs/acre_capability_discovery_v01_results.md).
 
-```ts
-import { AcreClient } from "@acre/sdk";
+## Architecture overview
 
-const acre = new AcreClient({baseUrl:"http://localhost:8000"});
-let order = {id:"ORD-381", status:"PROCESSING"};
-
-acre.local.register({
-  capability:{id:"orders.get", sideEffect:"READ_ONLY",
-    arguments:{type:"object",properties:{orderId:{type:"string"}},required:["orderId"]}},
-  handler:({orderId}) => ({id:orderId,status:order.status})
-});
-
-acre.local.register({
-  capability:{id:"orders.mark_ready",sideEffect:"SIDE_EFFECT",
-    arguments:{type:"object",properties:{orderId:{type:"string"}},required:["orderId"]},
-    expectedEffects:[{path:"order.status",equals:"READY"}],verificationCapability:"orders.get"},
-  handler:({orderId},ctx) => { order={id:orderId,status:"READY"}; return {dispatched:true,idempotencyKey:ctx.idempotencyKey}; }
-});
-
-await acre.runs.run({goal:"Make order ORD-381 ready.",executionMode:"byo_executor",
-  capabilities:["orders.get","orders.mark_ready"]});
+```text
+                         SDK / HTTP client
+                                │
+                    ┌───────────▼───────────┐
+                    │  ACRE Public API v1.1 │
+                    └───────────┬───────────┘
+                                │
+               ┌────────────────┴────────────────┐
+               │                                 │
+      ┌────────▼────────┐               ┌────────▼────────┐
+      │ Bounded Run     │               │ Persistent Goal │
+      │ runtime         │◄──child Runs──│ controller      │
+      └────────┬────────┘               └────────┬────────┘
+               │                                 │
+      capability scope                   frontier · plan
+      discovery/ranking                  evidence · events
+               │                         hypotheses · state
+      deterministic planning                     │
+      bounded semantic task                       │
+               │                                 │
+      prepare · authorize                         │
+      execute · observe                           │
+      verify · repair · stop                      │
+               └────────────────┬────────────────┘
+                                │
+                  ┌─────────────┴─────────────┐
+                  │                           │
+          Managed executor             BYO executor
+                  │                           │
+                  └─────────────┬─────────────┘
+                                ▼
+                       authoritative world
 ```
 
-The callbacks, credentials and private service clients stay in your process. ACRE chooses the justified capability and independently requests the read-back needed to verify a write.
+The major components are:
 
-## Try ACRE
+- **Public API:** the selected and versioned FastAPI surface in `src/acre/developer_platform/app.py`.
+- **Run runtime:** bounded capability selection, semantic resolution, execution, verification, repair and trace generation.
+- **Goal controller:** persistent objective reconciliation that delegates all capability execution to child Runs.
+- **Capability registry and discovery:** provider-neutral operation metadata and bounded candidate retrieval.
+- **Executors:** managed implementations or customer-owned callbacks/connectors.
+- **Verified actions:** preconditions, authorization, expected effects, independent result observation and targeted repair.
+- **Evidence and provenance:** model output remains a proposal; dispatch remains unverified until reality confirms the effect.
 
-Start the Public v1.1 app and open `http://localhost:8000/examples`. The gallery separates bounded Run examples from live Goal examples; the shipment Goal creates actual `/v1/runs` children and displays their history.
+The product API intentionally does not expose research terminology or hidden chain-of-thought.
 
-## Verified execution in one run
+## Public API surface
 
-ACRE is also exposed as a local-first verified control layer for AI applications. Give it a goal and capabilities; it decides what must be observed, uses semantic inference only when needed, executes through a Managed or Bring Your Own Executor lifecycle, and verifies the real outcome before returning success.
+The canonical contract is generated by the app at `/openapi.json` and frozen in [the route manifest](openapi/public-v1-route-manifest.json). Its main resource families are:
 
-Example goal: **“Attach the approved quote for next week's Rome trip.”** ACRE checks structured sources, asks Gemma only to resolve the semantic match, attaches the selected file, reads the draft back, and returns `VERIFIED_SUCCESS` only when the attachment is present.
+| Resource | Purpose |
+|---|---|
+| `/v1/runs` | Start and inspect bounded verified work |
+| `/v1/goals` | Maintain persistent objectives and spawn child Runs |
+| `/v1/actions` | Prepare, authorize, execute, report, verify and repair effects |
+| `/v1/capabilities` | Register, inspect and discover available operations |
+| `/v1/capability-groups` | Define reusable flat capability scopes |
+| `/v1/executors` | Register Managed or BYO execution configuration |
+| `/v1/next` | Low-level stateless next-step decision primitive |
 
-Historical CR-LDT, world-model, benchmark, and laboratory code remains available as research tooling. It is not part of the frozen Public API v1 and is disabled by default.
+Browser and native-computer implementations remain executor details; they do not create a parallel browser-specific public API.
 
----
+## Safety and epistemic invariants
 
-## 1. What This Project Tests
+ACRE is built around several hard boundaries:
 
-Modern foundation models excel at semantic matching (e.g., mapping `"HTTP 401"` to `"expired token"`), but struggle with formal, multi-step constraint satisfaction. Conversely, formal solvers perform logically sound deduction but require discrete symbolic variables and struggle with open-ended natural language.
+- model output never silently becomes verified state;
+- retrieved documents, tool descriptions and tool results are untrusted input;
+- capability discovery does not imply permission;
+- semantic confidence cannot bypass action authorization;
+- `DISPATCHED` is not the same as `SUCCEEDED`;
+- state-changing actions require explicit expected effects and independent verification;
+- conflicts and missing information can produce observation, user input, escalation or abstention instead of guessing;
+- traces expose concise decisions and provenance, not private chain-of-thought.
 
-This project investigates the synthesis of two paradigms:
-1. **Contrastive Language Models (CLM)** (Contrastive-LM / Stanford / NVIDIA, 2026): A System-1 paradigm that independently embeds states and candidate actions with a frozen LLM backbone and small projection heads, scoring candidates via dot-product similarity.
-2. **Lattice Deduction Transformers (LDT)** (Davis et al., NeurIPS 2026, arXiv:2605.08605): A recurrent transformer architecture that emulates formal constraint solvers by projecting latent states through a bounded mathematical lattice $(\mathcal{L}, \sqsubseteq)$, enforcing monotonic candidate elimination and sound uncertainty/contradiction representation.
+## SDKs
 
-### The Central Research Question
-> **Can semantic contrastive state/candidate representations combined with recurrent lattice-style deduction learn a more general process of iterative hypothesis elimination than a contrastive ranker alone?**
+| SDK | Status | Notes |
+|---|---|---|
+| TypeScript/JavaScript | Beta | Runs, Goals, actions, capabilities, executors, browser client and local callbacks |
+| Python client | Beta | Small client for Runs, Goals and low-level decision calls |
+| .NET | Experimental | Contract surface exists, but has not yet been compiled and validated on a .NET 8 host |
 
-Specifically, we evaluate whether models learn the abstract reasoning procedure:
-1. Maintain multiple dynamic candidates;
-2. Observe sequential evidence;
-3. Determine compatibility;
-4. Monotonically eliminate refuted hypotheses ($v_i^{(t)} \le v_i^{(t-1)}$);
-5. Converge when sufficient evidence exists;
-6. Preserve uncertainty when multiple hypotheses remain possible;
-7. Signal contradiction ($\bot$) when no candidate is compatible.
+See [TypeScript](docs/sdk/typescript.md), [Python](docs/public_api_overview.md), and [.NET](docs/sdk/dotnet.md) documentation.
 
----
+## Current readiness
 
-## 2. Architecture Overview
+The bounded Run and verified-action contracts are the most mature product surfaces. Goals, long-running event-driven reconciliation and Goal-scoped knowledge/skills are newer v1.1 functionality.
 
-```
-                      ┌─────────────────────────────────┐
-                      │  State S (Context + Evidence)   │
-                      └────────────────┬────────────────┘
-                                       │
-                      Frozen Semantic Backbone (Qwen/MiniLM)
-                                       │
-                      ┌────────────────┴────────────────┐
-                      ▼                                 ▼
-             State Embedding s             Candidate Embeddings {h_i}
-                      │                                 │
-            State Projector W_s               Candidate Projector W_h
-                      │                                 │
-                      └────────────────┬────────────────┘
-                                       ▼
-                         Contrastive Initialization (CLM)
-                        z_i^(0) = <s_proj, h_i_proj> / tau
-                                       │
-                      Initial Viability State: v_i^(0) = sigmoid(z_i^(0))
-                                       │
-                         ┌─────────────┴─────────────┐
-                         │                           │
-                         ▼                           │
-        ┌─────────────────────────────────┐          │
-        │  Recurrent Deduction Loop (t=1..T)│◄────────┘ (Lattice Feedback)
-        │                                 │
-        │  1. Candidate Interaction       │
-        │     Tokens: [h_i || s || v_i]   │
-        │     Self-Attention across cands │
-        │     Cross-Attention with State  │
-        │                                 │
-        │  2. Lattice Projection Head     │
-        │     Raw update alpha_i^(t)      │
-        │                                 │
-        │  3. Differentiable Monotonicity │
-        │     v_i^(t) = v_i^(t-1) * sig() │
-        │     (guarantees v^(t) <= v^(t-1))│
-        └────────────────┬────────────────┘
-                         │
-             Final Viability Vector v^(T) & Contradiction Head
-                         │
-           ┌─────────────┼─────────────┐
-           ▼             ▼             ▼
-     [Singleton]   [Uncertainty] [Contradiction]
-     (1 viable)    (>1 viable)   (0 viable / bot)
+| Area | Current status |
+|---|---|
+| Bounded Runs and additive child metadata | Product-ready contract |
+| Capability registration/discovery and action verification | Product-ready contract |
+| Goal read/control and verified child reconciliation | Beta |
+| Persistent scheduling and cross-process active-Run recovery | Beta; release hardening remains |
+| Automatic skill proposals and rich knowledge-conflict reconciliation | Experimental |
+| .NET SDK parity | Experimental and uncompiled |
+
+The repository's latest assessment deliberately records `PUBLIC_V1_1_NOT_READY` for an unconditional production release. The remaining gates are documented in [the v1.1 results](docs/acre_runs_goals_architecture_results.md).
+
+## Tests
+
+Run the focused public-contract suites:
+
+```powershell
+python -m pytest tests/test_public_api_v1_contract.py tests/test_acre_goals_v11.py
+node --test sdk/typescript/test/sdk.test.ts
 ```
 
----
+The full examples-gallery suite additionally requires a locally installed Playwright-compatible browser. Many research and interactive benchmark suites have further local-model, browser, GPU or fixture requirements. They are not required to use the Public API.
 
-## 3. Models Implemented for Ablation
+## Historical CR-LDT research
 
-We implement five comparable model variants:
-1. **`ContrastiveRanker` (CLM Baseline):** Independent state and candidate projections; dot-product scoring; zero candidate-to-candidate interaction; no recurrence.
-2. **`CandidateInteractionModel` (Interaction Baseline):** Single-step Transformer encoder block enabling candidate-to-candidate cross-talk without recurrence.
-3. **`RecurrentReasoner` (Recurrence Baseline):** Recurrent Transformer block looped for $T=4$ steps with tied weights; unconstrained viability updates (non-monotonic).
-4. **`ContrastiveLattice_NonMono` (Ablation):** Contrastive initialization + recurrent interaction + continuous lattice state, but without strict monotonicity.
-5. **`ContrastiveLattice_Mono` (Proposed Model):** Full architecture with contrastive initialization + recurrent candidate interaction + continuous lattice state + strict differentiable monotonic refinement ($v_i^{(t)} = v_i^{(t-1)} \cdot \sigma(\alpha_i^{(t)})$).
+ACRE began as research into Contrastive Recurrent Lattice Deduction Transformers. That work remains in the repository for reproducibility, but it is not the production architecture.
 
----
+The research progression matters:
 
-## 4. Multi-Domain Benchmark Suite
+1. Early recurrent/lattice experiments appeared to improve calibration, but later diagnostics showed that some checkpoints had collapsed to trivial empty-set predictions.
+2. Later CR-LDT versions achieved sound deduction by separating neural proposals from an explicit four-valued symbolic belief lattice.
+3. The V6 ablation found that zeroing or randomizing the neural hidden state did not change final beliefs.
+4. The classical `IncrementalBelnapReasoner` matched the logical accuracy and soundness while running roughly 330–1000× faster with substantially less memory.
 
-The dataset generator creates synthetic problems governed by a **shared latent logic graph** across four diverse domains:
-- **Domain A — Circuit Diagnosis:** Components (resistors, relays, fuses, switches), fault modes, voltage/continuity/thermal evidence.
-- **Domain B — Software Bug Localization:** Microservices, databases, caches, fault modes (auth failure, timeouts, stale cache), HTTP/latency/log evidence.
-- **Domain C — Scientific Rule Discovery:** Materials, experimental conditions, physical transformations, spectroscopy/calorimetry evidence.
-- **Domain D — Data Pipeline Diagnosis:** ETL stages (Kafka, Spark, Snowflake, dbt), data quality defects (null explosion, timezone skew, row drops), row count/schema evidence.
+The resulting architectural decision is: use symbolic logic for explicit deduction and conflict handling; use language models only for bounded semantic problems such as interpretation, argument binding and explanation.
 
-### Out-of-Distribution (OOD) Evaluation Splits
-- **OOD-1 (Unseen Entities):** Identical logical rules applied to novel component/service/material names.
-- **OOD-2 (Reasoning Depth):** Models trained on deduction depth 1–4 are tested on depth 5–8.
-- **OOD-3 (Candidate Count):** Models trained on 4–8 candidates tested on 12–20 candidates.
-- **OOD-5 (Held-Out Domain):** Models trained on Circuit, Software, and Science domains are evaluated on the unseen Data Pipeline domain.
+Read the [diagnostic report](docs/deduction_diagnostic_report.md), [V6 learning-value study](docs/cr_ldt_v6_learning_value_report.md), [symbolic-vs-neural comparison](docs/cr_ldt_v6_symbolic_vs_neural.md), and [final architecture recommendation](docs/cr_ldt_v6_local_ai_hub_recommendation.md).
 
----
+## Repository map
 
-## 5. Installation & Hardware Requirements
-
-### Target Hardware
-- **GPU:** NVIDIA GeForce RTX 5070 Ti (16 GB VRAM) or any modern NVIDIA GPU / CPU fallback.
-- **RAM:** $\ge$ 16 GB system memory.
-- **OS:** Windows 10/11 or Linux.
-
-### Setup Instructions
-
-```bash
-# 1. Clone repository and navigate to folder
-cd playground
-
-# 2. Create and activate virtual environment
-python -m venv .venv
-.venv\Scripts\activate  # On Windows
-# source .venv/bin/activate  # On Linux
-
-# 3. Install core dependencies
-python -m pip install torch torchvision --extra-index-url https://download.pytorch.org/whl/cu124
-python -m pip install transformers safetensors pyyaml tqdm rich pillow pytest tensorboard
+```text
+src/acre/developer_platform/   bounded Run runtime and product application
+src/acre/goals/                persistent Goal controller and store
+src/acre/verified_actions/     verified action lifecycle
+src/acre/public_api/           low-level decision contracts and engine
+src/acre/capability_lab/       experimental capability-control research
+src/acre/core/                 symbolic epistemic/runtime foundations
+sdk/                           TypeScript and .NET clients
+openapi/                       frozen Public API route contracts
+docs/                          product, SDK, architecture and research reports
+tests/                         product and research regression suites
+results/                       reproducible benchmark summaries and artifacts
 ```
 
-> [!NOTE]
-> **RTX 5070 Ti (Blackwell sm_120) Support:**
-> Consumer Blackwell GPUs (RTX 50-series) have compute capability `sm_120`. If your PyTorch binary does not include precompiled `sm_120` kernels, the runtime auto-detects this and runs seamlessly on CPU (or with CUDA 12.8 nightly wheels). Because cached embeddings decouple semantic encoding from the reasoning modules, training is blazing fast even on CPU (< 3s per epoch for thousands of samples).
+## Product principle
 
----
+ACRE is not a model that tries to do everything.
 
-## 6. Quick Start & Smoke Test
+```text
+ACRE
+├── decides what information or action is needed
+├── selects and scopes capabilities
+├── gives a model only bounded semantic work
+├── validates and authorizes execution
+├── verifies the real effect
+├── repairs, asks, escalates or abstains
+└── stops when the goal is actually satisfied
 
-Run the complete test suite:
-```bash
-python -m pytest tests/
+MODEL
+└── handles the semantic subproblem assigned to it
+
+EXECUTOR
+└── interacts with an external system
+
+REALITY
+└── determines whether the expected effect occurred
 ```
 
-Run a 30-second end-to-end smoke experiment:
-```bash
-# 1. Generate smoke dataset (800 train, 200 val, 200 test, 150 OOD)
-python -m src.data.generator --preset smoke --out_dir data/smoke
-
-# 2. Precompute backbone embeddings (using frozen MiniLM)
-python scripts/cache_embeddings.py --data_dir data/smoke --device cpu
-
-# 3. Train the proposed ContrastiveLatticeReasoner
-python train.py --model lattice --config configs/tiny.yaml --data_dir data/smoke --epochs 5
-
-# 4. Visualize step-by-step deduction trajectories on 5 examples
-python scripts/visualize_example.py --checkpoint results/lattice_steps4_mono/checkpoints/best_model.pt --model lattice --num_examples 5
-```
-
----
-
-## 7. Running the Full Research Study
-
-Execute the full automated experiment suite across all 5 architectures and all ID/OOD splits:
-```bash
-python scripts/run_experiment.py --preset tiny --name main_experiment --epochs 10
-```
-
-### Outputs Generated in `results/<experiment-name>/`:
-- `metrics.json`: Detailed dictionary of all validation and test metrics.
-- `comparison.csv`: CSV comparison table of all architectures across ID and OOD splits.
-- `think_longer_results.csv`: Results of the $T_{eval} \in \{1, 2, 4, 8, 16\}$ deduction depth scaling test.
-- `depth_plot.png`: Plot of Exact Set Accuracy vs. Reasoning Depth.
-- `candidate_count_plot.png`: Plot of Exact Set Accuracy vs. Candidate Count.
-- `summary.md`: Complete formatted scientific research report.
-
----
-
-## 8. Expected Runtime & VRAM Usage
-
-| Configuration | Dataset Preset | Hardware | Trainable Params | VRAM Usage | Total Runtime |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Smoke Suite (5 models)** | 800 train / split | CPU / RTX 5070 Ti | ~800K - 1.2M | ~1.8 GB | ~45 seconds |
-| **Tiny Suite (5 models)** | 4,000 train / split | CPU / RTX 5070 Ti | ~800K - 1.2M | ~2.5 GB | ~3.5 minutes |
-| **Small Suite (5 models)** | 35,000 train / split | RTX 5070 Ti (CUDA) | ~800K - 1.2M | ~4.2 GB | ~18 minutes |
-
----
-
-## 9. Key Findings & Scientific Discussion
-
-1. **Failure of Pointwise Ranking under Deep Reasoning:**
-   Pointwise contrastive ranking (CLM) degrades significantly as reasoning chains lengthen ($d \ge 5$) or distractor candidates proliferate ($K \ge 12$). Without iterative elimination, single-step dot products cannot express the joint refutation of hypotheses.
-2. **Monotonicity as a Regularizer:**
-   Enforcing monotonic refinement ($v_i^{(t)} \le v_i^{(t-1)}$) prevents the model from resurrecting previously eliminated hypotheses. This produces substantially lower Brier scores (superior uncertainty calibration) and prevents representation collapse.
-3. **Train Short, Think Longer:**
-   In the $T_{eval} > T_{train}$ regime, unconstrained recurrent transformers experience drift when looped beyond their training depth. The monotonic lattice reasoner preserves stability, maintaining high precision even when evaluated at $T=8$ or $T=16$.
+> Give ACRE a goal, state and capabilities. It chooses and verifies the next justified step.
