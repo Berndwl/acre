@@ -35,10 +35,10 @@ def register(capability_id, operation="READ", *, workspace="local", enabled=True
     ))
 
 
-def test_public_contract_expands_to_exactly_35_operations():
+def test_public_contract_expands_to_v11_55_operations():
     schema = create_app(False).openapi()
     operations = {(method.upper(), path) for path, item in schema["paths"].items() for method, value in item.items() if isinstance(value, dict) and "responses" in value}
-    assert len(operations) == 35
+    assert len(operations) == 55
     assert {("GET","/v1/capability-groups"),("POST","/v1/capability-groups"),("GET","/v1/capability-groups/{group_id}"),
         ("PUT","/v1/capability-groups/{group_id}"),("DELETE","/v1/capability-groups/{group_id}"),("POST","/v1/capabilities/discover")} <= operations
 

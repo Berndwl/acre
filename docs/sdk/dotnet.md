@@ -1,6 +1,6 @@
 # .NET SDK
 
-The experimental contract now includes `CapabilityMode`, `CapabilityPolicy`, `CapabilityGroup`, `CapabilityDiscoveryRequest`, `client.CapabilityGroups` and `client.Capabilities.DiscoverAsync(...)`. Run serialization supports EXPLICIT, GROUPS, AUTO and HYBRID scope.
+The experimental contract now includes `CapabilityMode`, `CapabilityPolicy`, `CapabilityGroup`, `CapabilityDiscoveryRequest`, `client.CapabilityGroups`, `client.Capabilities.DiscoverAsync(...)`, and a `GoalsClient` for create/get/control/frontier/plan/history/event operations. Run serialization supports EXPLICIT, GROUPS, AUTO and HYBRID scope.
 
 Status remains **EXPERIMENTAL_UNCOMPILED**: no .NET toolchain was available in this environment, so these additions were not promoted to BETA.
 
@@ -17,6 +17,10 @@ var result = await acre.Runs.RunWithLocalExecutorsAsync(
 var frontier = await acre.Runs.FrontierAsync(result.RunId);
 var evidence = await acre.Runs.EvidenceAsync(result.RunId);
 var resumed = await acre.Runs.ResumeAsync(result.RunId, "resume-once");
+
+var goal = await acre.Goals.CreateAsync(new GoalRequest(
+    "Keep shipment SH-381 progressing until delivered."));
+var childRuns = await acre.Goals.RunsAsync(goal.GoalId);
 ```
 
 The project could not be compiled in the milestone host because no .NET runtime or compiler is installed. The API surface was aligned by inspection but remains Experimental until built and tested on a .NET 8 host.

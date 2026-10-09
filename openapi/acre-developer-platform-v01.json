@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ACRE Public API",
-    "description": "ACRE is a verified control runtime for AI applications. Start with POST /v1/runs.",
-    "version": "1.0.0"
+    "description": "ACRE is a verified control runtime. Use POST /v1/runs for bounded execution or POST /v1/goals for a persistent objective.",
+    "version": "1.1.0"
   },
   "paths": {
     "/v1/runs": {
@@ -1731,6 +1731,854 @@
         }
       }
     },
+    "/v1/goals": {
+      "post": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Create a persistent objective controller",
+        "operationId": "create_goal_v1_goals_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "List persistent goals",
+        "operationId": "list_goals_v1_goals_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "local",
+              "title": "Workspace Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}": {
+      "get": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Read a persistent goal",
+        "operationId": "get_goal_v1_goals__goal_id__get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Revise mutable goal configuration",
+        "operationId": "patch_goal_v1_goals__goal_id__patch",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/pause": {
+      "post": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Pause autonomous scheduling",
+        "operationId": "pause_goal_v1_goals__goal_id__pause_post",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/resume": {
+      "post": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Resume a paused goal",
+        "operationId": "resume_goal_v1_goals__goal_id__resume_post",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/cancel": {
+      "post": {
+        "tags": [
+          "Goals"
+        ],
+        "summary": "Cancel a goal without deleting history",
+        "operationId": "cancel_goal_v1_goals__goal_id__cancel_post",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/state": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read reconciled objective state",
+        "operationId": "goal_state_v1_goals__goal_id__state_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/frontier": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read open and satisfied requirements",
+        "operationId": "goal_frontier_v1_goals__goal_id__frontier_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/plan": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read the current bounded plan",
+        "operationId": "goal_plan_v1_goals__goal_id__plan_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/evidence": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read verified or observed child-run evidence",
+        "operationId": "goal_evidence_v1_goals__goal_id__evidence_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/hypotheses": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read goal-owned hypotheses",
+        "operationId": "goal_hypotheses_v1_goals__goal_id__hypotheses_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/knowledge": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read shared knowledge referenced by this goal",
+        "operationId": "goal_knowledge_v1_goals__goal_id__knowledge_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/skills": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read validated shared skills applicable to this goal",
+        "operationId": "goal_skills_v1_goals__goal_id__skills_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/skills/{skill_id}/validate": {
+      "post": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Validate a referenced skill for this goal",
+        "operationId": "validate_goal_skill_v1_goals__goal_id__skills__skill_id__validate_post",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Skill Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillValidation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/runs": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "List bounded child runs",
+        "operationId": "goal_runs_v1_goals__goal_id__runs_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/trace": {
+      "get": {
+        "tags": [
+          "Goal Introspection"
+        ],
+        "summary": "Read high-level goal decisions without child action detail",
+        "operationId": "goal_trace_v1_goals__goal_id__trace_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/{goal_id}/events": {
+      "get": {
+        "tags": [
+          "Goal Events"
+        ],
+        "summary": "Stream high-level goal events as SSE",
+        "operationId": "goal_events_v1_goals__goal_id__events_get",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Goal Events"
+        ],
+        "summary": "Publish an untrusted event to one goal",
+        "operationId": "publish_goal_event_v1_goals__goal_id__events_post",
+        "parameters": [
+          {
+            "name": "goal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Goal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalEvent"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/goals/events": {
+      "post": {
+        "tags": [
+          "Goal Events"
+        ],
+        "summary": "Publish an untrusted event for attention matching",
+        "operationId": "publish_global_goal_event_v1_goals_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -2424,6 +3272,267 @@
         ],
         "title": "ExecutorRequest"
       },
+      "GoalCreate": {
+        "properties": {
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Objective"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ACHIEVEMENT",
+              "MAINTENANCE"
+            ],
+            "title": "Kind",
+            "default": "ACHIEVEMENT"
+          },
+          "execution_mode": {
+            "type": "string",
+            "enum": [
+              "MANAGED",
+              "BYO_EXECUTOR"
+            ],
+            "title": "Execution Mode",
+            "default": "MANAGED"
+          },
+          "semantic_policy": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "NO_MODEL",
+              "LOCAL_ONLY"
+            ],
+            "title": "Semantic Policy",
+            "default": "AUTO"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "capability_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EXPLICIT",
+                  "GROUPS",
+                  "AUTO",
+                  "HYBRID"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability Mode"
+          },
+          "capability_groups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capability Groups"
+          },
+          "capability_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Capability Policy"
+          },
+          "policies": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Policies"
+          },
+          "learning_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Learning Policy"
+          },
+          "attention_policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Attention Policy"
+          },
+          "budgets": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Budgets"
+          },
+          "context": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Context"
+          },
+          "state": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "State"
+          },
+          "requirements": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "hypotheses": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Hypotheses"
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "local"
+          }
+        },
+        "type": "object",
+        "required": [
+          "objective"
+        ],
+        "title": "GoalCreate",
+        "example": {
+          "capabilities": [
+            "orders.get"
+          ],
+          "execution_mode": "MANAGED",
+          "kind": "ACHIEVEMENT",
+          "objective": "Keep order 1842 moving until delivery is verified.",
+          "policies": {
+            "attention_policy": {
+              "event_types": [
+                "ORDER_UPDATED"
+              ]
+            }
+          }
+        }
+      },
+      "GoalEvent": {
+        "properties": {
+          "event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Id"
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "local"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "external"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Type"
+          },
+          "entity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "GoalEvent"
+      },
+      "GoalPatch": {
+        "properties": {
+          "objective": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objective"
+          },
+          "policies": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policies"
+          },
+          "budgets": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budgets"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GoalPatch"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2624,6 +3733,40 @@
           }
         ]
       },
+      "SkillValidation": {
+        "properties": {
+          "held_out_success": {
+            "type": "boolean",
+            "title": "Held Out Success",
+            "default": false
+          },
+          "failure_injection_passed": {
+            "type": "boolean",
+            "title": "Failure Injection Passed",
+            "default": false
+          },
+          "success_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Success Rate"
+          },
+          "failure_classes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Failure Classes"
+          }
+        },
+        "type": "object",
+        "title": "SkillValidation"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -2670,6 +3813,18 @@
     {
       "name": "Runs",
       "description": "Start and manage verified ACRE goal execution."
+    },
+    {
+      "name": "Goals",
+      "description": "Create and control persistent objectives that spawn bounded Runs."
+    },
+    {
+      "name": "Goal Introspection",
+      "description": "Inspect persistent frontier, evidence, plans, knowledge and child Runs."
+    },
+    {
+      "name": "Goal Events",
+      "description": "Feed untrusted world changes into goal attention and reconciliation."
     },
     {
       "name": "Trace",

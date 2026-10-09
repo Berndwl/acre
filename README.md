@@ -6,7 +6,16 @@
 
 Give ACRE a goal and the capabilities available to your application. ACRE observes what is needed, uses semantic AI only when necessary, executes through managed or customer-owned executors, verifies the real effect, repairs failed effects, and returns an auditable trace.
 
-The primary API is `POST /v1/runs`. See the [Public API v1 quickstart](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), the [.NET SDK](docs/sdk/dotnet.md), the local `/playground`, and the executable `/examples` gallery.
+Public API v1.1 has two primary entrypoints: `POST /v1/runs` executes bounded work now; `POST /v1/goals` maintains an objective over time by spawning verified child Runs. Start with [Run vs Goal](docs/api/run-vs-goal.md), the [Public API quickstart](docs/api/public-v1.md), the [TypeScript SDK](docs/sdk/typescript.md), the [.NET SDK](docs/sdk/dotnet.md), the local `/playground`, and the executable `/examples` gallery.
+
+```ts
+const run = await acre.runs.run({ goal: "Check invoice INV-2044." });
+
+const goal = await acre.goals.create({
+  objective: "Keep shipment SH-381 progressing until delivered.",
+  capabilityMode: "auto"
+});
+```
 
 Public v1 can scope capabilities explicitly, through flat groups, automatically, or as a hybrid. AUTO defaults to READ-only and exposes a bounded shortlist instead of sending the complete registry to a model:
 
@@ -48,7 +57,7 @@ The callbacks, credentials and private service clients stay in your process. ACR
 
 ## Try ACRE
 
-Start the Public v1 app and open `http://localhost:8000/examples`. The gallery contains 25 real `POST /v1/runs` workflows, including a verified CRM update that catches false success, multi-source web research with an evidence frontier, and an interactive Bring Your Own Executor flow. Every detail page shows the live trace and the exact cURL, TypeScript, and .NET request.
+Start the Public v1.1 app and open `http://localhost:8000/examples`. The gallery separates bounded Run examples from live Goal examples; the shipment Goal creates actual `/v1/runs` children and displays their history.
 
 ## Verified execution in one run
 

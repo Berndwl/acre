@@ -1,6 +1,12 @@
-# ACRE v2 API (alpha)
+# ACRE v2 API (historical unreleased alpha)
 
-The v2 sub-application exposes 25 operations. Its own schema is available at `/v2/openapi.json`; v1 remains separately documented and frozen.
+> This surface is not mounted by Public API v1.1. Use `/v1/runs` for bounded
+> execution and `/v1/goals` for persistent objectives. See
+> `docs/api/migrating-v2-to-goals.md`.
+
+The historical development sub-application contained 25 operations. Its code
+is retained for research reproducibility, but it has no route in the canonical
+application or OpenAPI document.
 
 ## Route inventory
 

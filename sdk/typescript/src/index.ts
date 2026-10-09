@@ -23,29 +23,27 @@ export interface EvidenceItem { evidence_id:string; subject:string; predicate:st
 export interface EvidenceResponse { items:EvidenceItem[]; }
 export interface FrontierResponse { required:number; satisfied:number; missing:string[]; recommended_next_requirement?:string; complete:boolean; }
 export interface TraceEvent { event_id:string; run_id:string; sequence:number; type:string; timestamp:string; data:Record<string,unknown>; provenance:Record<string,unknown>; }
-export type V2RunStatus = RunStatus|"WAITING_FOR_EVENT"|"EXPERIMENTING"|"REPLANNING";
-export interface V2Requirement {
+export type GoalStatus = "CREATED"|"ACTIVE"|"WAITING_FOR_EVENT"|"WAITING_FOR_USER"|"WAITING_FOR_AUTHORIZATION"|"PAUSED"|"SATISFIED"|"BLOCKED"|"FAILED"|"CANCELLED";
+export interface GoalRequirement {
   id:string; type:string; description:string; target?:Record<string,unknown>; status?:string; depends_on?:string[];
   capability_id?:string; capability_query?:string; arguments?:Record<string,unknown>; priority?:number; optional?:boolean;
 }
-export interface V2RunRequest {
-  goal:string; executionMode?:ExecutionMode; capabilityMode?:CapabilityMode; capabilities?:string[]; capabilityGroups?:string[];
-  capabilityPolicy?:Record<string,unknown>; learningPolicy?:Record<string,unknown>; attentionPolicy?:Record<string,unknown>;
-  budgets?:Record<string,unknown>; context?:Record<string,unknown>; state?:Record<string,unknown>; requirements?:V2Requirement[];
+export interface GoalRequest {
+  objective:string; kind?:"ACHIEVEMENT"|"MAINTENANCE"; executionMode?:ExecutionMode; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY";
+  capabilityMode?:CapabilityMode; capabilities?:string[]; capabilityGroups?:string[]; capabilityPolicy?:Record<string,unknown>;
+  policies?:Record<string,unknown>; learningPolicy?:Record<string,unknown>; attentionPolicy?:Record<string,unknown>;
+  budgets?:Record<string,unknown>; context?:Record<string,unknown>; state?:Record<string,unknown>; requirements?:GoalRequirement[];
   hypotheses?:Array<Record<string,unknown>>; workspaceId?:string;
 }
-export interface V2PendingAction {
-  id:string; run_id:string; requirement_id:string; capability_id:string; arguments:Record<string,unknown>;
-  control_mode:string; status:string; idempotency_key?:string;
+export interface AcreGoal {
+  goal_id:string; workspace_id:string; objective:string; kind:string; status:GoalStatus; revision:number;
+  active_run_id?:string; created_at:string; updated_at:string; links:Record<string,string>;
 }
-export interface V2Run {
-  run_id:string; workspace_id:string; goal:string; status:V2RunStatus; execution_mode:string; capability_mode:string;
-  capabilities:string[]; result:Record<string,unknown>; current_step:number; budgets:Record<string,unknown>;
-  progress:Record<string,unknown>; question?:Record<string,unknown>; pending_action?:V2PendingAction; links:Record<string,string>;
-}
-export interface V2RunHandle extends V2Run {
-  state():Promise<any>; trace():Promise<any>; events():AsyncGenerator<TraceEvent>; frontier():Promise<any>;
-  evidence():Promise<any>; hypotheses():Promise<any>; plan():Promise<any>; cancel():Promise<V2RunHandle>; resume():Promise<V2RunHandle>;
+export interface GoalHandle extends AcreGoal {
+  state():Promise<any>; trace():Promise<any>; events():AsyncGenerator<any>; frontier():Promise<any>; runs():Promise<any>;
+  evidence():Promise<any>; hypotheses():Promise<any>; plan():Promise<any>; knowledge():Promise<any>; skills():Promise<any>;
+  pause():Promise<GoalHandle>; resume():Promise<GoalHandle>; cancel():Promise<GoalHandle>; patch(value:Record<string,unknown>):Promise<GoalHandle>;
+  publishEvent(value:Record<string,unknown>):Promise<any>;
 }
 export interface LocalExecutionContext { runId:string; actionId:string; capabilityId:string; attempt:number; abortSignal:AbortSignal; idempotencyKey:string; metadata:Record<string,unknown>; }
 export type LocalCapabilityHandler<TArgs=Record<string,unknown>,TResult=Record<string,unknown>> = (args:TArgs,context:LocalExecutionContext)=>Promise<TResult>|TResult;
@@ -60,7 +58,6 @@ export interface LocalRegistrationInfo { capabilityId:string; sideEffect:string;
 type LocalEntry = LocalCapabilityRegistration<any,any> & { definition:Record<string,any>; remoteSync:boolean; active:number; queue:Array<()=>void> };
 const TERMINAL = new Set<RunStatus>(["VERIFIED_SUCCESS","VERIFIED_PARTIAL","VERIFIED_FAILURE","BLOCKED","ABSTAINED","CANCELLED"]);
 const ACTIVE = new Set<RunStatus>(["CREATED","RUNNING","REPAIRING"]);
-const V2_TERMINAL = new Set<V2RunStatus>(["VERIFIED_SUCCESS","VERIFIED_PARTIAL","VERIFIED_FAILURE","BLOCKED","ABSTAINED","CANCELLED"]);
 
 function stable(value:any):string {
   if(Array.isArray(value)) return `[${value.map(stable).join(",")}]`;
@@ -204,10 +201,11 @@ export class AcreClient {
     capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,capability_groups:request.capabilityGroups||[],capability_policy:capabilityPolicy?{
       allowed_operations:capabilityPolicy.allowedOperations,denied_operations:capabilityPolicy.deniedOperations,max_auto_candidates:capabilityPolicy.maxAutoCandidates,
       allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{}};}
-  private v2RunPayload(request:V2RunRequest){return {
-    goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capability_mode:String(request.capabilityMode||"EXPLICIT").toUpperCase(),
+  private goalPayload(request:GoalRequest){return {
+    objective:request.objective,kind:request.kind||"ACHIEVEMENT",execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),semantic_policy:request.semanticPolicy||"AUTO",
+    capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,
     capabilities:request.capabilities||[],capability_groups:request.capabilityGroups||[],capability_policy:request.capabilityPolicy||{},
-    learning_policy:request.learningPolicy||{},attention_policy:request.attentionPolicy||{},budgets:request.budgets||{},context:request.context||{},
+    policies:request.policies||{},learning_policy:request.learningPolicy||{},attention_policy:request.attentionPolicy||{},budgets:request.budgets||{},context:request.context||{},
     state:request.state||{},requirements:request.requirements||[],hypotheses:request.hypotheses||[],workspace_id:request.workspaceId||"local"
   };}
   private decorate(run:AcreRun):AcreRunHandle{return Object.assign(run,{
@@ -215,10 +213,12 @@ export class AcreClient {
     evidence:()=>this.runs.evidence(run.run_id),frontier:()=>this.runs.frontier(run.run_id),cancel:async()=>this.decorate(await this.runs.cancel(run.run_id)),
     resume:(request?:RunRequest,idempotencyKey?:string)=>this.runs.resume(run.run_id,request,idempotencyKey),
   });}
-  private decorateV2(run:V2Run):V2RunHandle{return Object.assign(run,{
-    state:()=>this.v2.runs.state(run.run_id),trace:()=>this.v2.runs.trace(run.run_id),events:()=>this.v2Events(run.run_id),
-    frontier:()=>this.v2.runs.frontier(run.run_id),evidence:()=>this.v2.runs.evidence(run.run_id),hypotheses:()=>this.v2.runs.hypotheses(run.run_id),
-    plan:()=>this.v2.runs.plan(run.run_id),cancel:()=>this.v2.runs.cancel(run.run_id),resume:()=>this.v2.runs.resume(run.run_id),
+  private decorateGoal(goal:AcreGoal):GoalHandle{return Object.assign(goal,{
+    state:()=>this.goals.state(goal.goal_id),trace:()=>this.goals.trace(goal.goal_id),events:()=>this.goalEvents(goal.goal_id),
+    frontier:()=>this.goals.frontier(goal.goal_id),evidence:()=>this.goals.evidence(goal.goal_id),hypotheses:()=>this.goals.hypotheses(goal.goal_id),
+    plan:()=>this.goals.plan(goal.goal_id),knowledge:()=>this.goals.knowledge(goal.goal_id),skills:()=>this.goals.skills(goal.goal_id),runs:()=>this.goals.runs(goal.goal_id),
+    pause:()=>this.goals.pause(goal.goal_id),resume:()=>this.goals.resume(goal.goal_id),cancel:()=>this.goals.cancel(goal.goal_id),
+    patch:(value:Record<string,unknown>)=>this.goals.patch(goal.goal_id,value),publishEvent:(value:Record<string,unknown>)=>this.goals.publishEvent(goal.goal_id,value),
   });}
 
   readonly runs={
@@ -260,56 +260,23 @@ export class AcreClient {
     get:async(id:string)=>this.request(`/v1/executors/${encodeURIComponent(id)}`),update:async(id:string,value:Executor)=>this.request(`/v1/executors/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(value)}),delete:async(id:string)=>this.request(`/v1/executors/${encodeURIComponent(id)}`,{method:"DELETE"}),
   };
 
-  /** Explicit v2 surface. Existing v1 methods remain unchanged and are never redirected. */
-  readonly v2={
-    runs:{
-      create:async(request:V2RunRequest):Promise<V2RunHandle>=>this.decorateV2(await this.request("/v2/runs",{method:"POST",body:JSON.stringify(this.v2RunPayload(request))})),
-      get:async(id:string):Promise<V2RunHandle>=>this.decorateV2(await this.request(`/v2/runs/${id}`)),
-      cancel:async(id:string):Promise<V2RunHandle>=>this.decorateV2(await this.request(`/v2/runs/${id}/cancel`,{method:"POST"})),
-      resume:async(id:string):Promise<V2RunHandle>=>this.decorateV2(await this.request(`/v2/runs/${id}/resume`,{method:"POST"})),
-      input:async(id:string,values:Record<string,unknown>):Promise<V2RunHandle>=>this.decorateV2(await this.request(`/v2/runs/${id}/input`,{method:"POST",body:JSON.stringify({values})})),
-      authorize:async(id:string,capabilityId:string):Promise<V2RunHandle>=>this.decorateV2(await this.request(`/v2/runs/${id}/authorize`,{method:"POST",body:JSON.stringify({capability_id:capabilityId})})),
-      state:async(id:string)=>this.request(`/v2/runs/${id}/state`),trace:async(id:string)=>this.request(`/v2/runs/${id}/trace`),
-      events:(id:string)=>this.v2Events(id),frontier:async(id:string)=>this.request(`/v2/runs/${id}/frontier`),
-      evidence:async(id:string)=>this.request(`/v2/runs/${id}/evidence`),hypotheses:async(id:string)=>this.request(`/v2/runs/${id}/hypotheses`),
-      plan:async(id:string)=>this.request(`/v2/runs/${id}/plan`),
-      run:async(request:V2RunRequest):Promise<V2RunHandle>=>{
-        if(String(request.executionMode||"MANAGED").toUpperCase()==="BYO_EXECUTOR")await this.local.sync(request.capabilities);
-        return this.continueV2Run(await this.v2.runs.create(request));
-      }
-    },
-    skills:{
-      list:async(workspaceId="local")=>this.request(`/v2/skills?workspace_id=${encodeURIComponent(workspaceId)}`),
-      create:async(value:Record<string,unknown>)=>this.request("/v2/skills",{method:"POST",body:JSON.stringify(value)}),
-      get:async(id:string)=>this.request(`/v2/skills/${encodeURIComponent(id)}`),
-      replace:async(id:string,value:Record<string,unknown>)=>this.request(`/v2/skills/${encodeURIComponent(id)}`,{method:"PUT",body:JSON.stringify(value)}),
-      delete:async(id:string)=>this.request(`/v2/skills/${encodeURIComponent(id)}`,{method:"DELETE"}),
-      validate:async(id:string,value:Record<string,unknown>)=>this.request(`/v2/skills/${encodeURIComponent(id)}/validate`,{method:"POST",body:JSON.stringify(value)})
-    },
-    knowledge:{
-      list:async(workspaceId="local",environment?:string)=>this.request(`/v2/knowledge?workspace_id=${encodeURIComponent(workspaceId)}${environment?`&environment=${encodeURIComponent(environment)}`:""}`),
-      get:async(id:string)=>this.request(`/v2/knowledge/${encodeURIComponent(id)}`),
-      query:async(value:Record<string,unknown>)=>this.request("/v2/knowledge/query",{method:"POST",body:JSON.stringify(value)})
-    },
-    events:{publish:async(value:Record<string,unknown>)=>this.request("/v2/events",{method:"POST",body:JSON.stringify(value)})},
-    health:async()=>this.request("/v2/health")
+  readonly goals={
+    create:async(request:GoalRequest):Promise<GoalHandle>=>this.decorateGoal(await this.request("/v1/goals",{method:"POST",body:JSON.stringify(this.goalPayload(request))})),
+    get:async(id:string):Promise<GoalHandle>=>this.decorateGoal(await this.request(`/v1/goals/${id}`)),
+    list:async(workspaceId="local",status?:GoalStatus)=>this.request(`/v1/goals?workspace_id=${encodeURIComponent(workspaceId)}${status?`&status=${status}`:""}`),
+    patch:async(id:string,value:Record<string,unknown>):Promise<GoalHandle>=>this.decorateGoal(await this.request(`/v1/goals/${id}`,{method:"PATCH",body:JSON.stringify(value)})),
+    pause:async(id:string):Promise<GoalHandle>=>this.decorateGoal(await this.request(`/v1/goals/${id}/pause`,{method:"POST"})),
+    resume:async(id:string):Promise<GoalHandle>=>this.decorateGoal(await this.request(`/v1/goals/${id}/resume`,{method:"POST"})),
+    cancel:async(id:string):Promise<GoalHandle>=>this.decorateGoal(await this.request(`/v1/goals/${id}/cancel`,{method:"POST"})),
+    state:async(id:string)=>this.request(`/v1/goals/${id}/state`),frontier:async(id:string)=>this.request(`/v1/goals/${id}/frontier`),
+    plan:async(id:string)=>this.request(`/v1/goals/${id}/plan`),evidence:async(id:string)=>this.request(`/v1/goals/${id}/evidence`),
+    hypotheses:async(id:string)=>this.request(`/v1/goals/${id}/hypotheses`),knowledge:async(id:string)=>this.request(`/v1/goals/${id}/knowledge`),
+    skills:async(id:string)=>this.request(`/v1/goals/${id}/skills`),runs:async(id:string)=>this.request(`/v1/goals/${id}/runs`),
+    trace:async(id:string)=>this.request(`/v1/goals/${id}/trace`),events:(id:string)=>this.goalEvents(id),
+    publishEvent:async(id:string,value:Record<string,unknown>)=>this.request(`/v1/goals/${id}/events`,{method:"POST",body:JSON.stringify(value)}),
+    publishGlobalEvent:async(value:Record<string,unknown>)=>this.request("/v1/goals/events",{method:"POST",body:JSON.stringify(value)}),
+    validateSkill:async(id:string,skillId:string,value:Record<string,unknown>)=>this.request(`/v1/goals/${id}/skills/${encodeURIComponent(skillId)}/validate`,{method:"POST",body:JSON.stringify(value)})
   };
-
-  private async continueV2Run(run:V2RunHandle):Promise<V2RunHandle>{
-    while(true){
-      if(V2_TERMINAL.has(run.status)||["WAITING_FOR_USER","WAITING_FOR_AUTHORIZATION","WAITING_FOR_OBSERVATION","WAITING_FOR_EVENT"].includes(run.status))return run;
-      if(run.status==="WAITING_FOR_EXECUTOR"){
-        const action=run.pending_action;if(!action)throw new AcreLocalExecutionError({code:"LOCAL_PENDING_ACTION_MISSING",message:"The v2 run is waiting for an executor but has no pending action.",runId:run.run_id});
-        const entry=this.local.get(action.capability_id);if(!entry)throw new AcreLocalExecutionError({code:"LOCAL_HANDLER_NOT_REGISTERED",message:`No local handler is registered for ${action.capability_id}.`,runId:run.run_id,actionId:action.id});
-        const compatible:PendingAction={action_id:action.id,capability:action.capability_id,arguments:action.arguments||{},purpose:"EXECUTE",idempotency_key:action.idempotency_key};
-        const payload=await this.invokeHandler(run as unknown as AcreRunHandle,compatible,entry);
-        run=this.decorateV2(await this.request(`/v2/runs/${run.run_id}/actions/${action.id}/result`,{method:"POST",body:JSON.stringify({result:payload})}));
-        continue;
-      }
-      if(["CREATED","RUNNING","REPAIRING","REPLANNING","EXPERIMENTING"].includes(run.status)){await new Promise(resolve=>setTimeout(resolve,25));run=await this.v2.runs.get(run.run_id);continue;}
-      return run;
-    }
-  }
 
   private async continueRun(run:AcreRunHandle,options:RunOptions,legacy=false):Promise<AcreRunHandle>{
     while(true){
@@ -382,8 +349,8 @@ export class AcreClient {
   async *events(runId:string):AsyncGenerator<TraceEvent>{
     yield* this.eventsAt(`/v1/runs/${runId}/events`);
   }
-  async *v2Events(runId:string):AsyncGenerator<TraceEvent>{
-    yield* this.eventsAt(`/v2/runs/${runId}/events`);
+  async *goalEvents(goalId:string):AsyncGenerator<any>{
+    yield* this.eventsAt(`/v1/goals/${goalId}/events`);
   }
   private async *eventsAt(path:string):AsyncGenerator<TraceEvent>{
     const transport=this.options.fetch||fetch;const headers:Record<string,string>={};if(this.options.apiKey)headers["X-ACRE-API-Key"]=this.options.apiKey;

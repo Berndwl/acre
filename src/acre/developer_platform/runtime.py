@@ -195,7 +195,9 @@ class DeveloperPlatformRuntime:
                    semantic_policy: str = "AUTO", policy: Optional[Dict[str, Any]] = None, workspace_id: str = "local",
                    idempotency_key: Optional[str] = None, request_id: Optional[str] = None,
                    capability_mode: Optional[str] = None, capability_groups: Optional[List[str]] = None,
-                   capability_policy: Optional[Dict[str, Any]] = None) -> RunRecord:
+                   capability_policy: Optional[Dict[str, Any]] = None, parent_goal_id: Optional[str] = None,
+                   goal_revision: Optional[int] = None, origin: str = "STANDALONE",
+                   trigger_event_id: Optional[str] = None, target_requirement_ids: Optional[List[str]] = None) -> RunRecord:
         if idempotency_key and idempotency_key in self.idempotency: return self.runs[self.idempotency[idempotency_key]]
         groups = list(capability_groups or []); scope_policy = deepcopy(capability_policy or {})
         mode, capabilities, discovery = self._resolve_capability_scope(goal, list(capabilities), workspace_id, capability_mode, groups, scope_policy)
@@ -205,13 +207,17 @@ class DeveloperPlatformRuntime:
         if semantic_policy not in {"AUTO", "NO_MODEL", "LOCAL_ONLY"}: raise ValueError("semantic_policy must be AUTO, NO_MODEL or LOCAL_ONLY")
         run = RunRecord(_id("run"), request_id or _id("req"), workspace_id, goal, execution_mode, capabilities, semantic_policy,
                         deepcopy(context or {}), {"allow_ask_user":True,"allow_repair":True,"max_repair_attempts":2,"max_steps":20,"max_model_calls":8, **(policy or {})},
-                        capability_mode=mode, capability_groups=groups, capability_policy=scope_policy, capability_discovery=deepcopy(discovery))
+                        capability_mode=mode, capability_groups=groups, capability_policy=scope_policy, capability_discovery=deepcopy(discovery),
+                        parent_goal_id=parent_goal_id, goal_revision=goal_revision, origin=origin,
+                        trigger_event_id=trigger_event_id, target_requirement_ids=list(target_requirement_ids or []))
         run.plan = self._choose_plan(goal, capabilities, run.context); self.runs[run.run_id] = run
         if idempotency_key: self.idempotency[idempotency_key] = run.run_id
         self._event(run, "RUN_CREATED", {"goal":goal,"execution_mode":execution_mode,"semantic_policy":semantic_policy,
             "capabilities":capabilities,"supplied_capability_arguments":run.context.get("capability_arguments", {}),
             "semantic_contract":run.context.get("semantic"),"deterministic_argument_bindings":run.context.get("argument_bindings", {}),
-            "stop_when_observed":run.context.get("stop_when_observed", {})})
+            "stop_when_observed":run.context.get("stop_when_observed", {}), "parent_goal_id":parent_goal_id,
+            "goal_revision":goal_revision,"origin":origin,"trigger_event_id":trigger_event_id,
+            "target_requirement_ids":run.target_requirement_ids})
         if mode != "EXPLICIT":
             self._event(run, "CAPABILITY_SCOPE_RESOLVED", {"mode":mode,"groups":groups,"pinned":list(capabilities) if mode == "HYBRID" else []}, "ACRE_DECISION")
             self._event(run, "CAPABILITY_POOL_FILTERED", {"pool_size":discovery.get("retrieval", discovery).get("candidate_pool", 0),

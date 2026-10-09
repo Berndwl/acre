@@ -137,6 +137,11 @@ class RunRecord:
     timing: Dict[str, float] = field(default_factory=lambda: {"total_ms": 0, "model_ms": 0, "execution_ms": 0, "verification_ms": 0, "trace_overhead_ms": 0})
     question: Optional[Dict[str, Any]] = None
     investigation: Optional[Dict[str, Any]] = None
+    parent_goal_id: Optional[str] = None
+    goal_revision: Optional[int] = None
+    origin: str = "STANDALONE"
+    trigger_event_id: Optional[str] = None
+    target_requirement_ids: List[str] = field(default_factory=list)
 
     def public(self, actions: Dict[str, PlatformAction]) -> Dict[str, Any]:
         pending = actions[self.pending_action_id].to_dict() if self.pending_action_id in actions else None
@@ -146,6 +151,9 @@ class RunRecord:
                 "capability_policy":self.capability_policy,"capability_discovery":self.capability_discovery,
                 "result": self.result, "pending_action": pending, "question": self.question,
                 "investigation": self.investigation,
+                "parent_goal_id": self.parent_goal_id, "goal_revision": self.goal_revision,
+                "origin": self.origin, "trigger_event_id": self.trigger_event_id,
+                "target_requirement_ids": self.target_requirement_ids,
                 "usage": self.usage, "timing": self.timing, "actions": [actions[x].to_dict() for x in self.actions if x in actions],
                 "created_at": self.created_at, "updated_at": self.updated_at,
                 "links": {"self": f"/v1/runs/{self.run_id}", "trace": f"/v1/runs/{self.run_id}/trace", "events": f"/v1/runs/{self.run_id}/events"}}

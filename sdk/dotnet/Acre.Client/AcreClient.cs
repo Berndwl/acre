@@ -19,6 +19,16 @@ public sealed record CapabilityDiscoveryRequest(string Query,IReadOnlyList<strin
 public sealed record RunRequest(string Goal, IReadOnlyList<string>? Capabilities = null, ExecutionMode ExecutionMode = ExecutionMode.Managed,
     Dictionary<string,object?>? Context = null, string SemanticPolicy = "AUTO", Dictionary<string,object?>? Policy = null,
     CapabilityMode? CapabilityMode = null,IReadOnlyList<string>? CapabilityGroups = null,CapabilityPolicy? CapabilityPolicy = null);
+public sealed record GoalRequest(string Objective,IReadOnlyList<string>? Capabilities=null,string Kind="ACHIEVEMENT",
+    ExecutionMode ExecutionMode=ExecutionMode.Managed,string SemanticPolicy="AUTO",CapabilityMode? CapabilityMode=null,
+    IReadOnlyList<string>? CapabilityGroups=null,Dictionary<string,object?>? CapabilityPolicy=null,
+    Dictionary<string,object?>? Policies=null,Dictionary<string,object?>? LearningPolicy=null,
+    Dictionary<string,object?>? AttentionPolicy=null,Dictionary<string,object?>? Budgets=null,
+    Dictionary<string,object?>? Context=null,Dictionary<string,object?>? State=null,
+    IReadOnlyList<Dictionary<string,object?>>? Requirements=null,IReadOnlyList<Dictionary<string,object?>>? Hypotheses=null,
+    string WorkspaceId="local");
+public sealed record GoalResult([property:JsonPropertyName("goal_id")] string GoalId,string Objective,string Kind,string Status,int Revision,
+    [property:JsonPropertyName("active_run_id")] string? ActiveRunId,Dictionary<string,string> Links);
 public sealed record PendingAction([property:JsonPropertyName("action_id")] string ActionId, string Capability,
     Dictionary<string,object?> Arguments, string Purpose);
 public sealed record RunResult([property:JsonPropertyName("run_id")] string RunId, string Status,
@@ -29,12 +39,12 @@ public sealed record TraceEvent([property:JsonPropertyName("event_id")] string E
     Dictionary<string,object?> Data, Dictionary<string,object?> Provenance);
 
 public sealed class AcreClient {
-    internal readonly HttpClient Http; public RunsClient Runs { get; } public ActionsClient Actions { get; }
+    internal readonly HttpClient Http; public RunsClient Runs { get; } public GoalsClient Goals { get; } public ActionsClient Actions { get; }
     public CapabilitiesClient Capabilities { get; } public ResourcesClient CapabilityGroups { get; } public ResourcesClient Executors { get; }
     public LocalExecutorRegistry LocalExecutors { get; } = new();
     public AcreClient(AcreClientOptions options) { Http=options.HttpClient??new HttpClient();Http.BaseAddress=options.BaseUrl;
         if(options.ApiKey is not null)Http.DefaultRequestHeaders.Add("X-ACRE-API-Key",options.ApiKey);Runs=new RunsClient(this);
-        Actions=new ActionsClient(this);Capabilities=new CapabilitiesClient(this);CapabilityGroups=new ResourcesClient(this,"capability-groups");Executors=new ResourcesClient(this,"executors"); }
+        Goals=new GoalsClient(this);Actions=new ActionsClient(this);Capabilities=new CapabilitiesClient(this);CapabilityGroups=new ResourcesClient(this,"capability-groups");Executors=new ResourcesClient(this,"executors"); }
 }
 public sealed class LocalExecutorRegistry {
     readonly Dictionary<string,Func<Dictionary<string,object?>,CancellationToken,Task<Dictionary<string,object?>>>> callbacks=new();
@@ -79,6 +89,27 @@ public sealed class RunsClient {
     public async Task<RunResult> CancelAsync(string runId,CancellationToken ct=default)=>await Read(await client.Http.PostAsync($"/v1/runs/{runId}/cancel",null,ct),ct);
     public async Task<RunResult> InputAsync(string runId,string selection,CancellationToken ct=default)=>await Read(await client.Http.PostAsJsonAsync($"/v1/runs/{runId}/input",new{selection},Json,ct),ct);
     static async Task<RunResult> Read(HttpResponseMessage response,CancellationToken ct){var text=await response.Content.ReadAsStringAsync(ct);if(!response.IsSuccessStatusCode)throw new AcreException((int)response.StatusCode,text);return JsonSerializer.Deserialize<RunResult>(text,Json)??throw new JsonException("Invalid ACRE run response");}
+}
+public sealed class GoalsClient {
+    readonly AcreClient client;static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){PropertyNameCaseInsensitive=true};
+    internal GoalsClient(AcreClient client)=>this.client=client;
+    static object Payload(GoalRequest value)=>new{objective=value.Objective,kind=value.Kind,capabilities=value.Capabilities??Array.Empty<string>(),
+        execution_mode=value.ExecutionMode==ExecutionMode.Managed?"MANAGED":"BYO_EXECUTOR",semantic_policy=value.SemanticPolicy,
+        capability_mode=value.CapabilityMode?.ToString().ToUpperInvariant(),capability_groups=value.CapabilityGroups??Array.Empty<string>(),
+        capability_policy=value.CapabilityPolicy??new(),policies=value.Policies??new(),learning_policy=value.LearningPolicy??new(),
+        attention_policy=value.AttentionPolicy??new(),budgets=value.Budgets??new(),context=value.Context??new(),state=value.State??new(),
+        requirements=value.Requirements??Array.Empty<Dictionary<string,object?>>(),hypotheses=value.Hypotheses??Array.Empty<Dictionary<string,object?>>(),workspace_id=value.WorkspaceId};
+    static async Task<GoalResult> Read(HttpResponseMessage response,CancellationToken ct){var text=await response.Content.ReadAsStringAsync(ct);if(!response.IsSuccessStatusCode)throw new AcreException((int)response.StatusCode,text);return JsonSerializer.Deserialize<GoalResult>(text,Json)??throw new JsonException("Invalid ACRE goal response");}
+    public async Task<GoalResult> CreateAsync(GoalRequest value,CancellationToken ct=default)=>await Read(await client.Http.PostAsJsonAsync("/v1/goals",Payload(value),Json,ct),ct);
+    public async Task<GoalResult> GetAsync(string id,CancellationToken ct=default)=>await Read(await client.Http.GetAsync($"/v1/goals/{Uri.EscapeDataString(id)}",ct),ct);
+    public async Task<GoalResult> PauseAsync(string id,CancellationToken ct=default)=>await Read(await client.Http.PostAsync($"/v1/goals/{Uri.EscapeDataString(id)}/pause",null,ct),ct);
+    public async Task<GoalResult> ResumeAsync(string id,CancellationToken ct=default)=>await Read(await client.Http.PostAsync($"/v1/goals/{Uri.EscapeDataString(id)}/resume",null,ct),ct);
+    public async Task<GoalResult> CancelAsync(string id,CancellationToken ct=default)=>await Read(await client.Http.PostAsync($"/v1/goals/{Uri.EscapeDataString(id)}/cancel",null,ct),ct);
+    public async Task<JsonDocument> StateAsync(string id,CancellationToken ct=default)=>JsonDocument.Parse(await client.Http.GetStringAsync($"/v1/goals/{Uri.EscapeDataString(id)}/state",ct));
+    public async Task<JsonDocument> FrontierAsync(string id,CancellationToken ct=default)=>JsonDocument.Parse(await client.Http.GetStringAsync($"/v1/goals/{Uri.EscapeDataString(id)}/frontier",ct));
+    public async Task<JsonDocument> PlanAsync(string id,CancellationToken ct=default)=>JsonDocument.Parse(await client.Http.GetStringAsync($"/v1/goals/{Uri.EscapeDataString(id)}/plan",ct));
+    public async Task<JsonDocument> RunsAsync(string id,CancellationToken ct=default)=>JsonDocument.Parse(await client.Http.GetStringAsync($"/v1/goals/{Uri.EscapeDataString(id)}/runs",ct));
+    public async Task<JsonDocument> PublishEventAsync(string id,object value,CancellationToken ct=default){var response=await client.Http.PostAsJsonAsync($"/v1/goals/{Uri.EscapeDataString(id)}/events",value,Json,ct);return JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));}
 }
 public sealed class ActionsClient {
     readonly AcreClient client;static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web);

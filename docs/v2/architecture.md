@@ -1,6 +1,11 @@
-# ACRE v2 architecture (alpha)
+# ACRE v2 architecture (historical unreleased alpha)
 
-ACRE v2 is an additive control runtime mounted under `/v2`. The frozen v1 application remains the compatibility surface; mounting the v2 sub-application does not add v2 paths to v1's OpenAPI document.
+> Retained as research history only. The canonical architecture is Runs plus
+> Goals under Public API v1.1.
+
+The alpha explored an additive adaptive runtime under `/v2`. Public API v1.1
+instead separates persistent Goal reconciliation from bounded Run execution;
+the alpha sub-application is no longer mounted.
 
 The runtime has one domain-neutral cycle:
 

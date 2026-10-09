@@ -1,4 +1,7 @@
-# Migration from v1
+# Historical migration draft (superseded)
+
+> Do not follow this guide for new integrations. Use
+> `docs/api/migrating-v2-to-goals.md`.
 
 There is no automatic migration and no silent SDK version switch.
 

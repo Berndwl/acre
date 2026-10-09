@@ -1,14 +1,8 @@
-import hashlib
-import json
-
 from src.acre.developer_platform.app import create_app
 from src.acre.v2.api import create_v2_app
 from src.acre.v2.benchmark import DOMAINS, dataset, run_generic_loop_benchmark
 from src.acre.v2.runtime import AdaptiveRuntime
 from src.acre.v2.store import V2Store
-
-
-V1_OPENAPI_SHA256 = "982a04fcfcb7aff99a0a6bf228c7b0cf7607c08e52bee3cdf340dc9d0ba9a415"
 
 
 def runtime(tmp_path):
@@ -27,15 +21,15 @@ def ship_request(**extra):
     value.update(extra); return value
 
 
-def test_v1_openapi_remains_frozen_after_v2_mount():
+def test_v11_canonical_openapi_replaces_unreleased_v2_mount():
     schema = create_app(False).openapi()
     operations = sum(len([m for m in value if m in {"get","post","put","delete","patch"}]) for value in schema["paths"].values())
-    digest = hashlib.sha256(json.dumps(schema, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    assert operations == 35
-    assert digest == V1_OPENAPI_SHA256
+    assert operations == 55
+    assert not any(path.startswith("/v2") for path in schema["paths"])
+    assert len([path for path in schema["paths"] if path.startswith("/v1/goals")]) == 17
 
 
-def test_v2_has_a_separate_coherent_25_operation_openapi():
+def test_unreleased_v2_research_app_remains_reproducible_but_is_not_mounted():
     schema = create_v2_app().openapi()
     operations = sum(len([m for m in value if m in {"get","post","put","delete","patch"}]) for value in schema["paths"].values())
     assert operations == 25

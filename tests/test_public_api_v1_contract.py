@@ -33,7 +33,7 @@ def test_public_route_snapshot_is_exactly_frozen_contract():
     schema = create_app(False).openapi()
     expected = json.loads((ROOT / "openapi/public-v1-routes.json").read_text(encoding="utf-8"))
     assert _operations(schema) == expected
-    assert len(expected) == 35
+    assert len(expected) == 55
 
 
 def test_openapi_31_tags_operation_ids_and_refs_are_valid():
@@ -42,7 +42,8 @@ def test_openapi_31_tags_operation_ids_and_refs_are_valid():
     operation_ids = [x["operationId"] for x in operations]
     assert len(operation_ids) == len(set(operation_ids))
     valid_tags = {x["name"] for x in schema["tags"]}
-    assert valid_tags == {"Runs","Trace","Investigation","Actions","Capabilities","Capability Groups","Executors","Advanced","System"}
+    assert valid_tags == {"Runs","Trace","Investigation","Actions","Capabilities","Capability Groups","Executors","Advanced","System",
+                          "Goals","Goal Introspection","Goal Events"}
     assert all(set(x.get("tags", [])) <= valid_tags for x in operations)
     raw = json.dumps(schema).lower()
     assert not any(term in raw for term in ("v4.1 static reasoning", "v5 world model", "/world", "/compile", "/reason", "/solve", "benchmark gold"))
@@ -62,7 +63,7 @@ def _refs(value):
 
 def test_swagger_redoc_and_health_use_public_schema():
     app = create_app(False); paths = {getattr(x, "path", None) for x in app.routes}
-    assert _endpoint(app, "GET", "/health")()["api_version"] == "v1"
+    assert _endpoint(app, "GET", "/health")()["api_version"] == "v1.1"
     assert app.openapi_url == "/openapi.json" and app.docs_url == "/docs" and app.redoc_url == "/redoc"
     assert {"/docs", "/redoc", "/openapi.json"} <= paths
 
