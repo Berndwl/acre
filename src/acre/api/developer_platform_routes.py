@@ -19,6 +19,29 @@ from src.acre.ui.developer_platform_playground import DEVELOPER_PLATFORM_PLAYGRO
 router = APIRouter()
 
 
+class RunResponseOptions(BaseModel):
+    mode: Literal["RAW", "ANSWER", "AUTO"] = "RAW"
+
+
+class GroundedRunAnswer(BaseModel):
+    """Concise presentation whose evidence references resolve on the Run."""
+    model_config = ConfigDict(extra="allow")
+    status: Literal["ANSWERED", "PARTIAL", "INSUFFICIENT_EVIDENCE", "NEEDS_USER_INPUT"]
+    text: str
+    evidence_refs: List[str] = Field(default_factory=list)
+    missing_requirements: List[str] = Field(default_factory=list)
+
+
+class RunPublicResponse(BaseModel):
+    """Additive public Run representation; unknown future fields are preserved."""
+    model_config = ConfigDict(extra="allow")
+    run_id: str
+    status: str
+    original_request: Optional[str] = None
+    response: RunResponseOptions = Field(default_factory=RunResponseOptions)
+    answer: Optional[GroundedRunAnswer] = None
+
+
 class RunRequest(BaseModel):
     model_config = ConfigDict(json_schema_extra={"examples":[
         {"goal":"Mark order 1842 as shipped.","execution_mode":"MANAGED","capabilities":["orders.get","orders.mark_shipped"]},
@@ -35,6 +58,7 @@ class RunRequest(BaseModel):
     context: Dict[str, Any] = Field(default_factory=dict)
     semantic_policy: str = "AUTO"
     policy: Dict[str, Any] = Field(default_factory=dict)
+    response: RunResponseOptions = Field(default_factory=RunResponseOptions)
     workspace_id: str = "local"
 
 
@@ -77,24 +101,24 @@ def _error(status: int, code: str, message: str, request_id: str, details: Optio
 def _response(run): return run.public(DEVELOPER_PLATFORM.actions)
 
 
-@router.post("/v1/runs", tags=["Runs"], summary="Start a high-level verified ACRE run", responses={404:{"description":"Capability not found"},422:{"description":"Invalid request"}})
+@router.post("/v1/runs", response_model=RunPublicResponse, tags=["Runs"], summary="Start a high-level verified ACRE run", responses={404:{"description":"Capability not found"},422:{"description":"Invalid request"}})
 def create_run(request: RunRequest, idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key"), x_request_id: Optional[str] = Header(None, alias="X-Request-Id")) -> Dict[str, Any]:
     request_id = _request_id(x_request_id)
     try:
         return _response(DEVELOPER_PLATFORM.create_run(request.goal, request.execution_mode.upper(), request.capabilities, request.context,
             request.semantic_policy.upper(), request.policy, request.workspace_id, idempotency_key, request_id,
-            request.capability_mode, request.capability_groups, request.capability_policy))
+            request.capability_mode, request.capability_groups, request.capability_policy, response_mode=request.response.mode))
     except KeyError as exc: _error(404, "CAPABILITY_NOT_FOUND", f"Capability {exc.args[0]!r} was not found.", request_id)
     except ValueError as exc: _error(422, "INVALID_REQUEST", str(exc), request_id)
 
 
-@router.get("/v1/runs/{run_id}", tags=["Runs"], summary="Read current run state")
+@router.get("/v1/runs/{run_id}", response_model=RunPublicResponse, tags=["Runs"], summary="Read current run state")
 def get_run(run_id: str) -> Dict[str, Any]:
     try: return _response(DEVELOPER_PLATFORM.get(run_id))
     except KeyError: _error(404, "RUN_NOT_FOUND", "Run was not found.", _request_id(None))
 
 
-@router.post("/v1/runs/{run_id}/resume", tags=["Runs"], summary="Resume a persisted investigation from its existing evidence frontier",
+@router.post("/v1/runs/{run_id}/resume", response_model=RunPublicResponse, tags=["Runs"], summary="Resume a persisted investigation from its existing evidence frontier",
     responses={200:{"description":"Resumed from persisted frontier","content":{"application/json":{"example":{"run_id":"run_123","status":"RUNNING","investigation":{"coverage":{"satisfied":2,"total":4}}}}}},404:{"description":"Persisted investigation not found"},409:{"description":"Run is not resumable"}})
 def resume_run(run_id: str, request: Optional[RunRequest] = Body(None), idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key")) -> Dict[str, Any]:
     try:
@@ -106,13 +130,13 @@ def resume_run(run_id: str, request: Optional[RunRequest] = Body(None), idempote
     except ValueError as exc: _error(409, "RUN_NOT_RESUMABLE", str(exc), _request_id(None))
 
 
-@router.post("/v1/runs/{run_id}/cancel", tags=["Runs"], summary="Cancel a non-terminal run")
+@router.post("/v1/runs/{run_id}/cancel", response_model=RunPublicResponse, tags=["Runs"], summary="Cancel a non-terminal run")
 def cancel_run(run_id: str) -> Dict[str, Any]:
     try: return _response(DEVELOPER_PLATFORM.cancel(run_id))
     except KeyError: _error(404, "RUN_NOT_FOUND", "Run was not found.", _request_id(None))
 
 
-@router.post("/v1/runs/{run_id}/input", tags=["Runs"], summary="Provide requested user disambiguation")
+@router.post("/v1/runs/{run_id}/input", response_model=RunPublicResponse, tags=["Runs"], summary="Provide requested user disambiguation")
 def run_input(run_id: str, request: InputRequest) -> Dict[str, Any]:
     try: return _response(DEVELOPER_PLATFORM.input(run_id, request.selection))
     except KeyError: _error(404, "RUN_NOT_FOUND", "Run was not found.", _request_id(None))
@@ -190,7 +214,7 @@ def execute_action(action_id: str, idempotency_key: Optional[str] = Header(None,
     except KeyError: _error(404, "ACTION_NOT_FOUND", "Action was not found.", _request_id(None))
 
 
-@router.post("/v1/actions/{action_id}/result", tags=["Actions"], summary="Submit a BYO executor result without granting verified provenance")
+@router.post("/v1/actions/{action_id}/result", response_model=RunPublicResponse, tags=["Actions"], summary="Submit a BYO executor result without granting verified provenance")
 def action_result(action_id: str, request: ResultRequest) -> Dict[str, Any]:
     try: return _response(DEVELOPER_PLATFORM.submit_result(action_id, request.model_dump(mode="json")))
     except KeyError: _error(404, "ACTION_NOT_FOUND", "Action was not found.", _request_id(None))
@@ -215,7 +239,7 @@ def repair_action(action_id: str) -> Dict[str, Any]:
     except KeyError: _error(404, "ACTION_NOT_FOUND", "Action was not found.", _request_id(None))
 
 
-@router.post("/v1/actions/{action_id}/authorize", tags=["Actions"], summary="Authorize a high-impact action separately from semantic confidence")
+@router.post("/v1/actions/{action_id}/authorize", response_model=RunPublicResponse, tags=["Actions"], summary="Authorize a high-impact action separately from semantic confidence")
 def authorize_action(action_id: str) -> Dict[str, Any]:
     try: return _response(DEVELOPER_PLATFORM.authorize(action_id))
     except KeyError: _error(404, "ACTION_NOT_FOUND", "Action was not found.", _request_id(None))

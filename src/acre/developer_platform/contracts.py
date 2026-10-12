@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -121,6 +122,12 @@ class RunRecord:
     capability_groups: List[str] = field(default_factory=list)
     capability_policy: Dict[str, Any] = field(default_factory=dict)
     capability_discovery: Dict[str, Any] = field(default_factory=dict)
+    original_request: Optional[str] = None
+    response_mode: str = "RAW"
+    answer: Optional[Dict[str, Any]] = None
+    evidence: List[Dict[str, Any]] = field(default_factory=list)
+    evidence_revision: int = 0
+    execution_fingerprints: Dict[str, int] = field(default_factory=dict)
     status: str = "CREATED"
     created_at: str = field(default_factory=now)
     updated_at: str = field(default_factory=now)
@@ -133,8 +140,9 @@ class RunRecord:
     mutation_action_id: Optional[str] = None
     awaiting_kind: Optional[str] = None
     usage: Dict[str, Any] = field(default_factory=lambda: {"model_calls": 0, "model_input_tokens": 0, "model_output_tokens": 0,
-        "observations": 0, "actions": 0, "verification_observations": 0, "repair_actions": 0})
-    timing: Dict[str, float] = field(default_factory=lambda: {"total_ms": 0, "model_ms": 0, "execution_ms": 0, "verification_ms": 0, "trace_overhead_ms": 0})
+        "response_finalization_model_calls": 0, "observations": 0, "actions": 0, "verification_observations": 0, "repair_actions": 0})
+    timing: Dict[str, float] = field(default_factory=lambda: {"total_ms": 0, "model_ms": 0, "response_finalization_ms": 0,
+        "execution_ms": 0, "verification_ms": 0, "trace_overhead_ms": 0})
     question: Optional[Dict[str, Any]] = None
     investigation: Optional[Dict[str, Any]] = None
     parent_goal_id: Optional[str] = None
@@ -146,9 +154,11 @@ class RunRecord:
     def public(self, actions: Dict[str, PlatformAction]) -> Dict[str, Any]:
         pending = actions[self.pending_action_id].to_dict() if self.pending_action_id in actions else None
         return {"request_id": self.request_id, "run_id": self.run_id, "workspace_id": self.workspace_id, "status": self.status,
-                "goal": self.goal, "execution_mode": self.execution_mode, "semantic_policy": self.semantic_policy, "capabilities":self.capabilities,
+                "goal": self.goal, "original_request":self.original_request or self.goal,
+                "execution_mode": self.execution_mode, "semantic_policy": self.semantic_policy, "capabilities":self.capabilities,
                 "capability_mode":self.capability_mode,"capability_groups":self.capability_groups,
                 "capability_policy":self.capability_policy,"capability_discovery":self.capability_discovery,
+                "response":{"mode":self.response_mode}, "answer":deepcopy(self.answer) if self.answer is not None else None,
                 "result": self.result, "pending_action": pending, "question": self.question,
                 "investigation": self.investigation,
                 "parent_goal_id": self.parent_goal_id, "goal_revision": self.goal_revision,

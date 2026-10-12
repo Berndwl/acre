@@ -2,11 +2,15 @@ export type ExecutionMode = "MANAGED" | "BYO_EXECUTOR" | "managed" | "byo_execut
 export type CapabilityMode = "EXPLICIT"|"GROUPS"|"AUTO"|"HYBRID"|"explicit"|"groups"|"auto"|"hybrid";
 export type OperationClass = "READ"|"CREATE"|"UPDATE"|"DELETE"|"EXECUTE"|"UNKNOWN";
 export type RunStatus = "CREATED"|"RUNNING"|"WAITING_FOR_EXECUTOR"|"WAITING_FOR_USER"|"WAITING_FOR_AUTHORIZATION"|"WAITING_FOR_OBSERVATION"|"REPAIRING"|"VERIFIED_SUCCESS"|"VERIFIED_PARTIAL"|"VERIFIED_FAILURE"|"BLOCKED"|"ABSTAINED"|"CANCELLED";
+export type RunResponseMode = "RAW"|"ANSWER"|"AUTO"|"raw"|"answer"|"auto";
+export type RunAnswerStatus = "ANSWERED"|"PARTIAL"|"INSUFFICIENT_EVIDENCE"|"NEEDS_USER_INPUT";
+export interface RunResponseOptions { mode:RunResponseMode; }
+export interface RunAnswer { status:RunAnswerStatus; text?:string; evidence_refs:string[]; missing_requirements?:string[]; generation?:"DETERMINISTIC"|"SEMANTIC"; model?:string; }
 export interface CapabilityPolicy { allowedOperations?:OperationClass[]; deniedOperations?:OperationClass[]; maxAutoCandidates?:number; allowHighImpact?:boolean; retrievalStrategy?:"LEXICAL"|"SEMANTIC"|"HYBRID"; }
-export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities?:string[]; capabilityMode?:CapabilityMode; capabilityGroups?:string[]; capabilityPolicy?:CapabilityPolicy; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; }
-export interface RunOptions { onEvent?:(event:TraceEvent)=>void|Promise<void>; }
+export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities?:string[]; capabilityMode?:CapabilityMode; capabilityGroups?:string[]; capabilityPolicy?:CapabilityPolicy; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; response?:RunResponseOptions; }
+export interface RunOptions<TLocalContext=unknown> { onEvent?:(event:TraceEvent)=>void|Promise<void>; localContext?:TLocalContext; }
 export interface PendingAction { action_id:string; capability:string; arguments:Record<string,unknown>; purpose:string; idempotency_key?:string; side_effect?:string; }
-export interface AcreRun { run_id:string; goal?:string; capabilities?:string[]; status:RunStatus; result:Record<string,unknown>; pending_action?:PendingAction; usage:Record<string,number>; links:Record<string,string>; }
+export interface AcreRun { run_id:string; goal?:string; original_request?:string; capabilities?:string[]; status:RunStatus; response?:{mode:"RAW"|"ANSWER"|"AUTO"}; answer?:RunAnswer|null; result:Record<string,unknown>; pending_action?:PendingAction; usage:Record<string,number>; links:Record<string,string>; }
 export interface AcreRunHandle extends AcreRun { trace(view?:"summary"|"full"):Promise<any>; events():AsyncGenerator<TraceEvent>; state():Promise<any>; evidence():Promise<EvidenceResponse>; frontier():Promise<FrontierResponse>; cancel():Promise<AcreRunHandle>; resume(request?:RunRequest,idempotencyKey?:string):Promise<AcreRunHandle>; }
 export interface Capability {
   id:string; name?:string; description?:string; domain?:string; operationClass?:OperationClass; operation_class?:OperationClass;
@@ -45,17 +49,17 @@ export interface GoalHandle extends AcreGoal {
   pause():Promise<GoalHandle>; resume():Promise<GoalHandle>; cancel():Promise<GoalHandle>; patch(value:Record<string,unknown>):Promise<GoalHandle>;
   publishEvent(value:Record<string,unknown>):Promise<any>;
 }
-export interface LocalExecutionContext { runId:string; actionId:string; capabilityId:string; attempt:number; abortSignal:AbortSignal; idempotencyKey:string; metadata:Record<string,unknown>; }
-export type LocalCapabilityHandler<TArgs=Record<string,unknown>,TResult=Record<string,unknown>> = (args:TArgs,context:LocalExecutionContext)=>Promise<TResult>|TResult;
-export interface LocalCapabilityRegistration<TArgs=Record<string,unknown>,TResult=Record<string,unknown>> {
-  capability:Capability; handler:LocalCapabilityHandler<TArgs,TResult>; timeoutMs?:number; maxConcurrency?:number;
+export interface LocalExecutionContext<TLocalContext=unknown> { runId:string; actionId:string; capabilityId:string; attempt:number; abortSignal:AbortSignal; idempotencyKey:string; metadata:Record<string,unknown>; localContext:TLocalContext; }
+export type LocalCapabilityHandler<TArgs=Record<string,unknown>,TResult=Record<string,unknown>,TLocalContext=unknown> = (args:TArgs,context:LocalExecutionContext<TLocalContext>)=>Promise<TResult>|TResult;
+export interface LocalCapabilityRegistration<TArgs=Record<string,unknown>,TResult=Record<string,unknown>,TLocalContext=unknown> {
+  capability:Capability; handler:LocalCapabilityHandler<TArgs,TResult,TLocalContext>; timeoutMs?:number; maxConcurrency?:number;
   sanitizeResult?:(result:TResult)=>Record<string,unknown>; groups?:string[];
 }
 export interface CapabilityGroup { id:string; name:string; description?:string; capabilityIds?:string[]; capability_ids?:string[]; tags?:string[]; metadata?:Record<string,unknown>; workspaceId?:string; workspace_id?:string; }
 export interface CapabilityDiscoveryRequest { query:string; groups?:string[]; allowedOperations?:OperationClass[]; deniedOperations?:OperationClass[]; topK?:number; strategy?:"LEXICAL"|"SEMANTIC"|"HYBRID"; allowHighImpact?:boolean; workspaceId?:string; }
 export interface LocalRegistrationInfo { capabilityId:string; sideEffect:string; registered:true; timeoutMs:number; remoteSync:boolean; }
 
-type LocalEntry = LocalCapabilityRegistration<any,any> & { definition:Record<string,any>; remoteSync:boolean; active:number; queue:Array<()=>void> };
+type LocalEntry = LocalCapabilityRegistration<any,any,any> & { definition:Record<string,any>; remoteSync:boolean; active:number; queue:Array<()=>void> };
 const TERMINAL = new Set<RunStatus>(["VERIFIED_SUCCESS","VERIFIED_PARTIAL","VERIFIED_FAILURE","BLOCKED","ABSTAINED","CANCELLED"]);
 const ACTIVE = new Set<RunStatus>(["CREATED","RUNNING","REPAIRING"]);
 
@@ -146,11 +150,11 @@ export class AcreCapabilityDefinitionConflict extends Error {
   constructor(capabilityId:string,diff:Record<string,{local:any;remote:any}>){super(`Capability ${capabilityId} conflicts with the registered server definition.`);this.code="CAPABILITY_DEFINITION_CONFLICT";this.capabilityId=capabilityId;this.diff=diff;}
 }
 
-class LocalCapabilityRegistry {
+class LocalCapabilityRegistry<TLocalContext=unknown> {
   private entries=new Map<string,LocalEntry>();
-  private client:AcreClient;
-  constructor(client:AcreClient){this.client=client;}
-  register<TArgs=Record<string,unknown>,TResult=Record<string,unknown>>(registration:LocalCapabilityRegistration<TArgs,TResult>):LocalRegistrationInfo {
+  private client:AcreClient<TLocalContext>;
+  constructor(client:AcreClient<TLocalContext>){this.client=client;}
+  register<TArgs=Record<string,unknown>,TResult=Record<string,unknown>>(registration:LocalCapabilityRegistration<TArgs,TResult,TLocalContext>):LocalRegistrationInfo {
     if(!registration.capability?.id)throw new TypeError("Local capability id is required.");
     if(typeof registration.handler!=="function")throw new TypeError("Local capability handler is required.");
     const definition=capabilityPayload(registration.capability);const existing=this.entries.get(registration.capability.id);
@@ -179,12 +183,13 @@ class LocalCapabilityRegistry {
   private info(entry:LocalEntry):LocalRegistrationInfo{return {capabilityId:entry.capability.id,sideEffect:entry.definition.side_effect,registered:true,timeoutMs:entry.timeoutMs||30_000,remoteSync:entry.remoteSync};}
 }
 
-export class AcreClient {
+export class AcreClient<TLocalContext=unknown> {
   readonly options:{baseUrl:string;apiKey?:string;fetch?:typeof fetch;localExecution?:{maxConcurrency?:number;resultReportAttempts?:number}};
-  readonly local:LocalCapabilityRegistry;
+  readonly local:LocalCapabilityRegistry<TLocalContext>;
   private legacyCallbacks=new Map<string,LocalCapabilityHandler>();
   private executing=new Map<string,Promise<AcreRunHandle>>();private outcomes=new Map<string,Record<string,unknown>>();private reported=new Set<string>();
   private controllers=new Map<string,AbortController>();private eventControllers=new Set<AbortController>();private seenEvents=new Map<string,Set<number>>();
+  private runContexts=new Map<string,TLocalContext>();
   private disposed=false;private globalActive=0;private globalQueue:Array<()=>void>=[];
   constructor(options:{baseUrl:string;apiKey?:string;fetch?:typeof fetch;localExecution?:{maxConcurrency?:number;resultReportAttempts?:number}}){this.options=options;this.local=new LocalCapabilityRegistry(this);}
 
@@ -197,10 +202,13 @@ export class AcreClient {
     if(!response.ok)throw new AcreError(response.status,body);return body;
   }
   private groupPayload(value:CapabilityGroup){return {id:value.id,name:value.name,description:value.description||"",capability_ids:value.capability_ids||value.capabilityIds||[],tags:value.tags||[],metadata:value.metadata||{},workspace_id:value.workspace_id||value.workspaceId||"local"};}
-  private runPayload(request:RunRequest){const capabilityPolicy=request.capabilityPolicy;return {goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capabilities:request.capabilities||[],
-    capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,capability_groups:request.capabilityGroups||[],capability_policy:capabilityPolicy?{
+  private runPayload(request:RunRequest){const capabilityPolicy=request.capabilityPolicy;const capabilityMode=request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined;
+    if(capabilityMode==="EXPLICIT"&&(!request.capabilities||request.capabilities.length===0))throw new AcreLocalExecutionError({code:"INVALID_CAPABILITY_SCOPE",message:"Explicit capability mode requires at least one capability."});
+    const responseMode=String(request.response?.mode||"RAW").toUpperCase();if(!["RAW","ANSWER","AUTO"].includes(responseMode))throw new AcreLocalExecutionError({code:"INVALID_RESPONSE_MODE",message:"Response mode must be RAW, ANSWER or AUTO."});
+    return {goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capabilities:request.capabilities||[],
+    capability_mode:capabilityMode,capability_groups:request.capabilityGroups||[],capability_policy:capabilityPolicy?{
       allowed_operations:capabilityPolicy.allowedOperations,denied_operations:capabilityPolicy.deniedOperations,max_auto_candidates:capabilityPolicy.maxAutoCandidates,
-      allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{}};}
+      allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{},response:{mode:responseMode}};}
   private goalPayload(request:GoalRequest){return {
     objective:request.objective,kind:request.kind||"ACHIEVEMENT",execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),semantic_policy:request.semanticPolicy||"AUTO",
     capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,
@@ -230,13 +238,15 @@ export class AcreClient {
     trace:async(id:string,view:"summary"|"full"="summary")=>this.request(`/v1/runs/${id}/trace?view=${view}`),
     events:(id:string)=>this.events(id),state:async(id:string)=>this.request(`/v1/runs/${id}/state`),
     evidence:async(id:string):Promise<EvidenceResponse>=>this.request(`/v1/runs/${id}/evidence`),frontier:async(id:string):Promise<FrontierResponse>=>this.request(`/v1/runs/${id}/frontier`),
-    run:async(request:RunRequest,options:RunOptions={}):Promise<AcreRunHandle>=>{
+    run:async(request:RunRequest,options:RunOptions<TLocalContext>={}):Promise<AcreRunHandle>=>{
       const mode=String(request.executionMode||"MANAGED").toUpperCase();
       if(mode==="BYO_EXECUTOR")await this.local.sync(request.capabilities);
-      return this.continueRun(await this.runs.create(request),options);
+      const run=await this.runs.create(request);if(Object.prototype.hasOwnProperty.call(options,"localContext"))this.runContexts.set(run.run_id,options.localContext as TLocalContext);
+      try{return await this.continueRun(run,options);}finally{this.runContexts.delete(run.run_id);}
     },
-    runWithLocalExecutors:async(request:RunRequest,options:RunOptions={}):Promise<AcreRunHandle>=>{
-      const run=await this.runs.create({...request,executionMode:"BYO_EXECUTOR"});return this.continueRun(run,options,true);
+    runWithLocalExecutors:async(request:RunRequest,options:RunOptions<TLocalContext>={}):Promise<AcreRunHandle>=>{
+      const run=await this.runs.create({...request,executionMode:"BYO_EXECUTOR"});if(Object.prototype.hasOwnProperty.call(options,"localContext"))this.runContexts.set(run.run_id,options.localContext as TLocalContext);
+      try{return await this.continueRun(run,options,true);}finally{this.runContexts.delete(run.run_id);}
     }
   };
 
@@ -278,7 +288,7 @@ export class AcreClient {
     validateSkill:async(id:string,skillId:string,value:Record<string,unknown>)=>this.request(`/v1/goals/${id}/skills/${encodeURIComponent(skillId)}/validate`,{method:"POST",body:JSON.stringify(value)})
   };
 
-  private async continueRun(run:AcreRunHandle,options:RunOptions,legacy=false):Promise<AcreRunHandle>{
+  private async continueRun(run:AcreRunHandle,options:RunOptions<TLocalContext>,legacy=false):Promise<AcreRunHandle>{
     while(true){
       if(TERMINAL.has(run.status)||["WAITING_FOR_USER","WAITING_FOR_AUTHORIZATION","WAITING_FOR_OBSERVATION"].includes(run.status))return run;
       if(run.status==="WAITING_FOR_EXECUTOR"){
@@ -292,7 +302,7 @@ export class AcreClient {
     }
   }
 
-  private async waitForServer(run:AcreRunHandle,options:RunOptions):Promise<AcreRunHandle>{
+  private async waitForServer(run:AcreRunHandle,options:RunOptions<TLocalContext>):Promise<AcreRunHandle>{
     try{for await(const event of this.events(run.run_id)){const seen=this.seenEvents.get(run.run_id)||new Set<number>();this.seenEvents.set(run.run_id,seen);if(!seen.has(event.sequence)){seen.add(event.sequence);await options.onEvent?.(event);}const current=await this.runs.get(run.run_id);if(!ACTIVE.has(current.status))return current;}}
     catch{await new Promise(resolve=>setTimeout(resolve,50));}
     return this.runs.get(run.run_id);
@@ -317,7 +327,7 @@ export class AcreClient {
 
   private async invokeHandler(run:AcreRunHandle,action:PendingAction,entry:LocalEntry):Promise<Record<string,unknown>>{
     await this.acquire(entry);const controller=new AbortController();this.controllers.set(action.action_id,controller);const timeoutMs=entry.timeoutMs||30_000;
-    const context:LocalExecutionContext={runId:run.run_id,actionId:action.action_id,capabilityId:action.capability,attempt:1,abortSignal:controller.signal,idempotencyKey:action.idempotency_key||action.action_id,metadata:entry.capability.metadata||{}};
+    const context:LocalExecutionContext<TLocalContext>={runId:run.run_id,actionId:action.action_id,capabilityId:action.capability,attempt:1,abortSignal:controller.signal,idempotencyKey:action.idempotency_key||action.action_id,metadata:entry.capability.metadata||{},localContext:this.runContexts.get(run.run_id) as TLocalContext};
     let timer:ReturnType<typeof setTimeout>|undefined;
     try{
       const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new AcreLocalExecutionError({code:"LOCAL_HANDLER_TIMEOUT",message:`Local handler exceeded ${timeoutMs}ms.`,retryable:true,runId:run.run_id,actionId:action.action_id}));},timeoutMs);});
@@ -360,5 +370,5 @@ export class AcreClient {
     try{while(true){const {done,value}=await reader.read();buffer+=decoder.decode(value||new Uint8Array(),{stream:!done});const blocks=buffer.split("\n\n");buffer=blocks.pop()||"";for(const block of blocks){const line=block.split("\n").find(row=>row.startsWith("data: "));if(line)yield JSON.parse(line.slice(6));}if(done)break;}if(buffer){const line=buffer.split("\n").find(row=>row.startsWith("data: "));if(line)yield JSON.parse(line.slice(6));}}
     finally{this.eventControllers.delete(controller);try{await reader.cancel();}catch{}}
   }
-  dispose():void{this.disposed=true;for(const controller of [...this.controllers.values(),...this.eventControllers])controller.abort();this.controllers.clear();this.eventControllers.clear();this.globalQueue.splice(0).forEach(resolve=>resolve());}
+  dispose():void{this.disposed=true;for(const controller of [...this.controllers.values(),...this.eventControllers])controller.abort();this.controllers.clear();this.eventControllers.clear();this.runContexts.clear();this.globalQueue.splice(0).forEach(resolve=>resolve());}
 }

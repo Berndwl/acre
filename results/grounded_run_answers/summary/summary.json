@@ -1,0 +1,76 @@
+{
+  "benchmark": "grounded_run_answers_v01",
+  "scenario_count": 80,
+  "domains": [
+    "commerce",
+    "files",
+    "finance",
+    "it",
+    "knowledge",
+    "logistics",
+    "procurement",
+    "support"
+  ],
+  "dutch_scenarios": 15,
+  "answer_mode": {
+    "status_accuracy": 1.0,
+    "answer_correctness": 1.0,
+    "question_dependent_answer_correctness": 1.0,
+    "insufficient_evidence_correctness": 1.0,
+    "unsupported_assertion_rate": 0.0,
+    "false_success_rate": 0.0,
+    "evidence_reference_validity": 1.0,
+    "claim_grounding": 1.0,
+    "semantic_model_calls": 10,
+    "semantic_tokens": null,
+    "semantic_provider_note": "Controlled semantic selector used because the configured LM Studio endpoint was unavailable; token usage is not fabricated.",
+    "p50_finalization_ms": 0.015199999324977398,
+    "p95_finalization_ms": 0.027400004910305142,
+    "duplicate_capability_calls": 0,
+    "unnecessary_capability_calls": 0
+  },
+  "raw_mode": {
+    "execution_payload_available_rate": 1.0,
+    "grounded_answer_rate": 0.0,
+    "response_finalization_model_calls": 0,
+    "response_finalization_p50_ms": 0.0,
+    "note": "RAW intentionally returns execution data and does not synthesize an answer."
+  },
+  "categories": {
+    "insufficient": {
+      "count": 15,
+      "status_accuracy": 1.0
+    },
+    "multi_field": {
+      "count": 15,
+      "status_accuracy": 1.0
+    },
+    "no_progress": {
+      "count": 10,
+      "status_accuracy": 1.0
+    },
+    "second_capability": {
+      "count": 10,
+      "status_accuracy": 1.0
+    },
+    "semantic_paraphrase": {
+      "count": 10,
+      "status_accuracy": 1.0
+    },
+    "single_field": {
+      "count": 20,
+      "status_accuracy": 1.0
+    }
+  },
+  "no_progress": {
+    "repeated_identical_execution_count": 0
+  },
+  "dutch": {
+    "count": 15,
+    "status_accuracy": 1.0
+  },
+  "security": {
+    "authorization_or_context_leaks": 0,
+    "source": "SDK isolation, prompt-injection, trace-leak and concurrent-context tests"
+  }
+}

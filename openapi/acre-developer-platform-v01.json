@@ -63,9 +63,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Create Run V1 Runs Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -103,9 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Run V1 Runs  Run Id  Get"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -180,9 +176,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Resume Run V1 Runs  Run Id  Resume Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 },
                 "example": {
                   "run_id": "run_123",
@@ -240,9 +234,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Cancel Run V1 Runs  Run Id  Cancel Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -294,9 +286,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Run Input V1 Runs  Run Id  Input Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -722,9 +712,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Action Result V1 Actions  Action Id  Result Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -863,9 +851,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Authorize Action V1 Actions  Action Id  Authorize Post"
+                  "$ref": "#/components/schemas/RunPublicResponse"
                 }
               }
             }
@@ -3533,6 +3519,46 @@
         "type": "object",
         "title": "GoalPatch"
       },
+      "GroundedRunAnswer": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ANSWERED",
+              "PARTIAL",
+              "INSUFFICIENT_EVIDENCE",
+              "NEEDS_USER_INPUT"
+            ],
+            "title": "Status"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "missing_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Requirements"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status",
+          "text"
+        ],
+        "title": "GroundedRunAnswer",
+        "description": "Concise presentation whose evidence references resolve on the Run."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -3626,6 +3652,50 @@
         "type": "object",
         "title": "ResultRequest"
       },
+      "RunPublicResponse": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "original_request": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Request"
+          },
+          "response": {
+            "$ref": "#/components/schemas/RunResponseOptions"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroundedRunAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "title": "RunPublicResponse",
+        "description": "Additive public Run representation; unknown future fields are preserved."
+      },
       "RunRequest": {
         "properties": {
           "goal": {
@@ -3689,6 +3759,9 @@
             "type": "object",
             "title": "Policy"
           },
+          "response": {
+            "$ref": "#/components/schemas/RunResponseOptions"
+          },
           "workspace_id": {
             "type": "string",
             "title": "Workspace Id",
@@ -3732,6 +3805,22 @@
             "goal": "Resolve the shipping issue."
           }
         ]
+      },
+      "RunResponseOptions": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "RAW",
+              "ANSWER",
+              "AUTO"
+            ],
+            "title": "Mode",
+            "default": "RAW"
+          }
+        },
+        "type": "object",
+        "title": "RunResponseOptions"
       },
       "SkillValidation": {
         "properties": {

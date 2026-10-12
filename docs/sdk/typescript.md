@@ -8,6 +8,28 @@ Browser applications can import the dependency-free `@acre/sdk/browser` entrypoi
 
 For Bring Your Own Executor workflows, `acre.local.register` stores a typed callback in the client process and `acre.runs.run` automatically drives pending actions. See [TypeScript local capabilities](typescript-local-capabilities.md) and [BYO executor](byo-executor.md).
 
+The generic client type also scopes application-owned context to one Run. This
+context is supplied directly to local callbacks and is never serialized:
+
+```ts
+type Local = { authorizedCase: { id: string; readSummary(): Promise<object> } };
+const acre = new AcreClient<Local>({ baseUrl: "http://127.0.0.1:8000" });
+acre.local.register({
+  capability: { id: "case.read_summary", sideEffect: "READ_ONLY" },
+  handler: (_args, execution) => execution.localContext.authorizedCase.readSummary()
+});
+const result = await acre.runs.run({
+  goal: "What is the current balance?",
+  executionMode: "BYO_EXECUTOR",
+  capabilities: ["case.read_summary"],
+  response: { mode: "ANSWER" }
+}, { localContext: { authorizedCase } });
+console.log(result.answer?.text);
+```
+
+See [scoped local execution context](local-context.md) and
+[grounded Run answers](../runs/answers.md).
+
 ```ts
 const acre = new AcreClient({ baseUrl: "http://127.0.0.1:8000" });
 acre.executors.register("orders.get", async () => ({ "order.status": "PROCESSING" }));
@@ -32,4 +54,6 @@ const childRuns = await goal.runs();
 await goal.publishEvent({ type: "shipment.updated", source: "carrier", payload: { status: "EXCEPTION" } });
 ```
 
-Run its dependency-free Node tests with `node --test sdk/typescript/test/sdk.test.ts`.
+Build and test with `npm run build` and `npm test` from `sdk/typescript`.
+`npm pack` invokes the build automatically and includes JavaScript plus `.d.ts`
+declarations; consumers do not execute TypeScript from `node_modules`.

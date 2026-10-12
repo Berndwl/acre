@@ -19,6 +19,7 @@ from .contracts import PlatformAction, RunRecord, TraceEvent, now
 from .registry import CAPABILITIES, CAPABILITY_DISCOVERY, EXECUTORS, PlatformCapability
 from .browser_executor import MANAGED_BROWSER
 from .investigation import InvestigationState, InvestigationStore, derive_comparison, new_evidence, new_observed_evidence
+from .finalization import ResponseFinalizer
 
 
 def _id(prefix: str) -> str: return prefix + "_" + uuid4().hex
@@ -98,6 +99,101 @@ class DeveloperPlatformRuntime:
             if row.get("contains_argument"): expected = [arguments.get(row["contains_argument"])]
             effects.append({"key": key, "expected": expected, "required": row.get("required", True)})
         return effects
+
+    @staticmethod
+    def _wants_answer(run: RunRecord) -> bool:
+        if run.response_mode == "ANSWER": return True
+        if run.response_mode != "AUTO": return False
+        caps = [CAPABILITIES.get(item) for item in run.capabilities]
+        return bool(caps) and all(item and item.side_effect == "READ_ONLY" for item in caps)
+
+    def _record_run_evidence(self, run: RunRecord, action: PlatformAction, state: Dict[str, Any],
+                             status: str = "OBSERVED") -> tuple[Optional[Dict[str, Any]], bool]:
+        cap = CAPABILITIES.get(action.capability); assert cap
+        data = deepcopy(state if isinstance(state, dict) else {"value":state})
+        identity_payload = {"capability":action.capability,"arguments":action.arguments,"data":data,"status":status}
+        identity = hashlib.sha256(json.dumps(identity_payload, sort_keys=True, default=str).encode()).hexdigest()
+        duplicate = next((item for item in run.evidence if item.get("identity") == identity), None)
+        frontier = run.answer.get("missing_requirements", []) if run.answer else []
+        fingerprint_payload = {"capability":action.capability,"arguments":action.arguments,"frontier":frontier,
+                               "evidence_revision":run.evidence_revision,"result":identity}
+        fingerprint = hashlib.sha256(json.dumps(fingerprint_payload, sort_keys=True, default=str).encode()).hexdigest()
+        run.execution_fingerprints[fingerprint] = run.execution_fingerprints.get(fingerprint, 0) + 1
+        if duplicate:
+            self._event(run, "RUN_NO_PROGRESS_DETECTED", {"capability":action.capability,"action_id":action.action_id,
+                "reason":"DUPLICATE_EVIDENCE","evidence_id":duplicate["evidence_id"],"evidence_revision":run.evidence_revision})
+            return duplicate, False
+        record = {"evidence_id":_id("ev"),"capability":action.capability,"action_id":action.action_id,
+            "observed_at":now(),"status":status,"data":_safe(data),"output_schema":deepcopy(cap.output_schema),
+            "provenance":{"source":"TOOL_RESULT","capability":action.capability,"action_id":action.action_id},"identity":identity}
+        run.evidence.append(record); run.evidence_revision += 1
+        self._event(run, "EVIDENCE_RECORDED", {"evidence_id":record["evidence_id"],"capability":action.capability,
+            "action_id":action.action_id,"status":status,"evidence_revision":run.evidence_revision}, "TOOL_RESULT")
+        return record, True
+
+    def _semantic_finalize_call(self, run: RunRecord, prompt: str) -> Dict[str, Any]:
+        if run.usage["model_calls"] >= int(run.policy.get("max_model_calls", 8)):
+            self._event(run, "RESPONSE_FINALIZATION_FAILED", {
+                "code":"BUDGET_EXHAUSTED", "message":"max_model_calls reached", "fallback":"GROUNDED_DETERMINISTIC"
+            }, "ACRE_RUNTIME")
+            raise RuntimeError("BUDGET_EXHAUSTED: max_model_calls reached")
+        started = perf_counter()
+        try:
+            response = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(
+                prompt, "PLATFORM_RESPONSE_FINALIZATION", 320)
+        except Exception as exc:
+            self._event(run, "RESPONSE_FINALIZATION_FAILED", {
+                "code":"MODEL_PROVIDER_FAILURE", "message":str(exc)[:240], "fallback":"GROUNDED_DETERMINISTIC"
+            }, "ACRE_RUNTIME")
+            raise
+        elapsed = (perf_counter() - started) * 1000
+        # The enclosing finalization timer records the complete operation.
+        # Keep model latency separate here to avoid double-counting it.
+        run.timing["model_ms"] += elapsed
+        run.usage["model_calls"] += 1; run.usage["response_finalization_model_calls"] += 1
+        run.usage["model_input_tokens"] += response.get("prompt_tokens", 0) or 0
+        run.usage["model_output_tokens"] += response.get("output_tokens", 0) or 0
+        if not response.get("valid", True):
+            self._event(run, "RESPONSE_FINALIZATION_FAILED", {
+                "code":"MODEL_RESPONSE_INVALID", "message":str(response.get("error") or "Invalid semantic response")[:240],
+                "fallback":"GROUNDED_DETERMINISTIC"
+            }, "ACRE_RUNTIME")
+            raise RuntimeError(response.get("error") or "Invalid semantic response")
+        return response
+
+    def _try_finalize_answer(self, run: RunRecord, exhausted: bool) -> bool:
+        if not self._wants_answer(run) or not run.evidence: return False
+        self._event(run, "RESPONSE_FINALIZATION_STARTED", {"response_mode":run.response_mode,
+            "evidence_refs":[item["evidence_id"] for item in run.evidence],"exhausted":exhausted})
+        started = perf_counter()
+        semantic_call = None if run.semantic_policy == "NO_MODEL" or not exhausted else lambda prompt:self._semantic_finalize_call(run, prompt)
+        answer = ResponseFinalizer(semantic_call).finalize(run.original_request or run.goal, run.evidence, allow_semantic=bool(semantic_call))
+        run.timing["response_finalization_ms"] += (perf_counter() - started) * 1000
+        run.answer = answer
+        missing = answer.get("missing_requirements", [])
+        if answer["status"] == "ANSWERED":
+            self._event(run, "INFORMATION_REQUIREMENT_SATISFIED", {"evidence_refs":answer["evidence_refs"]})
+            run.status = "VERIFIED_SUCCESS"; run.result = deepcopy(run.context.get("observed_state", run.result))
+            run.timing["total_ms"] = sum(value for key,value in run.timing.items() if key != "total_ms")
+            self._event(run, "RESPONSE_FINALIZATION_COMPLETED", {"status":answer["status"],"evidence_refs":answer["evidence_refs"],
+                "generation":answer.get("generation"),"model":answer.get("model"),"latency_ms":run.timing["response_finalization_ms"]},
+                "MODEL_PROPOSAL" if answer.get("generation") == "SEMANTIC" else "ACRE_RUNTIME")
+            self._event(run, "GOAL_VERIFIED", {"result":run.result,"answer_status":answer["status"]}, "VERIFIED_CURRENT_RESULT")
+            self._event(run, "RUN_COMPLETED", {"status":run.status}); return True
+        self._event(run, "INFORMATION_REQUIREMENT_MISSING", {"missing_requirements":missing,"evidence_refs":answer["evidence_refs"]})
+        if not exhausted:
+            return False
+        run.status = "VERIFIED_PARTIAL" if answer["status"] == "PARTIAL" else "WAITING_FOR_USER" if answer["status"] == "NEEDS_USER_INPUT" else "BLOCKED"
+        self._event(run, "RESPONSE_FINALIZATION_COMPLETED", {"status":answer["status"],"evidence_refs":answer["evidence_refs"],
+            "missing_requirements":missing,"generation":answer.get("generation"),"model":answer.get("model")},
+            "MODEL_PROPOSAL" if answer.get("generation") == "SEMANTIC" else "ACRE_RUNTIME")
+        if run.status == "WAITING_FOR_USER":
+            run.question = {"question_id":_id("q"),"question":answer.get("text") or "Additional information is required.","options":[]}
+            self._event(run, "USER_INPUT_REQUIRED", run.question, "ACRE_DECISION")
+        else:
+            self._event(run, "RUN_COMPLETED" if run.status == "VERIFIED_PARTIAL" else "RUN_FAILED",
+                {"status":run.status,"reason":"INSUFFICIENT_EVIDENCE","missing_requirements":missing})
+        return True
 
     def _choose_plan(self, goal: str, ids: List[str], context: Dict[str, Any]) -> List[str]:
         if context.get("plan"): return [x for x in context["plan"] if x in ids]
@@ -197,7 +293,8 @@ class DeveloperPlatformRuntime:
                    capability_mode: Optional[str] = None, capability_groups: Optional[List[str]] = None,
                    capability_policy: Optional[Dict[str, Any]] = None, parent_goal_id: Optional[str] = None,
                    goal_revision: Optional[int] = None, origin: str = "STANDALONE",
-                   trigger_event_id: Optional[str] = None, target_requirement_ids: Optional[List[str]] = None) -> RunRecord:
+                   trigger_event_id: Optional[str] = None, target_requirement_ids: Optional[List[str]] = None,
+                   response_mode: str = "RAW") -> RunRecord:
         if idempotency_key and idempotency_key in self.idempotency: return self.runs[self.idempotency[idempotency_key]]
         groups = list(capability_groups or []); scope_policy = deepcopy(capability_policy or {})
         mode, capabilities, discovery = self._resolve_capability_scope(goal, list(capabilities), workspace_id, capability_mode, groups, scope_policy)
@@ -205,14 +302,21 @@ class DeveloperPlatformRuntime:
         if unknown: raise KeyError(unknown[0])
         if execution_mode not in {"BYO_EXECUTOR", "MANAGED"}: raise ValueError("execution_mode must be BYO_EXECUTOR or MANAGED")
         if semantic_policy not in {"AUTO", "NO_MODEL", "LOCAL_ONLY"}: raise ValueError("semantic_policy must be AUTO, NO_MODEL or LOCAL_ONLY")
+        response_mode = str(response_mode or "RAW").upper()
+        if response_mode not in {"RAW", "ANSWER", "AUTO"}: raise ValueError("response.mode must be RAW, ANSWER or AUTO")
         run = RunRecord(_id("run"), request_id or _id("req"), workspace_id, goal, execution_mode, capabilities, semantic_policy,
                         deepcopy(context or {}), {"allow_ask_user":True,"allow_repair":True,"max_repair_attempts":2,"max_steps":20,"max_model_calls":8, **(policy or {})},
                         capability_mode=mode, capability_groups=groups, capability_policy=scope_policy, capability_discovery=deepcopy(discovery),
+                        original_request=goal, response_mode=response_mode,
                         parent_goal_id=parent_goal_id, goal_revision=goal_revision, origin=origin,
                         trigger_event_id=trigger_event_id, target_requirement_ids=list(target_requirement_ids or []))
-        run.plan = self._choose_plan(goal, capabilities, run.context); self.runs[run.run_id] = run
+        run.plan = self._choose_plan(goal, capabilities, run.context)
+        if self._wants_answer(run):
+            reads = [item for item in capabilities if CAPABILITIES.get(item) and CAPABILITIES.get(item).side_effect == "READ_ONLY"]
+            if reads and not any(CAPABILITIES.get(item).side_effect != "READ_ONLY" for item in capabilities): run.plan = list(dict.fromkeys(reads))
+        self.runs[run.run_id] = run
         if idempotency_key: self.idempotency[idempotency_key] = run.run_id
-        self._event(run, "RUN_CREATED", {"goal":goal,"execution_mode":execution_mode,"semantic_policy":semantic_policy,
+        self._event(run, "RUN_CREATED", {"goal":goal,"execution_mode":execution_mode,"semantic_policy":semantic_policy,"response_mode":response_mode,
             "capabilities":capabilities,"supplied_capability_arguments":run.context.get("capability_arguments", {}),
             "semantic_contract":run.context.get("semantic"),"deterministic_argument_bindings":run.context.get("argument_bindings", {}),
             "stop_when_observed":run.context.get("stop_when_observed", {}), "parent_goal_id":parent_goal_id,
@@ -859,6 +963,9 @@ class DeveloperPlatformRuntime:
             run.timing["total_ms"] = sum(value for key, value in run.timing.items() if key != "total_ms")
             self._event(run, "NO_ACTION", {"reason":"Observed stop condition is satisfied.","conditions":stop_when}, "ACRE_DECISION")
             self._event(run, "GOAL_VERIFIED", {"result":run.result}, "VERIFIED_CURRENT_RESULT"); self._event(run, "RUN_COMPLETED", {"status":run.status}); return
+        if self._wants_answer(run) and run.evidence:
+            exhausted = run.plan_index >= len(run.plan)
+            if self._try_finalize_answer(run, exhausted): return
         if run.plan_index >= len(run.plan):
             run.status = "VERIFIED_SUCCESS"
             if not run.result: run.result = deepcopy(run.context.get("observed_state", {}))
@@ -909,6 +1016,7 @@ class DeveloperPlatformRuntime:
         if action.side_effect == "READ_ONLY":
             state = result.get("after", result.get("output", {})); run.context.setdefault("observed_state", {}).update(state); run.usage["observations"] += 1
             self._event(run, "STATE_OBSERVED", {"capability":action.capability,"state":state}, "ENVIRONMENT_OBSERVATION")
+            self._record_run_evidence(run, action, state)
             run.plan_index += 1; run.pending_action_id = None; self._advance(run); return
         run.mutation_action_id = action.action_id; self._managed_verify(run, action)
 
@@ -961,7 +1069,8 @@ class DeveloperPlatformRuntime:
         if reported == "UNKNOWN" and action.side_effect == "READ_ONLY":
             run.status = "BLOCKED"; self._event(run, "RUN_FAILED", {"code":"EXECUTION_OUTCOME_UNKNOWN","action_id":action_id}); return run
         if action.purpose == "VERIFY":
-            state = payload.get("observed_state", payload.get("executor_result", {})); run.usage["verification_observations"] += 1
+            state = payload.get("observed_state") or payload.get("observed_output") or payload.get("executor_result", {}); run.usage["verification_observations"] += 1
+            self._record_run_evidence(run, action, state, "VERIFIED")
             mutation = self.actions[run.mutation_action_id]; self.verified.world.seed(state); verified = self.verified.verify(mutation.verified_action_id); mutation.verification_status = verified.status
             for effect in verified.expected_effects:
                 self._event(run, "EFFECT_VERIFIED" if effect.verified else "VERIFICATION_FAILED", {"action_id":mutation.action_id,"effect":{"path":effect.key,"equals":effect.expected},"actual":effect.actual,"result":"VERIFIED" if effect.verified else "FAILED"}, "VERIFIED_CURRENT_RESULT")
@@ -969,8 +1078,9 @@ class DeveloperPlatformRuntime:
                 run.result = state; run.context.setdefault("observed_state", {}).update(state); run.plan_index += 1; run.pending_action_id = None; self._advance(run); return run
             self._byo_repair_or_fail(run, mutation, verified); return run
         if action.side_effect == "READ_ONLY":
-            state = payload.get("observed_state", payload.get("executor_result", {})); run.context.setdefault("observed_state", {}).update(state); run.usage["observations"] += 1
+            state = payload.get("observed_state") or payload.get("observed_output") or payload.get("executor_result", {}); run.context.setdefault("observed_state", {}).update(state); run.usage["observations"] += 1
             self._event(run, "STATE_OBSERVED", {"capability":action.capability,"state":state}, "ENVIRONMENT_OBSERVATION")
+            self._record_run_evidence(run, action, state)
             run.plan_index += 1; run.pending_action_id = None; self._advance(run); return run
         run.usage["actions"] += 1; run.mutation_action_id = action_id
         self._prepare_byo_verification(run, action); return run
@@ -1020,7 +1130,9 @@ class DeveloperPlatformRuntime:
         if view == "summary":
             major = {"RUN_CREATED","SEMANTIC_RESOLUTION_REQUESTED","SEMANTIC_RESOLUTION_COMPLETED","ACTION_PREPARED","ACTION_EXECUTION_COMPLETED",
                      "VERIFICATION_STARTED","EFFECT_VERIFIED","VERIFICATION_FAILED","PARTIAL_SUCCESS_DETECTED","REPAIR_PLANNED","REPAIR_EXECUTED",
-                     "USER_INPUT_REQUIRED","AUTHORIZATION_REQUIRED","NO_ACTION","GOAL_VERIFIED","RUN_COMPLETED","RUN_FAILED"}
+                     "USER_INPUT_REQUIRED","AUTHORIZATION_REQUIRED","NO_ACTION","GOAL_VERIFIED","RUN_COMPLETED","RUN_FAILED",
+                     "EVIDENCE_RECORDED","RESPONSE_FINALIZATION_STARTED","RESPONSE_FINALIZATION_COMPLETED","RESPONSE_FINALIZATION_FAILED",
+                     "INFORMATION_REQUIREMENT_SATISFIED","INFORMATION_REQUIREMENT_MISSING","RUN_NO_PROGRESS_DETECTED"}
             events = [x for x in events if x.type in major]
         return {"request_id":run.request_id,"run_id":run_id,"view":view,"events":[x.to_dict() for x in events],"chain_of_thought_exposed":False}
 
@@ -1030,19 +1142,31 @@ class DeveloperPlatformRuntime:
     def investigation_state(self, run_id: str) -> Dict[str, Any]:
         state = self.investigations.get(run_id)
         if state is None:
-            state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            try: state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            except FileNotFoundError:
+                run = self.runs[run_id]
+                return {"goal":run.original_request or run.goal,"response": {"mode":run.response_mode},"answer":deepcopy(run.answer),
+                        "evidence_revision":run.evidence_revision,"observed_state":_safe(run.context.get("observed_state", {}))}
         return state.public_state()
 
     def investigation_evidence(self, run_id: str) -> Dict[str, Any]:
         state = self.investigations.get(run_id)
         if state is None:
-            state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            try: state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            except FileNotFoundError:
+                run = self.runs[run_id]
+                return {"items":[{key:value for key,value in item.items() if key != "identity"} for item in run.evidence]}
         return state.public_evidence()
 
     def investigation_frontier(self, run_id: str) -> Dict[str, Any]:
         state = self.investigations.get(run_id)
         if state is None:
-            state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            try: state = self.investigation_store.load(run_id); self.investigations[run_id] = state
+            except FileNotFoundError:
+                run = self.runs[run_id]; missing = list((run.answer or {}).get("missing_requirements", []))
+                complete = bool(run.answer and run.answer.get("status") == "ANSWERED")
+                return {"required":0 if not missing else len(missing),"satisfied":1 if complete else 0,"missing":missing,
+                        "recommended_next_requirement":missing[0] if missing else None,"complete":complete}
         return state.frontier()
 
     def resume_investigation_run(self, run_id: str, goal: Optional[str] = None, execution_mode: Optional[str] = None,

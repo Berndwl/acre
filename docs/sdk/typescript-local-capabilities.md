@@ -24,7 +24,26 @@ acre.local.register<GetOrderArgs, Order>({
 
 `register`, `has`, `list`, and `unregister` affect process-local callback references. `sync()` checks metadata through the existing Capability API. `runs.run()` automatically synchronizes registered capabilities used by a BYO request. Identical startup registration is safe; a materially different existing definition raises `CAPABILITY_DEFINITION_CONFLICT` with a field diff.
 
-Handlers receive `runId`, `actionId`, `capabilityId`, `attempt`, `abortSignal`, `idempotencyKey`, and declared metadata. Arguments and outputs are checked against the registered JSON Schema subset before entering customer code or ACRE state. `sanitizeResult` can project a sensitive service response to the fields ACRE may receive.
+Handlers receive `runId`, `actionId`, `capabilityId`, `attempt`, `abortSignal`, `idempotencyKey`, declared metadata, and the current Run's typed `localContext`. Arguments and outputs are checked against the registered JSON Schema subset before entering customer code or ACRE state. `sanitizeResult` can project a sensitive service response to the fields ACRE may receive.
+
+```ts
+type Local = { authorizedDossier: Dossier };
+const acre = new AcreClient<Local>({ baseUrl });
+acre.local.register({
+  capability: { id: "dossier.read_summary", sideEffect: "READ_ONLY" },
+  handler: async (_args, execution) => execution.localContext.authorizedDossier.summary()
+});
+await acre.runs.run({
+  goal: "Hoe hoog is de huidige hypotheek?",
+  executionMode: "BYO_EXECUTOR",
+  capabilities: ["dossier.read_summary"],
+  response: { mode: "ANSWER" }
+}, { localContext: { authorizedDossier } });
+```
+
+Local context is kept in an SDK-side map keyed by Run ID and removed in a
+`finally` block. It is never included in JSON requests, result reports, traces,
+evidence, or semantic prompts.
 
 ## Execution guarantees
 

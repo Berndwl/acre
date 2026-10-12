@@ -1,1 +1,21 @@
-{"name":"@acre/sdk","version":"0.1.0","type":"module","exports":{".":"./src/index.ts","./browser":"./browser/index.js"},"scripts":{"test":"node --test test/sdk.test.ts"}}
+{
+  "name": "@acre/sdk",
+  "version": "0.2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser": "./browser/index.js"
+  },
+  "files": ["dist", "browser", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "node --test test/sdk.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

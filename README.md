@@ -83,7 +83,8 @@ The TypeScript SDK can register local callbacks and drive the existing Bring You
 ```ts
 import { AcreClient } from "@acre/sdk";
 
-const acre = new AcreClient({ baseUrl: "http://127.0.0.1:8000" });
+type LocalContext = { authorizedOrderId: string };
+const acre = new AcreClient<LocalContext>({ baseUrl: "http://127.0.0.1:8000" });
 let order = { id: "ORD-381", status: "PROCESSING" };
 
 acre.local.register({
@@ -120,13 +121,20 @@ acre.local.register({
 const result = await acre.runs.run({
   goal: "Make order ORD-381 ready.",
   executionMode: "byo_executor",
-  capabilities: ["orders.get", "orders.mark_ready"]
-});
+  capabilities: ["orders.get", "orders.mark_ready"],
+  response: { mode: "RAW" }
+}, { localContext: { authorizedOrderId: "ORD-381" } });
 ```
 
 Dispatch is not treated as success. ACRE independently requests the registered read-back and reports success only when the expected effect is observed.
 
 See [TypeScript local capabilities](docs/sdk/typescript-local-capabilities.md) and [BYO executors](docs/sdk/byo-executor.md).
+
+For information Runs, `response: { mode: "ANSWER" }` adds a concise answer
+whose `evidence_refs` resolve to the Run's recorded evidence. `RAW` remains the
+default. Application-authorized objects can be passed through per-Run
+`localContext`; they are never serialized to ACRE or a model. See
+[grounded Run answers](docs/runs/answers.md) and [local context](docs/sdk/local-context.md).
 
 ## Capability discovery
 
@@ -167,6 +175,7 @@ See [Capability discovery](docs/sdk/capability-discovery.md) and its [empirical 
                │                                 │
       prepare · authorize                         │
       execute · observe                           │
+      evidence · finalize answer                  │
       verify · repair · stop                      │
                └────────────────┬────────────────┘
                                 │
@@ -224,9 +233,9 @@ ACRE is built around several hard boundaries:
 
 | SDK | Status | Notes |
 |---|---|---|
-| TypeScript/JavaScript | Beta | Runs, Goals, actions, capabilities, executors, browser client and local callbacks |
+| TypeScript/JavaScript | Beta | `@acre/sdk` 0.2.0: Runs, Goals, grounded answers, scoped local context, callbacks and browser client |
 | Python client | Beta | Small client for Runs, Goals and low-level decision calls |
-| .NET | Experimental | Contract surface exists, but has not yet been compiled and validated on a .NET 8 host |
+| .NET Framework 4.8 / .NET 10+ | Beta | `Acre.Sdk` 0.2.0-beta.1 (`netstandard2.0`), executed from a clean local NuGet feed on both targets |
 
 See [TypeScript](docs/sdk/typescript.md), [Python](docs/public_api_overview.md), and [.NET](docs/sdk/dotnet.md) documentation.
 
@@ -241,7 +250,7 @@ The bounded Run and verified-action contracts are the most mature product surfac
 | Goal read/control and verified child reconciliation | Beta |
 | Persistent scheduling and cross-process active-Run recovery | Beta; release hardening remains |
 | Automatic skill proposals and rich knowledge-conflict reconciliation | Experimental |
-| .NET SDK parity | Experimental and uncompiled |
+| .NET SDK parity | Milestone features validated on `net48` and `net10.0`; Goal knowledge/skills convenience helpers remain a documented parity gap |
 
 The repository's latest assessment deliberately records `PUBLIC_V1_1_NOT_READY` for an unconditional production release. The remaining gates are documented in [the v1.1 results](docs/acre_runs_goals_architecture_results.md).
 
@@ -250,8 +259,9 @@ The repository's latest assessment deliberately records `PUBLIC_V1_1_NOT_READY` 
 Run the focused public-contract suites:
 
 ```powershell
-python -m pytest tests/test_public_api_v1_contract.py tests/test_acre_goals_v11.py
-node --test sdk/typescript/test/sdk.test.ts
+python -m pytest tests/test_public_api_v1_contract.py tests/test_acre_goals_v11.py tests/test_grounded_run_answers.py
+cd sdk/typescript; npm test
+dotnet test sdk/dotnet/Acre.Client.Tests/Acre.Client.Tests.csproj
 ```
 
 The full examples-gallery suite additionally requires a locally installed Playwright-compatible browser. Many research and interactive benchmark suites have further local-model, browser, GPU or fixture requirements. They are not required to use the Public API.
