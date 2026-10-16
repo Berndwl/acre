@@ -616,7 +616,11 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
         container.innerHTML = `
           <div class="space-y-2.5">
             <div class="space-y-1.5" id="task-items-${node.id}">
-              ${items.map(item => `
+              ${items.length === 0 ? `
+                <div class="py-5 text-center text-slate-400 dark:text-slate-500 text-xs italic">
+                  No existing tasks match the criteria.
+                </div>
+              ` : items.map(item => `
                 <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
                   <label class="flex items-center gap-2.5 cursor-pointer">
                     <input type="checkbox" ${item.completed ? 'checked' : ''} 

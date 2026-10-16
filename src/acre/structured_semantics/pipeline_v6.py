@@ -61,6 +61,7 @@ from acre.structured_semantics.uncertainty_detector import (
     UncertaintyAssessment,
 )
 from acre.structured_semantics.semantic_retriever import SemanticIntentRetriever
+from acre.structured_semantics.contextual_parser import ContextualRoleParser
 
 
 UNSEEN_INTENT_MAP: Dict[str, str] = {
@@ -134,6 +135,7 @@ class StructuredSemanticsPipelineV6:
         self.uncertainty_detector = SemanticUncertaintyDetector()
         self.ui_grounder = CanonicalGraphToUIGrounder()
         self.semantic_retriever = SemanticIntentRetriever.get_instance()
+        self.contextual_parser = ContextualRoleParser()
 
     def process(
         self,
@@ -377,7 +379,7 @@ class StructuredSemanticsPipelineV6:
         is_file_query = len(graph.get_nodes_by_type(SemanticNodeType.FILE)) > 0 or any(k in q_low for k in ["bestand", "bestanden", "file", "files", "fichiers", "archivos", "dateien", "文件"])
         is_list_query = any(k in q_low for k in [
             "lijst", "list", "liste", "lista", "列表", "boodschappen", "shopping", "groceries", "einkauf",
-            "taken", "tasks", "aufgaben", "tâches", "tareas", "任务", "checklist"
+            "taak", "taken", "task", "tasks", "aufgabe", "aufgaben", "tâche", "tâches", "tarea", "tareas", "任务", "todo", "checklist"
         ]) or any(k in q_low for k in ["koop", "buy", "kaufe", "achète", "compra", "买"])
 
         if is_contact_query:
@@ -413,27 +415,117 @@ class StructuredSemanticsPipelineV6:
             )
             graph.add_node(container_node)
 
-            # Extract list items from query if not already present as ITEM nodes
-            existing_items = [itm for itm in graph.get_nodes_by_type(SemanticNodeType.ITEM) if not itm.attributes.get("is_excluded") and not itm.attributes.get("is_medication") and not itm.attributes.get("is_vehicle")]
-            if not existing_items:
-                tail = query
-                for marker in [":", "：", "met ", "with ", "avec ", "con ", "mit ", "de ", "van "]:
-                    if marker in tail:
-                        tail = tail.split(marker, 1)[1]
-                        break
-                parts = re.split(r"[,;•\n\r，、；]|\b(?:en|and|und|et|y|以及|和)\b", tail)
-                for idx, p in enumerate(parts):
-                    clean_p = p.strip().strip(".!?,:;，、 ")
-                    clean_p = re.sub(r"^(?:koop|buy|kaufe|achète|compra|买|om te halen|halen)\s+", "", clean_p, flags=re.IGNORECASE).strip()
-                    if len(clean_p) > 1 and not any(ext in clean_p.lower() for ext in [".pdf", ".docx", ".xlsx", ".csv"]):
-                        itm_node = SemanticNode(
-                            id=f"item_list_{idx}",
-                            node_type=SemanticNodeType.ITEM,
-                            value=clean_p,
-                            raw_text=clean_p,
+            # Contextual Role Parsing for Collections
+            c_res = self.contextual_parser.parse(query)
+            graph.metadata["contextual_analysis"] = c_res
+
+            if c_res.category:
+                cat_node = SemanticNode(
+                    id="qualifier_category",
+                    node_type=SemanticNodeType.CONCEPT,
+                    value=c_res.category,
+                    raw_text=c_res.category,
+                    attributes={"semantic_role": "category_filter"},
+                    provenance=ProvenanceType.EXPLICIT_PROMPT,
+                )
+                graph.add_node(cat_node)
+                graph.add_edge(container_node.id, cat_node.id, SemanticRelationType.QUALIFIES)
+
+            if c_res.action_kind == "VIEW_EXISTING":
+                # For VIEW: Do NOT fabricate draft items. Capture examples, filters, and exclusions.
+                for idx, ex in enumerate(c_res.examples):
+                    ex_node = SemanticNode(
+                        id=f"example_{idx}",
+                        node_type=SemanticNodeType.EXAMPLE,
+                        value=ex,
+                        raw_text=ex,
+                        attributes={"semantic_role": "example"},
+                        provenance=ProvenanceType.EXPLICIT_PROMPT,
+                    )
+                    graph.add_node(ex_node)
+                    graph.add_edge(container_node.id, ex_node.id, SemanticRelationType.EXAMPLE_OF)
+
+                for idx, f in enumerate(c_res.filters):
+                    f_node = SemanticNode(
+                        id=f"filter_{idx}",
+                        node_type=SemanticNodeType.FILTER,
+                        value=f,
+                        raw_text=f,
+                        attributes={"semantic_role": "filter"},
+                        provenance=ProvenanceType.EXPLICIT_PROMPT,
+                    )
+                    graph.add_node(f_node)
+                    graph.add_edge(container_node.id, f_node.id, SemanticRelationType.FILTER_BY)
+
+                for idx, excl in enumerate(c_res.exclusions):
+                    excl_node = SemanticNode(
+                        id=f"excluded_{idx}",
+                        node_type=SemanticNodeType.ITEM,
+                        value=excl,
+                        raw_text=excl,
+                        attributes={"is_excluded": True, "semantic_role": "exclusion"},
+                        provenance=ProvenanceType.EXPLICIT_PROMPT,
+                    )
+                    graph.add_node(excl_node)
+                    graph.add_edge(container_node.id, excl_node.id, SemanticRelationType.EXCLUDES)
+
+            elif c_res.action_kind == "CREATE_DRAFT":
+                # For CREATE_DRAFT: bind only true draft payloads
+                for idx, payload in enumerate(c_res.draft_payloads):
+                    itm_node = SemanticNode(
+                        id=f"item_draft_{idx}",
+                        node_type=SemanticNodeType.ITEM,
+                        value=payload,
+                        raw_text=payload,
+                        attributes={"semantic_role": "payload_draft", **c_res.attributes},
+                        provenance=ProvenanceType.EXPLICIT_PROMPT,
+                    )
+                    graph.add_node(itm_node)
+                    graph.add_edge(container_node.id, itm_node.id, SemanticRelationType.CONTAINS_ITEM)
+
+                for idx, excl in enumerate(c_res.exclusions):
+                    excl_node = SemanticNode(
+                        id=f"excluded_{idx}",
+                        node_type=SemanticNodeType.ITEM,
+                        value=excl,
+                        raw_text=excl,
+                        attributes={"is_excluded": True, "semantic_role": "exclusion"},
+                        provenance=ProvenanceType.EXPLICIT_PROMPT,
+                    )
+                    graph.add_node(excl_node)
+                    graph.add_edge(container_node.id, excl_node.id, SemanticRelationType.EXCLUDES)
+
+                if c_res.attributes:
+                    for ak, av in c_res.attributes.items():
+                        attr_node = SemanticNode(
+                            id=f"attr_{ak}",
+                            node_type=SemanticNodeType.ATTRIBUTE,
+                            value=av,
+                            raw_text=str(av),
+                            attributes={"attribute_key": ak},
                             provenance=ProvenanceType.EXPLICIT_PROMPT,
                         )
-                        graph.add_node(itm_node)
+                        graph.add_node(attr_node)
+                        graph.add_edge(container_node.id, attr_node.id, SemanticRelationType.HAS_ATTRIBUTE)
+
+            elif c_res.is_ambiguous:
+                # Ambiguous input (e.g. "Cleaning, cooking, household tasks today"):
+                # Preserve recognized concepts without guessing view vs create
+                if graph.action_polarity not in (ActionPolarity.NEGATED, ActionPolarity.SELECTIVE_EXCLUSION):
+                    graph.action_polarity = ActionPolarity.AMBIGUOUS
+                for idx, itm_str in enumerate(query.split(',')):
+                    clean_c = itm_str.strip().strip(".!?,")
+                    if len(clean_c) > 1:
+                        c_node = SemanticNode(
+                            id=f"concept_{idx}",
+                            node_type=SemanticNodeType.CONCEPT,
+                            value=clean_c,
+                            raw_text=clean_c,
+                            attributes={"semantic_role": "unresolved_concept"},
+                            provenance=ProvenanceType.EXPLICIT_PROMPT,
+                        )
+                        graph.add_node(c_node)
+                        graph.add_edge(container_node.id, c_node.id, SemanticRelationType.REFERS_TO)
 
         # ── 7. Relation Extraction (Exp 3)
         t0 = time.perf_counter()
@@ -519,9 +611,16 @@ class StructuredSemanticsPipelineV6:
         uncertainty_assessment = self.uncertainty_detector.assess_graph(graph, primary_intent)
         breakdown["uncertainty_detector"] = (time.perf_counter() - t0) * 1000
 
-        # Determine Execution Policy based on primary intent and action polarity
+        # Determine Execution Policy based on primary intent, action polarity, and contextual analysis
+        c_res_meta = graph.metadata.get("contextual_analysis")
         if graph.action_polarity == ActionPolarity.NEGATED:
             graph.execution_policy = ExecutionPolicy.SUPPRESS_REJECT
+        elif graph.action_polarity == ActionPolarity.AMBIGUOUS:
+            graph.execution_policy = ExecutionPolicy.VIEW
+        elif c_res_meta and c_res_meta.action_kind == "VIEW_EXISTING":
+            graph.execution_policy = ExecutionPolicy.VIEW
+        elif c_res_meta and c_res_meta.action_kind == "CREATE_DRAFT":
+            graph.execution_policy = ExecutionPolicy.PREVIEW_DRAFT
         elif any(i in (
             "shipping_tracker", "kpi_view", "comparison", "expense_split",
             "medication_schedule", "todo_list", "calendar_day_view", "unsupported_fallback",

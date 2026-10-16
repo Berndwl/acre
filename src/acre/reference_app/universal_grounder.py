@@ -443,16 +443,80 @@ class UniversalSchemaGrounder:
 
         # ── 4. Item Collections & Text Lists (task_list, checklist, shopping_cart)
         if "items" in schema.props and schema.id not in ["key_value_details", "key_value_display", "tabs_card", "accordion_card"]:
-            extracted_items = [itm.value for itm in items if not itm.attributes.get("is_file") and not itm.attributes.get("is_excluded") and not itm.attributes.get("is_medication") and not itm.attributes.get("is_vehicle")]
-            if extracted_items:
-                first_default = schema.default_props.get("items", [])
-                if first_default and isinstance(first_default[0], dict) and "title" in first_default[0]:
-                    props["items"] = [{"id": f"item_{i+1}", "title": str(itm).strip().capitalize(), "completed": False} for i, itm in enumerate(extracted_items)]
-                elif first_default and isinstance(first_default[0], dict) and "name" in first_default[0]:
-                    props["items"] = [{"id": f"item_{i+1}", "name": str(itm).strip().capitalize(), "price": "10.00", "quantity": 1} for i, itm in enumerate(extracted_items)]
+            if graph.action_polarity == ActionPolarity.AMBIGUOUS:
+                props["items"] = []
+                provenance["items"] = "ambiguous_intent_hold"
+            elif graph.execution_policy == ExecutionPolicy.VIEW:
+                if schema.id in ("task_list", "todo_list_card"):
+                    records = [dict(r) for r in DATA_PROVIDER.get_dataset("tasks").records]
+                    # Filter by category qualifier (e.g. household)
+                    cat_nodes = [n for n in graph.get_nodes_by_type(SemanticNodeType.CONCEPT) if n.attributes.get("semantic_role") == "category_filter"]
+                    if cat_nodes:
+                        cat_val = str(cat_nodes[0].value).lower()
+                        records = [r for r in records if cat_val in r.get("title", "").lower() or cat_val in r.get("category", "").lower()]
+                    # Filter by criteria (FILTER_BY)
+                    filter_nodes = graph.get_nodes_by_type(SemanticNodeType.FILTER)
+                    if filter_nodes:
+                        f_vals = [str(f.value).lower() for f in filter_nodes]
+                        records = [r for r in records if any(fv in r.get("title", "").lower() for fv in f_vals)]
+                    # Exclusions (EXCLUDES)
+                    excl_nodes = [n for n in graph.nodes.values() if n.attributes.get("is_excluded")]
+                    if excl_nodes:
+                        excl_vals = [str(n.value).lower() for n in excl_nodes]
+                        records = [r for r in records if not any(ev in r.get("title", "").lower() for ev in excl_vals)]
+
+                    props["items"] = records
+                    provenance["items"] = "data_provider_tasks" if records else "data_provider_filtered_empty"
+                elif schema.id in ("shopping_cart", "interactive_checklist"):
+                    draft_items = [
+                        itm for itm in items
+                        if (itm.attributes.get("semantic_role") == "payload_draft" or any(e.relation == SemanticRelationType.CONTAINS_ITEM and e.target == itm.id for e in graph.edges))
+                        and not itm.attributes.get("is_file") and not itm.attributes.get("is_excluded") and not itm.attributes.get("is_medication") and not itm.attributes.get("is_vehicle")
+                    ]
+                    if draft_items:
+                        first_default = schema.default_props.get("items", [])
+                        if first_default and isinstance(first_default[0], dict) and "name" in first_default[0]:
+                            props["items"] = [{"id": f"item_{i+1}", "name": str(itm.value).strip().capitalize(), "price": "10.00", "quantity": 1} for i, itm in enumerate(draft_items)]
+                        else:
+                            props["items"] = [{"id": f"item_{i+1}", "title": str(itm.value).strip().capitalize(), "completed": False} for i, itm in enumerate(draft_items)]
+                        provenance["items"] = "graph_item_nodes_explicit_draft"
+                    else:
+                        props["items"] = [dict(r) for r in DATA_PROVIDER.get_dataset("products").records]
+                        provenance["items"] = "data_provider_products"
+            elif graph.execution_policy == ExecutionPolicy.PREVIEW_DRAFT:
+                draft_items = [
+                    itm for itm in items
+                    if (itm.attributes.get("semantic_role") == "payload_draft" or any(e.relation == SemanticRelationType.CONTAINS_ITEM and e.target == itm.id for e in graph.edges))
+                    and not itm.attributes.get("is_file") and not itm.attributes.get("is_excluded") and not itm.attributes.get("is_medication") and not itm.attributes.get("is_vehicle")
+                ]
+                if draft_items:
+                    first_default = schema.default_props.get("items", [])
+                    if first_default and isinstance(first_default[0], dict) and "title" in first_default[0]:
+                        props["items"] = [
+                            {
+                                "id": f"item_{i+1}",
+                                "title": str(itm.value).strip().capitalize(),
+                                "completed": False,
+                                "priority": itm.attributes.get("priority", "medium")
+                            }
+                            for i, itm in enumerate(draft_items)
+                        ]
+                    elif first_default and isinstance(first_default[0], dict) and "name" in first_default[0]:
+                        props["items"] = [
+                            {
+                                "id": f"item_{i+1}",
+                                "name": str(itm.value).strip().capitalize(),
+                                "price": "10.00",
+                                "quantity": 1
+                            }
+                            for i, itm in enumerate(draft_items)
+                        ]
+                    else:
+                        props["items"] = [str(itm.value).strip().capitalize() for itm in draft_items]
+                    provenance["items"] = "graph_item_nodes_explicit_draft"
                 else:
-                    props["items"] = extracted_items
-                provenance["items"] = "graph_item_nodes"
+                    props["items"] = []
+                    provenance["items"] = "draft_empty"
 
         # ── 5. File Collections (file_list, file_upload)
         if "files" in schema.props:

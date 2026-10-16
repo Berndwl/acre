@@ -430,7 +430,11 @@ class StructuredRelationExtractor:
         # ── 11. Collection & Container Relations: CONTAINER --CONTAINS_*--> ITEM/FILE/PERSON
         for container in containers:
             for itm in items:
-                if not itm.attributes.get("is_excluded"):
+                is_already_related = any(
+                    (e.target == itm.id or e.source == itm.id)
+                    for e in graph.edges + edges
+                )
+                if not itm.attributes.get("is_excluded") and itm.attributes.get("semantic_role") != "example" and not is_already_related:
                     edges.append(
                         SemanticEdge(
                             source=container.id,

@@ -37,7 +37,10 @@ def test_grounding_performance_scaling(grounder: UniversalSchemaGrounder):
     }
     
     scaling_metrics = {}
-    
+
+    # Warmup pipeline so model load does not contaminate microsecond timing
+    grounder.pipeline.process("Show dashboard")
+
     for count, comp_ids in component_subsets.items():
         gc.collect()
         latencies: List[float] = []

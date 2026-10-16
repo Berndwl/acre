@@ -42,6 +42,10 @@ class SemanticNodeType(str, enum.Enum):
     FILE = "FILE"
     CONTAINER = "CONTAINER"
     ROLE = "ROLE"
+    FILTER = "FILTER"
+    EXAMPLE = "EXAMPLE"
+    ATTRIBUTE = "ATTRIBUTE"
+    CONCEPT = "CONCEPT"
 
 
 class SemanticRelationType(str, enum.Enum):
@@ -70,6 +74,15 @@ class SemanticRelationType(str, enum.Enum):
     CONTAINS_PERSON = "CONTAINS_PERSON"
     CONTAINS_FILE = "CONTAINS_FILE"
     MEASURES = "MEASURES"
+    VIEW_EXISTING = "VIEW_EXISTING"
+    CREATE_DRAFT = "CREATE_DRAFT"
+    FILTER_BY = "FILTER_BY"
+    EXAMPLE_OF = "EXAMPLE_OF"
+    HAS_ATTRIBUTE = "HAS_ATTRIBUTE"
+    EXCLUDES = "EXCLUDES"
+    REFERS_TO = "REFERS_TO"
+    QUALIFIES = "QUALIFIES"
+    APPLIES_TO = "APPLIES_TO"
 
 
 class ActionPolarity(str, enum.Enum):
@@ -203,12 +216,16 @@ class CanonicalSemanticGraph:
     def add_edge(
         self,
         source: str,
-        relation: SemanticRelationType,
-        target: str,
+        relation: Any,
+        target: Any,
         confidence: float = 1.0,
         provenance: str = "EXTRACTED",
         attributes: Optional[Dict[str, Any]] = None,
     ) -> SemanticEdge:
+        if isinstance(target, (SemanticRelationType, str)) and isinstance(relation, str) and not isinstance(relation, SemanticRelationType) and isinstance(target, SemanticRelationType):
+            relation, target = target, relation
+        if isinstance(relation, str) and relation in SemanticRelationType.__members__:
+            relation = SemanticRelationType[relation]
         edge = SemanticEdge(
             source=source,
             relation=relation,
