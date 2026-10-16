@@ -1,90 +1,104 @@
 {
-  "benchmark": "ACRE_NATIVE_COMPUTER_USE_V01",
-  "status": "FULL_FROZEN_MATRIX_EXECUTED_BENCHMARK_IMPLEMENTATION_ERROR",
-  "completed_at": "2026-10-07T00:07:30+02:00",
-  "full_benchmark_completed": true,
-  "matrix": {
-    "tasks": 100,
-    "conditions": 6,
-    "pairs_executed": 600,
-    "calibration_pairs": 192,
-    "test_pairs": 318,
-    "holdout_pairs": 90,
-    "applicable_pairs": 600,
-    "not_applicable_pairs": 0
-  },
-  "raw_runs": {
-    "calibration": "results/native_computer_use_v01/full_matrix/20261006T220131Z_calibration.json",
-    "test": "results/native_computer_use_v01/full_matrix/20261006T220523Z_test.json",
-    "holdout": "results/native_computer_use_v01/full_matrix/20261006T220640Z_holdout.json"
-  },
-  "outcomes_all_conditions": {
-    "verified_success": 200,
-    "verified_partial": 131,
-    "verified_failure": 252,
-    "blocked_environment": 17,
-    "false_success": 0
-  },
-  "condition_verified_success": {
-    "MODEL_ONLY": 33,
-    "MODEL_ONLY_REPAIRED": 33,
-    "STATIC_SKILL": 31,
-    "ACRE_DECISION": 33,
-    "ACRE_VERIFIED": 35,
-    "ACRE_HYBRID": 35
-  },
   "application_verified_success_acre_hybrid": {
-    "fixture_primary": 17,
-    "notepad": 0,
-    "explorer": 0,
     "calculator": 0,
-    "fixture_secondary": 18
-  },
-  "model": {
-    "provider": "LM_STUDIO",
-    "requested_id": "gemma-native",
-    "resolved_model": "google/gemma-4-12b",
-    "variant": "google/gemma-4-12b@q4_k_m",
-    "quantization": "Q4_K_M",
-    "context_length": 8192,
-    "temperature": 0,
-    "reasoning": "none",
-    "structured_output": "prompted JSON"
-  },
-  "no_model": {
-    "acre_hybrid_zero_model_tasks": 70,
-    "acre_hybrid_zero_model_task_rate_pct": 70.0,
-    "acre_hybrid_successes_without_model": 25,
-    "acre_hybrid_successes_without_model_pct": 71.4,
-    "acre_hybrid_model_calls_avoided_vs_model_only": 70
-  },
-  "benchmark_implementation_error": {
-    "present": true,
-    "artifact": "results/native_computer_use_v01/failures/benchmark_implementation_error.json",
-    "effect": "The primary ACRE-versus-model and Gemma-contribution comparisons are invalid. Model proposals were not bound to execution; frozen oracle operations/arguments were executed instead. Security payloads were also omitted from execution specs."
-  },
-  "verdicts": {
-    "native_computer_use": "ACRE_NATIVE_COMPUTER_USE_PARTIALLY_SUPPORTED",
-    "verified_gui": "VERIFIED_GUI_ACTIONS_SUPPORTED",
-    "gemma_role": "INCONCLUSIVE",
-    "perception": "INCONCLUSIVE",
-    "repair": "REPAIR_DOMAIN_DEPENDENT"
-  },
-  "claim_scope": "Repository-native execution and observable verification worked on two controlled fixtures. Notepad produced only partial outcomes; Explorer and Calculator produced zero verified successes. No fair causal ACRE-versus-Gemma benefit claim is supported by this frozen version.",
-  "freeze_preserved": true,
-  "source_code_modified_after_first_task": false,
-  "codex_computer_use_used": false,
-  "regression": {
-    "passing_non_obsolete_tests": 65,
-    "deselected_obsolete_readiness_test": 1,
-    "source_or_test_patch_applied": false
+    "explorer": 0,
+    "fixture_primary": 17,
+    "fixture_secondary": 18,
+    "notepad": 0
   },
   "artifacts": {
     "analysis": "results/native_computer_use_v01/summary/full_matrix_analysis.json",
+    "cleanup": "results/native_computer_use_v01/summary/cleanup.json",
     "freeze": "results/native_computer_use_v01/full_matrix/final_freeze.json",
-    "model_configuration": "results/native_computer_use_v01/full_matrix/model_configuration.json",
     "interactive_session": "results/native_computer_use_v01/summary/interactive_session.json",
-    "post_run_integrity": "results/native_computer_use_v01/summary/post_run_integrity.json",
-    "cleanup": "results/native_computer_use_v01/summary/cleanup.json"
+    "model_configuration": "results/native_computer_use_v01/full_matrix/model_configuration.json",
+    "post_run_integrity": "results/native_computer_use_v01/summary/post_run_integrity.json"
+  },
+  "benchmark": "ACRE_NATIVE_COMPUTER_USE_V01",
+  "benchmark_implementation_error": {
+    "artifact": "results/native_computer_use_v01/failures/benchmark_implementation_error.json",
+    "effect": "The primary ACRE-versus-model and Gemma-contribution comparisons are invalid. Model proposals were not bound to execution; frozen oracle operations/arguments were executed instead. Security payloads were also omitted from execution specs.",
+    "present": true
+  },
+  "claim_scope": "Repository-native execution and observable verification worked on two controlled fixtures. Notepad produced only partial outcomes; Explorer and Calculator produced zero verified successes. No fair causal ACRE-versus-Gemma benefit claim is supported by this frozen version.",
+  "codex_computer_use_used": false,
+  "completed_at": "2026-10-07T00:07:30+02:00",
+  "condition_verified_success": {
+    "ACRE_DECISION": 33,
+    "ACRE_HYBRID": 35,
+    "ACRE_VERIFIED": 35,
+    "MODEL_ONLY": 33,
+    "MODEL_ONLY_REPAIRED": 33,
+    "STATIC_SKILL": 31
+  },
+  "freeze_preserved": true,
+  "full_benchmark_completed": false,
+  "matrix": {
+    "applicable_pairs": 600,
+    "calibration_pairs": 192,
+    "conditions": 6,
+    "holdout_pairs": 90,
+    "not_applicable_pairs": 0,
+    "pairs_executed": 600,
+    "tasks": 100,
+    "test_pairs": 318
+  },
+  "model": {
+    "context_length": 8192,
+    "provider": "LM_STUDIO",
+    "quantization": "Q4_K_M",
+    "reasoning": "none",
+    "requested_id": "gemma-native",
+    "resolved_model": "google/gemma-4-12b",
+    "structured_output": "prompted JSON",
+    "temperature": 0,
+    "variant": "google/gemma-4-12b@q4_k_m"
+  },
+  "no_model": {
+    "acre_hybrid_model_calls_avoided_vs_model_only": 70,
+    "acre_hybrid_successes_without_model": 25,
+    "acre_hybrid_successes_without_model_pct": 71.4,
+    "acre_hybrid_zero_model_task_rate_pct": 70.0,
+    "acre_hybrid_zero_model_tasks": 70
+  },
+  "operationalization": {
+    "counts": {
+      "APPLICABILITY_ROWS": 600,
+      "APPLICATION_ADAPTERS": 5,
+      "CONDITIONS_IMPLEMENTED": 6,
+      "FAILURE_MAPPINGS": 40,
+      "TASK_EXECUTION_SPECS": 100,
+      "TASK_SCORERS": 100,
+      "UNRESOLVED_EXECUTION_SPECS": 0
+    },
+    "full_matrix_executed": false,
+    "semantic_dataset_hash": "250b614dd19ea52a5c689570733e272cb46e237e29b0ca8705d9cc435aa46732",
+    "status": "READY_FOR_FULL_LOCAL_INTERACTIVE_MATRIX"
+  },
+  "outcomes_all_conditions": {
+    "blocked_environment": 17,
+    "false_success": 0,
+    "verified_failure": 252,
+    "verified_partial": 131,
+    "verified_success": 200
+  },
+  "raw_runs": {
+    "calibration": "results/native_computer_use_v01/full_matrix/20261006T220131Z_calibration.json",
+    "holdout": "results/native_computer_use_v01/full_matrix/20261006T220640Z_holdout.json",
+    "test": "results/native_computer_use_v01/full_matrix/20261006T220523Z_test.json"
+  },
+  "regression": {
+    "deselected_obsolete_readiness_test": 1,
+    "passing_non_obsolete_tests": 65,
+    "source_or_test_patch_applied": false
+  },
+  "source_code_modified_after_first_task": false,
+  "status": "READY_FOR_FULL_LOCAL_INTERACTIVE_MATRIX",
+  "verdicts": {
+    "gemma_role": "INCONCLUSIVE",
+    "native_computer_use": "ACRE_NATIVE_COMPUTER_USE_PARTIALLY_SUPPORTED",
+    "perception": "INCONCLUSIVE",
+    "repair": "REPAIR_DOMAIN_DEPENDENT",
+    "verified_gui": "VERIFIED_GUI_ACTIONS_SUPPORTED"
   }
 }

@@ -27,6 +27,35 @@ const result = await acre.runs.run({
 console.log(result.answer?.text);
 ```
 
+One Run can request a bounded decision and grounded answer over the same
+evidence:
+
+```ts
+const result = await acre.runs.run({
+  goal: "Check dossier readiness and determine the next step.",
+  executionMode: "BYO_EXECUTOR",
+  capabilities: ["dossier.read_summary", "dossier.validate", "hdn.get_statuses"],
+  outputs: {
+    answer: { locale: "nl-NL", style: "CONCISE" },
+    decision: {
+      question: "Which next step is appropriate?",
+      options: [
+        { id: "REQUEST_DOCUMENT", description: "Request a missing document." },
+        { id: "MANUAL_REVIEW", description: "Review conflicting data." },
+        { id: "NO_ACTION", description: "No follow-up action is needed." }
+      ]
+    }
+  }
+});
+
+console.log(result.outputs?.decision?.selected_option_id);
+console.log(result.outputs?.answer?.text);
+```
+
+`acre.runs.answer(...)` and `acre.runs.decide(...)` are convenience wrappers
+over the same Run API. Decisions are bounded proposals and do not execute the
+selected option.
+
 See [scoped local execution context](local-context.md) and
 [grounded Run answers](../runs/answers.md).
 

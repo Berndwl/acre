@@ -19,6 +19,7 @@ from tqdm import tqdm
 from .losses import DeductionLoss
 from ..evaluation.metrics import compute_metrics
 from ..data.dataset import DeductionDataset, collate_deduction_batch
+from ..runtime.hardware import resolve_amp_dtype
 
 
 class Trainer:
@@ -40,6 +41,7 @@ class Trainer:
         grad_clip: float = 1.0,
         device: str = "cpu",
         use_amp: bool = False,
+        amp_dtype: str = "auto",
         checkpoint_dir: str = "checkpoints",
         log_dir: str = "logs",
         patience: int = 5,
@@ -52,6 +54,7 @@ class Trainer:
         self.max_epochs = max_epochs
         self.grad_clip = grad_clip
         self.use_amp = use_amp and (self.device.type == "cuda")
+        self.amp_dtype = resolve_amp_dtype(self.device.type, amp_dtype)
         self.checkpoint_dir = checkpoint_dir
         self.log_dir = log_dir
         self.patience = patience
@@ -97,7 +100,11 @@ class Trainer:
 
             self.optimizer.zero_grad()
 
-            with torch.amp.autocast(device_type=self.device.type, enabled=self.use_amp):
+            with torch.amp.autocast(
+                device_type=self.device.type,
+                dtype=self.amp_dtype,
+                enabled=self.use_amp,
+            ):
                 outputs = self.model(
                     state_embeddings=batch_device["state_embeddings"],
                     candidate_embeddings=batch_device["candidate_embeddings"],

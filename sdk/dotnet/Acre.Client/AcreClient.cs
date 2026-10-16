@@ -19,7 +19,13 @@ public enum CapabilityMode { Explicit, Groups, Auto, Hybrid }
 public enum OperationClass { Read, Create, Update, Delete, Execute, Unknown }
 public enum AcreResponseMode { Raw, Answer, Auto }
 public enum AcreRunAnswerStatus { Answered, Partial, InsufficientEvidence, NeedsUserInput }
+public enum AcreDecisionStatus { Decided, Ambiguous, InsufficientEvidence, NeedsUserInput, NotApplicable, Blocked }
 public sealed record AcreResponseOptions(AcreResponseMode Mode = AcreResponseMode.Raw);
+public sealed record AcreAnswerOutputOptions(bool Enabled = true,string? Locale = null,string Style = "STANDARD");
+public sealed record AcreDecisionOption(string Id,string Description,Dictionary<string,object?>? Metadata = null);
+public sealed record AcreDecisionOutputOptions(string Question,IReadOnlyList<AcreDecisionOption> Options,bool Enabled = true,
+    bool AllowAbstain = true,double MinimumConfidence = 0.65,bool NormalizePrior = true);
+public sealed record AcreOutputOptions(AcreAnswerOutputOptions? Answer = null,AcreDecisionOutputOptions? Decision = null);
 public sealed record AcreRunAnswer(
     [property:JsonPropertyName("status")] string Status,
     [property:JsonPropertyName("text")] string? Text,
@@ -27,6 +33,20 @@ public sealed record AcreRunAnswer(
     [property:JsonPropertyName("missing_requirements")] IReadOnlyList<string>? MissingRequirements = null,
     [property:JsonPropertyName("generation")] string? Generation = null,
     [property:JsonPropertyName("model")] string? Model = null);
+public sealed record AcreRunDecision(
+    [property:JsonPropertyName("status")] string Status,
+    [property:JsonPropertyName("selected_option_id")] string? SelectedOptionId,
+    [property:JsonPropertyName("confidence")] double? Confidence,
+    [property:JsonPropertyName("probabilities")] IReadOnlyDictionary<string,double> Probabilities,
+    [property:JsonPropertyName("prediction_set")] IReadOnlyList<string> PredictionSet,
+    [property:JsonPropertyName("evidence_refs")] IReadOnlyList<string> EvidenceRefs,
+    [property:JsonPropertyName("missing_requirements")] IReadOnlyList<string> MissingRequirements,
+    [property:JsonPropertyName("provider")] string? Provider = null,
+    [property:JsonPropertyName("model")] string? Model = null,
+    [property:JsonPropertyName("confidence_kind")] string? ConfidenceKind = null);
+public sealed record AcreRunOutputs(
+    [property:JsonPropertyName("answer")] AcreRunAnswer? Answer = null,
+    [property:JsonPropertyName("decision")] AcreRunDecision? Decision = null);
 public sealed record CapabilityPolicy(IReadOnlyList<OperationClass>? AllowedOperations = null,IReadOnlyList<OperationClass>? DeniedOperations = null,
     int MaxAutoCandidates = 8,bool AllowHighImpact = false,string RetrievalStrategy = "HYBRID");
 public sealed record CapabilityGroup(string Id,string Name,string Description,IReadOnlyList<string> CapabilityIds,
@@ -38,7 +58,7 @@ public sealed record CapabilityDiscoveryRequest(string Query,IReadOnlyList<strin
 public sealed record RunRequest(string Goal, IReadOnlyList<string>? Capabilities = null, ExecutionMode ExecutionMode = ExecutionMode.Managed,
     Dictionary<string,object?>? Context = null, string SemanticPolicy = "AUTO", Dictionary<string,object?>? Policy = null,
     CapabilityMode? CapabilityMode = null,IReadOnlyList<string>? CapabilityGroups = null,CapabilityPolicy? CapabilityPolicy = null,
-    AcreResponseOptions? Response = null);
+    AcreResponseOptions? Response = null,AcreOutputOptions? Outputs = null);
 public sealed record GoalRequest(string Objective,IReadOnlyList<string>? Capabilities=null,string Kind="ACHIEVEMENT",
     ExecutionMode ExecutionMode=ExecutionMode.Managed,string SemanticPolicy="AUTO",CapabilityMode? CapabilityMode=null,
     IReadOnlyList<string>? CapabilityGroups=null,Dictionary<string,object?>? CapabilityPolicy=null,
@@ -55,7 +75,8 @@ public sealed record PendingAction([property:JsonPropertyName("action_id")] stri
 public sealed record RunResult([property:JsonPropertyName("run_id")] string RunId, string Status,
     Dictionary<string,object?> Result, [property:JsonPropertyName("pending_action")] PendingAction? PendingAction,
     Dictionary<string,double> Usage, Dictionary<string,string> Links,
-    [property:JsonPropertyName("answer")] AcreRunAnswer? Answer = null);
+    [property:JsonPropertyName("answer")] AcreRunAnswer? Answer = null,
+    [property:JsonPropertyName("outputs")] AcreRunOutputs? Outputs = null);
 public sealed record TraceEvent([property:JsonPropertyName("event_id")] string EventId,
     [property:JsonPropertyName("run_id")] string RunId, int Sequence, string Type, DateTimeOffset Timestamp,
     Dictionary<string,object?> Data, Dictionary<string,object?> Provenance);
@@ -129,9 +150,28 @@ public sealed class RunsClient {
         capability_mode=request.CapabilityMode?.ToString().ToUpperInvariant(),capability_groups=request.CapabilityGroups??Array.Empty<string>(),capability_policy=request.CapabilityPolicy is null?(object)new{}:new{
             allowed_operations=request.CapabilityPolicy.AllowedOperations?.Select(x=>x.ToString().ToUpperInvariant()),denied_operations=request.CapabilityPolicy.DeniedOperations?.Select(x=>x.ToString().ToUpperInvariant()),
             max_auto_candidates=request.CapabilityPolicy.MaxAutoCandidates,allow_high_impact=request.CapabilityPolicy.AllowHighImpact,retrieval_strategy=request.CapabilityPolicy.RetrievalStrategy},
-        context=request.Context??new(),semantic_policy=request.SemanticPolicy,policy=request.Policy??new(),response=new{mode=responseMode}};}
+        context=request.Context??new(),semantic_policy=request.SemanticPolicy,policy=request.Policy??new(),response=new{mode=responseMode},
+        outputs=request.Outputs is null?(object)new{}:new{
+            answer=request.Outputs.Answer is null?null:new{enabled=request.Outputs.Answer.Enabled,locale=request.Outputs.Answer.Locale,style=request.Outputs.Answer.Style.ToUpperInvariant()},
+            decision=request.Outputs.Decision is null?null:new{enabled=request.Outputs.Decision.Enabled,question=request.Outputs.Decision.Question,
+                options=request.Outputs.Decision.Options.Select(x=>new{id=x.Id,description=x.Description,metadata=x.Metadata??new()}),
+                allow_abstain=request.Outputs.Decision.AllowAbstain,minimum_confidence=request.Outputs.Decision.MinimumConfidence,
+                normalize_prior=request.Outputs.Decision.NormalizePrior}
+        }};}
     public async Task<RunResult> GetAsync(string id,CancellationToken ct=default)=>await Read(await client.Http.GetAsync($"/v1/runs/{id}",ct),ct);
     public async Task<RunResult> RunAsync(RunRequest request,CancellationToken ct=default) { var run=await CreateAsync(request,ct);while(run.Status=="CREATED"||run.Status=="RUNNING"||run.Status=="REPAIRING"){await Task.Delay(25,ct);run=await GetAsync(run.RunId,ct);}return run; }
+    public Task<RunResult> AnswerAsync(RunRequest request,CancellationToken ct=default)=>RunAsync(request with {
+        Outputs=new AcreOutputOptions(request.Outputs?.Answer??new AcreAnswerOutputOptions(),request.Outputs?.Decision)},ct);
+    public Task<RunResult> AnswerAsync(RunRequest request,AcreRunExecutionOptions executionOptions,CancellationToken ct=default)=>RunAsync(request with {
+        Outputs=new AcreOutputOptions(request.Outputs?.Answer??new AcreAnswerOutputOptions(),request.Outputs?.Decision)},executionOptions,ct);
+    public Task<RunResult> DecideAsync(RunRequest request,CancellationToken ct=default){
+        if(request.Outputs?.Decision is null)throw new ArgumentException("DecideAsync requires Outputs.Decision.",nameof(request));
+        return RunAsync(request with {Outputs=new AcreOutputOptions(null,request.Outputs.Decision)},ct);
+    }
+    public Task<RunResult> DecideAsync(RunRequest request,AcreRunExecutionOptions executionOptions,CancellationToken ct=default){
+        if(request.Outputs?.Decision is null)throw new ArgumentException("DecideAsync requires Outputs.Decision.",nameof(request));
+        return RunAsync(request with {Outputs=new AcreOutputOptions(null,request.Outputs.Decision)},executionOptions,ct);
+    }
     public async Task<RunResult> RunAsync(RunRequest request,AcreRunExecutionOptions executionOptions,CancellationToken ct=default) {
         if(request.ExecutionMode!=ExecutionMode.ByoExecutor)return await RunAsync(request,ct);
         await client.Local.SyncAsync(request.Capabilities,ct);

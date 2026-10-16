@@ -1,6 +1,6 @@
 # ACRE — Verified control runtime for AI applications
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 Give ACRE a goal and the capabilities available to your application. ACRE decides what must be observed, uses a semantic model only for bounded work that needs one, executes through managed or customer-owned executors, verifies the actual effect, and returns an auditable trace.
@@ -22,7 +22,7 @@ Start with [Run vs Goal](docs/api/run-vs-goal.md), the [Public API guide](docs/a
 
 ## Quick start
 
-Install the minimal API dependencies in a Python 3.11+ environment:
+Install the minimal API dependencies in a Python 3.14 environment:
 
 ```powershell
 python -m pip install fastapi uvicorn pydantic playwright
@@ -32,8 +32,32 @@ python -m uvicorn src.acre.developer_platform.app:app --host 127.0.0.1 --port 80
 Then open:
 
 - Examples: `http://127.0.0.1:8000/examples`
+- ACRE × ShapeShift comparison: `http://127.0.0.1:8000/demos/shapeshift`
 - Playground: `http://127.0.0.1:8000/playground`
 - OpenAPI/Swagger: `http://127.0.0.1:8000/docs`
+
+### Local GPU training
+
+The research training path is portable across NVIDIA GPUs. For an 8 GB RTX
+2000 Ada laptop GPU, use the included conservative profile:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip uninstall -y torch torchvision torchaudio
+.venv\Scripts\python.exe -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python.exe -m pip install -r requirements-laptop.txt
+.venv\Scripts\python.exe scripts/check_cuda_runtime.py
+.venv\Scripts\python.exe train.py --model contrastive --config configs/laptop.yaml
+```
+
+The runtime verifies CUDA, enables Ada-safe TF32 settings, uses BF16 AMP when
+supported, and keeps the default training/cache batch size within the laptop's
+VRAM budget. Qwen semantic caching can be run with the same automatic profile:
+
+```powershell
+.venv\Scripts\python.exe scripts/cache_qwen_semantics.py --device auto
+```
 
 Create a bounded Run:
 
@@ -235,7 +259,7 @@ ACRE is built around several hard boundaries:
 |---|---|---|
 | TypeScript/JavaScript | Beta | `@acre/sdk` 0.2.0: Runs, Goals, grounded answers, scoped local context, callbacks and browser client |
 | Python client | Beta | Small client for Runs, Goals and low-level decision calls |
-| .NET Framework 4.8 / .NET 10+ | Beta | `Acre.Sdk` 0.2.0-beta.1 (`netstandard2.0`), executed from a clean local NuGet feed on both targets |
+| .NET Framework 4.8 / .NET 10+ | Beta | `Acre.Sdk` 0.3.0-beta.1 (`netstandard2.0`), executed from a clean local NuGet feed on both targets |
 
 See [TypeScript](docs/sdk/typescript.md), [Python](docs/public_api_overview.md), and [.NET](docs/sdk/dotnet.md) documentation.
 

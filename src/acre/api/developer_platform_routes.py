@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Body, Header, HTTPException, Query
 from fastapi.responses import HTMLResponse, StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.acre.developer_platform.contracts import CapabilityGroup, ExecutorResource, PlatformCapability
 from src.acre.developer_platform.registry import CAPABILITIES, CAPABILITY_DISCOVERY, CAPABILITY_GROUPS, EXECUTORS
@@ -23,6 +23,40 @@ class RunResponseOptions(BaseModel):
     mode: Literal["RAW", "ANSWER", "AUTO"] = "RAW"
 
 
+class RunAnswerOutputOptions(BaseModel):
+    enabled: bool = True
+    locale: Optional[str] = Field(default=None, min_length=2, max_length=35)
+    style: Literal["CONCISE", "STANDARD", "DETAILED"] = "STANDARD"
+
+
+class RunDecisionOption(BaseModel):
+    id: str = Field(min_length=1, max_length=128)
+    description: str = Field(min_length=1, max_length=1000)
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
+class RunDecisionOutputOptions(BaseModel):
+    enabled: bool = True
+    question: str = Field(min_length=1, max_length=2000)
+    options: List[RunDecisionOption] = Field(min_length=2, max_length=50)
+    allow_abstain: bool = True
+    minimum_confidence: float = Field(default=0.65, ge=0.0, le=1.0)
+    normalize_prior: bool = True
+
+    @field_validator("options")
+    @classmethod
+    def unique_option_ids(cls, value: List[RunDecisionOption]) -> List[RunDecisionOption]:
+        ids = [item.id for item in value]
+        if len(ids) != len(set(ids)):
+            raise ValueError("decision option ids must be unique")
+        return value
+
+
+class RunOutputsOptions(BaseModel):
+    answer: Optional[RunAnswerOutputOptions] = None
+    decision: Optional[RunDecisionOutputOptions] = None
+
+
 class GroundedRunAnswer(BaseModel):
     """Concise presentation whose evidence references resolve on the Run."""
     model_config = ConfigDict(extra="allow")
@@ -32,6 +66,23 @@ class GroundedRunAnswer(BaseModel):
     missing_requirements: List[str] = Field(default_factory=list)
 
 
+class GroundedRunDecision(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    status: Literal["DECIDED", "AMBIGUOUS", "INSUFFICIENT_EVIDENCE", "NEEDS_USER_INPUT", "NOT_APPLICABLE", "BLOCKED"]
+    selected_option_id: Optional[str] = None
+    confidence: Optional[float] = None
+    confidence_kind: Optional[Literal["MODEL_PROBABILITY", "NORMALIZED_SIMILARITY"]] = None
+    probabilities: Dict[str, float] = Field(default_factory=dict)
+    prediction_set: List[str] = Field(default_factory=list)
+    evidence_refs: List[str] = Field(default_factory=list)
+    missing_requirements: List[str] = Field(default_factory=list)
+
+
+class RunOutputs(BaseModel):
+    answer: Optional[GroundedRunAnswer] = None
+    decision: Optional[GroundedRunDecision] = None
+
+
 class RunPublicResponse(BaseModel):
     """Additive public Run representation; unknown future fields are preserved."""
     model_config = ConfigDict(extra="allow")
@@ -39,6 +90,7 @@ class RunPublicResponse(BaseModel):
     status: str
     original_request: Optional[str] = None
     response: RunResponseOptions = Field(default_factory=RunResponseOptions)
+    outputs: RunOutputs = Field(default_factory=RunOutputs)
     answer: Optional[GroundedRunAnswer] = None
 
 
@@ -59,6 +111,7 @@ class RunRequest(BaseModel):
     semantic_policy: str = "AUTO"
     policy: Dict[str, Any] = Field(default_factory=dict)
     response: RunResponseOptions = Field(default_factory=RunResponseOptions)
+    outputs: RunOutputsOptions = Field(default_factory=RunOutputsOptions)
     workspace_id: str = "local"
 
 
@@ -107,7 +160,8 @@ def create_run(request: RunRequest, idempotency_key: Optional[str] = Header(None
     try:
         return _response(DEVELOPER_PLATFORM.create_run(request.goal, request.execution_mode.upper(), request.capabilities, request.context,
             request.semantic_policy.upper(), request.policy, request.workspace_id, idempotency_key, request_id,
-            request.capability_mode, request.capability_groups, request.capability_policy, response_mode=request.response.mode))
+            request.capability_mode, request.capability_groups, request.capability_policy, response_mode=request.response.mode,
+            outputs=request.outputs.model_dump(mode="json", exclude_none=True)))
     except KeyError as exc: _error(404, "CAPABILITY_NOT_FOUND", f"Capability {exc.args[0]!r} was not found.", request_id)
     except ValueError as exc: _error(422, "INVALID_REQUEST", str(exc), request_id)
 

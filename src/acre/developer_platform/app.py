@@ -14,8 +14,12 @@ from fastapi.routing import APIRoute
 from src.acre.api.developer_platform_routes import router as platform_router
 from src.acre.api.public_decision_routes import router as decision_router
 from src.acre.api.goal_routes import router as goal_router
+from src.acre.demos.shapeshift import ShapeShiftCompareRequest
+from src.acre.reference_app.api import router as genui_router
+from src.acre.reference_app.web.app_html import GENUI_REFERENCE_APP_HTML
 from src.acre.ui.developer_platform_playground import DEVELOPER_PLATFORM_PLAYGROUND
 from src.acre.ui.examples_gallery import examples_gallery
+from src.acre.ui.shapeshift_demo import SHAPESHIFT_DEMO
 
 
 PUBLIC_OPERATIONS: Set[Tuple[str, str]] = {
@@ -116,6 +120,7 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
     goals = _selected(goal_router, PUBLIC_OPERATIONS)
     product.routes.extend(goals.routes)
     app.include_router(product)
+    app.include_router(genui_router)
 
     @app.exception_handler(HTTPException)
     async def stable_http_error(_request: Request, exc: HTTPException):
@@ -147,6 +152,42 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
 
     @app.get("/examples", response_class=HTMLResponse, include_in_schema=False)
     def examples(): return HTMLResponse(examples_gallery())
+
+    @app.get("/demos/shapeshift", response_class=HTMLResponse, include_in_schema=False)
+    def shapeshift_demo(): return HTMLResponse(SHAPESHIFT_DEMO)
+
+    @app.post("/demos/shapeshift/compare", include_in_schema=False)
+    def shapeshift_compare(request: ShapeShiftCompareRequest):
+        from src.acre.demos.shapeshift import compare
+        return compare(request.text)
+
+    @app.get("/demos/retrieval-ui", response_class=HTMLResponse, include_in_schema=False)
+    def retrieval_ui_demo():
+        from src.acre.ui.retrieval_ui_demo import RETRIEVAL_UI_DEMO
+        return HTMLResponse(RETRIEVAL_UI_DEMO)
+
+    @app.get("/genui", response_class=HTMLResponse, include_in_schema=False)
+    def genui_reference_app():
+        return HTMLResponse(GENUI_REFERENCE_APP_HTML)
+
+    @app.get("/demos/genui-reference", response_class=HTMLResponse, include_in_schema=False)
+    def genui_reference_demo():
+        return HTMLResponse(GENUI_REFERENCE_APP_HTML)
+
+    @app.post("/demos/retrieval-ui/compare", include_in_schema=False)
+    def retrieval_ui_compare(payload: Dict[str, Any]):
+        from src.acre.retrieval_ui.engine import RetrievalUiEngine
+        engine = RetrievalUiEngine()
+        query = str(payload.get("query") or "")
+        return engine.compare_lanes(query)
+
+    @app.post("/demos/retrieval-ui/feedback", include_in_schema=False)
+    def retrieval_ui_feedback(payload: Dict[str, Any]):
+        from src.acre.retrieval_ui.engine import RetrievalUiEngine
+        engine = RetrievalUiEngine()
+        query = str(payload.get("query") or "")
+        intent = str(payload.get("confirmed_intent") or "")
+        return engine.record_user_feedback(query, intent)
 
     @app.get("/examples/{slug}", response_class=HTMLResponse, include_in_schema=False)
     def example_detail(slug: str):

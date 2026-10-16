@@ -28,6 +28,28 @@ public sealed class SdkContractTests
         Assert.Equal("ev_1", Assert.Single(answer.EvidenceRefs));
     }
 
+    [Fact]
+    public void CombinedAnswerAndDecisionOutputsAreTyped()
+    {
+        var request = new RunRequest(
+            "Determine dossier readiness and the next step",
+            new[] { "findesk.dossier.validate" },
+            ExecutionMode.ByoExecutor,
+            Outputs: new AcreOutputOptions(
+                new AcreAnswerOutputOptions(Locale: "nl-NL", Style: "CONCISE"),
+                new AcreDecisionOutputOptions(
+                    "Which next step is appropriate?",
+                    new[]
+                    {
+                        new AcreDecisionOption("REQUEST_DOCUMENT", "Request a missing document."),
+                        new AcreDecisionOption("NO_ACTION", "No action is needed.")
+                    })));
+
+        Assert.Equal("nl-NL", request.Outputs?.Answer?.Locale);
+        Assert.Equal(2, request.Outputs?.Decision?.Options.Count);
+        Assert.Equal(0.65, request.Outputs?.Decision?.MinimumConfidence);
+    }
+
     private sealed record AuthorizedCase(string Id);
     private sealed record UnrelatedContext(string Value);
 }

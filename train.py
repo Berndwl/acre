@@ -20,27 +20,18 @@ from src.models import build_model
 from src.training.losses import DeductionLoss
 from src.training.trainer import Trainer
 from src.data.dataset import DeductionDataset, collate_deduction_batch
+from src.runtime.hardware import configure_cuda, recommended_batch_size, select_device
 
 
 def check_cuda_device(requested: str) -> str:
-    """Safe device selection with graceful CPU fallback if CUDA kernels are unavailable."""
-    if requested.lower() == "cpu":
-        return "cpu"
-    if not torch.cuda.is_available():
-        print("[!] CUDA not available. Falling back to CPU.")
-        return "cpu"
-
-    try:
-        # Test a small kernel on GPU
-        test_tensor = torch.zeros(1, device="cuda")
-        _ = test_tensor + 1
+    """Safe device selection with graceful CPU fallback."""
+    device = select_device(requested)
+    if device == "cuda":
+        configure_cuda()
         print(f"[+] CUDA device verified: {torch.cuda.get_device_name(0)}")
-        return "cuda"
-    except Exception as e:
-        print(f"[!] Warning: CUDA device detected but kernel execution failed ({e}).")
-        print("    This occurs on Blackwell (sm_120) GPUs without precompiled kernels in current torch.")
-        print("    Falling back seamlessly to high-performance CPU execution.")
-        return "cpu"
+    elif requested.lower() != "cpu":
+        print("[!] CUDA not usable. Falling back to CPU.")
+    return device
 
 
 def main():
@@ -70,6 +61,7 @@ def main():
     # Overrides
     if args.epochs is not None:
         cfg["training"]["max_epochs"] = args.epochs
+    batch_size_explicit = args.batch_size is not None
     if args.batch_size is not None:
         cfg["training"]["batch_size"] = args.batch_size
     if args.lr is not None:
@@ -84,6 +76,12 @@ def main():
     data_dir = cfg["data"]["data_dir"]
     req_device = args.device or cfg["training"].get("device", "auto")
     device = check_cuda_device(req_device)
+    batch_size = int(cfg["training"].get("batch_size", 32))
+    if not batch_size_explicit and cfg["training"].get("auto_batch_size", True):
+        safe_batch_size = recommended_batch_size(batch_size, device)
+        if safe_batch_size != batch_size:
+            print(f"[*] Adjusting batch size for {device}: {batch_size} -> {safe_batch_size}")
+        batch_size = safe_batch_size
 
     run_name = f"{args.model}_steps{cfg['model'].get('num_recurrent_steps', 4)}"
     if args.model == "lattice":
@@ -145,13 +143,14 @@ def main():
         train_dataset=train_dataset,
         val_dataset=val_dataset,
         loss_fn=loss_fn,
-        batch_size=cfg["training"].get("batch_size", 32),
+        batch_size=batch_size,
         lr=cfg["training"].get("lr", 1e-3),
         weight_decay=cfg["training"].get("weight_decay", 1e-4),
         max_epochs=cfg["training"].get("max_epochs", 10),
         grad_clip=cfg["training"].get("grad_clip", 1.0),
         device=device,
         use_amp=cfg["training"].get("use_amp", False),
+        amp_dtype=cfg["training"].get("amp_dtype", "auto"),
         checkpoint_dir=checkpoint_dir,
         log_dir=log_dir,
         patience=cfg["training"].get("patience", 4),
@@ -173,7 +172,7 @@ def main():
         from torch.utils.data import DataLoader
         test_loader = DataLoader(
             test_dataset,
-            batch_size=cfg["training"].get("batch_size", 32),
+            batch_size=batch_size,
             shuffle=False,
             collate_fn=collate_deduction_batch,
         )

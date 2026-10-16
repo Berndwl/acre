@@ -3559,6 +3559,93 @@
         "title": "GroundedRunAnswer",
         "description": "Concise presentation whose evidence references resolve on the Run."
       },
+      "GroundedRunDecision": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "DECIDED",
+              "AMBIGUOUS",
+              "INSUFFICIENT_EVIDENCE",
+              "NEEDS_USER_INPUT",
+              "NOT_APPLICABLE",
+              "BLOCKED"
+            ],
+            "title": "Status"
+          },
+          "selected_option_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Option Id"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "confidence_kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "MODEL_PROBABILITY",
+                  "NORMALIZED_SIMILARITY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Kind"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Probabilities"
+          },
+          "prediction_set": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Prediction Set"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "missing_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Requirements"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "GroundedRunDecision"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -3652,6 +3739,166 @@
         "type": "object",
         "title": "ResultRequest"
       },
+      "RunAnswerOutputOptions": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 35,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locale"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "CONCISE",
+              "STANDARD",
+              "DETAILED"
+            ],
+            "title": "Style",
+            "default": "STANDARD"
+          }
+        },
+        "type": "object",
+        "title": "RunAnswerOutputOptions"
+      },
+      "RunDecisionOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "description"
+        ],
+        "title": "RunDecisionOption"
+      },
+      "RunDecisionOutputOptions": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/RunDecisionOption"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 2,
+            "title": "Options"
+          },
+          "allow_abstain": {
+            "type": "boolean",
+            "title": "Allow Abstain",
+            "default": true
+          },
+          "minimum_confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Minimum Confidence",
+            "default": 0.65
+          },
+          "normalize_prior": {
+            "type": "boolean",
+            "title": "Normalize Prior",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "options"
+        ],
+        "title": "RunDecisionOutputOptions"
+      },
+      "RunOutputs": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroundedRunAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroundedRunDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "RunOutputs"
+      },
+      "RunOutputsOptions": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunAnswerOutputOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunDecisionOutputOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "RunOutputsOptions"
+      },
       "RunPublicResponse": {
         "properties": {
           "run_id": {
@@ -3675,6 +3922,9 @@
           },
           "response": {
             "$ref": "#/components/schemas/RunResponseOptions"
+          },
+          "outputs": {
+            "$ref": "#/components/schemas/RunOutputs"
           },
           "answer": {
             "anyOf": [
@@ -3761,6 +4011,9 @@
           },
           "response": {
             "$ref": "#/components/schemas/RunResponseOptions"
+          },
+          "outputs": {
+            "$ref": "#/components/schemas/RunOutputsOptions"
           },
           "workspace_id": {
             "type": "string",

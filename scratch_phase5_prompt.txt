@@ -1,0 +1,773 @@
+<USER_REQUEST>
+# ACRE Research Phase 5 — Language-Agnostic & Wording-Independent Semantic UI
+
+## Research Objective
+
+Design, implement and benchmark a fundamentally language-agnostic and wording-independent semantic understanding architecture for the existing ACRE Retrieval-First Generative UI system.
+
+The goal is to eliminate dependency on handcrafted language rules, fixed user phrases, language-specific regex patterns, manually maintained synonym dictionaries and component-specific natural-language parsers.
+
+We want a system capable of interpreting arbitrary natural-language input and transforming it into typed semantic intents, entities, component selections and valid UI scene graphs.
+
+**This is a standalone research project executed locally on the development laptop.**
+
+Do not introduce product-specific assumptions or deployment requirements.
+
+## 1. Existing Architecture
+
+The repository already contains:
+
+- ACRE planning, arbitration and repair.
+- Gemma Embedding 2 with Matryoshka 256d.
+- Multi-prototype MaxSim retrieval.
+- Lexical/BM25/dense retrieval cascade.
+- Semantic embedding cache.
+- Schema-guided entity extraction.
+- Typed props binding.
+- Multi-intent composition.
+- Scene-graph validation.
+- Feedback and learning infrastructure.
+- Evaluation Studio and benchmark harness.
+
+Phase 4 reported:
+
+- 92.9% intent accuracy on its benchmark.
+- 75% GPU embedding-call avoidance for B12.
+- Approximately 0.85 ms median backend latency for B12.
+- Approximately 111.58 ms P95 latency.
+- Dense GPU embedding latency around 159 ms.
+- 100% structural validity on the reported evaluation set.
+
+However, the implementation still contains language-dependent mechanisms, including lexical routing, keyword-driven negation gates, conjunction detection, component-specific grammars and Dutch-oriented entity extraction.
+
+These mechanisms may perform well on known examples but risk generalization failures on unseen wording, languages and syntactic constructions.
+
+**Phase 5 must investigate whether we can replace these dependencies with general multilingual semantic models and schema-conditioned extraction.**
+
+---
+
+# 2. Non-Negotiable Architectural Principles
+
+## A. No language-specific business logic
+
+Do not introduce:
+
+- Dutch-specific parsing functions.
+- English-specific intent routers.
+- Per-language keyword lists.
+- Handwritten translation dictionaries.
+- Custom regex for natural-language intent detection.
+- Component-specific natural-language extraction patterns.
+- Hardcoded conjunction words.
+- Handwritten negation rules for each language.
+- Large collections of predefined example phrases used as deterministic triggers.
+
+The core pipeline must not contain conditions like:
+
+```python
+if "verjaardag" in prompt:
+    intent = "birthday"
+```
+
+Or:
+
+```python
+if language == "nl":
+    use_dutch_parser()
+elif language == "en":
+    use_english_parser()
+```
+
+Language identification may be captured as metadata, but it must not determine which custom parsing implementation is used.
+
+## B. Language-neutral semantic representation
+
+Every request should be normalized into typed semantic information.
+
+Example:
+
+Input A:
+
+"Verjaardag Mike vrijdag om 13:30"
+
+Input B:
+
+"Mike's birthday Friday at 1:30 PM"
+
+Input C:
+
+"Anniversaire de Mike vendredi à 13h30"
+
+Input D:
+
+"Geburtstag von Mike Freitag um 13:30"
+
+Expected normalized representation:
+
+```json
+{
+  "intent": "calendar_event",
+  "action": "preview",
+  "entities": {
+    "person": "Mike",
+    "event_type": "birthday",
+    "weekday": 5,
+    "time": "13:30"
+  }
+}
+```
+
+The action in this example is a safe UI preview policy, not evidence that the user explicitly requested event creation.
+
+Actual intent, extraction confidence, inferred defaults and action policy must remain distinguishable.
+
+All extracted values must retain source provenance.
+
+## C. Separate understanding from validation
+
+Semantic interpretation may use neural models.
+
+Validation should remain deterministic wherever possible.
+
+For example:
+
+- Neural model recognizes a person.
+- Neural model identifies event type.
+- Neural model identifies a relative temporal expression.
+- Deterministic validator checks a time value.
+- Temporal resolver converts a structured relative date into a concrete date using runtime context.
+- Schema validator checks required props.
+
+The validator must not secretly implement a language-specific natural-language parser.
+
+## D. Zero component-specific language parsers
+
+Adding a new component must not require writing new regex patterns, language dictionaries or intent-parsing logic.
+
+A new component should be registered through:
+
+- Component identifier.
+- Semantic description.
+- Supported semantic roles.
+- Typed props schema.
+- Required and optional fields.
+- Data dependencies.
+- Validation constraints.
+- Optional examples for model evaluation or semantic indexing.
+
+These descriptions and examples must not become exact-match-only parsing rules.
+
+---
+
+# Experiment 1 — Language Dependency Audit
+
+Inspect the entire current semantic retrieval and intent-aware pipeline.
+
+Identify:
+
+- Hardcoded language tokens.
+- Language-specific regex.
+- Keyword-driven intent selection.
+- Keyword-driven negation.
+- Language-dependent conjunction parsing.
+- Fixed example-based routing.
+- Component-specific entity grammars.
+- English-only semantic descriptions.
+- Language-dependent feedback logic.
+- Language-dependent assumptions in temporal resolution.
+
+For every dependency, document:
+
+1. Source file and line.
+2. Current purpose.
+3. Supported languages.
+4. Expected failure modes.
+5. Whether the mechanism is necessary.
+6. Proposed language-independent replacement.
+7. Expected performance implications.
+
+Do not blindly remove existing code.
+
+Retain it behind feature flags for comparative benchmarking until a replacement is validated.
+
+---
+
+# Experiment 2 — Multilingual Semantic Intent Understanding
+
+## Hypothesis
+
+A multilingual semantic encoder can identify intent independently of the exact wording used by the user.
+
+Compare:
+
+### A. Existing lexical/BM25 pipeline
+
+Retain as baseline.
+
+### B. EmbeddingGemma 2 semantic retrieval
+
+Use the existing 256-dimensional embedding implementation.
+
+### C. Lightweight multilingual encoder
+
+Evaluate smaller multilingual embedding models already available or suitable for local execution.
+
+### D. Schema-aware semantic retrieval
+
+Encode the semantic capabilities and typed contracts of components rather than relying exclusively on text descriptions.
+
+### E. Learned semantic intent head
+
+Investigate a lightweight classifier operating over multilingual embeddings.
+
+### F. Selective generative semantic parsing
+
+Use a compact multilingual generative model only when simpler methods are insufficient.
+
+## Important
+
+Evaluate whether embeddings alone provide sufficient information for semantic roles, negation, action polarity and complex compositional meaning.
+
+Do not assume high vector similarity proves that a request has been understood.
+
+Test genuinely unseen language structures and component combinations.
+
+---
+
+# Experiment 3 — Universal Schema-Conditioned Entity Extraction
+
+This is one of the most important experiments.
+
+## Hypothesis
+
+A universal multilingual extractor can use an arbitrary component schema to extract field values without component-specific natural-language parsers.
+
+Input:
+
+```json
+{
+  "prompt": "Verjaardag Mike vrijdag 13:30",
+  "targetSchema": {
+    "person": "string",
+    "event_type": "enum",
+    "date": "date",
+    "time": "time"
+  }
+}
+```
+
+Output:
+
+```json
+{
+  "person": "Mike",
+  "event_type": "birthday",
+  "date": {
+    "kind": "relative_weekday",
+    "weekday": 5
+  },
+  "time": "13:30"
+}
+```
+
+## Compare approaches
+
+### A. Existing rule-based extraction
+
+Benchmark baseline only.
+
+### B. Multilingual sequence tagging
+
+Investigate token classification / span labeling.
+
+### C. Schema-conditioned span extraction
+
+Provide the target field schema as model context.
+
+### D. Extractive question answering
+
+Treat each schema field as a query over the input text.
+
+### E. Embedding-based span matching
+
+Generate candidate spans and rank them against semantic slot descriptions.
+
+### F. Small multilingual generative structured extraction
+
+Use constrained structured output where supported.
+
+### G. Hybrid adaptive extraction
+
+Select the cheapest reliable extraction method dynamically.
+
+## Critical questions
+
+- Can new schemas be introduced without retraining?
+- Can the model extract previously unknown entity types?
+- Can it distinguish explicit values from inferred values?
+- Does it preserve names, quantities and identifiers exactly?
+- Can it process multiple entities of the same type?
+- Can it handle negation and corrections?
+- Can it identify missing or ambiguous fields?
+- Does accuracy remain stable across languages?
+
+Benchmark extraction separately from component retrieval.
+
+---
+
+# Experiment 4 — Universal Temporal Understanding
+
+We need to support time expressions without building hundreds of language-specific parsers.
+
+Examples:
+
+- "vrijdag half drie"
+- "Friday at 2:30 PM"
+- "vendredi à quatorze heures trente"
+- "Freitag um halb drei"
+- "el viernes a las dos y media"
+- "明天下午两点半"
+
+## Architecture
+
+Separate:
+
+**Stage A — Multilingual temporal interpretation**
+
+Natural language → structured temporal expression.
+
+**Stage B — Deterministic temporal resolution**
+
+Structured temporal expression + reference date + timezone → normalized temporal value.
+
+Examples of intermediate temporal concepts:
+
+- Absolute date.
+- Relative day offset.
+- Relative weekday.
+- Time of day.
+- Duration.
+- Recurrence rule.
+- Date interval.
+- Unresolved temporal ambiguity.
+
+## Compare
+
+A. Existing TemporalResolver.
+
+B. Maintained multilingual temporal parsing library.
+
+C. Multilingual structured extraction model.
+
+D. Hybrid model interpretation + deterministic temporal resolution.
+
+## Allowed deterministic parsing
+
+Generic ISO date handling, numeric time formats, standardized timezone identifiers and calendar arithmetic are allowed.
+
+Do not write custom language-specific dictionaries for weekdays, months, relative expressions or colloquial time phrases.
+
+Use explicit reference dates and timezones.
+
+A language must never be treated as equivalent to a geographic location.
+
+---
+
+# Experiment 5 — Negation, Corrections & Compositional Semantics
+
+The current keyword-based negation gate may not generalize to new languages or complex sentence structures.
+
+Investigate whether a language-independent semantic model can detect:
+
+- Negated intents.
+- Negative constraints.
+- Corrections.
+- Alternatives.
+- Conditional actions.
+- Multiple simultaneous actions.
+- Contradictory instructions.
+- Temporal scope.
+- Entity references.
+
+Examples:
+
+- "Ik wil geen agenda."
+- "Ik wil een agenda zonder verjaardagen."
+- "Don't delete the appointment."
+- "Please show everything except cancelled events."
+- "Not a reminder, an appointment."
+- "No, 13:30 is when I want the reminder."
+- "Je ne veux pas supprimer ce rendez-vous."
+- "No quiero un recordatorio, sino una cita."
+
+## Compare
+
+A. Current keyword gate.
+
+B. Multilingual semantic classification.
+
+C. Natural-language inference model.
+
+D. Structured semantic parsing.
+
+E. Small generative semantic parser.
+
+F. Hybrid semantic guardrail.
+
+A negative expression must not be treated as a positive component request merely because the component name appears in the sentence.
+
+---
+
+# Experiment 6 — Language-Neutral Multi-Intent Composition
+
+Investigate multi-intent planning without hardcoded conjunction parsing.
+
+Example:
+
+"Laat mijn agenda zien, voeg een verjaardag toe en herinner me de dag ervoor."
+
+The model must identify separate semantic actions, their dependencies and shared entities.
+
+Compare:
+
+- Direct semantic multi-label prediction.
+- Embedding-based semantic decomposition.
+- Span-level intent segmentation.
+- Structured semantic parsing.
+- ACRE-based planning.
+- Selective LLM decomposition.
+
+Represent dependencies as typed graph edges.
+
+Test nested intents, multiple clauses, implied relationships, corrections and prompts without obvious conjunction words.
+
+---
+
+# Experiment 7 — Text & Wording Independence
+
+Build tests that vary wording while preserving meaning.
+
+Example semantic intent:
+
+"Show a revenue comparison."
+
+Variants may include:
+
+- "Vergelijk onze omzet."
+- "Hoe doen we het tegenover vorige maand?"
+- "Zet de opbrengsten naast elkaar."
+- "Are we performing better than last month?"
+- "Visualiseer de ontwikkeling van onze inkomsten."
+- "Compare the current and previous reporting period."
+
+Do not manually implement support for each phrase.
+
+Instead, evaluate semantic generalization.
+
+## Benchmark dimensions
+
+- Paraphrases.
+- Synonyms.
+- Informal wording.
+- Typos.
+- Fragmented speech.
+- Missing punctuation.
+- Different word orders.
+- Code-switching.
+- Indirect requests.
+- Unseen concepts.
+- Domain transfer.
+
+Use held-out paraphrase families and templates.
+
+Do not let the retrieval index contain near-duplicates of all evaluation prompts.
+
+---
+
+# Experiment 8 — Cross-Lingual Consistency Benchmark
+
+Build a shared benchmark with semantically equivalent requests in multiple languages.
+
+Include at least:
+
+- Dutch.
+- English.
+- German.
+- French.
+- Spanish.
+- One non-Latin-script language.
+- Mixed-language examples.
+
+The implementation must not require language-specific branches for any benchmark language.
+
+Measure:
+
+- Intent accuracy by language.
+- Entity F1 by language.
+- Exact value match.
+- Component selection.
+- Scene graph equivalence.
+- Temporal interpretation.
+- Negation correctness.
+- Multi-intent composition.
+- Unknown intent rejection.
+- Latency by language.
+
+Equivalent semantic input should result in equivalent canonical outputs, while preserving relevant original values and locale-specific presentation requirements.
+
+---
+
+# Experiment 9 — Adaptive Semantic Routing Without Language Bias
+
+The Phase 4 cascade avoids GPU inference for many prompts but may depend heavily on language-specific lexical rules.
+
+Investigate alternative routing strategies.
+
+Compare:
+
+A. Existing B12 cascade.
+
+B. Always multilingual dense retrieval.
+
+C. Lightweight multilingual semantic encoder.
+
+D. Small semantic encoder with selective EmbeddingGemma 2 escalation.
+
+E. Schema-based semantic retrieval.
+
+F. Confidence-based ACRE arbitration.
+
+G. Adaptive language-neutral hybrid routing.
+
+## Important
+
+Do not classify a query as safe solely because a lexical rule matched.
+
+Evaluate false acceptance independently for each language.
+
+Analyze accuracy-versus-latency trade-offs.
+
+A slower, language-independent model may be preferable to an extremely fast system requiring ongoing language-specific maintenance.
+
+---
+
+# Experiment 10 — Model Compression & Distillation
+
+Investigate whether a compact multilingual semantic model can reproduce the useful behavior of the larger embedding model.
+
+Potential approaches:
+
+- Knowledge distillation.
+- Contrastive learning.
+- Hard-negative mining.
+- Matryoshka embedding training.
+- Lightweight projection heads.
+- Quantization.
+- Shared encoder with multiple task heads.
+
+Use EmbeddingGemma 2 as a possible teacher.
+
+Research whether a small student model can jointly support:
+
+- Intent retrieval.
+- Component matching.
+- Entity/span representations.
+- Negation classification.
+- Semantic decomposition.
+
+Do not assume one embedding vector is sufficient for all these tasks.
+
+Training must use a clean train/validation/test split and must avoid benchmark leakage.
+
+Only implement training when it is feasible on the available local hardware and there is a defensible evaluation methodology.
+
+---
+
+# Experiment 11 — Adding New Components Without New Parsers
+
+This is a critical extensibility test.
+
+Introduce new test components with previously unseen typed schemas.
+
+For example:
+
+- Travel booking preview.
+- Expense splitting form.
+- Medication schedule preview.
+- Shipping tracking card.
+- Project milestone timeline.
+
+The underlying extraction and retrieval system must work without:
+
+- New regex.
+- Language-specific keyword rules.
+- New per-component parser classes.
+- Manually entered intent synonyms.
+- Retraining the full embedding model.
+
+It is acceptable to supply component descriptions, typed schemas and domain validators.
+
+Measure:
+
+- New component retrieval accuracy.
+- Entity extraction success.
+- Schema binding correctness.
+- Required clarification rate.
+- Scene graph validity.
+- End-to-end latency.
+
+If new semantic field types require additional training or new capabilities, explicitly document those limitations.
+
+---
+
+# Experiment 12 — ACRE Feedback & Cross-Lingual Memory
+
+Evaluate whether ACRE can apply user corrections across languages.
+
+Example:
+
+Initial input:
+
+"Verjaardag Mike vrijdag om 13:30."
+
+Correction:
+
+"No, that's the reminder time, not the event start time."
+
+Expected:
+
+- Preserve `person=Mike`.
+- Preserve date when still semantically applicable.
+- Remove unsupported event start time.
+- Assign `reminder_time=13:30`.
+- Update the correct component.
+- Do not perform an external action.
+
+Investigate:
+
+- Language-neutral memory keys.
+- Cross-lingual semantic similarity.
+- Typed correction operations.
+- Slot-level provenance.
+- Context preservation.
+- Safe memory invalidation.
+- Feedback-induced bias.
+
+Separate ephemeral conversational corrections from persistent learned preferences.
+
+---
+
+# Experiment 13 — End-to-End Language-Neutral UI Evaluation
+
+Evaluate the complete pipeline:
+
+`Natural Language → Semantic Interpretation → Component Retrieval → Entity Extraction → Typed Binding → Scene Graph → ACRE Validation → Rendering`
+
+Use real browser tests where possible.
+
+Verify:
+
+- Correct component selection.
+- Accurate original entity values.
+- Correct normalized data.
+- Proper rendering.
+- Cross-language equivalent UI structures.
+- Accessible and localized presentation.
+- Safe actions.
+- Correct multi-turn updates.
+
+Measure true end-to-end latency rather than isolated function timings.
+
+Distinguish backend response time from actual browser rendering time.
+
+---
+
+# Experiment 14 — Architecture Ablation
+
+Compare at least:
+
+| Variant | Architecture |
+|---|---|
+| A0 | Phase 4 B12 |
+| A1 | Always EmbeddingGemma 2 |
+| A2 | Lightweight multilingual encoder |
+| A3 | Schema-conditioned extraction |
+| A4 | Multilingual token classification |
+| A5 | Multilingual extractive QA |
+| A6 | Small structured generative parser |
+| A7 | Language-neutral semantic decomposition |
+| A8 | Adaptive semantic routing |
+| A9 | Distilled student encoder |
+| A10 | Best hybrid pipeline |
+
+Each pipeline must use the same held-out test cases and compatible evaluation contracts.
+
+Report unsupported or unavailable variants as NOT_EXECUTED.
+
+Do not fabricate benchmark results.
+
+---
+
+# Research Integrity Requirements
+
+- Freeze the evaluation test set before architecture tuning.
+- Maintain independent development and held-out evaluation data.
+- Avoid prototype leakage.
+- Avoid artificially inflated language coverage from near-identical translations.
+- Distinguish exact-match data extraction from inferred semantic interpretation.
+- Report per-language results and worst-language performance.
+- Evaluate unrecognized and ambiguous language explicitly.
+- Use real inference and synchronized GPU timing.
+- Report cold, warm and cached performance separately.
+- Do not claim universal language support from testing six languages.
+- Do not claim that language-neutral implementation guarantees language-neutral model behavior.
+
+## Success Criteria
+
+Treat these as targets, not guaranteed results:
+
+- No language-specific application parsing branches.
+- No handcrafted intent dictionaries per language.
+- No component-specific natural-language regex.
+- At least 90% macro-intent accuracy on held-out multilingual prompts.
+- At least 90% entity F1 on supported semantic schemas.
+- High cross-language scene graph equivalence.
+- Reliable negation and correction handling.
+- New components usable without adding parsers.
+- No unauthorized side effects.
+- Accurate reporting of end-to-end latency.
+- Demonstrated quality-latency trade-offs against Phase 4 B12.
+
+## Deliverables
+
+1. `docs/acre_ui_phase5_language_agnostic_report.md`
+2. Benchmark data under `results/acre_ui_phase5/`
+3. Modular experimental implementation within the existing ACRE architecture.
+4. Language dependency audit and removal recommendations.
+5. Multilingual, wording-independent test corpus.
+6. Schema-conditioned extraction experiments.
+7. Cross-language scene graph equivalence tests.
+8. Unseen-component generalization benchmark.
+9. GPU/CPU latency and memory comparison.
+10. Updated interactive Evaluation Studio.
+11. Final recommendation for the simplest reliable language-neutral architecture.
+
+## Final Research Questions
+
+1. Can the existing retrieval-first system operate without handcrafted language-specific logic?
+2. Can semantic intent and entity extraction generalize to entirely new wording?
+3. Can arbitrary typed component schemas drive extraction without custom parsers?
+4. Which multilingual model architecture offers the best quality-latency trade-off?
+5. Can ACRE reliably recognize negation, corrections and complex compositions across languages?
+6. Can a new component be added by registering its schema alone?
+7. Can a smaller model replace most EmbeddingGemma 2 inference?
+8. How should uncertain or unsupported linguistic inputs be handled?
+9. Which existing lexical and deterministic systems should be retained, replaced or deprecated?
+10. What architecture provides the strongest combination of extensibility, language generalization, correctness and local performance?
+
+**Optimize for semantic generalization rather than memorized phrases. Prefer model-driven language understanding, schema-driven extraction and deterministic validation over handcrafted language parsers.**
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-15T17:21:39+02:00.
+</ADDITIONAL_METADATA>

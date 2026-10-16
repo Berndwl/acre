@@ -28,5 +28,10 @@ const run = await acre.runs.run({
 console.log(run.answer?.text);
 ```
 
+Use `outputs.answer`, `outputs.decision`, or both when the same Run should
+produce a grounded presentation and a bounded choice. The corresponding
+results are available under `run.outputs`; a decision does not execute its
+selected option.
+
 `localContext` exists only inside the SDK process. It is not serialized into
 the Run request, capability result, trace, or semantic-model input.

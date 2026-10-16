@@ -4,13 +4,20 @@ export type OperationClass = "READ"|"CREATE"|"UPDATE"|"DELETE"|"EXECUTE"|"UNKNOW
 export type RunStatus = "CREATED"|"RUNNING"|"WAITING_FOR_EXECUTOR"|"WAITING_FOR_USER"|"WAITING_FOR_AUTHORIZATION"|"WAITING_FOR_OBSERVATION"|"REPAIRING"|"VERIFIED_SUCCESS"|"VERIFIED_PARTIAL"|"VERIFIED_FAILURE"|"BLOCKED"|"ABSTAINED"|"CANCELLED";
 export type RunResponseMode = "RAW"|"ANSWER"|"AUTO"|"raw"|"answer"|"auto";
 export type RunAnswerStatus = "ANSWERED"|"PARTIAL"|"INSUFFICIENT_EVIDENCE"|"NEEDS_USER_INPUT";
+export type RunDecisionStatus = "DECIDED"|"AMBIGUOUS"|"INSUFFICIENT_EVIDENCE"|"NEEDS_USER_INPUT"|"NOT_APPLICABLE"|"BLOCKED";
 export interface RunResponseOptions { mode:RunResponseMode; }
 export interface RunAnswer { status:RunAnswerStatus; text?:string; evidence_refs:string[]; missing_requirements?:string[]; generation?:"DETERMINISTIC"|"SEMANTIC"; model?:string; }
+export interface RunAnswerOutputOptions { enabled?:boolean; locale?:string; style?:"CONCISE"|"STANDARD"|"DETAILED"|"concise"|"standard"|"detailed"; }
+export interface RunDecisionOption { id:string; description:string; metadata?:Record<string,unknown>; }
+export interface RunDecisionOutputOptions { enabled?:boolean; question:string; options:RunDecisionOption[]; allowAbstain?:boolean; minimumConfidence?:number; normalizePrior?:boolean; }
+export interface RunOutputOptions { answer?:RunAnswerOutputOptions; decision?:RunDecisionOutputOptions; }
+export interface RunDecision { status:RunDecisionStatus; selected_option_id?:string|null; proposed_option_id?:string|null; confidence?:number|null; confidence_kind?:"MODEL_PROBABILITY"|"NORMALIZED_SIMILARITY"; probabilities:Record<string,number>; prediction_set:string[]; evidence_refs:string[]; missing_requirements:string[]; provider?:string; model?:string; }
+export interface RunOutputs { answer?:RunAnswer|null; decision?:RunDecision|null; }
 export interface CapabilityPolicy { allowedOperations?:OperationClass[]; deniedOperations?:OperationClass[]; maxAutoCandidates?:number; allowHighImpact?:boolean; retrievalStrategy?:"LEXICAL"|"SEMANTIC"|"HYBRID"; }
-export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities?:string[]; capabilityMode?:CapabilityMode; capabilityGroups?:string[]; capabilityPolicy?:CapabilityPolicy; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; response?:RunResponseOptions; }
+export interface RunRequest { goal:string; executionMode?:ExecutionMode; capabilities?:string[]; capabilityMode?:CapabilityMode; capabilityGroups?:string[]; capabilityPolicy?:CapabilityPolicy; context?:Record<string,unknown>; semanticPolicy?:"AUTO"|"NO_MODEL"|"LOCAL_ONLY"; policy?:Record<string,unknown>; response?:RunResponseOptions; outputs?:RunOutputOptions; }
 export interface RunOptions<TLocalContext=unknown> { onEvent?:(event:TraceEvent)=>void|Promise<void>; localContext?:TLocalContext; }
 export interface PendingAction { action_id:string; capability:string; arguments:Record<string,unknown>; purpose:string; idempotency_key?:string; side_effect?:string; }
-export interface AcreRun { run_id:string; goal?:string; original_request?:string; capabilities?:string[]; status:RunStatus; response?:{mode:"RAW"|"ANSWER"|"AUTO"}; answer?:RunAnswer|null; result:Record<string,unknown>; pending_action?:PendingAction; usage:Record<string,number>; links:Record<string,string>; }
+export interface AcreRun { run_id:string; goal?:string; original_request?:string; capabilities?:string[]; status:RunStatus; response?:{mode:"RAW"|"ANSWER"|"AUTO"}; outputs?:RunOutputs; answer?:RunAnswer|null; result:Record<string,unknown>; pending_action?:PendingAction; usage:Record<string,number>; links:Record<string,string>; }
 export interface AcreRunHandle extends AcreRun { trace(view?:"summary"|"full"):Promise<any>; events():AsyncGenerator<TraceEvent>; state():Promise<any>; evidence():Promise<EvidenceResponse>; frontier():Promise<FrontierResponse>; cancel():Promise<AcreRunHandle>; resume(request?:RunRequest,idempotencyKey?:string):Promise<AcreRunHandle>; }
 export interface Capability {
   id:string; name?:string; description?:string; domain?:string; operationClass?:OperationClass; operation_class?:OperationClass;
@@ -205,10 +212,15 @@ export class AcreClient<TLocalContext=unknown> {
   private runPayload(request:RunRequest){const capabilityPolicy=request.capabilityPolicy;const capabilityMode=request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined;
     if(capabilityMode==="EXPLICIT"&&(!request.capabilities||request.capabilities.length===0))throw new AcreLocalExecutionError({code:"INVALID_CAPABILITY_SCOPE",message:"Explicit capability mode requires at least one capability."});
     const responseMode=String(request.response?.mode||"RAW").toUpperCase();if(!["RAW","ANSWER","AUTO"].includes(responseMode))throw new AcreLocalExecutionError({code:"INVALID_RESPONSE_MODE",message:"Response mode must be RAW, ANSWER or AUTO."});
+    const output=request.outputs;const decision=output?.decision;
+    if(decision){const ids=decision.options.map(item=>item.id);if(ids.length<2||new Set(ids).size!==ids.length)throw new AcreLocalExecutionError({code:"INVALID_DECISION_OPTIONS",message:"Decision output requires at least two uniquely identified options."});}
     return {goal:request.goal,execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),capabilities:request.capabilities||[],
     capability_mode:capabilityMode,capability_groups:request.capabilityGroups||[],capability_policy:capabilityPolicy?{
       allowed_operations:capabilityPolicy.allowedOperations,denied_operations:capabilityPolicy.deniedOperations,max_auto_candidates:capabilityPolicy.maxAutoCandidates,
-      allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{},response:{mode:responseMode}};}
+      allow_high_impact:capabilityPolicy.allowHighImpact,retrieval_strategy:capabilityPolicy.retrievalStrategy}: {},context:request.context||{},semantic_policy:request.semanticPolicy||"AUTO",policy:request.policy||{},response:{mode:responseMode},
+      outputs:!output?{}:{answer:output.answer?{enabled:output.answer.enabled??true,locale:output.answer.locale,style:String(output.answer.style||"STANDARD").toUpperCase()}:undefined,
+        decision:decision?{enabled:decision.enabled??true,question:decision.question,options:decision.options,allow_abstain:decision.allowAbstain??true,
+          minimum_confidence:decision.minimumConfidence??0.65,normalize_prior:decision.normalizePrior??true}:undefined}};}
   private goalPayload(request:GoalRequest){return {
     objective:request.objective,kind:request.kind||"ACHIEVEMENT",execution_mode:String(request.executionMode||"MANAGED").toUpperCase(),semantic_policy:request.semanticPolicy||"AUTO",
     capability_mode:request.capabilityMode?String(request.capabilityMode).toUpperCase():undefined,
@@ -243,6 +255,12 @@ export class AcreClient<TLocalContext=unknown> {
       if(mode==="BYO_EXECUTOR")await this.local.sync(request.capabilities);
       const run=await this.runs.create(request);if(Object.prototype.hasOwnProperty.call(options,"localContext"))this.runContexts.set(run.run_id,options.localContext as TLocalContext);
       try{return await this.continueRun(run,options);}finally{this.runContexts.delete(run.run_id);}
+    },
+    answer:async(request:RunRequest,options:RunOptions<TLocalContext>={}):Promise<AcreRunHandle>=>
+      this.runs.run({...request,outputs:{...request.outputs,answer:request.outputs?.answer||{enabled:true}}},options),
+    decide:async(request:RunRequest,options:RunOptions<TLocalContext>={}):Promise<AcreRunHandle>=>{
+      if(!request.outputs?.decision)throw new AcreLocalExecutionError({code:"DECISION_OUTPUT_REQUIRED",message:"runs.decide requires outputs.decision."});
+      return this.runs.run({...request,outputs:{decision:request.outputs.decision}},options);
     },
     runWithLocalExecutors:async(request:RunRequest,options:RunOptions<TLocalContext>={}):Promise<AcreRunHandle>=>{
       const run=await this.runs.create({...request,executionMode:"BYO_EXECUTOR"});if(Object.prototype.hasOwnProperty.call(options,"localContext"))this.runContexts.set(run.run_id,options.localContext as TLocalContext);

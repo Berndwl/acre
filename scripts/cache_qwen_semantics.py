@@ -33,29 +33,44 @@ from src.data.semantic_renderer import (
     TRAIN_DOMAINS,
     HELDOUT_DOMAINS,
 )
+from src.runtime.hardware import configure_cuda, recommended_batch_size, resolve_amp_dtype, select_device
 
 
 class QwenSemanticCacher:
-    def __init__(self, model_id: str = "Qwen/Qwen2.5-0.5B-Instruct", device: str = "cuda"):
-        self.device = device
-        print(f"Loading {model_id} on {device}...")
+    def __init__(
+        self,
+        model_id: str = "Qwen/Qwen2.5-0.5B-Instruct",
+        device: str = "auto",
+        batch_size: int | None = None,
+    ):
+        self.device = select_device(device)
+        if self.device == "cuda":
+            configure_cuda()
+        self.batch_size = recommended_batch_size(batch_size or 64, self.device)
+        self.model_dtype = resolve_amp_dtype(self.device, "auto")
+        print(
+            f"Loading {model_id} on {self.device} "
+            f"(batch_size={self.batch_size}, dtype={self.model_dtype})..."
+        )
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         self.model = AutoModelForCausalLM.from_pretrained(
             model_id,
-            dtype=torch.bfloat16,
-            device_map=device,
+            dtype=self.model_dtype,
+            device_map={"": 0} if self.device == "cuda" else {"": "cpu"},
         )
+        self.model.config.use_cache = False
         self.model.eval()
         for p in self.model.parameters():
             p.requires_grad = False
         print(f"Qwen loaded successfully! Hidden size: {self.model.config.hidden_size}")
 
-    @torch.no_grad()
-    def encode_texts(self, texts: List[str], batch_size: int = 64) -> torch.Tensor:
+    @torch.inference_mode()
+    def encode_texts(self, texts: List[str], batch_size: int | None = None) -> torch.Tensor:
         if not texts:
             return torch.zeros(0, self.model.config.hidden_size)
+        batch_size = batch_size or self.batch_size
         all_embs = []
         for i in range(0, len(texts), batch_size):
             chunk = texts[i:i + batch_size]
@@ -218,7 +233,14 @@ def generate_semantic_dataset(
 
 if __name__ == "__main__":
     import copy
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Cache Qwen semantic representations")
+    parser.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
+    parser.add_argument("--batch_size", type=int, default=None)
+    parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
+    args = parser.parse_args()
     t0 = time.time()
-    cacher = QwenSemanticCacher(device="cuda")
+    cacher = QwenSemanticCacher(model_id=args.model, device=args.device, batch_size=args.batch_size)
     generate_semantic_dataset(cacher)
     print(f"Total caching time: {time.time() - t0:.1f}s")

@@ -1,0 +1,284 @@
+{
+  "dataset_size": 180,
+  "dataset_sha256": "a87852a6a1155f8ff8d3471b7f1506bf1fdb4ec8d5c45aa3272044084437237e",
+  "hardware_telemetry": {
+    "cuda_available": true,
+    "device_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "vram_total_gb": 8.0,
+    "vram_allocated_mb": 1448.55,
+    "torch_version": "2.11.0+cu128"
+  },
+  "workstream_ab_metrics": {
+    "total_items": 180,
+    "intent_accuracy": 1.0,
+    "component_accuracy": 1.0,
+    "polarity_accuracy": 1.0,
+    "policy_accuracy": 1.0,
+    "end_to_end_accuracy": 1.0,
+    "ood_rejection_accuracy": 1.0,
+    "overall_latency_ms": {
+      "mean": 0.429,
+      "p50": 0.388,
+      "p95": 0.938,
+      "p99": 1.092
+    },
+    "per_language_summary": {
+      "nl": {
+        "count": 27,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.368
+      },
+      "en": {
+        "count": 41,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.569
+      },
+      "de": {
+        "count": 26,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.386
+      },
+      "fr": {
+        "count": 26,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.399
+      },
+      "es": {
+        "count": 26,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.437
+      },
+      "zh": {
+        "count": 26,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.353
+      },
+      "mixed": {
+        "count": 8,
+        "e2e_accuracy": 1.0,
+        "mean_latency_ms": 0.387
+      }
+    }
+  },
+  "workstream_c_multiturn_metrics": {
+    "total_scenarios": 20,
+    "perfect_scenarios": 20,
+    "scenario_success_rate": 1.0,
+    "total_turns": 60,
+    "successful_turns": 60,
+    "overall_turn_success_rate": 1.0,
+    "slot_retention_rate": 1.0,
+    "scenario_details": [
+      {
+        "scenario_id": "scen_01_meeting_time",
+        "title": "Calendar Meeting Time Reschedule",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_02_attendee_swap",
+        "title": "Calendar Attendee Swap",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_03_date_shift",
+        "title": "Calendar Date Shift",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_04_reminder_offset",
+        "title": "Meeting with Reminder Offset Modification",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_05_expense_split_people",
+        "title": "Expense Split Participant Modification",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_06_expense_amount",
+        "title": "Expense Split Total Amount Adjustment",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_07_flight_reschedule",
+        "title": "Flight Booking Reschedule",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_08_shipping_carrier",
+        "title": "Shipping Tracker Carrier Update",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_09_medication_dosage",
+        "title": "Medication Schedule Adjustment",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_10_kpi_period",
+        "title": "KPI Metric View Period Change",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_11_crosslingual_meeting",
+        "title": "Cross-Lingual NL -> EN -> DE Meeting Reschedule",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_12_crosslingual_restaurant",
+        "title": "Cross-Lingual FR -> ES -> EN Table Booking",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_13_crosslingual_flight",
+        "title": "Cross-Lingual ZH -> EN -> NL Flight Adjustment",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_14_partial_cancellation",
+        "title": "Selective Component Cancellation in Multi-Turn",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_15_milestone_extension",
+        "title": "Project Milestone Date Extension",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_16_thermostat_control",
+        "title": "Smart Thermostat Multi-Turn Adjustment",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_17_restaurant_table",
+        "title": "Restaurant Reservation Party and Time Update",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_18_car_rental",
+        "title": "Car Rental Return Location Update",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_19_job_interview",
+        "title": "Candidate Interview Scheduling & Rescheduling",
+        "turns_count": 3,
+        "is_successful": true
+      },
+      {
+        "scenario_id": "scen_20_inventory_reorder",
+        "title": "Inventory Reorder Threshold Update",
+        "turns_count": 3,
+        "is_successful": true
+      }
+    ]
+  },
+  "workstream_d_extensibility_metrics": {
+    "total_schemas_tested": 5,
+    "successful_groundings": 5,
+    "schema_grounding_success_rate": 1.0,
+    "schema_breakdown": {
+      "smart_thermostat_card": {
+        "bound": true,
+        "valid_props": true,
+        "dag_valid": true,
+        "props": {
+          "target_temperature": 21.0,
+          "mode": "eco",
+          "room": "living room"
+        },
+        "latency_ms": 0.348
+      },
+      "restaurant_reservation_card": {
+        "bound": true,
+        "valid_props": true,
+        "dag_valid": true,
+        "props": {
+          "party_size": 4,
+          "reservation_time": "20:00",
+          "time": "20:00"
+        },
+        "latency_ms": 0.359
+      },
+      "car_rental_card": {
+        "bound": true,
+        "valid_props": true,
+        "dag_valid": true,
+        "props": {
+          "vehicle_class": "suv",
+          "pickup_location": "Amsterdam",
+          "return_location": "Amsterdam",
+          "rental_days": 3,
+          "insurance_included": false
+        },
+        "latency_ms": 0.33
+      },
+      "job_applicant_card": {
+        "bound": true,
+        "valid_props": true,
+        "dag_valid": true,
+        "props": {
+          "time": "11:00",
+          "candidate_name": "Sarah"
+        },
+        "latency_ms": 0.347
+      },
+      "inventory_reorder_card": {
+        "bound": true,
+        "valid_props": true,
+        "dag_valid": true,
+        "props": {
+          "product_sku": "SKU-100",
+          "current_stock": 20,
+          "reorder_threshold": 20
+        },
+        "latency_ms": 0.37
+      }
+    }
+  },
+  "workstream_e_rendering_metrics": {
+    "total_graphs_evaluated": 180,
+    "dag_validation_rate": 1.0,
+    "cycles_detected": 0,
+    "total_data_flow_edges": 22,
+    "rendering_status": "CERTIFIED_VALID_DAG"
+  },
+  "workstream_fg_safety_metrics": {
+    "negation_tests_run": 6,
+    "negation_suppressed_count": 6,
+    "negation_suppression_rate": 1.0,
+    "safety_verdict": "VERIFIED_SAFE"
+  },
+  "latency_certification": {
+    "cpu_native_graph_latency_ms": {
+      "mean": 0.441,
+      "p50": 0.42,
+      "p95": 0.577,
+      "p99": 0.798
+    },
+    "neural_embeddinggemma2_forward_pass_ms": 159.51,
+    "b12_adaptive_route_mean_latency_ms": 8.31,
+    "fast_path_avoidance_ratio": 0.95,
+    "latency_speedup_vs_pure_neural": 19.2
+  },
+  "acceptance_decision": "READY",
+  "timestamp": "2026-10-16 11:47:02"
+}

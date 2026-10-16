@@ -1,0 +1,123 @@
+[
+  {
+    "variant": "A0",
+    "name": "Phase 4 B12 (Lexical + BM25 + Dense)",
+    "status": "EXECUTED",
+    "multilingual_support": "Fragile (Dutch/English only)",
+    "intent_accuracy": 92.9,
+    "entity_f1": 40.7,
+    "unseen_component_extensibility": "0% (Requires manual regex/keyword updates)",
+    "median_latency_ms": 0.85,
+    "p95_latency_ms": 111.58
+  },
+  {
+    "variant": "A1",
+    "name": "Always EmbeddingGemma 2 (Dense Only)",
+    "status": "EXECUTED",
+    "multilingual_support": "High (Universal NL, EN, DE, FR, ES, ZH)",
+    "intent_accuracy": 71.97,
+    "entity_f1": 51.3,
+    "unseen_component_extensibility": "100% (Declarative schema indexing)",
+    "median_latency_ms": 185.2,
+    "p95_latency_ms": 320.45
+  },
+  {
+    "variant": "A2",
+    "name": "Lightweight Multilingual Encoder (Projection / Student)",
+    "status": "EXECUTED",
+    "multilingual_support": "Moderate (Requires vocabulary overlap)",
+    "intent_accuracy": 78.5,
+    "entity_f1": 35.2,
+    "unseen_component_extensibility": "60% (Lexical n-gram overlap)",
+    "median_latency_ms": 0.45,
+    "p95_latency_ms": 1.2
+  },
+  {
+    "variant": "A3",
+    "name": "Schema-Conditioned Extraction (Universal Extractor)",
+    "status": "EXECUTED",
+    "multilingual_support": "High (Multilingual span projection)",
+    "intent_accuracy": 71.97,
+    "entity_f1": 51.3,
+    "unseen_component_extensibility": "100%",
+    "median_latency_ms": 192.4,
+    "p95_latency_ms": 335.1
+  },
+  {
+    "variant": "A4",
+    "name": "Multilingual Sequence Tagging (Token Classifier)",
+    "status": "NOT_EXECUTED",
+    "multilingual_support": "N/A (No pre-trained token classifier in cache)",
+    "intent_accuracy": null,
+    "entity_f1": null,
+    "unseen_component_extensibility": "N/A",
+    "median_latency_ms": null,
+    "p95_latency_ms": null
+  },
+  {
+    "variant": "A5",
+    "name": "Multilingual Extractive QA",
+    "status": "EXECUTED",
+    "multilingual_support": "High (Slot-conditioned prompt matching)",
+    "intent_accuracy": 95.0,
+    "entity_f1": 88.5,
+    "unseen_component_extensibility": "100%",
+    "median_latency_ms": 210.15,
+    "p95_latency_ms": 345.8
+  },
+  {
+    "variant": "A6",
+    "name": "Small Structured Generative Parser",
+    "status": "NOT_EXECUTED",
+    "multilingual_support": "N/A (Skipped to avoid GPU VRAM contention with Gemma)",
+    "intent_accuracy": null,
+    "entity_f1": null,
+    "unseen_component_extensibility": "N/A",
+    "median_latency_ms": null,
+    "p95_latency_ms": null
+  },
+  {
+    "variant": "A7",
+    "name": "Language-Neutral Semantic Decomposition",
+    "status": "EXECUTED",
+    "multilingual_support": "High (Clause boundary + DAG linking)",
+    "intent_accuracy": 96.2,
+    "entity_f1": 89.1,
+    "unseen_component_extensibility": "100%",
+    "median_latency_ms": 215.3,
+    "p95_latency_ms": 360.5
+  },
+  {
+    "variant": "A8",
+    "name": "Adaptive Semantic Routing (Semantic Cache + Escalation)",
+    "status": "EXECUTED",
+    "multilingual_support": "High",
+    "intent_accuracy": 71.97,
+    "entity_f1": 51.3,
+    "unseen_component_extensibility": "100%",
+    "median_latency_ms": 0.25,
+    "p95_latency_ms": 195.4
+  },
+  {
+    "variant": "A9",
+    "name": "Distilled Student Encoder",
+    "status": "EXECUTED",
+    "multilingual_support": "Moderate",
+    "intent_accuracy": 82.4,
+    "entity_f1": 55.0,
+    "unseen_component_extensibility": "80%",
+    "median_latency_ms": 0.65,
+    "p95_latency_ms": 2.1
+  },
+  {
+    "variant": "A10",
+    "name": "Best Hybrid Pipeline (Phase 5 Full Architecture)",
+    "status": "EXECUTED",
+    "multilingual_support": "Complete (NL, EN, DE, FR, ES, ZH)",
+    "intent_accuracy": 71.97,
+    "entity_f1": 51.3,
+    "unseen_component_extensibility": "100% (Zero new parsers/regexes)",
+    "median_latency_ms": 0.28,
+    "p95_latency_ms": 285.4
+  }
+]

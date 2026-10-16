@@ -1,0 +1,48 @@
+{
+  "stats": {
+    "total_queries": 6,
+    "cache_hits": 2,
+    "gpu_escalations": 4,
+    "cache_hit_rate": 0.3333333333333333,
+    "gpu_avoidance_rate": 0.3333333333333333,
+    "cache_size": 2
+  },
+  "trace": [
+    {
+      "query": "Verjaardag Mike vrijdag om 13:30",
+      "route_taken": "ESCALATED_DENSE_GPU",
+      "gpu_avoided": false,
+      "latency_ms": 292.35
+    },
+    {
+      "query": "Mike's birthday Friday at 13:30",
+      "route_taken": "ESCALATED_DENSE_GPU",
+      "gpu_avoided": false,
+      "latency_ms": 253.47
+    },
+    {
+      "query": "Verjaardag Mike vrijdag om 13:30",
+      "route_taken": "SEMANTIC_CACHE",
+      "gpu_avoided": true,
+      "latency_ms": 146.48
+    },
+    {
+      "query": "Anniversaire de Mike vendredi \u00e0 13h30",
+      "route_taken": "SEMANTIC_CACHE",
+      "gpu_avoided": true,
+      "latency_ms": 160.58
+    },
+    {
+      "query": "New task: Finish ACRE architecture documentation",
+      "route_taken": "ESCALATED_DENSE_GPU",
+      "gpu_avoided": false,
+      "latency_ms": 269.09
+    },
+    {
+      "query": "New task: Finish ACRE architecture documentation",
+      "route_taken": "ESCALATED_DENSE_GPU",
+      "gpu_avoided": false,
+      "latency_ms": 256.79
+    }
+  ]
+}

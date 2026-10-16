@@ -1,0 +1,3862 @@
+{
+  "experiment": "Exp 11: Multilingual Generalization Benchmark",
+  "total_cases": 78,
+  "languages": [
+    "nl",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "zh"
+  ],
+  "by_language": {
+    "nl": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.72
+    },
+    "en": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.27
+    },
+    "de": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.26
+    },
+    "fr": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.26
+    },
+    "es": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.25
+    },
+    "zh": {
+      "cases": 13,
+      "component_accuracy": 1.0,
+      "relation_precision": 1.0,
+      "relation_recall": 1.0,
+      "relation_f1": 1.0,
+      "mean_latency_ms": 0.23
+    }
+  },
+  "corpus_results": [
+    {
+      "case_id": "NL-01",
+      "language": "nl",
+      "prompt": "Verjaardag Mike vrijdag om 13:30, maar herinner me een uur van tevoren",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 5.523,
+      "breakdown_ms": {
+        "action_guardrail": 1.344,
+        "segmentation": 0.392,
+        "span_extraction": 2.073,
+        "temporal_semantics": 1.287,
+        "relation_extractor": 0.032,
+        "uncertainty_detector": 0.016,
+        "ui_grounder": 0.038
+      }
+    },
+    {
+      "case_id": "NL-02",
+      "language": "nl",
+      "prompt": "Herinner me morgenochtend om melk en biologisch brood te halen",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.925,
+      "breakdown_ms": {
+        "action_guardrail": 0.026,
+        "segmentation": 0.294,
+        "span_extraction": 0.127,
+        "temporal_semantics": 0.372,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.012,
+        "ui_grounder": 0.016
+      }
+    },
+    {
+      "case_id": "NL-03",
+      "language": "nl",
+      "prompt": "Niet doen, annuleer de afspraak onmiddellijk",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.045,
+      "breakdown_ms": {
+        "action_guardrail": 0.005,
+        "segmentation": 0.014
+      }
+    },
+    {
+      "case_id": "NL-04",
+      "language": "nl",
+      "prompt": "Nee, 13:30 is de herinneringstijd, niet de begintijd van het overleg",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CORRECTIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.272,
+      "breakdown_ms": {
+        "action_guardrail": 0.01,
+        "segmentation": 0.017,
+        "span_extraction": 0.14,
+        "temporal_semantics": 0.047,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "NL-05",
+      "language": "nl",
+      "prompt": "Laat mijn omzet zien en vergelijk het met vorig jaar",
+      "expected_components": [
+        "kpi_card",
+        "comparison_card"
+      ],
+      "actual_components": [
+        "comparison_card",
+        "kpi_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ACTION",
+          "HAS_METRIC",
+          "METRIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ACTION",
+          "HAS_METRIC",
+          "METRIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.272,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.017,
+        "span_extraction": 0.133,
+        "temporal_semantics": 0.04,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.012
+      }
+    },
+    {
+      "case_id": "NL-06",
+      "language": "nl",
+      "prompt": "Toon afspraken van vrijdag maar sluit verjaardagen uit",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.259,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.013,
+        "span_extraction": 0.118,
+        "temporal_semantics": 0.044,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.012
+      }
+    },
+    {
+      "case_id": "NL-07",
+      "language": "nl",
+      "prompt": "Boek vlucht KL1021 van AMS naar LHR vertrek 2026-11-05 om 08:30 voor 195 EUR",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.343,
+      "breakdown_ms": {
+        "action_guardrail": 0.026,
+        "segmentation": 0.019,
+        "span_extraction": 0.167,
+        "temporal_semantics": 0.047,
+        "relation_extractor": 0.015,
+        "uncertainty_detector": 0.012,
+        "ui_grounder": 0.018
+      }
+    },
+    {
+      "case_id": "NL-08",
+      "language": "nl",
+      "prompt": "Volg pakket 3S12345678 via PostNL naar Amsterdam",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "TRACKS_CODE",
+          "CODE"
+        ],
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TRACKS_CODE",
+          "CODE"
+        ],
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.332,
+      "breakdown_ms": {
+        "action_guardrail": 0.018,
+        "segmentation": 0.012,
+        "span_extraction": 0.16,
+        "temporal_semantics": 0.048,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.022
+      }
+    },
+    {
+      "case_id": "NL-09",
+      "language": "nl",
+      "prompt": "Verdeel etentje van 120 euro over 4 personen betaald door Sarah",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.335,
+      "breakdown_ms": {
+        "action_guardrail": 0.027,
+        "segmentation": 0.023,
+        "span_extraction": 0.16,
+        "temporal_semantics": 0.054,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.015
+      }
+    },
+    {
+      "case_id": "NL-10",
+      "language": "nl",
+      "prompt": "Als Lisa akkoord gaat, plan dan het overleg op maandag om 10:00",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CONDITIONAL",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.324,
+      "breakdown_ms": {
+        "action_guardrail": 0.027,
+        "segmentation": 0.018,
+        "span_extraction": 0.147,
+        "temporal_semantics": 0.046,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.013,
+        "ui_grounder": 0.018
+      }
+    },
+    {
+      "case_id": "NL-11",
+      "language": "nl",
+      "prompt": "Toon het evenement maar sla het nog niet op",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.236,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.014,
+        "span_extraction": 0.112,
+        "temporal_semantics": 0.035,
+        "relation_extractor": 0.004,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "NL-12",
+      "language": "nl",
+      "prompt": "Vergadering over twee dagen van 14:00 tot 16:30",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "EVENT",
+          "ENDS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "EVENT",
+          "ENDS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.296,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.013,
+        "span_extraction": 0.137,
+        "temporal_semantics": 0.059,
+        "relation_extractor": 0.016,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.012
+      }
+    },
+    {
+      "case_id": "NL-13",
+      "language": "nl",
+      "prompt": "Onbekende actie: synchroniseer quantum velden met fotonen",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.248,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.017,
+        "span_extraction": 0.125,
+        "temporal_semantics": 0.039,
+        "relation_extractor": 0.004,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.005
+      }
+    },
+    {
+      "case_id": "EN-01",
+      "language": "en",
+      "prompt": "Meeting with Lisa and Mike tomorrow at 14:30, remind me one hour before",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.351,
+      "breakdown_ms": {
+        "action_guardrail": 0.029,
+        "segmentation": 0.014,
+        "span_extraction": 0.162,
+        "temporal_semantics": 0.062,
+        "relation_extractor": 0.016,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.017
+      }
+    },
+    {
+      "case_id": "EN-02",
+      "language": "en",
+      "prompt": "Do not create an appointment, cancel the request",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.048,
+      "breakdown_ms": {
+        "action_guardrail": 0.005,
+        "segmentation": 0.02
+      }
+    },
+    {
+      "case_id": "EN-03",
+      "language": "en",
+      "prompt": "No, Mike is an attendee, not the event title",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.266,
+      "breakdown_ms": {
+        "action_guardrail": 0.018,
+        "segmentation": 0.013,
+        "span_extraction": 0.123,
+        "temporal_semantics": 0.041,
+        "relation_extractor": 0.011,
+        "uncertainty_detector": 0.015,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "EN-04",
+      "language": "en",
+      "prompt": "Show appointments but exclude birthdays",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.216,
+      "breakdown_ms": {
+        "action_guardrail": 0.016,
+        "segmentation": 0.011,
+        "span_extraction": 0.104,
+        "temporal_semantics": 0.032,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "EN-05",
+      "language": "en",
+      "prompt": "Not a reminder, a calendar event with Sarah on Friday at 10:00",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CORRECTIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.268,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.017,
+        "span_extraction": 0.123,
+        "temporal_semantics": 0.046,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.011
+      }
+    },
+    {
+      "case_id": "EN-06",
+      "language": "en",
+      "prompt": "Book flight BA2490 from LHR to JFK departing 2026-11-20 at 11:15 for 450 USD",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.331,
+      "breakdown_ms": {
+        "action_guardrail": 0.031,
+        "segmentation": 0.023,
+        "span_extraction": 0.156,
+        "temporal_semantics": 0.039,
+        "relation_extractor": 0.015,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.015
+      }
+    },
+    {
+      "case_id": "EN-07",
+      "language": "en",
+      "prompt": "Track package 1Z99999999 via UPS to Chicago",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.27,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.012,
+        "span_extraction": 0.114,
+        "temporal_semantics": 0.035,
+        "relation_extractor": 0.015,
+        "uncertainty_detector": 0.012,
+        "ui_grounder": 0.019
+      }
+    },
+    {
+      "case_id": "EN-08",
+      "language": "en",
+      "prompt": "Take Ibuprofen 400 mg twice daily at 09:00 with food",
+      "expected_components": [
+        "medication_schedule_card"
+      ],
+      "actual_components": [
+        "medication_schedule_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.41,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.014,
+        "span_extraction": 0.227,
+        "temporal_semantics": 0.057,
+        "relation_extractor": 0.012,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.013
+      }
+    },
+    {
+      "case_id": "EN-09",
+      "language": "en",
+      "prompt": "Project milestone Beta Release due 2026-12-15 assigned to Carlos",
+      "expected_components": [
+        "milestone_timeline_card"
+      ],
+      "actual_components": [
+        "milestone_timeline_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.289,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.017,
+        "span_extraction": 0.139,
+        "temporal_semantics": 0.039,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.011
+      }
+    },
+    {
+      "case_id": "EN-10",
+      "language": "en",
+      "prompt": "Split dinner bill of 160 USD among 4 people paid by Bob",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.27,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.016,
+        "span_extraction": 0.129,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.013
+      }
+    },
+    {
+      "case_id": "EN-11",
+      "language": "en",
+      "prompt": "Show Q3 revenue metrics and highlight the largest dip",
+      "expected_components": [
+        "kpi_card"
+      ],
+      "actual_components": [
+        "kpi_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "METRIC",
+          "HAS_TIME_PERIOD",
+          "DATE"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "METRIC",
+          "HAS_TIME_PERIOD",
+          "DATE"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.233,
+      "breakdown_ms": {
+        "action_guardrail": 0.018,
+        "segmentation": 0.013,
+        "span_extraction": 0.111,
+        "temporal_semantics": 0.037,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "EN-12",
+      "language": "en",
+      "prompt": "If the client approves, schedule the contract signing on Friday at 16:00",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CONDITIONAL",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.274,
+      "breakdown_ms": {
+        "action_guardrail": 0.025,
+        "segmentation": 0.016,
+        "span_extraction": 0.125,
+        "temporal_semantics": 0.046,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "EN-13",
+      "language": "en",
+      "prompt": "Arbitrary nonsense: recalibrate warp nacelles with dilithium crystals",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.23,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.014,
+        "span_extraction": 0.113,
+        "temporal_semantics": 0.039,
+        "relation_extractor": 0.003,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.005
+      }
+    },
+    {
+      "case_id": "DE-01",
+      "language": "de",
+      "prompt": "Team-Meeting mit Anna am Freitag um 14:00 Uhr, erinnere mich 30 Minuten vorher",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.45,
+      "breakdown_ms": {
+        "action_guardrail": 0.024,
+        "segmentation": 0.074,
+        "span_extraction": 0.175,
+        "temporal_semantics": 0.06,
+        "relation_extractor": 0.016,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.017
+      }
+    },
+    {
+      "case_id": "DE-02",
+      "language": "de",
+      "prompt": "Nein, brich diesen Vorgang sofort ab",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.049,
+      "breakdown_ms": {
+        "action_guardrail": 0.006,
+        "segmentation": 0.012
+      }
+    },
+    {
+      "case_id": "DE-03",
+      "language": "de",
+      "prompt": "Nein, 14:00 Uhr ist der Erinnerungszeitpunkt, nicht der Besprechungsbeginn",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CORRECTIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.247,
+      "breakdown_ms": {
+        "action_guardrail": 0.01,
+        "segmentation": 0.016,
+        "span_extraction": 0.126,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "DE-04",
+      "language": "de",
+      "prompt": "Zeige Termine f\u00fcr Freitag aber schlie\u00dfe Geburtstage aus",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.268,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.015,
+        "span_extraction": 0.111,
+        "temporal_semantics": 0.054,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "DE-05",
+      "language": "de",
+      "prompt": "Erinnere mich morgen fr\u00fch daran Brot und Milch zu kaufen",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.246,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.013,
+        "span_extraction": 0.109,
+        "temporal_semantics": 0.047,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "DE-06",
+      "language": "de",
+      "prompt": "Buche Flug LH400 von FRA nach JFK am 2026-11-10 um 10:45 f\u00fcr 520 EUR",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.318,
+      "breakdown_ms": {
+        "action_guardrail": 0.026,
+        "segmentation": 0.019,
+        "span_extraction": 0.15,
+        "temporal_semantics": 0.044,
+        "relation_extractor": 0.018,
+        "uncertainty_detector": 0.011,
+        "ui_grounder": 0.014
+      }
+    },
+    {
+      "case_id": "DE-07",
+      "language": "de",
+      "prompt": "Verfolge Sendung DHL12345678 nach Berlin",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.229,
+      "breakdown_ms": {
+        "action_guardrail": 0.016,
+        "segmentation": 0.011,
+        "span_extraction": 0.109,
+        "temporal_semantics": 0.033,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.014
+      }
+    },
+    {
+      "case_id": "DE-08",
+      "language": "de",
+      "prompt": "Nimm Aspirin 500 mg einmal t\u00e4glich um 08:00 Uhr mit Wasser",
+      "expected_components": [
+        "medication_schedule_card"
+      ],
+      "actual_components": [
+        "medication_schedule_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.275,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.015,
+        "span_extraction": 0.126,
+        "temporal_semantics": 0.048,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.013,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "DE-09",
+      "language": "de",
+      "prompt": "Meilenstein Architektur-Review f\u00fcr 2026-11-30 Verantwortlicher Markus",
+      "expected_components": [
+        "milestone_timeline_card"
+      ],
+      "actual_components": [
+        "milestone_timeline_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.286,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.014,
+        "span_extraction": 0.13,
+        "temporal_semantics": 0.048,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "DE-10",
+      "language": "de",
+      "prompt": "Rechnung von 240 EUR auf 4 Personen aufteilen bezahlt von Anna",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.271,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.016,
+        "span_extraction": 0.127,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.011
+      }
+    },
+    {
+      "case_id": "DE-11",
+      "language": "de",
+      "prompt": "Stelle die Erl\u00f6se des aktuellen Monats dar und vergleiche mit Vormonat",
+      "expected_components": [
+        "comparison_card"
+      ],
+      "actual_components": [
+        "comparison_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.274,
+      "breakdown_ms": {
+        "action_guardrail": 0.021,
+        "segmentation": 0.017,
+        "span_extraction": 0.118,
+        "temporal_semantics": 0.063,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "DE-12",
+      "language": "de",
+      "prompt": "Falls das Team zustimmt, setze das Meeting f\u00fcr Montag um 09:30 an",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CONDITIONAL",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.277,
+      "breakdown_ms": {
+        "action_guardrail": 0.024,
+        "segmentation": 0.017,
+        "span_extraction": 0.119,
+        "temporal_semantics": 0.059,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "DE-13",
+      "language": "de",
+      "prompt": "Sinnloser Text: kalibriere Hyperraum-Generator mit Tachyonen",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.232,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.017,
+        "span_extraction": 0.111,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.003,
+        "uncertainty_detector": 0.005,
+        "ui_grounder": 0.004
+      }
+    },
+    {
+      "case_id": "FR-01",
+      "language": "fr",
+      "prompt": "R\u00e9union avec Jean et Marie vendredi \u00e0 14h00, rappelle-moi 15 minutes avant",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.342,
+      "breakdown_ms": {
+        "action_guardrail": 0.024,
+        "segmentation": 0.019,
+        "span_extraction": 0.147,
+        "temporal_semantics": 0.065,
+        "relation_extractor": 0.018,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.016
+      }
+    },
+    {
+      "case_id": "FR-02",
+      "language": "fr",
+      "prompt": "Non, annule cette action imm\u00e9diatement",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.036,
+      "breakdown_ms": {
+        "action_guardrail": 0.004,
+        "segmentation": 0.012
+      }
+    },
+    {
+      "case_id": "FR-03",
+      "language": "fr",
+      "prompt": "Non, 14h00 est l'heure du rappel, pas l'heure de d\u00e9but de la r\u00e9union",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CORRECTIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.264,
+      "breakdown_ms": {
+        "action_guardrail": 0.009,
+        "segmentation": 0.018,
+        "span_extraction": 0.132,
+        "temporal_semantics": 0.05,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "FR-04",
+      "language": "fr",
+      "prompt": "Affiche les rendez-vous de vendredi mais exclus les anniversaires",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.263,
+      "breakdown_ms": {
+        "action_guardrail": 0.021,
+        "segmentation": 0.015,
+        "span_extraction": 0.127,
+        "temporal_semantics": 0.044,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "FR-05",
+      "language": "fr",
+      "prompt": "Rappelle-moi demain matin d'acheter du pain et du lait",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.244,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.014,
+        "span_extraction": 0.116,
+        "temporal_semantics": 0.041,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "FR-06",
+      "language": "fr",
+      "prompt": "R\u00e9serve vol AF1234 de CDG \u00e0 JFK d\u00e9part 2026-11-12 \u00e0 13h45 pour 580 EUR",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.348,
+      "breakdown_ms": {
+        "action_guardrail": 0.025,
+        "segmentation": 0.019,
+        "span_extraction": 0.178,
+        "temporal_semantics": 0.052,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.014
+      }
+    },
+    {
+      "case_id": "FR-07",
+      "language": "fr",
+      "prompt": "Suivre colis FR987654321 vers Paris par LaPoste",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.245,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.012,
+        "span_extraction": 0.122,
+        "temporal_semantics": 0.034,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "FR-08",
+      "language": "fr",
+      "prompt": "Prendre Amoxicilline 500 mg deux fois par jour \u00e0 08:00 avec de l'eau",
+      "expected_components": [
+        "medication_schedule_card"
+      ],
+      "actual_components": [
+        "medication_schedule_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.294,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.017,
+        "span_extraction": 0.144,
+        "temporal_semantics": 0.051,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "FR-09",
+      "language": "fr",
+      "prompt": "Jalon Lancement Beta pr\u00e9vu pour 2026-12-01 responsable Carlos",
+      "expected_components": [
+        "milestone_timeline_card"
+      ],
+      "actual_components": [
+        "milestone_timeline_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.277,
+      "breakdown_ms": {
+        "action_guardrail": 0.026,
+        "segmentation": 0.019,
+        "span_extraction": 0.13,
+        "temporal_semantics": 0.045,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "FR-10",
+      "language": "fr",
+      "prompt": "Partager l'addition de 150 EUR entre 3 personnes pay\u00e9e par Pierre",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.292,
+      "breakdown_ms": {
+        "action_guardrail": 0.027,
+        "segmentation": 0.016,
+        "span_extraction": 0.131,
+        "temporal_semantics": 0.055,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.011
+      }
+    },
+    {
+      "case_id": "FR-11",
+      "language": "fr",
+      "prompt": "Visualise l'\u00e9volution de notre chiffre d'affaires par rapport au mois pass\u00e9",
+      "expected_components": [
+        "comparison_card"
+      ],
+      "actual_components": [
+        "comparison_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.283,
+      "breakdown_ms": {
+        "action_guardrail": 0.024,
+        "segmentation": 0.017,
+        "span_extraction": 0.126,
+        "temporal_semantics": 0.058,
+        "relation_extractor": 0.005,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "FR-12",
+      "language": "fr",
+      "prompt": "Si le directeur valide, organise la r\u00e9union vendredi \u00e0 11h00",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CONDITIONAL",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.266,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.015,
+        "span_extraction": 0.112,
+        "temporal_semantics": 0.049,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.017
+      }
+    },
+    {
+      "case_id": "FR-13",
+      "language": "fr",
+      "prompt": "Requ\u00eate absurde: t\u00e9l\u00e9porte le r\u00e9acteur stellaire vers Alpha du Centaure",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.27,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.021,
+        "span_extraction": 0.125,
+        "temporal_semantics": 0.053,
+        "relation_extractor": 0.004,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.004
+      }
+    },
+    {
+      "case_id": "ES-01",
+      "language": "es",
+      "prompt": "Reuni\u00f3n con Carlos y Elena el viernes a las 14:00, recu\u00e9rdame una hora antes",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.332,
+      "breakdown_ms": {
+        "action_guardrail": 0.025,
+        "segmentation": 0.014,
+        "span_extraction": 0.135,
+        "temporal_semantics": 0.072,
+        "relation_extractor": 0.016,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.016
+      }
+    },
+    {
+      "case_id": "ES-02",
+      "language": "es",
+      "prompt": "No hagas esto, cancela la solicitud de inmediato",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.038,
+      "breakdown_ms": {
+        "action_guardrail": 0.004,
+        "segmentation": 0.014
+      }
+    },
+    {
+      "case_id": "ES-03",
+      "language": "es",
+      "prompt": "No, las 14:00 es la hora del recordatorio, no la hora de inicio",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CORRECTIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.259,
+      "breakdown_ms": {
+        "action_guardrail": 0.01,
+        "segmentation": 0.017,
+        "span_extraction": 0.136,
+        "temporal_semantics": 0.043,
+        "relation_extractor": 0.006,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.007
+      }
+    },
+    {
+      "case_id": "ES-04",
+      "language": "es",
+      "prompt": "Muestra las citas de viernes pero excluye cumplea\u00f1os",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.249,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.013,
+        "span_extraction": 0.111,
+        "temporal_semantics": 0.049,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "ES-05",
+      "language": "es",
+      "prompt": "Recu\u00e9rdame ma\u00f1ana por la ma\u00f1ana comprar pan y leche fresca",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.251,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.013,
+        "span_extraction": 0.115,
+        "temporal_semantics": 0.047,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ES-06",
+      "language": "es",
+      "prompt": "Reservar vuelo IB6250 de MAD a JFK saliendo 2026-11-15 a las 12:30 por 610 EUR",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.321,
+      "breakdown_ms": {
+        "action_guardrail": 0.027,
+        "segmentation": 0.02,
+        "span_extraction": 0.163,
+        "temporal_semantics": 0.039,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.013
+      }
+    },
+    {
+      "case_id": "ES-07",
+      "language": "es",
+      "prompt": "Rastrear paquete ES12345678 hacia Madrid por Correos",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.242,
+      "breakdown_ms": {
+        "action_guardrail": 0.018,
+        "segmentation": 0.013,
+        "span_extraction": 0.117,
+        "temporal_semantics": 0.035,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "ES-08",
+      "language": "es",
+      "prompt": "Tomar Paracetamol 500 mg cada 8 horas a las 08:00",
+      "expected_components": [
+        "medication_schedule_card"
+      ],
+      "actual_components": [
+        "medication_schedule_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.246,
+      "breakdown_ms": {
+        "action_guardrail": 0.018,
+        "segmentation": 0.014,
+        "span_extraction": 0.123,
+        "temporal_semantics": 0.037,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ES-09",
+      "language": "es",
+      "prompt": "Hito Beta Launch para proyecto ACRE fechado 2026-12-01 responsable Carlos",
+      "expected_components": [
+        "milestone_timeline_card"
+      ],
+      "actual_components": [
+        "milestone_timeline_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.273,
+      "breakdown_ms": {
+        "action_guardrail": 0.022,
+        "segmentation": 0.016,
+        "span_extraction": 0.143,
+        "temporal_semantics": 0.037,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ES-10",
+      "language": "es",
+      "prompt": "Dividir cuenta de 180 EUR entre 3 personas pagada por Juan",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.272,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.015,
+        "span_extraction": 0.131,
+        "temporal_semantics": 0.047,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.011
+      }
+    },
+    {
+      "case_id": "ES-11",
+      "language": "es",
+      "prompt": "\u00bfC\u00f3mo van nuestras ganancias comparadas con el mes anterior?",
+      "expected_components": [
+        "comparison_card"
+      ],
+      "actual_components": [
+        "comparison_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.257,
+      "breakdown_ms": {
+        "action_guardrail": 0.02,
+        "segmentation": 0.014,
+        "span_extraction": 0.121,
+        "temporal_semantics": 0.051,
+        "relation_extractor": 0.005,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ES-12",
+      "language": "es",
+      "prompt": "Si el cliente confirma, programa la sesi\u00f3n el viernes a las 15:00",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "CONDITIONAL",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.282,
+      "breakdown_ms": {
+        "action_guardrail": 0.024,
+        "segmentation": 0.017,
+        "span_extraction": 0.125,
+        "temporal_semantics": 0.052,
+        "relation_extractor": 0.009,
+        "uncertainty_detector": 0.011,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "ES-13",
+      "language": "es",
+      "prompt": "Instrucci\u00f3n incomprensible: sintoniza los campos cu\u00e1nticos gravitacionales",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.287,
+      "breakdown_ms": {
+        "action_guardrail": 0.021,
+        "segmentation": 0.014,
+        "span_extraction": 0.125,
+        "temporal_semantics": 0.068,
+        "relation_extractor": 0.005,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.005
+      }
+    },
+    {
+      "case_id": "ZH-01",
+      "language": "zh",
+      "prompt": "\u5468\u4e94\u4e0b\u534814:00\u4e0e\u5f20\u4f1f\u548c\u674e\u5a1c\u5f00\u4f1a\uff0c\u63d0\u524d\u4e00\u5c0f\u65f6\u63d0\u9192\u6211",
+      "expected_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "actual_components": [
+        "calendar_event_card",
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "REMINDER_FOR",
+          "EVENT"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "REMINDER",
+          "RELATIVE_OFFSET",
+          "DURATION"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ],
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.285,
+      "breakdown_ms": {
+        "action_guardrail": 0.021,
+        "segmentation": 0.008,
+        "span_extraction": 0.116,
+        "temporal_semantics": 0.052,
+        "relation_extractor": 0.019,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.017
+      }
+    },
+    {
+      "case_id": "ZH-02",
+      "language": "zh",
+      "prompt": "\u4e0d\u8981\u521b\u5efa\u8fd9\u4e2a\u65e5\u7a0b\uff0c\u7acb\u5373\u53d6\u6d88",
+      "expected_components": [
+        "cancellation_notice"
+      ],
+      "actual_components": [
+        "cancellation_notice"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "NEGATED",
+      "policy": "SUPPRESS_REJECT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.031,
+      "breakdown_ms": {
+        "action_guardrail": 0.004,
+        "segmentation": 0.007
+      }
+    },
+    {
+      "case_id": "ZH-03",
+      "language": "zh",
+      "prompt": "\u4e0d\u5bf9\uff0c\u4e0b\u534814:00\u662f\u63d0\u9192\u65f6\u95f4\uff0c\u4e0d\u662f\u4f1a\u8bae\u5f00\u59cb\u65f6\u95f4",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "MISSING_DATE"
+      ],
+      "latency_ms": 0.211,
+      "breakdown_ms": {
+        "action_guardrail": 0.013,
+        "segmentation": 0.008,
+        "span_extraction": 0.098,
+        "temporal_semantics": 0.033,
+        "relation_extractor": 0.007,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ZH-04",
+      "language": "zh",
+      "prompt": "\u663e\u793a\u5468\u4e94\u7684\u65e5\u7a0b\u5b89\u6392\uff0c\u4f46\u6392\u9664\u751f\u65e5\u63d0\u9192",
+      "expected_components": [
+        "calendar_day_view"
+      ],
+      "actual_components": [
+        "calendar_day_view"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "NEGATES",
+          "ITEM"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.194,
+      "breakdown_ms": {
+        "action_guardrail": 0.012,
+        "segmentation": 0.007,
+        "span_extraction": 0.085,
+        "temporal_semantics": 0.032,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "ZH-05",
+      "language": "zh",
+      "prompt": "\u63d0\u9192\u6211\u660e\u5929\u4e0a\u5348\u53bb\u8d85\u5e02\u4e70\u725b\u5976\u548c\u65b0\u9c9c\u9762\u5305",
+      "expected_components": [
+        "reminder_card"
+      ],
+      "actual_components": [
+        "reminder_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "REMINDER",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "REMINDER",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.225,
+      "breakdown_ms": {
+        "action_guardrail": 0.015,
+        "segmentation": 0.01,
+        "span_extraction": 0.099,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.008,
+        "ui_grounder": 0.008
+      }
+    },
+    {
+      "case_id": "ZH-06",
+      "language": "zh",
+      "prompt": "\u9884\u8ba2\u822a\u73ed CA981 \u4ece PEK \u98de\u5f80 JFK \u51fa\u53d1\u65e5\u671f 2026-11-25 13:00 \u4ef7\u683c 8500 CNY",
+      "expected_components": [
+        "flight_booking_card"
+      ],
+      "actual_components": [
+        "flight_booking_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "ORIGIN_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "TARGET_AIRPORT",
+          "LOCATION"
+        ],
+        [
+          "CODE",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "CODE",
+          "STARTS_AT",
+          "TIME"
+        ],
+        [
+          "CODE",
+          "HAS_VALUE",
+          "MONEY"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.317,
+      "breakdown_ms": {
+        "action_guardrail": 0.023,
+        "segmentation": 0.023,
+        "span_extraction": 0.151,
+        "temporal_semantics": 0.043,
+        "relation_extractor": 0.013,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.014
+      }
+    },
+    {
+      "case_id": "ZH-07",
+      "language": "zh",
+      "prompt": "\u67e5\u8be2\u987a\u4e30\u5305\u88f9 SF123456789 \u5bc4\u5f80\u4e0a\u6d77\u7684\u7269\u6d41\u72b6\u6001",
+      "expected_components": [
+        "shipping_tracker_card"
+      ],
+      "actual_components": [
+        "shipping_tracker_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "CODE",
+          "LOCATED_AT",
+          "LOCATION"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.256,
+      "breakdown_ms": {
+        "action_guardrail": 0.014,
+        "segmentation": 0.01,
+        "span_extraction": 0.097,
+        "temporal_semantics": 0.064,
+        "relation_extractor": 0.01,
+        "uncertainty_detector": 0.01,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "ZH-08",
+      "language": "zh",
+      "prompt": "\u6bcf\u65e5\u4e0a\u534808:00\u670d\u7528\u963f\u83ab\u897f\u6797 500 mg \u6e29\u6c34\u9001\u670d",
+      "expected_components": [
+        "medication_schedule_card"
+      ],
+      "actual_components": [
+        "medication_schedule_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "ITEM",
+          "HAS_VALUE",
+          "NUMERIC"
+        ],
+        [
+          "ITEM",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.232,
+      "breakdown_ms": {
+        "action_guardrail": 0.014,
+        "segmentation": 0.013,
+        "span_extraction": 0.115,
+        "temporal_semantics": 0.035,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.009
+      }
+    },
+    {
+      "case_id": "ZH-09",
+      "language": "zh",
+      "prompt": "\u9879\u76ee\u91cc\u7a0b\u7891 Beta\u53d1\u5e03 \u8ba1\u5212\u4e8e 2026-12-01 \u8d1f\u8d23\u4eba Carlos",
+      "expected_components": [
+        "milestone_timeline_card"
+      ],
+      "actual_components": [
+        "milestone_timeline_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "TASK",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "TASK",
+          "INVOLVES_PERSON",
+          "PERSON"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.272,
+      "breakdown_ms": {
+        "action_guardrail": 0.019,
+        "segmentation": 0.014,
+        "span_extraction": 0.139,
+        "temporal_semantics": 0.042,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.01
+      }
+    },
+    {
+      "case_id": "ZH-10",
+      "language": "zh",
+      "prompt": "\u805a\u9910\u8d26\u5355 120 EUR \u7531 Alice \u57ab\u4ed8\uff0c3 \u4eba\u5206\u644a",
+      "expected_components": [
+        "expense_split_card"
+      ],
+      "actual_components": [
+        "expense_split_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "MONEY",
+          "PAID_BY",
+          "PERSON"
+        ],
+        [
+          "MONEY",
+          "SPLIT_BETWEEN",
+          "NUMERIC"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.276,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.014,
+        "span_extraction": 0.136,
+        "temporal_semantics": 0.045,
+        "relation_extractor": 0.008,
+        "uncertainty_detector": 0.007,
+        "ui_grounder": 0.013
+      }
+    },
+    {
+      "case_id": "ZH-11",
+      "language": "zh",
+      "prompt": "\u628a\u672c\u6708\u8425\u6536\u4e0e\u4e0a\u4e2a\u6708\u505a\u4e2a\u6a2a\u5411\u5bf9\u6bd4",
+      "expected_components": [
+        "comparison_card"
+      ],
+      "actual_components": [
+        "comparison_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.205,
+      "breakdown_ms": {
+        "action_guardrail": 0.017,
+        "segmentation": 0.008,
+        "span_extraction": 0.094,
+        "temporal_semantics": 0.036,
+        "relation_extractor": 0.005,
+        "uncertainty_detector": 0.006,
+        "ui_grounder": 0.007
+      }
+    },
+    {
+      "case_id": "ZH-12",
+      "language": "zh",
+      "prompt": "\u5982\u679c\u56e2\u961f\u786e\u8ba4\uff0c\u5c31\u5728\u5468\u4e94\u4e0b\u534815:00\u5b89\u6392\u8bc4\u5ba1\u4f1a\u8bae",
+      "expected_components": [
+        "calendar_event_card"
+      ],
+      "actual_components": [
+        "calendar_event_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "actual_relations": [
+        [
+          "EVENT",
+          "HAPPENS_ON",
+          "DATE"
+        ],
+        [
+          "EVENT",
+          "STARTS_AT",
+          "TIME"
+        ]
+      ],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [],
+      "latency_ms": 0.285,
+      "breakdown_ms": {
+        "action_guardrail": 0.059,
+        "segmentation": 0.009,
+        "span_extraction": 0.096,
+        "temporal_semantics": 0.049,
+        "relation_extractor": 0.011,
+        "uncertainty_detector": 0.009,
+        "ui_grounder": 0.012
+      }
+    },
+    {
+      "case_id": "ZH-13",
+      "language": "zh",
+      "prompt": "\u65e0\u610f\u4e49\u8f93\u5165\uff1a\u7528\u66f2\u7387\u5f15\u64ce\u5411\u4ed9\u5973\u5ea7\u661f\u7cfb\u53d1\u5c04\u5f15\u529b\u6ce2",
+      "expected_components": [
+        "note_card"
+      ],
+      "actual_components": [
+        "note_card"
+      ],
+      "is_component_match": true,
+      "expected_relations": [],
+      "actual_relations": [],
+      "polarity": "POSITIVE",
+      "policy": "PREVIEW_DRAFT",
+      "uncertainty_flags": [
+        "OUT_OF_DOMAIN_INTENT"
+      ],
+      "latency_ms": 0.179,
+      "breakdown_ms": {
+        "action_guardrail": 0.013,
+        "segmentation": 0.009,
+        "span_extraction": 0.086,
+        "temporal_semantics": 0.031,
+        "relation_extractor": 0.003,
+        "uncertainty_detector": 0.005,
+        "ui_grounder": 0.004
+      }
+    }
+  ]
+}

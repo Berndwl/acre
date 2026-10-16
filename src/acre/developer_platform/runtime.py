@@ -16,6 +16,7 @@ from src.acre.verified_actions.contracts import ActionStatus
 from src.acre.verified_actions.runtime import ObservableFixtureWorld, VerifiedActionRuntime
 
 from .contracts import PlatformAction, RunRecord, TraceEvent, now
+from .decision_maker import DecisionCandidate, DecisionRequest, decision_provider_from_env
 from .registry import CAPABILITIES, CAPABILITY_DISCOVERY, EXECUTORS, PlatformCapability
 from .browser_executor import MANAGED_BROWSER
 from .investigation import InvestigationState, InvestigationStore, derive_comparison, new_evidence, new_observed_evidence
@@ -37,16 +38,38 @@ def _safe(value: Any) -> Any:
     return value
 
 
+_FINALIZATION_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "acre_evidence_selection",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "status": {"type": "string", "enum": ["ANSWERED", "PARTIAL", "INSUFFICIENT_EVIDENCE", "NEEDS_USER_INPUT"]},
+                "selected_fact_ids": {"type": "array", "items": {"type": "string"}},
+                "missing_requirements": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["status", "selected_fact_ids", "missing_requirements"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+
 class DeveloperPlatformRuntime:
     version = "acre-developer-platform-v0.1"
     def __init__(self) -> None:
         self.runs: Dict[str, RunRecord] = {}; self.actions: Dict[str, PlatformAction] = {}; self.idempotency: Dict[str, str] = {}; self.resume_idempotency: Dict[str, str] = {}
         self.investigations: Dict[str, InvestigationState] = {}; self.investigation_store = InvestigationStore()
+        self._decision_provider: Any = None
         self.verified = VerifiedActionRuntime(ObservableFixtureWorld()); self._lock = RLock()
 
     def reset(self) -> None:
         with self._lock:
             MANAGED_BROWSER.close_all()
+            if self._decision_provider is not None and hasattr(self._decision_provider, "close"):
+                self._decision_provider.close()
+            self._decision_provider = None
             self.runs.clear(); self.actions.clear(); self.idempotency.clear(); self.resume_idempotency.clear(); self.investigations.clear(); self.verified = VerifiedActionRuntime(ObservableFixtureWorld())
             EXECUTORS.world.reset()
 
@@ -69,6 +92,19 @@ class DeveloperPlatformRuntime:
         else:
             self._event(run, "CAPABILITY_RERANK_COMPLETED", {**common,"model":rerank.get("model"),
                 "output":retrieval.get("returned",0),"latency_ms":rerank.get("latency_ms",0)}, "ACRE_RUNTIME")
+
+    def _decision_shadow_events(self, run: RunRecord, retrieval: Dict[str, Any], frontier_requirement: str) -> None:
+        shadow = retrieval.get("decision_shadow", {})
+        if not shadow.get("enabled") or not shadow.get("invoked"):
+            return
+        common = {"frontier_requirement":frontier_requirement,"model":shadow.get("model"),
+                  "affects_selection":False,"latency_ms":shadow.get("latency_ms",0)}
+        if shadow.get("failed"):
+            self._event(run, "CAPABILITY_DECISION_SHADOW_FAILED", {**common,"error":shadow.get("error")}, "ACRE_RUNTIME")
+        else:
+            self._event(run, "CAPABILITY_DECISION_SHADOW_COMPLETED", {**common,
+                "candidate_order":shadow.get("candidate_order",[]),"scores":shadow.get("scores",{}),
+                "agrees_with_retrieval":shadow.get("agrees_with_retrieval")}, "MODEL_PROPOSAL")
 
     def _bind(self, goal: str, cap: PlatformCapability, context: Dict[str, Any]) -> Dict[str, Any]:
         explicit = deepcopy((context.get("capability_arguments") or {}).get(cap.id, {})); lower = goal.lower()
@@ -102,10 +138,98 @@ class DeveloperPlatformRuntime:
 
     @staticmethod
     def _wants_answer(run: RunRecord) -> bool:
+        if "answer" in run.output_options:
+            return bool((run.output_options.get("answer") or {}).get("enabled", True))
         if run.response_mode == "ANSWER": return True
         if run.response_mode != "AUTO": return False
         caps = [CAPABILITIES.get(item) for item in run.capabilities]
         return bool(caps) and all(item and item.side_effect == "READ_ONLY" for item in caps)
+
+    @staticmethod
+    def _wants_decision(run: RunRecord) -> bool:
+        decision = run.output_options.get("decision")
+        return isinstance(decision, dict) and bool(decision.get("enabled", True))
+
+    def _try_finalize_decision(self, run: RunRecord) -> None:
+        if not self._wants_decision(run) or run.decision is not None:
+            return
+        options = run.output_options.get("decision") or {}
+        evidence_refs = [str(item["evidence_id"]) for item in run.evidence]
+        if not run.evidence:
+            run.decision = {
+                "status":"INSUFFICIENT_EVIDENCE", "selected_option_id":None, "confidence":None,
+                "probabilities":{}, "prediction_set":[], "evidence_refs":[],
+                "missing_requirements":["OBSERVED_EVIDENCE"], "affects_execution":False,
+            }
+            self._event(run, "DECISION_FINALIZATION_COMPLETED", run.decision, "ACRE_RUNTIME")
+            return
+        candidates = [DecisionCandidate(str(item["id"]), str(item["description"])) for item in options.get("options", [])]
+        if len(candidates) < 2 or len({item.id for item in candidates}) != len(candidates):
+            raise ValueError("outputs.decision requires at least two uniquely identified options")
+        question = str(options.get("question") or "").strip()
+        if not question:
+            raise ValueError("outputs.decision.question is required")
+        # Model-facing decision context contains observed values only. Tool
+        # identifiers, evidence IDs and runtime status are retained in the
+        # trace but would add provider-specific lexical noise to semantic
+        # option scoring. The caller's decision question carries the task.
+        context = json.dumps(
+            [item.get("data", {}) for item in run.evidence],
+            ensure_ascii=False, sort_keys=True, default=str,
+        )
+        self._event(run, "DECISION_FINALIZATION_STARTED", {
+            "question":question, "option_ids":[item.id for item in candidates], "evidence_refs":evidence_refs,
+        }, "ACRE_DECISION")
+        started = perf_counter()
+        try:
+            if self._decision_provider is None:
+                # Reuse the semantic discovery model when it is the same
+                # EmbeddingGemma provider; this avoids a second RAM/VRAM copy.
+                self._decision_provider = decision_provider_from_env(
+                    getattr(CAPABILITY_DISCOVERY, "embeddings", None)
+                )
+            result = self._decision_provider.choose(DecisionRequest(
+                context=context, instructions=question,
+                normalize_prior=bool(options.get("normalize_prior", True)),
+            ), candidates)
+            minimum = float(options.get("minimum_confidence", 0.65))
+            prediction_set = list(result.prediction_set)
+            ambiguous = bool(options.get("allow_abstain", True)) and (
+                result.confidence < minimum or len(prediction_set) > 1
+            )
+            run.decision = {
+                "status":"AMBIGUOUS" if ambiguous else "DECIDED",
+                "selected_option_id":None if ambiguous else result.selected_id,
+                "proposed_option_id":result.selected_id if ambiguous else None,
+                "confidence":result.confidence, "probabilities":dict(result.probabilities),
+                "prediction_set":prediction_set, "evidence_refs":evidence_refs,
+                "missing_requirements":["DECISION_CONFIDENCE"] if ambiguous else [],
+                "provider":result.provider, "model":result.provider,
+                "confidence_kind":getattr(result, "confidence_kind", "MODEL_PROBABILITY"),
+                "affects_execution":False,
+            }
+            self._event(run, "DECISION_FINALIZATION_COMPLETED", {
+                **run.decision, "latency_ms":round((perf_counter() - started) * 1000, 3),
+            }, "MODEL_PROPOSAL")
+        except Exception as exc:
+            run.decision = {
+                "status":"BLOCKED", "selected_option_id":None, "confidence":None,
+                "probabilities":{}, "prediction_set":[], "evidence_refs":evidence_refs,
+                "missing_requirements":["DECISION_MODEL_AVAILABLE"],
+                "error":f"{type(exc).__name__}: {str(exc)[:240]}", "affects_execution":False,
+            }
+            self._event(run, "DECISION_FINALIZATION_FAILED", run.decision, "ACRE_RUNTIME")
+
+    def _finish_decision_only(self, run: RunRecord) -> bool:
+        if not self._wants_decision(run) or self._wants_answer(run):
+            return False
+        self._try_finalize_decision(run)
+        status = (run.decision or {}).get("status")
+        run.result = deepcopy(run.context.get("observed_state", run.result))
+        run.status = "VERIFIED_SUCCESS" if status == "DECIDED" else "VERIFIED_PARTIAL" if status == "AMBIGUOUS" else "BLOCKED"
+        event = "RUN_COMPLETED" if run.status in {"VERIFIED_SUCCESS", "VERIFIED_PARTIAL"} else "RUN_FAILED"
+        self._event(run, event, {"status":run.status,"decision_status":status})
+        return True
 
     def _record_run_evidence(self, run: RunRecord, action: PlatformAction, state: Dict[str, Any],
                              status: str = "OBSERVED") -> tuple[Optional[Dict[str, Any]], bool]:
@@ -139,8 +263,39 @@ class DeveloperPlatformRuntime:
             raise RuntimeError("BUDGET_EXHAUSTED: max_model_calls reached")
         started = perf_counter()
         try:
-            response = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})._call(
-                prompt, "PLATFORM_RESPONSE_FINALIZATION", 320)
+            provider = LMStudioCapabilityProvider(_local_semantic_model(run.context), {"temperature":0})
+            response = provider._call(
+                prompt, "PLATFORM_RESPONSE_FINALIZATION", 768,
+                response_format=_FINALIZATION_RESPONSE_FORMAT,
+            )
+            attempts = 1
+            prompt_tokens = response.get("prompt_tokens", 0) or 0
+            output_tokens = response.get("output_tokens", 0) or 0
+            # A response cut off at max_tokens commonly leaves an unterminated
+            # JSON string. Retry once with a larger budget and a schema-constrained
+            # response. Never attempt repair by guessing or editing model JSON.
+            error = str(response.get("error") or "").lower()
+            retryable = (
+                not response.get("valid", False)
+                and (response.get("finish_reason") in {"length", "max_tokens"}
+                     or "jsondecodeerror" in error
+                     or "unterminated string" in error)
+                and run.usage["model_calls"] + 1 < int(run.policy.get("max_model_calls", 8))
+            )
+            if retryable:
+                retry_prompt = prompt + (
+                    "\nRetry: return one compact JSON object only. Include every required contract field, "
+                    "select only supplied fact IDs, and do not use markdown or commentary."
+                )
+                response = provider._call(
+                    retry_prompt,
+                    "PLATFORM_RESPONSE_FINALIZATION_RETRY",
+                    1024,
+                    response_format=_FINALIZATION_RESPONSE_FORMAT,
+                )
+                attempts = 2
+                prompt_tokens += response.get("prompt_tokens", 0) or 0
+                output_tokens += response.get("output_tokens", 0) or 0
         except Exception as exc:
             self._event(run, "RESPONSE_FINALIZATION_FAILED", {
                 "code":"MODEL_PROVIDER_FAILURE", "message":str(exc)[:240], "fallback":"GROUNDED_DETERMINISTIC"
@@ -150,9 +305,9 @@ class DeveloperPlatformRuntime:
         # The enclosing finalization timer records the complete operation.
         # Keep model latency separate here to avoid double-counting it.
         run.timing["model_ms"] += elapsed
-        run.usage["model_calls"] += 1; run.usage["response_finalization_model_calls"] += 1
-        run.usage["model_input_tokens"] += response.get("prompt_tokens", 0) or 0
-        run.usage["model_output_tokens"] += response.get("output_tokens", 0) or 0
+        run.usage["model_calls"] += attempts; run.usage["response_finalization_model_calls"] += attempts
+        run.usage["model_input_tokens"] += prompt_tokens
+        run.usage["model_output_tokens"] += output_tokens
         if not response.get("valid", True):
             self._event(run, "RESPONSE_FINALIZATION_FAILED", {
                 "code":"MODEL_RESPONSE_INVALID", "message":str(response.get("error") or "Invalid semantic response")[:240],
@@ -163,27 +318,46 @@ class DeveloperPlatformRuntime:
 
     def _try_finalize_answer(self, run: RunRecord, exhausted: bool) -> bool:
         if not self._wants_answer(run) or not run.evidence: return False
+        # Without a declared field-level answer contract, evidence completeness
+        # is only known after the bounded read plan is exhausted. This prevents
+        # a language heuristic from answering after the first of several reads.
+        if not exhausted: return False
+        # A bounded decision is finalized first. The answer may present the
+        # same evidence, but it cannot replace or silently override the choice.
+        self._try_finalize_decision(run)
         self._event(run, "RESPONSE_FINALIZATION_STARTED", {"response_mode":run.response_mode,
             "evidence_refs":[item["evidence_id"] for item in run.evidence],"exhausted":exhausted})
         started = perf_counter()
-        semantic_call = None if run.semantic_policy == "NO_MODEL" or not exhausted else lambda prompt:self._semantic_finalize_call(run, prompt)
-        answer = ResponseFinalizer(semantic_call).finalize(run.original_request or run.goal, run.evidence, allow_semantic=bool(semantic_call))
+        semantic_call = None if run.semantic_policy == "NO_MODEL" else lambda prompt:self._semantic_finalize_call(run, prompt)
+        finalizer = ResponseFinalizer(semantic_call)
+        answer = finalizer.finalize(run.original_request or run.goal, run.evidence, allow_semantic=bool(semantic_call))
+        for rejection in finalizer.rejections:
+            self._event(run, "RESPONSE_FINALIZATION_PROPOSAL_REJECTED", rejection, "ACRE_RUNTIME")
         run.timing["response_finalization_ms"] += (perf_counter() - started) * 1000
         run.answer = answer
         missing = answer.get("missing_requirements", [])
         if answer["status"] == "ANSWERED":
             self._event(run, "INFORMATION_REQUIREMENT_SATISFIED", {"evidence_refs":answer["evidence_refs"]})
-            run.status = "VERIFIED_SUCCESS"; run.result = deepcopy(run.context.get("observed_state", run.result))
+            decision_status = (run.decision or {}).get("status") if self._wants_decision(run) else None
+            run.status = "VERIFIED_SUCCESS" if decision_status in {None, "DECIDED"} else "VERIFIED_PARTIAL"
+            run.result = deepcopy(run.context.get("observed_state", run.result))
             run.timing["total_ms"] = sum(value for key,value in run.timing.items() if key != "total_ms")
             self._event(run, "RESPONSE_FINALIZATION_COMPLETED", {"status":answer["status"],"evidence_refs":answer["evidence_refs"],
                 "generation":answer.get("generation"),"model":answer.get("model"),"latency_ms":run.timing["response_finalization_ms"]},
                 "MODEL_PROPOSAL" if answer.get("generation") == "SEMANTIC" else "ACRE_RUNTIME")
-            self._event(run, "GOAL_VERIFIED", {"result":run.result,"answer_status":answer["status"]}, "VERIFIED_CURRENT_RESULT")
+            if run.status == "VERIFIED_SUCCESS":
+                self._event(run, "GOAL_VERIFIED", {"result":run.result,"answer_status":answer["status"],
+                    "decision_status":decision_status}, "VERIFIED_CURRENT_RESULT")
             self._event(run, "RUN_COMPLETED", {"status":run.status}); return True
         self._event(run, "INFORMATION_REQUIREMENT_MISSING", {"missing_requirements":missing,"evidence_refs":answer["evidence_refs"]})
         if not exhausted:
             return False
-        run.status = "VERIFIED_PARTIAL" if answer["status"] == "PARTIAL" else "WAITING_FOR_USER" if answer["status"] == "NEEDS_USER_INPUT" else "BLOCKED"
+        decision_status = (run.decision or {}).get("status") if self._wants_decision(run) else None
+        run.status = (
+            "WAITING_FOR_USER" if answer["status"] == "NEEDS_USER_INPUT" else
+            "VERIFIED_PARTIAL" if answer["status"] == "PARTIAL" or decision_status == "DECIDED" else
+            "BLOCKED"
+        )
         self._event(run, "RESPONSE_FINALIZATION_COMPLETED", {"status":answer["status"],"evidence_refs":answer["evidence_refs"],
             "missing_requirements":missing,"generation":answer.get("generation"),"model":answer.get("model")},
             "MODEL_PROPOSAL" if answer.get("generation") == "SEMANTIC" else "ACRE_RUNTIME")
@@ -294,7 +468,7 @@ class DeveloperPlatformRuntime:
                    capability_policy: Optional[Dict[str, Any]] = None, parent_goal_id: Optional[str] = None,
                    goal_revision: Optional[int] = None, origin: str = "STANDALONE",
                    trigger_event_id: Optional[str] = None, target_requirement_ids: Optional[List[str]] = None,
-                   response_mode: str = "RAW") -> RunRecord:
+                   response_mode: str = "RAW", outputs: Optional[Dict[str, Any]] = None) -> RunRecord:
         if idempotency_key and idempotency_key in self.idempotency: return self.runs[self.idempotency[idempotency_key]]
         groups = list(capability_groups or []); scope_policy = deepcopy(capability_policy or {})
         mode, capabilities, discovery = self._resolve_capability_scope(goal, list(capabilities), workspace_id, capability_mode, groups, scope_policy)
@@ -304,14 +478,29 @@ class DeveloperPlatformRuntime:
         if semantic_policy not in {"AUTO", "NO_MODEL", "LOCAL_ONLY"}: raise ValueError("semantic_policy must be AUTO, NO_MODEL or LOCAL_ONLY")
         response_mode = str(response_mode or "RAW").upper()
         if response_mode not in {"RAW", "ANSWER", "AUTO"}: raise ValueError("response.mode must be RAW, ANSWER or AUTO")
+        output_options = deepcopy(outputs or {})
+        if "answer" not in output_options and response_mode == "ANSWER":
+            output_options["answer"] = {"enabled":True}
+        decision_options = output_options.get("decision")
+        if decision_options and decision_options.get("enabled", True):
+            decision_ids = [str(item.get("id", "")) for item in decision_options.get("options", [])]
+            if len(decision_ids) < 2 or any(not item for item in decision_ids) or len(decision_ids) != len(set(decision_ids)):
+                raise ValueError("outputs.decision requires at least two uniquely identified options")
+            if any(not str(item.get("description") or "").strip() for item in decision_options.get("options", [])):
+                raise ValueError("outputs.decision options require descriptions")
+            if not str(decision_options.get("question") or "").strip():
+                raise ValueError("outputs.decision.question is required")
+            minimum = float(decision_options.get("minimum_confidence", 0.65))
+            if not 0 <= minimum <= 1:
+                raise ValueError("outputs.decision.minimum_confidence must be between 0 and 1")
         run = RunRecord(_id("run"), request_id or _id("req"), workspace_id, goal, execution_mode, capabilities, semantic_policy,
                         deepcopy(context or {}), {"allow_ask_user":True,"allow_repair":True,"max_repair_attempts":2,"max_steps":20,"max_model_calls":8, **(policy or {})},
                         capability_mode=mode, capability_groups=groups, capability_policy=scope_policy, capability_discovery=deepcopy(discovery),
-                        original_request=goal, response_mode=response_mode,
+                        original_request=goal, response_mode=response_mode, output_options=output_options,
                         parent_goal_id=parent_goal_id, goal_revision=goal_revision, origin=origin,
                         trigger_event_id=trigger_event_id, target_requirement_ids=list(target_requirement_ids or []))
         run.plan = self._choose_plan(goal, capabilities, run.context)
-        if self._wants_answer(run):
+        if self._wants_answer(run) or self._wants_decision(run):
             reads = [item for item in capabilities if CAPABILITIES.get(item) and CAPABILITIES.get(item).side_effect == "READ_ONLY"]
             if reads and not any(CAPABILITIES.get(item).side_effect != "READ_ONLY" for item in capabilities): run.plan = list(dict.fromkeys(reads))
         self.runs[run.run_id] = run
@@ -334,6 +523,7 @@ class DeveloperPlatformRuntime:
                 "returned":len(capabilities),"strategy":discovery.get("retrieval", {}).get("strategy"),
                 "candidates":discovery.get("candidates", [])}, "ACRE_DECISION")
             self._rerank_events(run, discovery.get("retrieval", {}), "initial_goal")
+            self._decision_shadow_events(run, discovery.get("retrieval", {}), "initial_goal")
         if execution_mode == "MANAGED" and context and context.get("start_url") and any(x.startswith("browser.") for x in capabilities):
             if context.get("async_run"):
                 run.status = "RUNNING"
@@ -963,9 +1153,12 @@ class DeveloperPlatformRuntime:
             run.timing["total_ms"] = sum(value for key, value in run.timing.items() if key != "total_ms")
             self._event(run, "NO_ACTION", {"reason":"Observed stop condition is satisfied.","conditions":stop_when}, "ACRE_DECISION")
             self._event(run, "GOAL_VERIFIED", {"result":run.result}, "VERIFIED_CURRENT_RESULT"); self._event(run, "RUN_COMPLETED", {"status":run.status}); return
+        exhausted = run.plan_index >= len(run.plan)
+        if exhausted and self._wants_decision(run):
+            self._try_finalize_decision(run)
         if self._wants_answer(run) and run.evidence:
-            exhausted = run.plan_index >= len(run.plan)
             if self._try_finalize_answer(run, exhausted): return
+        if exhausted and self._finish_decision_only(run): return
         if run.plan_index >= len(run.plan):
             run.status = "VERIFIED_SUCCESS"
             if not run.result: run.result = deepcopy(run.context.get("observed_state", {}))
@@ -989,6 +1182,7 @@ class DeveloperPlatformRuntime:
                 "pool_size":rediscovered["retrieval"]["candidate_pool"],"returned":rediscovered["retrieval"]["returned"],
                 "strategy":rediscovered["retrieval"]["strategy"],"candidates":rediscovered["candidates"]}, "ACRE_DECISION")
             self._rerank_events(run, rediscovered["retrieval"], capability_id)
+            self._decision_shadow_events(run, rediscovered["retrieval"], capability_id)
             self._event(run, "CAPABILITY_CANDIDATE_SELECTED", {"frontier_requirement":capability_id,"capability_id":capability_id}, "ACRE_DECISION")
         action = self._prepare(run, capability_id, "EXECUTE")
         if run.status == "WAITING_FOR_AUTHORIZATION": return
@@ -1132,6 +1326,7 @@ class DeveloperPlatformRuntime:
                      "VERIFICATION_STARTED","EFFECT_VERIFIED","VERIFICATION_FAILED","PARTIAL_SUCCESS_DETECTED","REPAIR_PLANNED","REPAIR_EXECUTED",
                      "USER_INPUT_REQUIRED","AUTHORIZATION_REQUIRED","NO_ACTION","GOAL_VERIFIED","RUN_COMPLETED","RUN_FAILED",
                      "EVIDENCE_RECORDED","RESPONSE_FINALIZATION_STARTED","RESPONSE_FINALIZATION_COMPLETED","RESPONSE_FINALIZATION_FAILED",
+                     "DECISION_FINALIZATION_STARTED","DECISION_FINALIZATION_COMPLETED","DECISION_FINALIZATION_FAILED",
                      "INFORMATION_REQUIREMENT_SATISFIED","INFORMATION_REQUIREMENT_MISSING","RUN_NO_PROGRESS_DETECTED"}
             events = [x for x in events if x.type in major]
         return {"request_id":run.request_id,"run_id":run_id,"view":view,"events":[x.to_dict() for x in events],"chain_of_thought_exposed":False}
@@ -1145,7 +1340,8 @@ class DeveloperPlatformRuntime:
             try: state = self.investigation_store.load(run_id); self.investigations[run_id] = state
             except FileNotFoundError:
                 run = self.runs[run_id]
-                return {"goal":run.original_request or run.goal,"response": {"mode":run.response_mode},"answer":deepcopy(run.answer),
+                return {"goal":run.original_request or run.goal,"response": {"mode":run.response_mode},
+                        "outputs":{"answer":deepcopy(run.answer),"decision":deepcopy(run.decision)},"answer":deepcopy(run.answer),
                         "evidence_revision":run.evidence_revision,"observed_state":_safe(run.context.get("observed_state", {}))}
         return state.public_state()
 

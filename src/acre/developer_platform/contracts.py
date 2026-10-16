@@ -124,7 +124,9 @@ class RunRecord:
     capability_discovery: Dict[str, Any] = field(default_factory=dict)
     original_request: Optional[str] = None
     response_mode: str = "RAW"
+    output_options: Dict[str, Any] = field(default_factory=dict)
     answer: Optional[Dict[str, Any]] = None
+    decision: Optional[Dict[str, Any]] = None
     evidence: List[Dict[str, Any]] = field(default_factory=list)
     evidence_revision: int = 0
     execution_fingerprints: Dict[str, int] = field(default_factory=dict)
@@ -158,7 +160,13 @@ class RunRecord:
                 "execution_mode": self.execution_mode, "semantic_policy": self.semantic_policy, "capabilities":self.capabilities,
                 "capability_mode":self.capability_mode,"capability_groups":self.capability_groups,
                 "capability_policy":self.capability_policy,"capability_discovery":self.capability_discovery,
-                "response":{"mode":self.response_mode}, "answer":deepcopy(self.answer) if self.answer is not None else None,
+                "response":{"mode":self.response_mode},
+                "outputs":{
+                    "answer":deepcopy(self.answer) if self.answer is not None else None,
+                    "decision":deepcopy(self.decision) if self.decision is not None else None,
+                },
+                # Kept as a compatibility alias for pre-outputs SDKs.
+                "answer":deepcopy(self.answer) if self.answer is not None else None,
                 "result": self.result, "pending_action": pending, "question": self.question,
                 "investigation": self.investigation,
                 "parent_goal_id": self.parent_goal_id, "goal_revision": self.goal_revision,

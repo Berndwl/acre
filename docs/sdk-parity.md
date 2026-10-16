@@ -1,6 +1,6 @@
 # SDK parity
 
-| Public feature | TypeScript `@acre/sdk` 0.2.0 | .NET `Acre.Sdk` 0.2.0-beta.1 |
+| Public feature | TypeScript `@acre/sdk` 0.2.0 | .NET `Acre.Sdk` 0.3.0-beta.1 |
 |---|---|---|
 | Client creation | SUPPORTED | SUPPORTED |
 | Runs | SUPPORTED | SUPPORTED |

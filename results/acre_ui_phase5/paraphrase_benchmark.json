@@ -1,0 +1,59 @@
+{
+  "accuracy": 33.33333333333333,
+  "cases": [
+    {
+      "case_id": "PARA-01",
+      "language": "nl",
+      "prompt": "Hoe doen we het qua omzet vergeleken met vorige maand?",
+      "retrieved_component": "comparison_card",
+      "expected_component": "comparison_card",
+      "is_correct": true,
+      "latency_ms": 257.35
+    },
+    {
+      "case_id": "PARA-02",
+      "language": "en",
+      "prompt": "Are our sales performing better than the previous reporting period?",
+      "retrieved_component": "kpi_card",
+      "expected_component": "comparison_card",
+      "is_correct": false,
+      "latency_ms": 295.97
+    },
+    {
+      "case_id": "PARA-03",
+      "language": "de",
+      "prompt": "Stelle die Erl\u00f6se des aktuellen Monats dem Vormonat gegen\u00fcber",
+      "retrieved_component": "unsupported_fallback",
+      "expected_component": "comparison_card",
+      "is_correct": false,
+      "latency_ms": 271.84
+    },
+    {
+      "case_id": "PARA-04",
+      "language": "fr",
+      "prompt": "Visualise l'\u00e9volution de notre chiffre d'affaires par rapport au mois pass\u00e9",
+      "retrieved_component": "unsupported_fallback",
+      "expected_component": "comparison_card",
+      "is_correct": false,
+      "latency_ms": 277.65
+    },
+    {
+      "case_id": "PARA-05",
+      "language": "es",
+      "prompt": "\u00bfC\u00f3mo van nuestras ganancias comparadas con el mes anterior?",
+      "retrieved_component": "unsupported_fallback",
+      "expected_component": "comparison_card",
+      "is_correct": false,
+      "latency_ms": 266.68
+    },
+    {
+      "case_id": "PARA-06",
+      "language": "zh",
+      "prompt": "\u628a\u672c\u6708\u8425\u6536\u4e0e\u4e0a\u4e2a\u6708\u505a\u4e2a\u6a2a\u5411\u5bf9\u6bd4",
+      "retrieved_component": "comparison_card",
+      "expected_component": "comparison_card",
+      "is_correct": true,
+      "latency_ms": 281.44
+    }
+  ]
+}

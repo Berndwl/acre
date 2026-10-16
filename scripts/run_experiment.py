@@ -38,6 +38,7 @@ from src.training.trainer import Trainer
 from src.data.dataset import DeductionDataset, collate_deduction_batch
 from src.evaluation.visualizer import plot_comparison_chart
 from train import check_cuda_device
+from src.runtime.hardware import recommended_batch_size
 
 
 def run_full_suite(
@@ -53,6 +54,13 @@ def run_full_suite(
     Executes the complete experimental study.
     """
     selected_device = check_cuda_device(device)
+    requested_batch_size = batch_size
+    batch_size = recommended_batch_size(batch_size, selected_device)
+    if batch_size != requested_batch_size:
+        print(
+            f"[*] Adjusting experiment batch size for {selected_device}: "
+            f"{requested_batch_size} -> {batch_size}"
+        )
     exp_dir = os.path.join("results", experiment_name)
     os.makedirs(exp_dir, exist_ok=True)
     data_dir = os.path.join("data", preset)
@@ -121,6 +129,8 @@ def run_full_suite(
             lr=lr,
             max_epochs=epochs,
             device=selected_device,
+            use_amp=(selected_device == "cuda"),
+            amp_dtype="auto",
             checkpoint_dir=ckpt_dir,
             log_dir=log_dir,
             patience=5,

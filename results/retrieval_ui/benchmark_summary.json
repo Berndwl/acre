@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-10-15 14:30:13",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "vram_gb": 8.59,
+    "pytorch_version": "2.11.0+cu128"
+  },
+  "metrics": {
+    "total_test_cases": 58,
+    "single_intent_accuracy": {
+      "retrieval_only": 1.0,
+      "decision_only": 0.5526,
+      "cascaded_fallback": 1.0
+    },
+    "multi_intent_accuracy": {
+      "retrieval_decomposer": 0.875,
+      "decision_only": 0.0
+    },
+    "latencies_ms": {
+      "retrieval_only_avg": 403.43,
+      "decision_only_avg": 279.04
+    },
+    "retrieval_decision_concordance": 0.3966
+  },
+  "dimension_scaling": [
+    {
+      "dimension": 128,
+      "accuracy": 1.0,
+      "avg_latency_ms": 90.792
+    },
+    {
+      "dimension": 256,
+      "accuracy": 1.0,
+      "avg_latency_ms": 108.22
+    },
+    {
+      "dimension": 512,
+      "accuracy": 1.0,
+      "avg_latency_ms": 97.578
+    },
+    {
+      "dimension": 768,
+      "accuracy": 1.0,
+      "avg_latency_ms": 92.388
+    }
+  ],
+  "pooling_comparison": [
+    {
+      "strategy": "MAX_SIM",
+      "accuracy": 1.0,
+      "avg_margin": 0.1863
+    },
+    {
+      "strategy": "CENTROID",
+      "accuracy": 1.0,
+      "avg_margin": 0.0728
+    },
+    {
+      "strategy": "TOP2_MEAN",
+      "accuracy": 1.0,
+      "avg_margin": 0.126
+    }
+  ],
+  "feedback_adaptation": [
+    {
+      "query": "reserve hotel in London \u20ac180",
+      "target_intent": "expense",
+      "before_intent": null,
+      "before_conf": 0.8214,
+      "after_intent": null,
+      "after_conf": 0.8214,
+      "adapted": false
+    },
+    {
+      "query": "schedule focus hour for tomorrow",
+      "target_intent": "timer",
+      "before_intent": null,
+      "before_conf": 0.8101,
+      "after_intent": null,
+      "after_conf": 0.8101,
+      "adapted": false
+    },
+    {
+      "query": "dinner or movies tonight?",
+      "target_intent": "poll",
+      "before_intent": "poll",
+      "before_conf": 0.8542,
+      "after_intent": "poll",
+      "after_conf": 0.8542,
+      "adapted": true
+    }
+  ]
+}

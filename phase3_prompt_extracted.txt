@@ -1,0 +1,656 @@
+<USER_REQUEST>
+# ACRE Research Phase 3 — Benchmark Integrity & End-to-End UI Reliability
+
+## Context
+
+We hebben drie onderzoekstrajecten afgerond:
+
+1. Retrieval-First Generative UI.
+2. Advanced ACRE & UI Intelligence (experimenten 10–17).
+3. Intent-Aware Generative UI (Research Phase 2).
+
+Deze trajecten hebben een architectuur opgeleverd met onder andere:
+
+- Gemma Embedding 2 (256d Matryoshka).
+- Multi-prototype MaxSim retrieval.
+- Component- en pattern-retrieval.
+- Intent decomposition en entity extraction.
+- Schema-guided props binding.
+- Typed scene-graph composition.
+- ACRE arbitration, candidate search en lokale graph repair.
+- Statistical UI World Models.
+- LinUCB contextual bandits.
+- Feedback correction memory.
+- Speculative gated rendering.
+
+Alle experimenten draaien lokaal op een ontwikkellaptop met een NVIDIA RTX 2000 Ada Generation Laptop GPU (8 GB VRAM).
+
+**De volgende fase richt zich niet op nieuwe modelarchitecturen, maar op wetenschappelijke betrouwbaarheid, daadwerkelijke end-to-end correctheid, generalisatie en performance.**
+
+## Primary Objective
+
+Audit de bestaande implementaties, benchmarkmethodologie en onderzoeksconclusies.
+
+Identificeer fouten, misleidende metingen, onvolledige integraties en onbetrouwbare evaluaties.
+
+Herstel aangetoonde problemen en voer de relevante experimenten opnieuw uit.
+
+We willen vaststellen of de volledige retrieval-first UI-pipeline daadwerkelijk:
+
+1. Het juiste component selecteert.
+2. De gebruikersintentie correct begrijpt.
+3. Entiteiten en waarden foutloos extraheert.
+4. Gegevens aan de juiste props koppelt.
+5. Meerdere intents en componenten correct combineert.
+6. Geldige, renderbare scene graphs genereert.
+7. Interactieve UI's correct weergeeft.
+8. Correcties van gebruikers zonder dataverlies verwerkt.
+9. Betrouwbaar kan escaleren naar ACRE of een LLM.
+10. Aantoonbaar sneller is dan de bestaande alternatieven.
+
+---
+
+# Phase 0 — Repository & Research Audit
+
+Inspecteer minimaal:
+
+### Research Reports
+
+- `docs/retrieval_first_genui_report.md`
+- `docs/advanced_acre_ui_intelligence_report.md`
+- `docs/intent_aware_genui_report.md`
+
+### Implementations
+
+- `src/acre/retrieval_ui/`
+- `src/acre/intent_aware/`
+- Alle modules van Advanced ACRE & UI Intelligence.
+- De bestaande EmbeddingGemma 2-infrastructuur.
+- De bestaande generative UI-DSL en renderer.
+
+### Benchmarks
+
+- `results/retrieval_ui/`
+- `results/advanced_ui/`
+- `results/intent_aware/`
+- `scripts/run_advanced_ui_benchmarks.py`
+- Alle overige relevante benchmarkscripts.
+
+### Tests
+
+- `tests/test_retrieval_ui.py`
+- `tests/test_advanced_ui.py`
+- `tests/test_intent_aware_genui.py`
+- Bestaande integratie-, rendering- en componenttests.
+
+Controleer daadwerkelijke codepaden, niet uitsluitend de documentatie.
+
+Leg vast welke conclusies volledig empirisch onderbouwd zijn, welke alleen voor synthetische voorbeelden gelden en welke onvoldoende bewijs hebben.
+
+---
+
+# Experiment 1 — Benchmark Integrity Audit
+
+## Probleem
+
+Er bestaan mogelijk inconsistenties tussen eerdere benchmarkresultaten.
+
+Voorbeelden:
+
+- Legacy Gemma DSL generation rapporteert 0,14 ms ondanks één LLM-call.
+- Eerdere retrievalmetingen liggen rond 87 ms, terwijl Phase 2 een mediane latency van 0,19 ms rapporteert.
+- Sommige ACRE-varianten rapporteren 0% scene validity.
+- De adaptieve pipeline rapporteert 60,7% scene validity.
+- Schema-guided extraction rapporteert 17,86% exact match, terwijl elders foutloze extractie wordt geclaimd.
+- Een zero-LLM fast-path share van 100% bewijst niet dat alle relevante prompts zonder LLM afgehandeld kunnen worden.
+
+## Onderzoek
+
+Controleer:
+
+1. Welke code daadwerkelijk wordt uitgevoerd.
+2. Of benchmarks echte inferentie uitvoeren of mocks/stubs gebruiken.
+3. Of embeddings vooraf berekend zijn.
+4. Of GPU-operaties correct gesynchroniseerd worden.
+5. Of model loading en warmup in de meting zitten.
+6. Of Python-overhead, data transfers en postprocessing worden gemeten.
+7. Of resultaten uit verschillende experimenten dezelfde latencygrenzen gebruiken.
+8. Of baseline-implementaties representatief zijn.
+9. Of de evaluatie datasets daadwerkelijk onafhankelijk zijn.
+10. Of testresultaten direct uit execution traces voortkomen.
+
+Classificeer iedere benchmark als:
+
+- Full end-to-end.
+- Warm inference.
+- Cold inference.
+- Cached retrieval.
+- Deterministic postprocessing.
+- Synthetic simulation.
+- Mocked baseline.
+
+Vergelijk alleen benchmarks met gelijkwaardige meetgrenzen.
+
+## Deliverable
+
+Een auditmatrix met per claim:
+
+- Oorspronkelijk resultaat.
+- Werkelijke meetmethode.
+- Gevonden probleem.
+- Gecorrigeerde meting.
+- Bewijs.
+- Betrouwbaarheidsniveau.
+
+---
+
+# Experiment 2 — Accurate GPU & End-to-End Latency
+
+Implementeer één gedeelde benchmarkharness voor alle pipelines.
+
+## Meet afzonderlijk
+
+1. Prompt preprocessing.
+2. Embedding generation.
+3. CPU/GPU data transfers.
+4. Vector retrieval.
+5. Entity extraction.
+6. Temporal resolution.
+7. Semantic decomposition.
+8. Props binding.
+9. Scene-graph composition.
+10. ACRE arbitration.
+11. Candidate ranking.
+12. Search & repair.
+13. Serialization.
+14. UI transport.
+15. Browser rendering.
+
+Meet ook:
+
+- Time to first meaningful UI.
+- Time to complete UI.
+- Median, P95 en P99.
+- CPU-gebruik.
+- GPU-gebruik.
+- RAM/VRAM.
+- Aantal LLM-calls.
+- Gegenereerde tokens.
+- Cache hit rate.
+
+Gebruik `torch.cuda.synchronize()` waar nodig om asynchrone CUDA-executie correct te meten.
+
+Maak afzonderlijke benchmarks voor cold start, warm start, cached embeddings en uncached embeddings.
+
+Gebruik consistente hardwarecondities en voldoende herhalingen.
+
+Rapporteer ook steekproefgrootte en spreiding. Gebruik geen P99-conclusies op basis van te weinig observaties.
+
+Meet browserperformance met echte browserinstrumentatie wanneer mogelijk. Noem een Python-functietijd nooit end-to-end rendering latency.
+
+---
+
+# Experiment 3 — Scene Graph Validity Investigation
+
+## Probleem
+
+De eerdere ablation matrix bevat onder andere:
+
+- P8: 0,0% validity.
+- P9: 0,0% validity.
+- P10: 0,0% validity.
+- P11: 60,7% validity.
+
+Dit moet onderzocht worden voordat de architectuur als betrouwbaar beschouwd kan worden.
+
+## Onderzoek
+
+Analyseer voor iedere variant:
+
+- Schema compatibility.
+- Required props.
+- Unknown props.
+- Type mismatches.
+- Parent-child constraints.
+- Dataflow dependencies.
+- Missing entities.
+- Invalid references.
+- Unsupported components.
+- Serialization errors.
+- Renderer compatibility.
+
+Bepaal of fouten ontstaan door de pipeline of door inconsistente evaluatiecontracten.
+
+## Implementatie
+
+Voeg waar nodig gedeelde contractvalidatie toe.
+
+Gebruik dezelfde scene-graph-validator voor alle pipelines.
+
+Maak onderscheid tussen:
+
+- Structureel valide.
+- Semantisch correct.
+- Volledig gevuld.
+- Renderbaar.
+- Interactief functioneel.
+
+Deze kwaliteiten mogen niet tot één onduidelijke validity-score worden samengevoegd.
+
+## Acceptatie
+
+Iedere succesvolle pipeline moet een schema-valide en renderbare scene graph produceren.
+
+Bij ontbrekende informatie moet het systeem expliciet een partial state, clarification state of gecontroleerde fallback teruggeven.
+
+Een ongeldig scherm mag niet als succesvolle output worden geregistreerd.
+
+---
+
+# Experiment 4 — Intent & Entity Generalization
+
+Bouw een onafhankelijke benchmarkset met minimaal enkele honderden testcases, verdeeld over relevante categorieën.
+
+Onderzoek:
+
+- Onbekende Nederlandse en Engelse formuleringen.
+- Nieuwe persoonsnamen.
+- Nieuwe tijden en datums.
+- Relatieve tijdsaanduidingen.
+- Typefouten.
+- Informele zinnen.
+- Onvolledige prompts.
+- Meerdere intenties.
+- Ambigue tijdsinterpretaties.
+- Negaties.
+- Contextafhankelijke verwijzingen.
+- Tegenstrijdige opdrachten.
+- Niet-ondersteunde intents.
+- Prompts waarvoor geen UI nodig is.
+
+Voorkom prototype leakage.
+
+Maak splits op intentfamilies, formuleringstemplates en entiteitswaarden.
+
+Onderzoek expliciet of het systeem generaliseert naar taalconstructies die niet tijdens het ontwerpen van de extraction rules zijn gebruikt.
+
+## Metrics
+
+- Intent accuracy / macro-F1.
+- Entity precision, recall en F1.
+- Exact field match.
+- Hallucinated field rate.
+- Missing field rate.
+- Ambiguity detection.
+- Temporal resolution accuracy.
+- Unknown-intent rejection.
+- Calibration van confidence scores.
+
+Rapporteer resultaten per categorie en niet alleen als totaalgemiddelde.
+
+---
+
+# Experiment 5 — End-to-End Rendering Correctness
+
+Test de volledige keten:
+
+`User Prompt → Retrieval → Extraction → Binding → Scene Graph → UI Renderer`
+
+Gebruik de bestaande interactieve UI Studio waar mogelijk.
+
+Voeg geautomatiseerde browsertests toe, bijvoorbeeld via bestaande Playwright-infrastructuur indien aanwezig.
+
+Controleer dat de daadwerkelijk gerenderde UI overeenkomt met de oorspronkelijke gebruikersvraag.
+
+## Mandatory Scenario A
+
+Input:
+
+`verjaardag Mike vrijdag 13:30`
+
+Expected:
+
+- Correct agenda-gerelateerd component.
+- Naam: Mike.
+- Type: verjaardag.
+- Dag: vrijdag.
+- Tijd: 13:30.
+- Geen verzonnen duur.
+- Geen verzonnen geboortejaar.
+- Geen automatische externe agenda-actie.
+
+Controleer zowel de interne scene graph als de daadwerkelijke zichtbare UI.
+
+## Mandatory Scenario B
+
+Input:
+
+`Nee, 13:30 is de herinneringstijd, niet de begintijd.`
+
+Expected:
+
+- Herinneringstijd wordt aangepast.
+- Eerder afgeleide starttijd wordt niet ten onrechte behouden.
+- Naam en datum blijven intact.
+- De UI werkt de juiste componenten bij.
+- Geen volledige destructieve reset.
+
+## Mandatory Scenario C
+
+Input:
+
+`Toon mijn omzet van deze maand en vergelijk die met vorige maand.`
+
+Expected:
+
+- Correcte meerdere semantische slots.
+- Een geldige KPI/vergelijkingscompositie.
+- Consistente perioden.
+- Geen verzonnen financiële waarden.
+- Expliciete loading/empty state als echte data ontbreekt.
+
+## Mandatory Scenario D
+
+Input:
+
+`Laat mijn afspraken van morgen zien en maak een herinnering voor vrijdag.`
+
+Expected:
+
+- Correcte multi-intent decomposition.
+- Gedeelde context waar relevant.
+- Onafhankelijke componenten en databinding.
+- Geen side effects zonder expliciete uitvoering en vereiste toestemming.
+
+Test ook mobiel en desktop en controleer layout stability.
+
+---
+
+# Experiment 6 — ACRE Repair Reliability
+
+Audit en benchmark:
+
+- Rule-based repair.
+- Retrieval-based repair.
+- ACRE Guided A*.
+- Complete regeneration.
+- Fallback rendering.
+
+Genereer gecontroleerde foutgevallen:
+
+- Ontbrekend component.
+- Ongeldige prop.
+- Ontbrekende databinding.
+- Dubbele componenten.
+- Tegenstrijdige entities.
+- Inconsistente dataflow.
+- Onjuiste parent-child-relatie.
+- Onopgeloste temporele ambiguïteit.
+
+## Metrics
+
+- Repair success rate.
+- Validity after repair.
+- Preservation of correct user data.
+- Unintended modifications.
+- Average repair steps.
+- Repair latency.
+- Fallback frequency.
+
+Een repair is alleen succesvol als hij het probleem oplost zonder correcte informatie te verwijderen of nieuwe onjuistheden te introduceren.
+
+---
+
+# Experiment 7 — Decision Models vs Retrieval
+
+Herhaal de vergelijking onder identieke omstandigheden.
+
+Vergelijk:
+
+- Direct embedding retrieval.
+- Multi-prototype MaxSim.
+- Schema-guided retrieval.
+- Existing decision provider.
+- Batched decision heads.
+- Retrieval + reranking.
+- Retrieval + ACRE arbitration.
+
+Gebruik dezelfde prompts, componentcatalogus en ground-truth labels.
+
+Meet macro-componentselectie en micro-slotbeslissingen afzonderlijk.
+
+Onderzoek generalisatie naar nieuwe componenten zonder hertraining.
+
+## Doel
+
+Vaststellen waar decision models aantoonbaar meerwaarde bieden, in plaats van vooraf aan te nemen dat ze volledig overbodig of noodzakelijk zijn.
+
+---
+
+# Experiment 8 — ACRE Learning & World Model Validation
+
+Audit de statistische outcome predictor, pairwise ranker, contextual bandits en feedback memory.
+
+Controleer:
+
+- Of evaluatiedata gescheiden is van trainingsdata.
+- Of beloningen onafhankelijke taakresultaten representeren.
+- Of counterfactual claims daadwerkelijk empirisch onderbouwd zijn.
+- Of offline policy evaluation aan de benodigde aannames voldoet.
+- Of bandit policies voldoende exploratie en logging hebben.
+- Of een voorspelde success probability daadwerkelijk gekalibreerd is.
+- Of er sprake is van feedback leakage of zelfbevestigende labels.
+
+Test met onafhankelijke scenario's.
+
+Rapporteer afzonderlijk:
+
+- Simulated performance.
+- Offline evaluation.
+- Actual observed task outcomes.
+
+Claim geen bewezen gebruikersvoordeel op basis van uitsluitend gesimuleerde rewards.
+
+---
+
+# Experiment 9 — Adaptive Fast-Path Reliability
+
+Vergelijk:
+
+A. Retrieval-only.
+
+B. Retrieval + deterministic extraction.
+
+C. Retrieval + schema-guided extraction.
+
+D. Retrieval + composition.
+
+E. Retrieval + ACRE arbitration.
+
+F. Retrieval + repair.
+
+G. Adaptive fast path.
+
+H. Generative fallback.
+
+Onderzoek wanneer het systeem moet escaleren.
+
+Meet:
+
+- Fast-path coverage.
+- Fast-path correctness.
+- False acceptance rate.
+- False escalation rate.
+- Escalation latency.
+- Fallback success.
+- End-to-end task success.
+
+Optimaliseer niet uitsluitend op latency.
+
+Een snelle verkeerde UI is slechter dan een iets langzamere correcte UI.
+
+---
+
+# Experiment 10 — Failure Analysis & Reliability Improvements
+
+Categoriseer alle fouten uit eerdere experimenten.
+
+Bijvoorbeeld:
+
+- Retrieval mismatch.
+- Incorrect entity extraction.
+- Temporal ambiguity.
+- Wrong props mapping.
+- Missing data.
+- Invalid scene graph.
+- Composition failure.
+- Rendering failure.
+- Incorrect repair.
+- Feedback corruption.
+- Unsupported intent.
+
+Maak een geprioriteerde lijst van oorzaken.
+
+Implementeer gerichte verbeteringen voor de grootste foutcategorieën.
+
+Draai na iedere wijziging regressietests en dezelfde benchmarks.
+
+Voorkom benchmark overfitting: gebruik een aparte ontwikkelset en een onaangeroerde eindtestset.
+
+---
+
+# Required Benchmark Matrix
+
+Vergelijk minimaal:
+
+| Pipeline | Doel |
+|---|---|
+| P0 | Echte generatieve Gemma DSL-baseline |
+| P1 | Existing decision models |
+| P2 | Retrieval-only |
+| P3 | Retrieval + deterministic extraction |
+| P4 | Retrieval + schema-guided extraction |
+| P5 | Retrieval + small LLM extraction |
+| P6 | Retrieval + multi-intent decomposition |
+| P7 | Pattern retrieval + props binding |
+| P8 | Retrieval + ACRE arbitration |
+| P9 | Retrieval + candidate search & repair |
+| P10 | Retrieval + world model |
+| P11 | Adaptive intent-aware pipeline |
+
+Alle varianten moeten dezelfde benchmarkcontracten gebruiken.
+
+Wanneer een echte baseline niet uitvoerbaar is, markeer die als `NOT_EXECUTED` en leg de oorzaak vast.
+
+Gebruik geen gesimuleerde latency als vervanging van echte inferentietijd.
+
+---
+
+# Acceptance Criteria
+
+Gebruik onderstaande waarden als onderzoeksdoelen, niet als vooraf gegarandeerde resultaten.
+
+- Minimaal 99% structurele scene-graph-validiteit op ondersteunde prompts.
+- Minimaal 95% end-to-end correcte UI's op bekende ondersteunde intents.
+- Minimaal 90% correcte taakafhandeling op onafhankelijke, ongeziene formuleringen.
+- 0 ongeautoriseerde side effects.
+- Geen stille fabricatie van verplichte gegevens.
+- Correct behoud van eerder bevestigde velden bij gebruikerscorrecties.
+- Meetbare en correct gerapporteerde latency, inclusief echte embedding-inferentie.
+- Alle relevante regressietests geslaagd.
+- Geen statistisch ongefundeerde performanceclaims.
+
+Als deze doelen niet worden gehaald, rapporteer de werkelijke resultaten en oorzaken. Pas de testset of metrics niet aan om de uitkomst mooier te maken.
+
+---
+
+# Implementation Guidelines
+
+- Werk binnen de bestaande repository.
+- Hergebruik bestaande ACRE-modules en interfaces.
+- Introduceer geen nieuwe modelarchitecturen tenzij strikt nodig om een fout op te lossen.
+- Gebruik bestaande modelbestanden en lokaal beschikbare hardware.
+- Houd alle experimenten onafhankelijk uitvoerbaar.
+- Voeg instrumentatie toe zonder production code onnodig complex te maken.
+- Houd evaluatiedata en trainingsdata strikt gescheiden.
+- Leg random seeds, modelversies, configuraties en dataset-hashes vast.
+- Bewaar ruwe execution traces.
+- Gebruik feature flags voor optionele onderdelen.
+- Verander bestaande functionaliteit alleen wanneer aantoonbaar nodig.
+- Zorg voor reproduceerbare scripts.
+
+Voer alle mogelijke implementaties, tests en benchmarks daadwerkelijk uit.
+
+Wanneer een experiment technisch niet uitvoerbaar is, rapporteer dat expliciet en verzin geen uitkomsten.
+
+---
+
+# Deliverables
+
+Lever minimaal:
+
+**1. Scientific Integrity Report**
+
+`docs/acre_ui_phase3_integrity_report.md`
+
+Met auditresultaten, gecorrigeerde claims, foutanalyses en methodologische beperkingen.
+
+**2. End-to-End Benchmark Results**
+
+`results/acre_ui_phase3/`
+
+Met ruwe metingen, samenvattingen, configuraties en vergelijkingstabellen.
+
+**3. Unified Benchmark Harness**
+
+Eén reproduceerbaar benchmarkscript of een overzichtelijke verzameling scripts die dezelfde meetcontracten delen.
+
+**4. Reliability Improvements**
+
+Concrete codewijzigingen die aantoonbaar fouten oplossen in retrieval, extraction, binding, composition, arbitration of rendering.
+
+**5. Automated Tests**
+
+Unit-, integratie-, regressie- en waar mogelijk browser-renderingtests.
+
+**6. Updated Evaluation Studio**
+
+Breid de bestaande UI Studio uit met:
+
+- Live prompt testing.
+- Retrieved components.
+- Extracted entities.
+- Props provenance.
+- Scene graph visualization.
+- Validation results.
+- Rendered UI preview.
+- Per-stage latency.
+- Repair actions.
+- Error explanations.
+
+**7. Final Architecture Recommendation**
+
+Geef aan:
+
+- Welke pipeline het betrouwbaarst is.
+- Welke pipeline het snelst is.
+- Welke onderdelen nog onvoldoende gevalideerd zijn.
+- Waar ACRE werkelijk noodzakelijk is.
+- Welke decision models nuttig blijven.
+- Welke experimenten voorlopig geschrapt kunnen worden.
+- Welke verbeteringen nodig zijn voordat de architectuur geschikt is voor bredere toepassingen.
+
+---
+
+# Final Research Question
+
+**Kan de volledige ACRE Retrieval-First Intent-Aware Generative UI-pipeline op lokale hardware aantoonbaar correcte, volledig gevulde en renderbare interfaces genereren, met betrouwbare entity extraction, databinding, composition en herstelmechanismen, terwijl de end-to-end latency substantieel lager blijft dan echte generatieve LLM-baselines?**
+
+Het belangrijkste doel is niet een nieuw latencyrecord, maar een architectuur waarvan de snelheid, correctheid, betrouwbaarheid en beperkingen daadwerkelijk reproduceerbaar zijn.
+
+**Scientific integrity over benchmark optimism. Real execution over simulation. End-to-end correctness over isolated component accuracy.**
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-15T15:24:24+02:00.
+</ADDITIONAL_METADATA>

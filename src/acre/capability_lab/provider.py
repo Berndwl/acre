@@ -3,13 +3,22 @@
 from __future__ import annotations
 import hashlib, json, time
 from typing import Any, Dict, List
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from .contracts import Capability, DecompositionTask
 
 
 def _post(url: str,payload: Dict[str,Any],timeout: int=300) -> Dict[str,Any]:
     request=Request(url,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"},method="POST")
-    with urlopen(request,timeout=timeout) as response: return json.loads(response.read())
+    try:
+        with urlopen(request,timeout=timeout) as response: return json.loads(response.read())
+    except HTTPError as exc:
+        # The OpenAI-compatible servers return the useful model/API error in
+        # the body. Preserve it so a caller can distinguish a bad request
+        # from a truncated model response without guessing from the status.
+        detail = exc.read().decode("utf-8", errors="replace").strip()
+        suffix = f": {detail[:500]}" if detail else ""
+        raise RuntimeError(f"HTTP {exc.code}{suffix}") from exc
 
 
 def _parse(raw: str) -> tuple[Dict[str,Any],bool]:
@@ -27,20 +36,26 @@ class LMStudioCapabilityProvider:
     def __init__(self,model: str,configuration: Dict[str,Any],base_url: str="http://127.0.0.1:1234/v1"):
         self.model=model; self.configuration=configuration; self.base_url=base_url.rstrip("/")
 
-    def _call(self,prompt: str,mode: str,max_tokens: int=192) -> Dict[str,Any]:
+    def _call(self,prompt: str,mode: str,max_tokens: int=192,response_format: Dict[str,Any] | None = None) -> Dict[str,Any]:
         payload={"model":self.model,"messages":[{"role":"user","content":prompt}],"temperature":0,"max_tokens":max_tokens,"reasoning_effort":"none"}
+        if response_format is not None:
+            payload["response_format"] = response_format
         started=time.perf_counter()
+        raw = ""
+        finish_reason = None
         try:
-            data=_post(self.base_url+"/chat/completions",payload); choice=data["choices"][0]; raw=choice.get("message",{}).get("content") or ""
+            timeout = int(self.configuration.get("timeout_seconds", 300))
+            data=_post(self.base_url+"/chat/completions",payload,timeout=timeout); choice=data["choices"][0]; raw=choice.get("message",{}).get("content") or ""
+            finish_reason=choice.get("finish_reason")
             parsed,raw_valid=_parse(raw); usage=data.get("usage",{}); latency=(time.perf_counter()-started)*1000
             return {"valid":isinstance(parsed,dict),"raw_schema_valid":raw_valid,"parsed":parsed,"raw":raw,"error":None,"mode":mode,
                 "model":data.get("model",self.model),"provider":"LM_STUDIO","latency_ms":latency,"prompt_tokens":usage.get("prompt_tokens",0),
                 "output_tokens":usage.get("completion_tokens",0),"reasoning_tokens":usage.get("completion_tokens_details",{}).get("reasoning_tokens",0),
-                "finish_reason":choice.get("finish_reason"),"prompt_hash":hashlib.sha256(prompt.encode()).hexdigest(),"temperature":0,"reasoning_effort":"none"}
+                "finish_reason":finish_reason,"prompt_hash":hashlib.sha256(prompt.encode()).hexdigest(),"temperature":0,"reasoning_effort":"none"}
         except Exception as exc:
             return {"valid":False,"raw_schema_valid":False,"parsed":{},"raw":locals().get("raw",""),"error":f"{type(exc).__name__}: {exc}","mode":mode,
                 "model":self.model,"provider":"LM_STUDIO","latency_ms":(time.perf_counter()-started)*1000,"prompt_tokens":0,"output_tokens":0,
-                "reasoning_tokens":0,"prompt_hash":hashlib.sha256(prompt.encode()).hexdigest(),"temperature":0,"reasoning_effort":"none"}
+                "reasoning_tokens":0,"finish_reason":finish_reason,"prompt_hash":hashlib.sha256(prompt.encode()).hexdigest(),"temperature":0,"reasoning_effort":"none"}
 
     @staticmethod
     def _caps(capabilities: List[Capability]) -> str:

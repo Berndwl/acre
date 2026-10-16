@@ -1,0 +1,333 @@
+{
+  "timestamp": "2026-10-15T15:40:42.553407",
+  "audit_version": "Phase 3 Scientific Integrity Certification",
+  "hardware": {
+    "device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "total_vram_gb": 8.0,
+    "total_system_ram_gb": 31.46,
+    "pytorch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "cuda_synchronized_measurement": true
+  },
+  "stage_latency_profile": {
+    "model_load_ms": 0.04,
+    "embedding_cold_ms": 23770.54,
+    "embedding_warm_ms": 159.51,
+    "catalog_index_ms": 1971.19,
+    "cached_vector_similarity_ms": 0.2227,
+    "lexical_dispatch_ms": 0.0003,
+    "entity_extraction_ms": 0.127,
+    "props_binding_ms": 0.014,
+    "scene_graph_composition_ms": 0.632,
+    "acre_local_repair_ms": 0.1,
+    "graph_serialization_ms": 0.065,
+    "peak_vram_mb": 1450.96,
+    "current_ram_mb": 1833.8
+  },
+  "mandatory_scenarios": {
+    "Scenario_A_Birthday": {
+      "passed": true,
+      "components": [
+        "calendar_event_card"
+      ],
+      "action_mode": "unspecified",
+      "latency_ms": 0.35,
+      "props": {
+        "title": "Verjaardag Mike",
+        "person": "Mike",
+        "date": "2026-10-16",
+        "time": "13:30",
+        "weekday": "friday"
+      }
+    },
+    "Scenario_B_Feedback": {
+      "passed": true,
+      "preservation_ratio": 100.0,
+      "reassigned": {
+        "event.time": "Cleared (moved to reminder)",
+        "reminder_time": "13:30",
+        "added_component": "reminder_card"
+      },
+      "latency_ms": 0.08
+    },
+    "Scenario_C_KPI_Compare": {
+      "passed": true,
+      "components": [
+        "kpi_card",
+        "comparison_card"
+      ],
+      "is_structurally_valid": true,
+      "is_renderable": true,
+      "latency_ms": 1.43
+    },
+    "Scenario_D_Multi_Intent": {
+      "passed": true,
+      "components": [
+        "calendar_day_view",
+        "reminder_card"
+      ],
+      "action_mode": "preview",
+      "latency_ms": 0.81
+    }
+  },
+  "generalization_benchmarks": {
+    "unseen_phrasing_nl": {
+      "samples": 15,
+      "intent_accuracy": 60.0,
+      "entity_f1": 34.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.41
+    },
+    "unseen_phrasing_en": {
+      "samples": 10,
+      "intent_accuracy": 70.0,
+      "entity_f1": 40.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.49
+    },
+    "unseen_names": {
+      "samples": 8,
+      "intent_accuracy": 100.0,
+      "entity_f1": 75.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.28
+    },
+    "complex_temporal": {
+      "samples": 5,
+      "intent_accuracy": 60.0,
+      "entity_f1": 37.3,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.24
+    },
+    "typos_and_informal": {
+      "samples": 5,
+      "intent_accuracy": 60.0,
+      "entity_f1": 44.8,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.23
+    },
+    "partial_prompts": {
+      "samples": 5,
+      "intent_accuracy": 80.0,
+      "entity_f1": 13.3,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.22
+    },
+    "negations_and_corrections": {
+      "samples": 4,
+      "intent_accuracy": 100.0,
+      "entity_f1": 66.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.34
+    },
+    "ambiguous_and_contradictory": {
+      "samples": 3,
+      "intent_accuracy": 100.0,
+      "entity_f1": 38.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.48
+    },
+    "multi_intent_complex": {
+      "samples": 4,
+      "intent_accuracy": 100.0,
+      "entity_f1": 48.1,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.47
+    },
+    "unsupported_intents": {
+      "samples": 4,
+      "intent_accuracy": 100.0,
+      "entity_f1": 0.0,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.29
+    },
+    "no_ui_chitchat": {
+      "samples": 4,
+      "intent_accuracy": 100.0,
+      "entity_f1": 0.0,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "median_lat_ms": 0.38
+    }
+  },
+  "ablation_matrix": [
+    {
+      "pipeline_id": "P0",
+      "pipeline_name": "Legacy Gemma DSL Baseline (Generative LLM)",
+      "status": "NOT_EXECUTED (Generative LLM weights not loaded locally; simulation avoided for scientific integrity)",
+      "intent_accuracy": null,
+      "entity_f1": null,
+      "structural_validity": null,
+      "renderability": null,
+      "full_binding_rate": null,
+      "median_lat_ms": null,
+      "p95_lat_ms": null,
+      "p99_lat_ms": null,
+      "mean_llm_calls": 1.0
+    },
+    {
+      "pipeline_id": "P1",
+      "pipeline_name": "Existing Decision Models Pipeline",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 82.1,
+      "median_lat_ms": 164.91,
+      "p95_lat_ms": 202.92,
+      "p99_lat_ms": 256.28,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P2",
+      "pipeline_name": "Retrieval-Only (Top-1 Component, No Extraction)",
+      "status": "COMPLETED",
+      "intent_accuracy": 82.1,
+      "entity_f1": 0.0,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 78.6,
+      "median_lat_ms": 0.25,
+      "p95_lat_ms": 0.58,
+      "p99_lat_ms": 0.62,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P3",
+      "pipeline_name": "Retrieval + Deterministic Extraction",
+      "status": "COMPLETED",
+      "intent_accuracy": 82.1,
+      "entity_f1": 37.8,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 78.6,
+      "median_lat_ms": 0.25,
+      "p95_lat_ms": 0.85,
+      "p99_lat_ms": 0.98,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P4",
+      "pipeline_name": "Retrieval + Schema-Guided Extraction",
+      "status": "COMPLETED",
+      "intent_accuracy": 82.1,
+      "entity_f1": 37.8,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 78.6,
+      "median_lat_ms": 0.37,
+      "p95_lat_ms": 0.76,
+      "p99_lat_ms": 0.85,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P5",
+      "pipeline_name": "Retrieval + Small LLM Extraction",
+      "status": "NOT_EXECUTED (Generative LLM weights not loaded locally; simulation avoided for scientific integrity)",
+      "intent_accuracy": null,
+      "entity_f1": null,
+      "structural_validity": null,
+      "renderability": null,
+      "full_binding_rate": null,
+      "median_lat_ms": null,
+      "p95_lat_ms": null,
+      "p99_lat_ms": null,
+      "mean_llm_calls": 1.0
+    },
+    {
+      "pipeline_id": "P6",
+      "pipeline_name": "Retrieval + Multi-Intent Decomposition",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.7,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 89.3,
+      "median_lat_ms": 0.35,
+      "p95_lat_ms": 1.68,
+      "p99_lat_ms": 1.84,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P7",
+      "pipeline_name": "Pattern Retrieval + Props Binding",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.7,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 89.3,
+      "median_lat_ms": 0.34,
+      "p95_lat_ms": 1.54,
+      "p99_lat_ms": 1.73,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P8",
+      "pipeline_name": "Retrieval + ACRE Arbitration",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 82.1,
+      "median_lat_ms": 147.04,
+      "p95_lat_ms": 175.96,
+      "p99_lat_ms": 191.95,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P9",
+      "pipeline_name": "Retrieval + Candidate Search & Repair",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 82.1,
+      "median_lat_ms": 157.62,
+      "p95_lat_ms": 185.95,
+      "p99_lat_ms": 192.43,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P10",
+      "pipeline_name": "Retrieval + UI World Model Simulation",
+      "status": "COMPLETED",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 82.1,
+      "median_lat_ms": 164.23,
+      "p95_lat_ms": 185.94,
+      "p99_lat_ms": 186.98,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P11",
+      "pipeline_name": "Adaptive Intent-Aware Pipeline",
+      "status": "COMPLETED",
+      "intent_accuracy": 89.3,
+      "entity_f1": 38.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "full_binding_rate": 85.7,
+      "median_lat_ms": 0.33,
+      "p95_lat_ms": 1.51,
+      "p99_lat_ms": 2.59,
+      "mean_llm_calls": 0.0
+    }
+  ]
+}

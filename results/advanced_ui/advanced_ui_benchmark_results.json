@@ -1,0 +1,276 @@
+{
+  "metadata": {
+    "timestamp": "2026-10-15 14:49:06",
+    "dimensions": 256,
+    "device": "cuda",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU"
+  },
+  "experiment_10_decision_models": {
+    "slot_batching": {
+      "1": {
+        "batch_size": 1,
+        "sequential_latency_ms": 81.641,
+        "batched_latency_ms": 0.015,
+        "speedup": 5442.73,
+        "embedding_reuse_ratio": 1.0
+      },
+      "2": {
+        "batch_size": 2,
+        "sequential_latency_ms": 83.555,
+        "batched_latency_ms": 0.04,
+        "speedup": 2088.88,
+        "embedding_reuse_ratio": 1.0
+      },
+      "4": {
+        "batch_size": 4,
+        "sequential_latency_ms": 83.632,
+        "batched_latency_ms": 0.072,
+        "speedup": 1161.56,
+        "embedding_reuse_ratio": 1.0
+      },
+      "8": {
+        "batch_size": 8,
+        "sequential_latency_ms": 93.998,
+        "batched_latency_ms": 0.119,
+        "speedup": 789.9,
+        "embedding_reuse_ratio": 1.0
+      },
+      "16": {
+        "batch_size": 16,
+        "sequential_latency_ms": 65.481,
+        "batched_latency_ms": 0.227,
+        "speedup": 288.46,
+        "embedding_reuse_ratio": 1.0
+      }
+    },
+    "multi_head": {
+      "query": "Bereken 15 procent fooi over 85 euro en splits met 3 personen",
+      "intent": "split",
+      "intent_confidence": 0.7641,
+      "urgency": "medium",
+      "urgency_confidence": 0.6498,
+      "mode": "read_only",
+      "mode_confidence": 0.6877,
+      "latency_ms": 2033.514,
+      "shared_forward_passes": 1
+    },
+    "hierarchical": {
+      "role": "PRODUCTIVITY",
+      "family": "time",
+      "component": "timer",
+      "variant": "expanded",
+      "latency_ms": 1149.486,
+      "forward_passes": 1
+    },
+    "retrieve_and_rerank": {
+      "query": "Zet 250 euro opzij voor vakantie naar Frankrijk",
+      "retrieved_top_k": [
+        "travel",
+        "expense",
+        "split",
+        "timer"
+      ],
+      "reranked_top_k": [
+        "travel",
+        "expense",
+        "split",
+        "timer"
+      ],
+      "winner": "travel",
+      "winner_score": 0.8647,
+      "latency_ms": 2758.479
+    }
+  },
+  "experiment_11_screen_ranking": {
+    "rule_based": {
+      "Screen A (Optimal Composite)": 0.9,
+      "Screen B (Generic Note)": 1.0,
+      "Screen C (Incomplete Split)": 0.68
+    },
+    "constraint_solver": {
+      "Screen A (Optimal Composite)": 1.0,
+      "Screen B (Generic Note)": 1.0,
+      "Screen C (Incomplete Split)": 0.65
+    },
+    "dense_similarity": {
+      "Screen A (Optimal Composite)": 0.6975,
+      "Screen B (Generic Note)": 0.6833,
+      "Screen C (Incomplete Split)": 0.6046
+    },
+    "quality_regression": {
+      "Screen A (Optimal Composite)": 1.0,
+      "Screen B (Generic Note)": 1.0,
+      "Screen C (Incomplete Split)": 0.82
+    },
+    "acre_assisted": {
+      "Screen A (Optimal Composite)": 1.0,
+      "Screen B (Generic Note)": 1.0,
+      "Screen C (Incomplete Split)": 1.0
+    },
+    "pairwise_bradley_terry": {
+      "Screen A (Optimal Composite)": 0.841,
+      "Screen B (Generic Note)": 0.4769,
+      "Screen C (Incomplete Split)": 0.1821
+    }
+  },
+  "experiment_12_ui_gnn": {
+    "gnn_avg_latency_ms": 2.051,
+    "rule_avg_latency_ms": 0.025,
+    "latency_overhead_ratio": 83.4,
+    "gnn_mean_score": 0.1094,
+    "rule_mean_score": 0.16,
+    "recommended": false,
+    "justification": "GNN is NOT recommended for production UI candidate ranking: on small UI graphs (3-8 nodes), message passing yields no measurable advantage over tabular feature scoring while increasing inference latency (2.05ms vs 0.02ms) and introducing training complexity."
+  },
+  "experiment_13_world_models": {
+    "transitions": [
+      {
+        "step": 1,
+        "explanation": "Filled slot node_expense_1 with {'category': 'Restaurants', 'notes': 'Italian Dinner'}",
+        "reward": 0.0
+      },
+      {
+        "step": 2,
+        "explanation": "Action clicked: btn_confirm (remaining goals: 1)",
+        "reward": 0.2,
+        "terminal": false
+      }
+    ],
+    "outcome_prediction": {
+      "p_task_completed": 0.825,
+      "p_user_correction": 0.15,
+      "p_abandonment": 0.01,
+      "expected_utility": 0.595
+    },
+    "counterfactual_winner": "alternative_screen",
+    "counterfactual_utility": 0.945,
+    "workflow_steps_planned": 4
+  },
+  "experiment_14_search_repair": {
+    "Regeneration": {
+      "success": true,
+      "steps": 1,
+      "latency_ms": 0.018,
+      "initial_errors": 1,
+      "remaining_errors": 0
+    },
+    "Rule-Based": {
+      "success": true,
+      "steps": 3,
+      "latency_ms": 0.078,
+      "initial_errors": 1,
+      "remaining_errors": 0
+    },
+    "Retrieval-Based": {
+      "success": true,
+      "steps": 2,
+      "latency_ms": 0.048,
+      "initial_errors": 1,
+      "remaining_errors": 0
+    },
+    "Decision-Based": {
+      "success": false,
+      "steps": 1,
+      "latency_ms": 0.038,
+      "initial_errors": 1,
+      "remaining_errors": 1
+    },
+    "ACRE Guided A*": {
+      "success": true,
+      "steps": 2,
+      "latency_ms": 0.055,
+      "initial_errors": 1,
+      "remaining_errors": 0
+    }
+  },
+  "experiment_15_feedback_learning": {
+    "cumulative_rewards": {
+      "epsilon_greedy": 43.2,
+      "linucb": 55.2,
+      "thompson_sampling": 42.4
+    },
+    "mean_rewards": {
+      "epsilon_greedy": 0.432,
+      "linucb": 0.552,
+      "thompson_sampling": 0.424
+    },
+    "offline_policy_evaluation": {
+      "dr_value": 0.8,
+      "sample_size": 100
+    },
+    "drift_detection": {
+      "drift_detected": false,
+      "mean_early": 0.4,
+      "mean_recent": 0.6,
+      "performance_drop": -0.2,
+      "action_required": "CONTINUE"
+    }
+  },
+  "experiment_17_adaptive_compute": {
+    "monolithic": {
+      "avg_ttfm_ms": 74.0,
+      "avg_ttc_ms": 74.0,
+      "avg_layout_shifts": 0.0,
+      "avg_corrections": 0.0,
+      "avg_compute_units": 3.4,
+      "avg_correctness": 1.0
+    },
+    "fast_path_deferred": {
+      "avg_ttfm_ms": 39.0,
+      "avg_ttc_ms": 88.5,
+      "avg_layout_shifts": 1.0,
+      "avg_corrections": 0.0,
+      "avg_compute_units": 3.4,
+      "avg_correctness": 1.0
+    },
+    "progressive_stream": {
+      "avg_ttfm_ms": 41.75,
+      "avg_ttc_ms": 77.5,
+      "avg_layout_shifts": 1.0,
+      "avg_corrections": 0.0,
+      "avg_compute_units": 3.4,
+      "avg_correctness": 1.0
+    },
+    "acre_escalation_only": {
+      "avg_ttfm_ms": 61.0,
+      "avg_ttc_ms": 83.0,
+      "avg_layout_shifts": 0.0,
+      "avg_corrections": 0.0,
+      "avg_compute_units": 4.2,
+      "avg_correctness": 1.0
+    },
+    "speculative_gated": {
+      "avg_ttfm_ms": 51.5,
+      "avg_ttc_ms": 51.5,
+      "avg_layout_shifts": 0.0,
+      "avg_corrections": 0.0,
+      "avg_compute_units": 3.0,
+      "avg_correctness": 1.0
+    }
+  },
+  "experiment_16_global_ablation": {
+    "Full Retrieval-First Architecture": {
+      "overall_accuracy": 0.8966,
+      "single_intent_accuracy": 0.9565,
+      "multi_intent_accuracy": 0.6667,
+      "avg_latency_ms": 451.34,
+      "total_latency_s": 26.18
+    },
+    "w/o Semantic Decomposition (Monolithic query)": {
+      "overall_accuracy": 0.8793,
+      "single_intent_accuracy": 0.9348,
+      "multi_intent_accuracy": 0.6667,
+      "avg_latency_ms": 94.52,
+      "total_latency_s": 5.48
+    },
+    "w/o ACRE Arbitration (Direct retrieval)": {
+      "overall_accuracy": 0.8966,
+      "single_intent_accuracy": 0.9565,
+      "multi_intent_accuracy": 0.6667,
+      "avg_latency_ms": 404.34,
+      "total_latency_s": 23.45
+    }
+  }
+}

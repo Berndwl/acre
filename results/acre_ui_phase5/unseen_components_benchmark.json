@@ -1,0 +1,77 @@
+{
+  "unseen_retrieval_accuracy": 80.0,
+  "unseen_macro_entity_f1": 49.333333333333336,
+  "details": [
+    {
+      "case_id": "UNSEEN-01",
+      "component": "flight_booking_card",
+      "prompt": "Book flight KL1024 to Paris Charles de Gaulle for 2 passengers on October 25 at 08:45",
+      "retrieved_component": "flight_booking_card",
+      "retrieval_ok": true,
+      "extracted_entities": {
+        "time": "08:45",
+        "passengers": 2,
+        "flight_number": "KL1024",
+        "origin": "Gaulle",
+        "destination": "Paris Charles de Gaulle"
+      },
+      "entity_f1": 80.0,
+      "is_scene_graph_valid": true,
+      "latency_ms": 308.77
+    },
+    {
+      "case_id": "UNSEEN-02",
+      "component": "shipping_tracker_card",
+      "prompt": "Volg zending met trackingcode 3SABCD123456789 via PostNL naar Amsterdam",
+      "retrieved_component": "shipping_tracker_card",
+      "retrieval_ok": true,
+      "extracted_entities": {
+        "tracking_number": "3SABCD123456789",
+        "destination": "Amsterdam",
+        "carrier": "PostNL"
+      },
+      "entity_f1": 100.0,
+      "is_scene_graph_valid": true,
+      "latency_ms": 261.88
+    },
+    {
+      "case_id": "UNSEEN-03",
+      "component": "medication_schedule_card",
+      "prompt": "Medikamentenplan: Amoxicillin 500mg zweimal t\u00e4glich einnehmen ab morgen",
+      "retrieved_component": "medication_schedule_card",
+      "retrieval_ok": true,
+      "extracted_entities": {
+        "start_date": "2026-10-17",
+        "medication_name": "Amoxicillin",
+        "dosage": "500mg"
+      },
+      "entity_f1": 66.67,
+      "is_scene_graph_valid": true,
+      "latency_ms": 295.79
+    },
+    {
+      "case_id": "UNSEEN-04",
+      "component": "milestone_timeline_card",
+      "prompt": "Jalon du projet: Lancement de la version beta pr\u00e9vu le 15 novembre",
+      "retrieved_component": "unsupported_fallback",
+      "retrieval_ok": false,
+      "extracted_entities": {},
+      "entity_f1": 0.0,
+      "is_scene_graph_valid": true,
+      "latency_ms": 265.99
+    },
+    {
+      "case_id": "UNSEEN-05",
+      "component": "expense_split_card",
+      "prompt": "Dividir cuenta de 120 euros de cena entre 4 personas",
+      "retrieved_component": "split_bill_card",
+      "retrieval_ok": true,
+      "extracted_entities": {
+        "amount": 120.0
+      },
+      "entity_f1": 0.0,
+      "is_scene_graph_valid": true,
+      "latency_ms": 266.04
+    }
+  ]
+}

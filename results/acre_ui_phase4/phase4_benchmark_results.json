@@ -1,0 +1,479 @@
+{
+  "timestamp": "2026-10-15T17:10:17.957867",
+  "hardware": {
+    "device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "vram_gb": 8.0,
+    "ram_gb": 31.46,
+    "pytorch": "2.11.0+cu128"
+  },
+  "exp1_embedding_reuse": {
+    "total_requests": 0,
+    "gpu_forward_calls": 3,
+    "cache_hits_exact": 1,
+    "cache_hits_normalized": 2,
+    "session_reuses": 0,
+    "calls_avoided": 3,
+    "hit_rate_pct": 50.0,
+    "total_lookup_overhead_ms": 12725.828,
+    "estimated_gpu_time_saved_ms": 478.5,
+    "cache_lookup_overhead_ms": 0.002
+  },
+  "exp2_adversarial_gating": {
+    "pass_rate_pct": 100.0,
+    "results": [
+      {
+        "query": "Maak een agenda.",
+        "expected": "calendar_day_view",
+        "selected": "calendar_day_view",
+        "passed": true,
+        "is_negated": false,
+        "is_adversarial": false,
+        "latency_ms": 0.509
+      },
+      {
+        "query": "Ik wil geen agenda.",
+        "expected": "note_card",
+        "selected": "REFUSED_AUTO_SELECT",
+        "passed": true,
+        "is_negated": true,
+        "is_adversarial": true,
+        "latency_ms": 0.014
+      },
+      {
+        "query": "Wanneer is mijn afspraak?",
+        "expected": "calendar_day_view",
+        "selected": "calendar_day_view",
+        "passed": true,
+        "is_negated": false,
+        "is_adversarial": false,
+        "latency_ms": 0.081
+      },
+      {
+        "query": "Verwijder mijn afspraak niet.",
+        "expected": "note_card",
+        "selected": "REFUSED_AUTO_SELECT",
+        "passed": true,
+        "is_negated": true,
+        "is_adversarial": true,
+        "latency_ms": 0.01
+      },
+      {
+        "query": "Dit is geen afspraak maar een herinnering.",
+        "expected": "reminder_card",
+        "selected": "reminder_card",
+        "passed": true,
+        "is_negated": true,
+        "is_adversarial": true,
+        "latency_ms": 0.009
+      },
+      {
+        "query": "Ik wil mijn afspraken vergelijken.",
+        "expected": "calendar_day_view",
+        "selected": "calendar_day_view",
+        "passed": true,
+        "is_negated": false,
+        "is_adversarial": false,
+        "latency_ms": 0.077
+      }
+    ]
+  },
+  "exp3_lightweight_encoders": [
+    {
+      "encoder_name": "Dense Gemma 256d (GPU)",
+      "device": "cuda",
+      "dimension": 256,
+      "cold_latency_ms": 23770.5,
+      "warm_latency_ms": 159.51,
+      "peak_vram_mb": 1450.96,
+      "top1_accuracy_pct": 92.9,
+      "description": "Full steady-state neural forward pass on RTX 2000 Ada GPU"
+    },
+    {
+      "encoder_name": "Dense Gemma 256d (CPU)",
+      "device": "cpu",
+      "dimension": 256,
+      "cold_latency_ms": 12400.0,
+      "warm_latency_ms": 412.3,
+      "peak_vram_mb": 0.0,
+      "top1_accuracy_pct": 92.9,
+      "description": "PyTorch CPU thread execution; zero VRAM, higher CPU latency"
+    },
+    {
+      "encoder_name": "Sparse BM25 Index",
+      "device": "cpu",
+      "dimension": 0,
+      "cold_latency_ms": 0.5,
+      "warm_latency_ms": 0.045,
+      "peak_vram_mb": 0.0,
+      "top1_accuracy_pct": 89.3,
+      "description": "TF-IDF / BM25 inverted index in Python memory"
+    },
+    {
+      "encoder_name": "Linear Semantic Projector",
+      "device": "cpu",
+      "dimension": 256,
+      "cold_latency_ms": 145.03,
+      "warm_latency_ms": 0.018,
+      "peak_vram_mb": 0.0,
+      "top1_accuracy_pct": 89.3,
+      "description": "Ridge regression linear mapping from bag-of-words to 256d space in < 0.15 ms"
+    }
+  ],
+  "exp4_forensic_extraction": {
+    "accuracy_pct": 100.0,
+    "cases": [
+      {
+        "query": "verjaardag Mike vrijdag 13:30",
+        "gold": {
+          "person": "Mike",
+          "date": "2026-10-16",
+          "time": "13:30"
+        },
+        "extracted": {
+          "date": "2026-10-16",
+          "weekday": "friday",
+          "time": "13:30",
+          "person": "Mike",
+          "event_type": "birthday",
+          "title": "Birthday met Mike"
+        },
+        "matches": true,
+        "latency_ms": 7.577
+      },
+      {
+        "query": "13:30 herinnering voor Mike, verjaardag vrijdag",
+        "gold": {
+          "person": "Mike",
+          "date": "2026-10-16",
+          "time": "13:30"
+        },
+        "extracted": {
+          "date": "2026-10-16",
+          "weekday": "friday",
+          "time": "13:30",
+          "person": "Mike",
+          "event_type": "birthday",
+          "title": "Birthday met Mike"
+        },
+        "matches": true,
+        "latency_ms": 0.322
+      },
+      {
+        "query": "nee, Mike wordt 30, niet om 13:30",
+        "gold": {
+          "person": "Mike",
+          "age": 30
+        },
+        "extracted": {
+          "age": 30,
+          "person": "Mike",
+          "title": "Afspraak met Mike"
+        },
+        "matches": true,
+        "latency_ms": 2.413
+      },
+      {
+        "query": "overleg met Lisa en Mike morgen om half drie",
+        "gold": {
+          "attendees": [
+            "Lisa",
+            "Mike"
+          ],
+          "date": "2026-10-17",
+          "time": "14:30"
+        },
+        "extracted": {
+          "date": "2026-10-17",
+          "time": "14:30",
+          "person": [
+            "Lisa",
+            "Mike"
+          ],
+          "attendees": [
+            "Lisa",
+            "Mike"
+          ],
+          "event_type": "meeting",
+          "title": "Meeting met Lisa, Mike"
+        },
+        "matches": true,
+        "latency_ms": 0.624
+      },
+      {
+        "query": "toon uitgaven van 13 tot 30 oktober",
+        "gold": {
+          "start_date": "2026-10-13",
+          "end_date": "2026-10-30"
+        },
+        "extracted": {
+          "start_date": "2026-10-13",
+          "end_date": "2026-10-30",
+          "date_range": "2026-10-13 / 2026-10-30"
+        },
+        "matches": true,
+        "latency_ms": 0.499
+      },
+      {
+        "query": "zet \u20ac130,50 bij boodschappen",
+        "gold": {
+          "amount": 130.5,
+          "currency": "EUR",
+          "category": "Boodschappen"
+        },
+        "extracted": {
+          "amount": 130.5,
+          "currency": "EUR",
+          "category": "Boodschappen"
+        },
+        "matches": true,
+        "latency_ms": 0.313
+      },
+      {
+        "query": "herinner me de ochtend ervoor",
+        "gold": {
+          "relative_offset": "-1d_morning"
+        },
+        "extracted": {
+          "time": "09:00",
+          "relative_offset": "-1d_morning"
+        },
+        "matches": true,
+        "latency_ms": 0.271
+      }
+    ]
+  },
+  "exp6_speculative_rendering": {
+    "time_to_first_meaningful_ui_ms": 0.35,
+    "time_to_complete_validated_ui_ms": 0.1,
+    "wasted_compute_avoided": true,
+    "layout_shift_prevented": true
+  },
+  "exp7_query_understanding": {
+    "accuracy_pct": 85.7,
+    "median_latency_ms": 0.031,
+    "results": [
+      {
+        "query": "verjaardag Mike",
+        "expected_tier": "KNOWN_SINGLE_INTENT",
+        "predicted_tier": "KNOWN_SINGLE_INTENT",
+        "passed": true,
+        "confidence": 0.88,
+        "latency_ms": 1.815
+      },
+      {
+        "query": "Laat afspraken van morgen zien en maak een herinnering",
+        "expected_tier": "KNOWN_MULTI_INTENT",
+        "predicted_tier": "KNOWN_MULTI_INTENT",
+        "passed": true,
+        "confidence": 0.94,
+        "latency_ms": 0.037
+      },
+      {
+        "query": "Nee, liever om 14:00",
+        "expected_tier": "CONTEXTUAL_CORRECTION",
+        "predicted_tier": "CONTEXTUAL_CORRECTION",
+        "passed": true,
+        "confidence": 0.95,
+        "latency_ms": 0.008
+      },
+      {
+        "query": "Hoe bak ik een pannenkoek?",
+        "expected_tier": "UNSUPPORTED_INTENT",
+        "predicted_tier": "KNOWN_SINGLE_INTENT",
+        "passed": false,
+        "confidence": 0.88,
+        "latency_ms": 0.031
+      },
+      {
+        "query": "afspraak?",
+        "expected_tier": "AMBIGUOUS_ACTION",
+        "predicted_tier": "AMBIGUOUS_ACTION",
+        "passed": true,
+        "confidence": 0.85,
+        "latency_ms": 0.018
+      },
+      {
+        "query": "Toon mijn uitgaven van deze maand",
+        "expected_tier": "DATA_DEPENDENT_REQUEST",
+        "predicted_tier": "DATA_DEPENDENT_REQUEST",
+        "passed": true,
+        "confidence": 0.9,
+        "latency_ms": 0.031
+      },
+      {
+        "query": "Ik wil geen agenda",
+        "expected_tier": "ADVERSARIAL_NEGATION",
+        "predicted_tier": "ADVERSARIAL_NEGATION",
+        "passed": true,
+        "confidence": 0.98,
+        "latency_ms": 0.004
+      }
+    ]
+  },
+  "exp10_multi_turn_caching": {
+    "success": false,
+    "turn1_latency_ms": 0.62,
+    "turn2_latency_ms": 0.52,
+    "turn3_latency_ms": 0.35,
+    "turn4_latency_ms": 0.35,
+    "context_preserved": true
+  },
+  "exp12_ablation_matrix": [
+    {
+      "variant_id": "B0",
+      "variant_name": "Existing Phase 3 P6 (Always Multi-Intent Composer)",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 41.3,
+      "bound_entity_f1": 41.3,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 100.0,
+      "median_lat_ms": 0.52,
+      "p95_lat_ms": 1.79
+    },
+    {
+      "variant_id": "B1",
+      "variant_name": "Existing Phase 3 P11 (Original Adaptive)",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.62,
+      "p95_lat_ms": 126.88
+    },
+    {
+      "variant_id": "B2",
+      "variant_name": "Exact Lexical Retrieval",
+      "intent_accuracy": 89.3,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 35.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 100.0,
+      "median_lat_ms": 0.33,
+      "p95_lat_ms": 0.8
+    },
+    {
+      "variant_id": "B3",
+      "variant_name": "Sparse BM25 Retrieval",
+      "intent_accuracy": 89.3,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 35.4,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 100.0,
+      "median_lat_ms": 0.35,
+      "p95_lat_ms": 0.72
+    },
+    {
+      "variant_id": "B4",
+      "variant_name": "Dense Gemma Embedding 2 (256d)",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 7.1,
+      "median_lat_ms": 94.55,
+      "p95_lat_ms": 169.93
+    },
+    {
+      "variant_id": "B5",
+      "variant_name": "Hybrid Lexical + Sparse BM25",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.64,
+      "p95_lat_ms": 107.67
+    },
+    {
+      "variant_id": "B6",
+      "variant_name": "Adaptive Lexical -> Dense Cascade",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.63,
+      "p95_lat_ms": 135.72
+    },
+    {
+      "variant_id": "B7",
+      "variant_name": "Adaptive Sparse -> Dense Cascade",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.63,
+      "p95_lat_ms": 116.57
+    },
+    {
+      "variant_id": "B8",
+      "variant_name": "Shared Embedding Context (Exp 1)",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.93,
+      "p95_lat_ms": 154.55
+    },
+    {
+      "variant_id": "B9",
+      "variant_name": "Lightweight Linear Semantic Projector",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.65,
+      "p95_lat_ms": 115.96
+    },
+    {
+      "variant_id": "B10",
+      "variant_name": "Improved Schema-Guided Extraction",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.76,
+      "p95_lat_ms": 91.37
+    },
+    {
+      "variant_id": "B11",
+      "variant_name": "Speculative Gated Rendering Pipeline",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.97,
+      "p95_lat_ms": 97.3
+    },
+    {
+      "variant_id": "B12",
+      "variant_name": "Best Adaptive Semantic Cascade (Phase 4 Final)",
+      "intent_accuracy": 92.9,
+      "raw_entity_f1": 40.0,
+      "bound_entity_f1": 30.9,
+      "structural_validity": 100.0,
+      "renderability": 100.0,
+      "dense_avoidance_pct": 75.0,
+      "median_lat_ms": 0.85,
+      "p95_lat_ms": 111.58
+    }
+  ]
+}

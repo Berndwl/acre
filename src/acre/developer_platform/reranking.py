@@ -21,6 +21,35 @@ class CapabilityReranker(Protocol):
     def rerank(self, query: str, candidates: Sequence[Dict[str, str]], limit: int) -> List[Dict[str, Any]]: ...
 
 
+def build_reranker_from_env() -> CapabilityReranker:
+    provider = os.getenv("ACRE_CAPABILITY_RERANK_PROVIDER", "CROSS_ENCODER").strip().upper().replace("-", "_")
+    if provider in {"CROSS_ENCODER", "BGE"}:
+        return TransformersCrossEncoderReranker()
+    if provider == "MEDIAPIPE_DECISION":
+        from .decision_maker import media_pipe_reranker_from_env
+        return media_pipe_reranker_from_env()
+    if provider in {"EMBEDDINGGEMMA2", "EMBEDDING_GEMMA_2"}:
+        from .decision_maker import EmbeddingGemma2ChoiceProvider, MediaPipeDecisionMakerReranker
+        return MediaPipeDecisionMakerReranker(EmbeddingGemma2ChoiceProvider())
+    raise ValueError(f"Unsupported ACRE_CAPABILITY_RERANK_PROVIDER {provider!r}")
+
+
+def build_shadow_reranker_from_env() -> CapabilityReranker | None:
+    mode = os.getenv("ACRE_CAPABILITY_DECISION_SHADOW", "OFF").strip().upper().replace("-", "_")
+    if mode in {"", "0", "FALSE", "NO", "OFF"}:
+        return None
+    if mode in {"1", "TRUE", "YES", "ON"}:
+        from .decision_maker import decision_reranker_from_env
+        return decision_reranker_from_env()
+    if mode == "MEDIAPIPE_DECISION":
+        from .decision_maker import media_pipe_reranker_from_env
+        return media_pipe_reranker_from_env()
+    if mode in {"EMBEDDINGGEMMA2", "EMBEDDING_GEMMA_2"}:
+        from .decision_maker import EmbeddingGemma2ChoiceProvider, MediaPipeDecisionMakerReranker
+        return MediaPipeDecisionMakerReranker(EmbeddingGemma2ChoiceProvider())
+    raise ValueError(f"Unsupported ACRE_CAPABILITY_DECISION_SHADOW {mode!r}")
+
+
 def rerank_with_timeout(provider: CapabilityReranker, query: str, candidates: Sequence[Dict[str, str]],
                         limit: int, timeout_seconds: float) -> List[Dict[str, Any]]:
     """Return promptly on timeout; the optional daemon worker may finish cleanup in the background."""
@@ -151,3 +180,30 @@ class RerankExecution:
         return {"evaluated":self.evaluated,"invoked":self.invoked,"ambiguous":self.ambiguous,"failed":self.failed,
                 "fallback":self.fallback,"error":self.error,"model":self.model,"latency_ms":round(self.latency_ms,3),
                 "signals":self.signals}
+
+
+@dataclass
+class DecisionShadowExecution:
+    enabled: bool = False
+    invoked: bool = False
+    failed: bool = False
+    error: str | None = None
+    model: str | None = None
+    latency_ms: float = 0.0
+    candidate_order: List[str] = field(default_factory=list)
+    scores: Dict[str, float] = field(default_factory=dict)
+    agrees_with_retrieval: bool | None = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "enabled": self.enabled,
+            "invoked": self.invoked,
+            "failed": self.failed,
+            "error": self.error,
+            "model": self.model,
+            "latency_ms": round(self.latency_ms, 3),
+            "candidate_order": self.candidate_order,
+            "scores": self.scores,
+            "agrees_with_retrieval": self.agrees_with_retrieval,
+            "affects_selection": False,
+        }

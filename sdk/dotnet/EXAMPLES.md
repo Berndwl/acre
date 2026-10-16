@@ -1,4 +1,4 @@
-# Acre.Sdk 0.2.0-beta.1 — complete examples
+# Acre.Sdk 0.3.0-beta.1 — complete examples
 
 This file contains examples for the complete public surface of the current
 `.NET` SDK. The same `netstandard2.0` package is used by .NET Framework 4.8 and
@@ -10,7 +10,7 @@ SDK-style project (`net48` or `net10.0`):
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Acre.Sdk" Version="0.2.0-beta.1" />
+  <PackageReference Include="Acre.Sdk" Version="0.3.0-beta.1" />
 </ItemGroup>
 ```
 
@@ -18,7 +18,7 @@ Classic .NET Framework 4.8 project, from the Visual Studio Package Manager
 Console:
 
 ```powershell
-Install-Package Acre.Sdk -Version 0.2.0-beta.1
+Install-Package Acre.Sdk -Version 0.3.0-beta.1
 ```
 
 For a local package feed, copy `sdk/dotnet/NuGet.config.example` to the

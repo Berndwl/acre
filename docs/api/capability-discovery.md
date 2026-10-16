@@ -15,7 +15,9 @@
 
 The runtime applies workspace visibility, `discovery_enabled`, group scope, CRUD policy and static high-impact filtering before lexical or semantic ranking. Deny rules win. Returned scores are ranking diagnostics, not confidence, permission or proof.
 
-Strategies are `LEXICAL`, `SEMANTIC` and `HYBRID`. Semantic retrieval uses the configured OpenAI-compatible embeddings endpoint. If that provider is unavailable, production discovery falls back to lexical retrieval and records the fallback. No embedding vectors or hidden reasoning are returned.
+Strategies are `LEXICAL`, `SEMANTIC` and `HYBRID`. Semantic retrieval uses either the configured OpenAI-compatible endpoint or the optional local EmbeddingGemma 2 provider. Role-aware providers receive requests as `QUERY` and capability metadata as `DOCUMENT`. If the provider is unavailable, production discovery falls back to lexical retrieval and records the fallback. No embedding vectors or hidden reasoning are returned.
+
+The retrieval diagnostics include the embedding model and a provider/version/dimension namespace. An optional Decision Maker shadow can record a bounded alternative order under `retrieval.decision_shadow`; shadow output never affects selection. See [EmbeddingGemma 2 in ACRE](../architecture/embeddinggemma2.md).
 
 Limits: `top_k` is 1–50; the default is 8. Discovery examples are limited to five strings of 240 characters. Retrieval quality depends on metadata quality.
 

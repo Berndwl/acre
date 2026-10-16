@@ -1,6 +1,6 @@
 # .NET SDK
 
-`Acre.Sdk` is the official .NET client package for ACRE Public API v1.1. Version `0.2.0-beta.1`
+`Acre.Sdk` is the official .NET client package for ACRE Public API v1.1. Version `0.3.0-beta.1`
 targets `netstandard2.0` so one package works in both:
 
 | Consumer | Supported |
@@ -117,6 +117,36 @@ var result = await acre.Runs.RunAsync(
 Console.WriteLine(result.Answer?.Text);
 ```
 
+## Grounded answer and bounded decision
+
+One Run can return both outputs over the same evidence:
+
+```csharp
+var result = await acre.Runs.RunAsync(new RunRequest(
+    "Check dossier readiness and determine the next step.",
+    new[] { "dossier.read_summary", "dossier.validate", "hdn.get_statuses" },
+    ExecutionMode.ByoExecutor,
+    CapabilityMode: CapabilityMode.Explicit,
+    Outputs: new AcreOutputOptions(
+        Answer: new AcreAnswerOutputOptions(Locale: "nl-NL", Style: "CONCISE"),
+        Decision: new AcreDecisionOutputOptions(
+            "Which next step is appropriate?",
+            new[]
+            {
+                new AcreDecisionOption("REQUEST_DOCUMENT", "Request a missing document."),
+                new AcreDecisionOption("MANUAL_REVIEW", "Review conflicting data."),
+                new AcreDecisionOption("NO_ACTION", "No follow-up action is needed.")
+            }))));
+
+Console.WriteLine(result.Outputs?.Decision?.SelectedOptionId);
+Console.WriteLine(result.Outputs?.Answer?.Text);
+```
+
+`Runs.AnswerAsync` and `Runs.DecideAsync` are convenience wrappers over the
+same `/v1/runs` lifecycle. A decision selects but never executes an option.
+The older `Response: new AcreResponseOptions(AcreResponseMode.Answer)` and
+`result.Answer` remain supported.
+
 `AcreLocalContext` stays in the consuming process and is not sent to the ACRE
 server or semantic model. See [local context](local-context.md) and
 [grounded Run answers](../runs/answers.md).
@@ -138,7 +168,7 @@ Or use:
 sdk/dotnet/pack.ps1
 ```
 
-The output is `sdk/dotnet/artifacts/Acre.Sdk.0.2.0-beta.1.nupkg`.
+The output is `sdk/dotnet/artifacts/Acre.Sdk.0.3.0-beta.1.nupkg`.
 
 ## Use it from another repository
 
@@ -162,21 +192,21 @@ Then add the package.
 For an SDK-style project:
 
 ```powershell
-dotnet add package Acre.Sdk --version 0.2.0-beta.1
+dotnet add package Acre.Sdk --version 0.3.0-beta.1
 ```
 
 For a classic .NET Framework 4.8 project, use Visual Studio's Package Manager
 Console:
 
 ```powershell
-Install-Package Acre.Sdk -Version 0.2.0-beta.1
+Install-Package Acre.Sdk -Version 0.3.0-beta.1
 ```
 
 Or place this in an SDK-style `.csproj` targeting `net48`:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Acre.Sdk" Version="0.2.0-beta.1" />
+  <PackageReference Include="Acre.Sdk" Version="0.3.0-beta.1" />
 </ItemGroup>
 ```
 
@@ -205,7 +235,7 @@ Local NuGet packages are generally more predictable for older, non-SDK-style
 For team-wide versioned consumption, publish the `.nupkg`:
 
 ```powershell
-dotnet nuget push sdk/dotnet/artifacts/Acre.Sdk.0.2.0-beta.1.nupkg `
+dotnet nuget push sdk/dotnet/artifacts/Acre.Sdk.0.3.0-beta.1.nupkg `
   --source https://nuget.pkg.github.com/Berndwl/index.json `
   --api-key $env:GITHUB_TOKEN
 ```

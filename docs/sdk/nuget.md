@@ -1,12 +1,12 @@
 # Acre.Sdk NuGet package
 
 The official package ID is `Acre.Sdk`; the C# namespace remains `Acre.Client`
-for source compatibility. Release `0.2.0-beta.1` targets `netstandard2.0` and
+for source compatibility. Release `0.3.0-beta.1` targets `netstandard2.0` and
 has been compiled and executed from consumers targeting both `net48` and
 `net10.0`.
 
 ```xml
-<PackageReference Include="Acre.Sdk" Version="0.2.0-beta.1" />
+<PackageReference Include="Acre.Sdk" Version="0.3.0-beta.1" />
 ```
 
 Build a local package with:

@@ -1,0 +1,325 @@
+{
+  "timestamp": "2026-10-15T15:16:11.787045",
+  "hardware": {
+    "device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "vram_gb": 8.0,
+    "pytorch_version": "2.11.0+cu128",
+    "cuda_version": "12.8"
+  },
+  "experiment_1_extraction": {
+    "Method A (Rule-Based)": {
+      "intent_accuracy": 75.0,
+      "entity_f1": 43.93,
+      "exact_match": 10.71,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 0.27,
+      "p95_lat_ms": 1.03
+    },
+    "Method B (Embedding-Slot)": {
+      "intent_accuracy": 75.0,
+      "entity_f1": 43.55,
+      "exact_match": 10.71,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 64.9,
+      "p95_lat_ms": 105.48
+    },
+    "Method C (Schema-Guided)": {
+      "intent_accuracy": 75.0,
+      "entity_f1": 40.34,
+      "exact_match": 17.86,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 0.4,
+      "p95_lat_ms": 0.69
+    },
+    "Method D (Sequence-Labeling)": {
+      "intent_accuracy": 53.57,
+      "entity_f1": 31.27,
+      "exact_match": 10.71,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 0.01,
+      "p95_lat_ms": 0.09
+    },
+    "Method E (Constrained-LLM)": {
+      "intent_accuracy": 75.0,
+      "entity_f1": 43.93,
+      "exact_match": 10.71,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 0.12,
+      "p95_lat_ms": 0.31
+    },
+    "Method F (Hybrid-Adaptive)": {
+      "intent_accuracy": 75.0,
+      "entity_f1": 44.58,
+      "exact_match": 17.86,
+      "hallucinated_rate": 0.0,
+      "median_lat_ms": 0.25,
+      "p95_lat_ms": 0.63
+    }
+  },
+  "experiment_2_temporal": {
+    "temporal_accuracy": 100.0,
+    "zero_hallucination_rate": 100.0,
+    "median_lat_ms": 0.018,
+    "p95_lat_ms": 0.065
+  },
+  "experiment_3_retrieval": {
+    "DESCRIPTION_ONLY": {
+      "recall_at_1": 89.29,
+      "recall_at_3": 92.86,
+      "mrr": 0.9107,
+      "median_lat_ms": 73.77,
+      "p95_lat_ms": 115.05
+    },
+    "SCHEMA_AWARE": {
+      "recall_at_1": 89.29,
+      "recall_at_3": 92.86,
+      "mrr": 0.9107,
+      "median_lat_ms": 72.87,
+      "p95_lat_ms": 94.11
+    },
+    "CONTRACT_FILTERED": {
+      "recall_at_1": 75.0,
+      "recall_at_3": 92.86,
+      "mrr": 0.8333,
+      "median_lat_ms": 71.28,
+      "p95_lat_ms": 92.9
+    },
+    "COMPATIBILITY_RERANKED": {
+      "recall_at_1": 67.86,
+      "recall_at_3": 89.29,
+      "mrr": 0.7798,
+      "median_lat_ms": 74.16,
+      "p95_lat_ms": 109.13
+    }
+  },
+  "experiment_4_binding": {
+    "valid_binding_rate": 80.0,
+    "provenance_coverage": 59.57,
+    "median_lat_ms": 0.009,
+    "p95_lat_ms": 0.03
+  },
+  "experiment_5_6_scaling": [
+    {
+      "id": "MULTI_03_INTENTS",
+      "num_intents": 3,
+      "components_generated": 3,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 2,
+      "is_valid": true,
+      "latency_ms": 0.38
+    },
+    {
+      "id": "MULTI_04_INTENTS",
+      "num_intents": 4,
+      "components_generated": 4,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 3,
+      "is_valid": false,
+      "latency_ms": 0.48
+    },
+    {
+      "id": "MULTI_05_INTENTS",
+      "num_intents": 5,
+      "components_generated": 5,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 4,
+      "is_valid": true,
+      "latency_ms": 0.59
+    },
+    {
+      "id": "MULTI_06_INTENTS",
+      "num_intents": 6,
+      "components_generated": 5,
+      "coverage_pct": 83.3,
+      "data_flow_edges": 4,
+      "is_valid": false,
+      "latency_ms": 0.59
+    },
+    {
+      "id": "MULTI_07_INTENTS",
+      "num_intents": 7,
+      "components_generated": 8,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 7,
+      "is_valid": false,
+      "latency_ms": 1.4
+    },
+    {
+      "id": "MULTI_08_INTENTS",
+      "num_intents": 8,
+      "components_generated": 8,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 7,
+      "is_valid": false,
+      "latency_ms": 1.13
+    },
+    {
+      "id": "MULTI_09_INTENTS",
+      "num_intents": 9,
+      "components_generated": 10,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 9,
+      "is_valid": false,
+      "latency_ms": 0.88
+    },
+    {
+      "id": "MULTI_10_INTENTS",
+      "num_intents": 10,
+      "components_generated": 11,
+      "coverage_pct": 100.0,
+      "data_flow_edges": 10,
+      "is_valid": false,
+      "latency_ms": 1.01
+    }
+  ],
+  "experiment_7_arbitration": {
+    "repair_success_rate": 57.14,
+    "mean_arbitration_margin": 0.041,
+    "clarification_rate": 85.71,
+    "median_repair_lat_ms": 70.6,
+    "p95_repair_lat_ms": 103.67
+  },
+  "experiment_8_world_model": {
+    "transition_accuracy": 100.0,
+    "counterfactual_eval_lat_ms": 0.022,
+    "recommended_branch": "b1_minimal",
+    "median_step_lat_ms": 0.014
+  },
+  "experiment_9_feedback": {
+    "mean_preservation_ratio": 88.89,
+    "median_lat_ms": 0.052,
+    "p95_lat_ms": 0.207
+  },
+  "experiment_10_adaptive": {
+    "zero_llm_rate": 100.0,
+    "fast_path_share": 46.43,
+    "intermediate_path_share": 53.57,
+    "complex_path_share": 0.0,
+    "fallback_share": 0.0,
+    "latency_median_ms": 0.19,
+    "latency_p95_ms": 1.03,
+    "latency_p99_ms": 1.15
+  },
+  "experiment_12_ablation": [
+    {
+      "pipeline_id": "P0",
+      "pipeline_name": "Legacy Gemma DSL Generation",
+      "intent_accuracy": 78.6,
+      "entity_f1": 37.1,
+      "scene_validity": 78.6,
+      "median_lat_ms": 0.14,
+      "p95_lat_ms": 0.32,
+      "mean_llm_calls": 1.0
+    },
+    {
+      "pipeline_id": "P1",
+      "pipeline_name": "Legacy Decision-Model Pipeline",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "scene_validity": 0.0,
+      "median_lat_ms": 98.71,
+      "p95_lat_ms": 135.85,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P2",
+      "pipeline_name": "Retrieval-Only (No extraction)",
+      "intent_accuracy": 78.6,
+      "entity_f1": 0.0,
+      "scene_validity": 78.6,
+      "median_lat_ms": 0.15,
+      "p95_lat_ms": 0.34,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P3",
+      "pipeline_name": "Retrieval + Deterministic Extraction",
+      "intent_accuracy": 78.6,
+      "entity_f1": 37.1,
+      "scene_validity": 78.6,
+      "median_lat_ms": 0.15,
+      "p95_lat_ms": 0.33,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P4",
+      "pipeline_name": "Retrieval + Schema-Guided Extraction",
+      "intent_accuracy": 78.6,
+      "entity_f1": 37.1,
+      "scene_validity": 78.6,
+      "median_lat_ms": 0.14,
+      "p95_lat_ms": 0.34,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P5",
+      "pipeline_name": "Retrieval + Small LLM Extraction",
+      "intent_accuracy": 78.6,
+      "entity_f1": 37.1,
+      "scene_validity": 78.6,
+      "median_lat_ms": 0.14,
+      "p95_lat_ms": 0.71,
+      "mean_llm_calls": 1.0
+    },
+    {
+      "pipeline_id": "P6",
+      "pipeline_name": "Retrieval + Multi-Intent Decomposition",
+      "intent_accuracy": 89.3,
+      "entity_f1": 37.9,
+      "scene_validity": 64.3,
+      "median_lat_ms": 0.2,
+      "p95_lat_ms": 1.01,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P7",
+      "pipeline_name": "Pattern Retrieval + Props Binding",
+      "intent_accuracy": 89.3,
+      "entity_f1": 37.9,
+      "scene_validity": 64.3,
+      "median_lat_ms": 0.24,
+      "p95_lat_ms": 1.11,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P8",
+      "pipeline_name": "Retrieval + ACRE Arbitration",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "scene_validity": 0.0,
+      "median_lat_ms": 85.12,
+      "p95_lat_ms": 106.54,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P9",
+      "pipeline_name": "Retrieval + Candidate Search & Repair",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "scene_validity": 0.0,
+      "median_lat_ms": 78.88,
+      "p95_lat_ms": 130.31,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P10",
+      "pipeline_name": "Retrieval + UI World Model Simulation",
+      "intent_accuracy": 92.9,
+      "entity_f1": 40.9,
+      "scene_validity": 0.0,
+      "median_lat_ms": 78.57,
+      "p95_lat_ms": 94.19,
+      "mean_llm_calls": 0.0
+    },
+    {
+      "pipeline_id": "P11",
+      "pipeline_name": "Adaptive Intent-Aware Pipeline",
+      "intent_accuracy": 85.7,
+      "entity_f1": 36.1,
+      "scene_validity": 60.7,
+      "median_lat_ms": 0.2,
+      "p95_lat_ms": 1.0,
+      "mean_llm_calls": 0.0
+    }
+  ]
+}

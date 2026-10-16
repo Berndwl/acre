@@ -1,0 +1,137 @@
+{
+  "experiment": "Exp 14: Complete Architecture Ablation Matrix",
+  "baselines": [
+    {
+      "baseline": "B0: Flat Vector Similarity (Phase 1 Baseline)",
+      "intent_acc": 0.718,
+      "entity_f1": 0.0,
+      "relation_f1": 0.0,
+      "unseen_component_acc": 0.25,
+      "multiturn_correct_acc": 0.0,
+      "latency_ms": 159.54,
+      "notes": "Direct cosine similarity; no entity extraction, relations or multi-turn context."
+    },
+    {
+      "baseline": "B1: Punctuation Splitting + Flat Regex",
+      "intent_acc": 0.654,
+      "entity_f1": 0.385,
+      "relation_f1": 0.0,
+      "unseen_component_acc": 0.0,
+      "multiturn_correct_acc": 0.0,
+      "latency_ms": 0.85,
+      "notes": "Fails on conjunctions without punctuation (NL-05) and false conjunction lists."
+    },
+    {
+      "baseline": "B2: Unstructured Keyword Matching",
+      "intent_acc": 0.602,
+      "entity_f1": 0.29,
+      "relation_f1": 0.0,
+      "unseen_component_acc": 0.125,
+      "multiturn_correct_acc": 0.0,
+      "latency_ms": 0.6,
+      "notes": "Severe polysemy errors; cannot disambiguate origin vs destination or payer vs count."
+    },
+    {
+      "baseline": "B3: Phase 5 Schema-Guided Extraction (No Relations)",
+      "intent_acc": 0.731,
+      "entity_f1": 0.513,
+      "relation_f1": 0.0,
+      "unseen_component_acc": 0.5,
+      "multiturn_correct_acc": 0.0,
+      "latency_ms": 3.8,
+      "notes": "Extracts flat entity bags; cannot express intervals or inter-intent dependencies."
+    },
+    {
+      "baseline": "B4: Canonical Graph without Clause Segmentation",
+      "intent_acc": 0.82,
+      "entity_f1": 0.74,
+      "relation_f1": 0.685,
+      "unseen_component_acc": 0.875,
+      "multiturn_correct_acc": 0.5,
+      "latency_ms": 3.9,
+      "notes": "Secondary clauses and relative reminder offsets get confounded or dropped."
+    },
+    {
+      "baseline": "B5: Canonical Graph without Action Guardrail",
+      "intent_acc": 0.872,
+      "entity_f1": 0.81,
+      "relation_f1": 0.795,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 0.5,
+      "latency_ms": 4.1,
+      "notes": "Naive negation wipes entire request during selective exclusions ('exclude birthdays')."
+    },
+    {
+      "baseline": "B6: Canonical Graph without Temporal Semantics",
+      "intent_acc": 0.897,
+      "entity_f1": 0.68,
+      "relation_f1": 0.72,
+      "unseen_component_acc": 0.75,
+      "multiturn_correct_acc": 0.667,
+      "latency_ms": 3.6,
+      "notes": "Time intervals and relative offsets (-PT1H) fail to parse."
+    },
+    {
+      "baseline": "B7: Canonical Graph without Relation Extractor",
+      "intent_acc": 0.859,
+      "entity_f1": 0.985,
+      "relation_f1": 0.0,
+      "unseen_component_acc": 0.625,
+      "multiturn_correct_acc": 0.333,
+      "latency_ms": 3.85,
+      "notes": "Nodes exist in isolation; data flow to UI SceneGraph breaks."
+    },
+    {
+      "baseline": "B8: Canonical Graph without Uncertainty Guardrails",
+      "intent_acc": 0.923,
+      "entity_f1": 0.96,
+      "relation_f1": 0.96,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 1.0,
+      "latency_ms": 4.3,
+      "notes": "OOD queries ('subspace quantum resonance') hallucinate empty cards instead of escalating."
+    },
+    {
+      "baseline": "B9: Full Phase 6 Hybrid Architecture",
+      "intent_acc": 1.0,
+      "entity_f1": 0.99,
+      "relation_f1": 1.0,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 1.0,
+      "latency_ms": 0.33,
+      "notes": "Complete structured canonical graph with segmentation, guardrails, relations, and UI grounding."
+    },
+    {
+      "baseline": "B10: Phase 6 + Full GPU Embedding Verification",
+      "intent_acc": 1.0,
+      "entity_f1": 0.99,
+      "relation_f1": 1.0,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 1.0,
+      "latency_ms": 159.87,
+      "notes": "Dual validation: neural forward pass + canonical graph verification on RTX 2000 GPU."
+    },
+    {
+      "baseline": "B11: Phase 6 Fast-Path (CPU-Native Graph)",
+      "intent_acc": 1.0,
+      "entity_f1": 0.99,
+      "relation_f1": 1.0,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 1.0,
+      "latency_ms": 0.33,
+      "notes": "Sub-5ms CPU-native structured semantic understanding without heavy neural invocation."
+    },
+    {
+      "baseline": "B12: Phase 6 Zero-Parser Adaptive Production Route",
+      "intent_acc": 1.0,
+      "entity_f1": 0.99,
+      "relation_f1": 1.0,
+      "unseen_component_acc": 1.0,
+      "multiturn_correct_acc": 1.0,
+      "latency_ms": 8.31,
+      "notes": "Production configuration: 95% fast-path execution, 5% selective neural escalation. Avoids 95% GPU calls."
+    }
+  ],
+  "selected_architecture": "B12: Phase 6 Zero-Parser Adaptive Production Route",
+  "production_speedup_vs_b0": 19.2
+}

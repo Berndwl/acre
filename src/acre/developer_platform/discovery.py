@@ -6,20 +6,22 @@ Retrieval only produces candidates.  It never authorizes or executes them.
 from __future__ import annotations
 
 import hashlib
-import json
 import math
-import os
 import re
 from collections import Counter
 from threading import RLock
 from time import perf_counter
 from typing import Any, Dict, Iterable, List, Optional, Sequence
-from urllib.request import Request, urlopen
 
 from .contracts import CapabilityGroup, PlatformCapability
+from .embeddings import (
+    EmbeddingProvider, OpenAICompatibleEmbeddings, build_embedding_provider_from_env,
+    embed_with_role, provider_namespace,
+)
 from .reranking import (
-    CapabilityReranker, RerankExecution, RerankPolicy,
-    TransformersCrossEncoderReranker, ambiguity_signals, is_ambiguous, rerank_with_timeout,
+    CapabilityReranker, DecisionShadowExecution, RerankExecution, RerankPolicy,
+    ambiguity_signals, build_reranker_from_env, build_shadow_reranker_from_env,
+    is_ambiguous, rerank_with_timeout,
 )
 
 
@@ -55,6 +57,12 @@ def capability_text(capability: PlatformCapability) -> str:
     ])
 
 
+def capability_document_text(capability: PlatformCapability) -> str:
+    """Format retrieval documents using the model-agnostic title/text convention."""
+    title = (capability.name or capability.id).strip() or "none"
+    return f"title: {title} | text: {capability_text(capability)}"
+
+
 class CapabilityGroupRegistry:
     def __init__(self) -> None:
         self.items: Dict[tuple[str, str], CapabilityGroup] = {}; self._lock = RLock()
@@ -83,31 +91,16 @@ class CapabilityGroupRegistry:
         return members
 
 
-class OpenAICompatibleEmbeddings:
-    def __init__(self, base_url: Optional[str] = None, model: Optional[str] = None, timeout: float = 30.0) -> None:
-        self.base_url = (base_url or os.getenv("ACRE_EMBEDDINGS_BASE_URL") or "http://127.0.0.1:1234/v1").rstrip("/")
-        self.model = model or os.getenv("ACRE_EMBEDDINGS_MODEL") or "text-embedding-nomic-embed-text-v1.5"
-        self.timeout = timeout
-
-    def embed(self, texts: Sequence[str]) -> List[List[float]]:
-        result: List[List[float]] = []
-        for offset in range(0, len(texts), 64):
-            batch = list(texts[offset:offset + 64])
-            request = Request(self.base_url + "/embeddings", data=json.dumps({"model":self.model,"input":batch}).encode("utf-8"),
-                headers={"Content-Type":"application/json"}, method="POST")
-            with urlopen(request, timeout=self.timeout) as response: body = json.loads(response.read())
-            rows = sorted(body.get("data", []), key=lambda row: row.get("index", 0))
-            if len(rows) != len(batch): raise RuntimeError("Embedding provider returned an incomplete batch")
-            result.extend([list(map(float, row["embedding"])) for row in rows])
-        return result
-
-
 class CapabilityDiscoveryService:
-    def __init__(self, capabilities: Any, groups: CapabilityGroupRegistry, embeddings: Optional[OpenAICompatibleEmbeddings] = None,
-                 reranker: Optional[CapabilityReranker] = None) -> None:
-        self.capabilities = capabilities; self.groups = groups; self.embeddings = embeddings or OpenAICompatibleEmbeddings()
+    def __init__(self, capabilities: Any, groups: CapabilityGroupRegistry, embeddings: Optional[EmbeddingProvider] = None,
+                 reranker: Optional[CapabilityReranker] = None,
+                 shadow_reranker: Optional[CapabilityReranker] = None) -> None:
+        self.capabilities = capabilities; self.groups = groups; self.embeddings = embeddings or build_embedding_provider_from_env()
         self.reranker = reranker
-        self._vectors: Dict[str, tuple[str, List[float]]] = {}; self._query_vectors: Dict[str, List[float]] = {}; self._lock = RLock()
+        self.shadow_reranker = shadow_reranker if shadow_reranker is not None else build_shadow_reranker_from_env()
+        self._vectors: Dict[str, tuple[str, str, List[float]]] = {}
+        self._query_vectors: Dict[tuple[str, str], List[float]] = {}
+        self._lock = RLock()
 
     def invalidate(self, capability_id: Optional[str] = None) -> None:
         with self._lock:
@@ -157,23 +150,27 @@ class CapabilityDiscoveryService:
 
     @staticmethod
     def _cosine(a: Sequence[float], b: Sequence[float]) -> float:
+        if len(a) != len(b):
+            raise RuntimeError(f"Embedding dimensions differ: {len(a)} != {len(b)}")
         denom = math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(x*x for x in b))
         return sum(x*y for x, y in zip(a, b)) / denom if denom else 0.0
 
     def _semantic(self, query: str, capabilities: Sequence[PlatformCapability]) -> Dict[str, float]:
+        namespace = provider_namespace(self.embeddings)
         missing: List[tuple[PlatformCapability, str, str]] = []
         for capability in capabilities:
-            text = capability_text(capability); digest = hashlib.sha256(text.encode()).hexdigest()
+            text = capability_document_text(capability); digest = hashlib.sha256(text.encode()).hexdigest()
             cached = self._vectors.get(capability.id)
-            if not cached or cached[0] != digest: missing.append((capability, text, digest))
+            if not cached or cached[0] != namespace or cached[1] != digest: missing.append((capability, text, digest))
         if missing:
-            vectors = self.embeddings.embed([row[1] for row in missing])
+            vectors = embed_with_role(self.embeddings, [row[1] for row in missing], "DOCUMENT")
             with self._lock:
-                for row, vector in zip(missing, vectors): self._vectors[row[0].id] = (row[2], vector)
-        query_vector = self._query_vectors.get(query)
+                for row, vector in zip(missing, vectors): self._vectors[row[0].id] = (namespace, row[2], vector)
+        query_key = (namespace, query)
+        query_vector = self._query_vectors.get(query_key)
         if query_vector is None:
-            query_vector = self.embeddings.embed([query])[0]; self._query_vectors[query] = query_vector
-        return {cap.id:self._cosine(query_vector, self._vectors[cap.id][1]) for cap in capabilities}
+            query_vector = embed_with_role(self.embeddings, [query], "QUERY")[0]; self._query_vectors[query_key] = query_vector
+        return {cap.id:self._cosine(query_vector, self._vectors[cap.id][2]) for cap in capabilities}
 
     def discover(self, query: str, *, workspace_id: str = "local", groups: Sequence[str] = (),
                  allowed_operations: Optional[Sequence[str]] = None, denied_operations: Sequence[str] = (), top_k: int = 8,
@@ -212,18 +209,38 @@ class CapabilityDiscoveryService:
                 "hybrid_rank":rank,"lexical_rank":lexical_rank.get(capability.id),"semantic_rank":semantic_rank.get(capability.id),
                 "operation_class":self._operation(capability),"domain":capability.domain,"matched_metadata":matched,"reason_codes":reasons})
 
+        shadow = DecisionShadowExecution(enabled=self.shadow_reranker is not None)
+        if self.shadow_reranker is not None and len(candidates) >= 2:
+            shadow.invoked = True; shadow.model = self.shadow_reranker.model_id; shadow_started = perf_counter()
+            safe_shadow_ids = {row["capability_id"] for row in candidates}
+            try:
+                shadow_limit = min(rerank_policy.final_top_k if rerank_policy.mode != "OFF" else top_k, len(candidates))
+                shadow_output = rerank_with_timeout(self.shadow_reranker, query, [
+                    {"capability_id":row["capability_id"], "text":capability_text(self.capabilities.get(row["capability_id"]))}
+                    for row in candidates
+                ], shadow_limit, rerank_policy.timeout_seconds)
+                shadow_ids = [row["capability_id"] for row in shadow_output]
+                if len(shadow_ids) != shadow_limit or len(shadow_ids) != len(set(shadow_ids)) or not set(shadow_ids) <= safe_shadow_ids:
+                    raise RuntimeError("Shadow decision returned invalid or out-of-scope capability IDs")
+                shadow.candidate_order = shadow_ids
+                shadow.scores = {row["capability_id"]:round(float(row["raw_score"]), 8) for row in shadow_output}
+                shadow.agrees_with_retrieval = bool(shadow_ids and candidates and shadow_ids[0] == candidates[0]["capability_id"])
+            except Exception as exc:
+                shadow.failed = True; shadow.error = f"{type(exc).__name__}: {exc}"
+            shadow.latency_ms = (perf_counter() - shadow_started) * 1000
+
         rerank = RerankExecution()
         if rerank_policy.mode != "OFF" and candidates:
             rerank.evaluated = True; rerank.signals = ambiguity_signals(candidates, rerank_policy.final_top_k, rerank_policy)
             rerank.ambiguous = is_ambiguous(rerank.signals, rerank_policy)
             should_rerank = rerank_policy.mode == "ALWAYS" or rerank.ambiguous
             if should_rerank:
-                rerank.invoked = True
-                if self.reranker is None: self.reranker = TransformersCrossEncoderReranker()
-                rerank.model = self.reranker.model_id; rerank_started = perf_counter()
+                rerank.invoked = True; rerank_started = perf_counter()
                 original = {row["capability_id"]: row for row in candidates}
                 safe_input_ids = set(original)
                 try:
+                    if self.reranker is None: self.reranker = build_reranker_from_env()
+                    rerank.model = self.reranker.model_id
                     output = rerank_with_timeout(self.reranker, query, [{"capability_id":row["capability_id"],
                         "text":capability_text(self.capabilities.get(row["capability_id"]))} for row in candidates],
                         rerank_policy.final_top_k, rerank_policy.timeout_seconds)
@@ -249,9 +266,11 @@ class CapabilityDiscoveryService:
         for rank, row in enumerate(candidates, 1): row["rank"] = rank; row.setdefault("final_rank", rank)
         return {"candidates":candidates,"retrieval":{"strategy":strategy,"requested_strategy":requested_strategy,
             "candidate_pool":len(pool),"retrieved":len(ranked),"returned":len(candidates),"top_k":top_k,"fallback_used":fallback,
-            "embedding_model":None if not semantic else self.embeddings.model,"semantic_error":error,
+            "embedding_model":None if not semantic else getattr(self.embeddings, "model", type(self.embeddings).__name__),
+            "embedding_namespace":None if not semantic else provider_namespace(self.embeddings),"semantic_error":error,
             "latency_ms":round((perf_counter()-started)*1000, 3),"reranking":{"mode":rerank_policy.mode,
-            "retrieve_top_n":rerank_policy.retrieve_top_n,"final_top_k":rerank_policy.final_top_k,**rerank.to_dict()}}}
+            "retrieve_top_n":rerank_policy.retrieve_top_n,"final_top_k":rerank_policy.final_top_k,**rerank.to_dict()},
+            "decision_shadow":shadow.to_dict()}}
 
 
 CAPABILITY_GROUPS = CapabilityGroupRegistry()
