@@ -99,6 +99,16 @@ class GroundedSceneResult:
             "is_valid_dag": self.is_valid_dag,
             "total_latency_ms": round(self.total_latency_ms, 3),
             "latency_breakdown_ms": {k: round(v, 3) for k, v in self.latency_breakdown_ms.items()},
+            "grounding_results": {
+                cid: {
+                    "component_id": gr.component_id,
+                    "field_provenance": gr.field_provenance,
+                    "missing_required_props": gr.missing_required_props,
+                    "unresolved_relations": gr.unresolved_relations,
+                    "validation_errors": gr.validation_errors,
+                }
+                for cid, gr in self.grounding_results.items()
+            },
             "scene_graph": {
                 "graph_id": self.scene_graph.graph_id,
                 "title": self.scene_graph.title,
@@ -109,6 +119,7 @@ class GroundedSceneResult:
                         "label": n.label,
                         "component_id": n.component_id,
                         "properties": n.properties,
+                        "field_provenance": (self.grounding_results[n.component_id].field_provenance if (n.component_id and n.component_id in self.grounding_results) else {}),
                     }
                     for nid, n in self.scene_graph.nodes.items()
                 },

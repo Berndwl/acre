@@ -175,9 +175,18 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
           <span>•</span>
           <span>Polarity: <strong id="stat-polarity" class="text-slate-900 dark:text-white">POSITIVE</strong></span>
         </div>
-        <div>
-          Execution Latency: <strong id="stat-latency" class="text-indigo-600 dark:text-indigo-400">0.32 ms</strong>
+        <div class="flex items-center gap-3">
+          <span>Execution Latency: <strong id="stat-latency" class="text-indigo-600 dark:text-indigo-400">0.32 ms</strong></span>
+          <button id="btn-toggle-editor-card" onclick="toggleDataEditorCard()" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 transition flex items-center gap-1.5" title="Bekijk dataherkomst en pas eigenschappen aan">
+            <span>✏️</span>
+            <span>Data & Herkomst</span>
+          </button>
         </div>
+      </div>
+
+      <!-- Data Provenance & Interactive Editor Card (Above Scene Canvas) -->
+      <div id="data-editor-card" class="hidden card-panel rounded-2xl p-5 shadow-sm space-y-4 mb-6 border border-indigo-200/80 dark:border-indigo-800/80 bg-gradient-to-b from-indigo-50/20 via-white to-white dark:from-indigo-950/20 dark:via-slate-900 dark:to-slate-900 transition-all duration-200">
+        <!-- Dynamically rendered by renderDataEditorCard -->
       </div>
 
       <!-- Dynamic Scene Container -->
@@ -339,6 +348,8 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     let currentTab = 'workspace';
     let currentScene = null;
     let currentPriorGraph = null;
+    let lastGenData = null;
+    let currentEditorNodeId = null;
     let componentsCatalog = [];
     let scenariosCatalog = [];
     let activeLibraryFamily = 'all';
@@ -484,6 +495,10 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
         if (data.scene_graph) {
           currentScene = data.scene_graph;
           renderSceneFromGraph(currentScene);
+          const editorCard = document.getElementById('data-editor-card');
+          if (editorCard && !editorCard.classList.contains('hidden') && currentEditorNodeId) {
+            renderDataEditorCard(currentEditorNodeId);
+          }
         }
       } catch (err) {
         console.error('Error dispatching action:', err);
@@ -494,6 +509,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     function renderSceneResult(data) {
       currentScene = data.scene_graph;
       currentPriorGraph = data.canonical_graph;
+      lastGenData = data;
 
       // Update status bar
       const bar = document.getElementById('execution-status-bar');
@@ -504,6 +520,10 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       document.getElementById('stat-latency').textContent = data.total_latency_ms.toFixed(2) + ' ms';
 
       renderSceneFromGraph(currentScene);
+      const editorCard = document.getElementById('data-editor-card');
+      if (editorCard && !editorCard.classList.contains('hidden')) {
+        renderDataEditorCard(currentEditorNodeId);
+      }
       updateInspector(data);
     }
 
@@ -548,58 +568,290 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       });
     }
 
-    // Universal Component Data & Props Editor Modal
-    function openDataEditor(nodeId) {
-      if (!currentScene || !currentScene.nodes || !currentScene.nodes[nodeId]) return;
-      const node = currentScene.nodes[nodeId];
-      const p = node.properties || {};
+    // ── Universal Component Data & Props Editor Card (Above Scene Canvas) ──
 
-      let modal = document.getElementById('props-editor-modal');
-      if (!modal) {
-        modal = document.createElement('div');
-        modal.id = 'props-editor-modal';
-        modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4';
-        document.body.appendChild(modal);
+    function openDataEditor(nodeId) {
+      const card = document.getElementById('data-editor-card');
+      if (!card) return;
+      card.classList.remove('hidden');
+      renderDataEditorCard(nodeId);
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDataEditorCard() {
+      const card = document.getElementById('data-editor-card');
+      if (card) card.classList.add('hidden');
+    }
+
+    function toggleDataEditorCard() {
+      const card = document.getElementById('data-editor-card');
+      if (!card) return;
+      if (card.classList.contains('hidden')) {
+        openDataEditor(currentEditorNodeId);
+      } else {
+        closeDataEditorCard();
+      }
+    }
+
+    function renderDataEditorCard(nodeId) {
+      const card = document.getElementById('data-editor-card');
+      if (!card || !currentScene || !currentScene.nodes) return;
+
+      const compNodes = Object.values(currentScene.nodes).filter(n => n.node_type === 'COMPONENT');
+      if (compNodes.length === 0) {
+        card.classList.add('hidden');
+        return;
       }
 
-      modal.innerHTML = `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <div class="flex items-center gap-2">
-              <span class="text-lg">✏️</span>
-              <div>
-                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Data & Eigenschappen Aanpassen</h3>
-                <span class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400">${node.label} (${node.component_id})</span>
+      if (!nodeId || !currentScene.nodes[nodeId]) {
+        nodeId = compNodes[0].id;
+      }
+      currentEditorNodeId = nodeId;
+      const node = currentScene.nodes[nodeId];
+      const props = node.properties || {};
+
+      // Determine provenance info
+      const gr = (lastGenData && lastGenData.grounding_results) ? lastGenData.grounding_results[node.component_id] : null;
+      const fieldProv = (node.field_provenance) || (gr ? gr.field_provenance : {}) || {};
+      const executionPolicy = (lastGenData && lastGenData.execution_policy) || 'VIEW';
+      const actionPolarity = (lastGenData && lastGenData.action_polarity) || 'POSITIVE';
+
+      // Semantic provenance detection
+      let sourceIcon = '📦';
+      let sourceTitle = 'Data Provider: Dynamische Databron';
+      let sourceDesc = 'Data direct opgehaald uit de databron en gebonden aan component eigenschappen.';
+      let sourceBadge = 'bg-indigo-50 text-indigo-900 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800';
+
+      const itemsProv = fieldProv['items'] || '';
+      if (itemsProv === 'data_provider_tasks') {
+        sourceIcon = '📦';
+        sourceTitle = 'Data Bron: Taken Datastore (ReferenceDataProvider: tasks)';
+        sourceDesc = 'Bestaande taken opgehaald uit de databron (beleid: VIEW_EXISTING). Er zijn geen data records gefabriceerd.';
+        sourceBadge = 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800';
+      } else if (itemsProv === 'data_provider_products') {
+        sourceIcon = '📦';
+        sourceTitle = 'Data Bron: Product Catalogus (ReferenceDataProvider: products)';
+        sourceDesc = 'Producten opgehaald uit de actieve product catalogus datastore.';
+        sourceBadge = 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800';
+      } else if (itemsProv === 'graph_item_nodes_explicit_draft') {
+        sourceIcon = '🧠';
+        sourceTitle = 'NLU Intent Extractie: Nieuwe Concept Invoer (Draft Payload)';
+        sourceDesc = 'Direct geëxtraheerd uit de gebruikersinstructie als nieuw aan te maken items (beleid: CREATE_DRAFT).';
+        sourceBadge = 'bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800';
+      } else if (itemsProv === 'ambiguous_intent_hold') {
+        sourceIcon = '🛡️';
+        sourceTitle = 'NLU Veiligheidsfilter: Dubbelzinnige Invoer';
+        sourceDesc = 'Gebruikersinvoer is ambigue; items worden conform data-integriteit niet gefabriceerd.';
+        sourceBadge = 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800';
+      } else if (itemsProv === 'data_provider_filtered_empty') {
+        sourceIcon = '🔍';
+        sourceTitle = 'Data Provider Filter: Geen records gevonden';
+        sourceDesc = 'Gefilterd op zoekcriteria; geen items kwamen overeen in de databron.';
+        sourceBadge = 'bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700';
+      } else if (fieldProv['files']) {
+        sourceIcon = '📂';
+        sourceTitle = 'NLU Semantic Graph: Bestandsreferenties';
+        sourceDesc = 'Bestandsverwijzingen gedetecteerd in context en gebonden aan component props.';
+        sourceBadge = 'bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200 dark:border-blue-800';
+      } else if (fieldProv['contacts']) {
+        sourceIcon = '👥';
+        sourceTitle = 'NLU Semantic Graph: Contactpersonen';
+        sourceDesc = 'Contactpersonen gedetecteerd in context en gekoppeld aan de contact directory.';
+        sourceBadge = 'bg-indigo-50 text-indigo-900 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800';
+      } else {
+        sourceIcon = '🔮';
+        sourceTitle = 'Universal Schema Grounder: Declaratieve Binding';
+        sourceDesc = 'Eigenschappen automatisch gegrond op basis van de Canonical Semantic Graph en Component Schema.';
+        sourceBadge = 'bg-purple-50 text-purple-900 border-purple-200 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800';
+      }
+
+      // Check for examples, filters or exclusions in graph
+      const nluExamples = [];
+      const nluFilters = [];
+      const nluExcludes = [];
+      if (lastGenData && lastGenData.canonical_graph && lastGenData.canonical_graph.nodes) {
+        const cNodes = Array.isArray(lastGenData.canonical_graph.nodes)
+          ? lastGenData.canonical_graph.nodes
+          : Object.values(lastGenData.canonical_graph.nodes);
+        cNodes.forEach(cn => {
+          const attrs = cn.attributes || {};
+          if (attrs.is_example || attrs.semantic_role === 'example_item') {
+            nluExamples.push(cn.value);
+          }
+          if (attrs.is_filter || attrs.semantic_role === 'category_filter' || cn.node_type === 'FILTER') {
+            nluFilters.push(cn.value);
+          }
+          if (attrs.is_excluded) {
+            nluExcludes.push(cn.value);
+          }
+        });
+      }
+
+      // Component switcher tabs HTML
+      const tabsHtml = compNodes.map(cn => {
+        const isAct = cn.id === nodeId;
+        const actClass = isAct
+          ? 'bg-indigo-600 text-white font-bold shadow-sm'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium';
+        return `<button onclick="renderDataEditorCard('${cn.id}')" class="px-2.5 py-1 rounded-lg text-xs transition flex items-center gap-1.5 ${actClass}">
+          <span>${cn.label || cn.component_id}</span>
+          <span class="text-[9px] opacity-75 font-mono">(${cn.component_id})</span>
+        </button>`;
+      }).join('');
+
+      // Field provenance pills
+      const provEntries = Object.entries(fieldProv);
+      const provPills = provEntries.length > 0 ? provEntries.map(([fKey, fProv]) => {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          <strong class="text-indigo-600 dark:text-indigo-400">${fKey}:</strong>
+          <span>${fProv}</span>
+        </span>`;
+      }).join(' ') : '<span class="text-[10px] text-slate-400 italic">Geen specifieke veld-provenance geregistreerd</span>';
+
+      card.innerHTML = `
+        <!-- Card Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-xl p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300">✏️</span>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Data Aanpassen & Herkomst (Provenance)</h3>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold border border-indigo-200 dark:border-indigo-800">${node.label} (${node.component_id})</span>
               </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Deze card toont waar de data vandaan komt en laat je eigenschappen direct aanpassen voor de interface hieronder.
+              </p>
             </div>
-            <button onclick="document.getElementById('props-editor-modal').remove()" class="text-slate-400 hover:text-slate-600 font-mono text-base">✕</button>
           </div>
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs text-slate-500">
-              <span>Pas de eigenschappen van dit component direct aan:</span>
-              <span id="editor-parse-status" class="text-[10px] font-mono text-emerald-600 font-bold">Geldig JSON</span>
-            </div>
-            <textarea id="props-editor-textarea" rows="12"
-                      oninput="try{ JSON.parse(this.value); document.getElementById('editor-parse-status').textContent='Geldig JSON'; document.getElementById('editor-parse-status').className='text-[10px] font-mono text-emerald-600 font-bold'; }catch(e){ document.getElementById('editor-parse-status').textContent='Ongeldig JSON'; document.getElementById('editor-parse-status').className='text-[10px] font-mono text-rose-500 font-bold'; }"
-                      class="w-full p-3 rounded-xl bg-slate-950 text-emerald-400 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed">${JSON.stringify(p, null, 2)}</textarea>
+          <div class="flex items-center gap-2">
+            <button onclick="closeDataEditorCard()" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">✕ Sluiten</button>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-            <span class="text-[11px] text-slate-400">Wijzigingen worden direct doorgevoerd in de SceneGraph</span>
-            <div class="flex gap-2">
-              <button onclick="document.getElementById('props-editor-modal').remove()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold">Annuleren</button>
-              <button onclick="
-                try {
-                  const updated = JSON.parse(document.getElementById('props-editor-textarea').value);
-                  dispatchComponentAction('${node.id}', 'update_all_props', { properties: updated });
-                  document.getElementById('props-editor-modal').remove();
-                } catch(err) {
-                  alert('Fout in JSON: ' + err.message);
-                }
-              " class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Toepassen</button>
+        </div>
+
+        <!-- Component Switcher Tabs (if multiple components in scene) -->
+        ${compNodes.length > 1 ? `
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <span class="text-xs text-slate-400 font-medium whitespace-nowrap">Selecteer Component:</span>
+            <div class="flex items-center gap-1.5">
+              ${tabsHtml}
             </div>
+          </div>
+        ` : ''}
+
+        <!-- Data Herkomst & Contextual Intelligence Banner -->
+        <div class="p-3.5 rounded-xl border ${sourceBadge} space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-base">${sourceIcon}</span>
+              <span class="text-xs font-bold">${sourceTitle}</span>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-mono flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-white/70 dark:bg-slate-900/70 border border-current">Policy: <strong>${executionPolicy}</strong></span>
+              <span class="px-2 py-0.5 rounded bg-white/70 dark:bg-slate-900/70 border border-current">Polarity: <strong>${actionPolarity}</strong></span>
+            </div>
+          </div>
+          <p class="text-xs opacity-90 leading-relaxed">${sourceDesc}</p>
+
+          ${(nluExamples.length > 0 || nluFilters.length > 0 || nluExcludes.length > 0) ? `
+            <div class="pt-2 border-t border-current/15 flex flex-wrap gap-2 text-[10px]">
+              ${nluFilters.length > 0 ? `<span class="px-2 py-0.5 rounded bg-white/60 dark:bg-slate-900/60">🔍 <strong>Filters:</strong> ${nluFilters.join(', ')}</span>` : ''}
+              ${nluExamples.length > 0 ? `<span class="px-2 py-0.5 rounded bg-white/60 dark:bg-slate-900/60">💡 <strong>Voorbeelden (geen records):</strong> ${nluExamples.join(', ')}</span>` : ''}
+              ${nluExcludes.length > 0 ? `<span class="px-2 py-0.5 rounded bg-white/60 dark:bg-slate-900/60">🚫 <strong>Uitgesloten:</strong> ${nluExcludes.join(', ')}</span>` : ''}
+            </div>
+          ` : ''}
+
+          <div class="pt-1.5 border-t border-current/15 flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] font-medium opacity-75">Veld Provenance:</span>
+            ${provPills}
+          </div>
+        </div>
+
+        <!-- Live JSON Data Editor -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-700 dark:text-slate-300">Component Properties (Live JSON):</span>
+            <div class="flex items-center gap-2">
+              <span id="editor-parse-status" class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Geldig JSON</span>
+              <button onclick="copyEditorJson()" class="text-[10px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Kopieer JSON</button>
+            </div>
+          </div>
+          <textarea id="props-editor-textarea" rows="10"
+                    oninput="validateEditorJson()"
+                    class="w-full p-3.5 rounded-xl bg-slate-950 text-emerald-400 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed border border-slate-800 shadow-inner">${JSON.stringify(props, null, 2)}</textarea>
+        </div>
+
+        <!-- Footer Action Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 gap-3">
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <span class="text-indigo-500 font-bold">💡</span>
+            <span>Wijzigingen worden direct doorgevoerd in de component hieronder via de SceneGraph.</span>
+          </div>
+          <div class="flex items-center gap-2 justify-end">
+            <button onclick="resetEditorData('${node.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Herstel Origineel</button>
+            <button onclick="applyEditorData('${node.id}')" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <span>✓</span>
+              <span>Toepassen op Interface</span>
+            </button>
           </div>
         </div>
       `;
+    }
+
+    function validateEditorJson() {
+      const ta = document.getElementById('props-editor-textarea');
+      const stat = document.getElementById('editor-parse-status');
+      if (!ta || !stat) return false;
+      try {
+        JSON.parse(ta.value);
+        stat.textContent = 'Geldig JSON';
+        stat.className = 'text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold';
+        return true;
+      } catch (e) {
+        stat.textContent = 'Ongeldig JSON: ' + e.message.slice(0, 30);
+        stat.className = 'text-[10px] font-mono text-rose-500 font-bold';
+        return false;
+      }
+    }
+
+    function copyEditorJson() {
+      const ta = document.getElementById('props-editor-textarea');
+      if (ta) {
+        navigator.clipboard.writeText(ta.value);
+        const stat = document.getElementById('editor-parse-status');
+        if (stat) {
+          const orig = stat.textContent;
+          stat.textContent = 'Gekopieerd!';
+          setTimeout(() => { stat.textContent = orig; }, 1500);
+        }
+      }
+    }
+
+    function resetEditorData(nodeId) {
+      if (!currentScene || !currentScene.nodes || !currentScene.nodes[nodeId]) return;
+      const p = currentScene.nodes[nodeId].properties || {};
+      const ta = document.getElementById('props-editor-textarea');
+      if (ta) {
+        ta.value = JSON.stringify(p, null, 2);
+        validateEditorJson();
+      }
+    }
+
+    async function applyEditorData(nodeId) {
+      const ta = document.getElementById('props-editor-textarea');
+      if (!ta) return;
+      try {
+        const updated = JSON.parse(ta.value);
+        await dispatchComponentAction(nodeId, 'update_all_props', { properties: updated });
+        renderDataEditorCard(nodeId);
+        const stat = document.getElementById('editor-parse-status');
+        if (stat) {
+          stat.textContent = '✓ Toegepast op Interface!';
+          stat.className = 'text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold';
+          setTimeout(validateEditorJson, 2500);
+        }
+      } catch (err) {
+        alert('Fout in JSON: ' + err.message);
+      }
     }
 
     // ═════════════════════════════════════════════════════════════════════
