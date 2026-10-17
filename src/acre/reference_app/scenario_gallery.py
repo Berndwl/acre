@@ -1,6 +1,6 @@
 """Scenario Gallery for ACRE Generative UI Reference Application (v7.0-GA).
 
-Curates 28 diverse, fully runnable end-to-end scenarios covering:
+Curates 30 diverse, fully runnable end-to-end scenarios covering:
 - Single component generation
 - Multi-component composite screens
 - Visualizations & data tables
@@ -10,6 +10,7 @@ Curates 28 diverse, fully runnable end-to-end scenarios covering:
 - Multilingual prompts (EN, NL, DE, FR, ZH)
 - Conversational corrections
 - Zero-parser unseen domain schemas
+- Multi-instance SaaS dashboards and productivity workspaces
 """
 
 from __future__ import annotations
@@ -286,5 +287,25 @@ REFERENCE_SCENARIOS: List[ReferenceScenario] = [
         prompt="Rent an SUV from Amsterdam for 3 days",
         description="Demonstrates zero-parser extensibility on vehicle hire booking schema.",
         expected_components=["car_rental_card"],
+    ),
+    ReferenceScenario(
+        id="scen_saas_executive_dashboard",
+        title="Executive SaaS Multi-Instance Dashboard",
+        category="dashboard",
+        language="en",
+        prompt="Create an executive SaaS dashboard with 4 KPI cards (revenue, active users, new customers, sales), 3 charts (sales bar chart, traffic line chart, conversion donut chart), an orders data table, and a date range filter for the last 30 days",
+        description="Generates a full SaaS dashboard with 4 distinct KPI instances, 3 visualization charts, data table, and reactive date range picker with DATA_FLOW_TO edges.",
+        expected_components=["kpi_card", "bar_chart", "line_chart", "donut_chart", "data_table", "date_range_picker"],
+        correction_prompt="Make the sales chart an area chart instead and remove the donut chart",
+        expected_patched_components=["kpi_card", "area_chart", "line_chart", "data_table", "date_range_picker"],
+    ),
+    ReferenceScenario(
+        id="scen_multi_timer_workspace",
+        title="Multi-Timer Productivity Workspace",
+        category="productivity",
+        language="en",
+        prompt="Set a 25 minute pomodoro focus timer, a 5 minute break timer, and a 10 minute sprint timer",
+        description="Generates three independent countdown timer instances with isolated state, durations (1500s, 300s, 600s), and separate control lifecycles.",
+        expected_components=["countdown_timer"],
     ),
 ]

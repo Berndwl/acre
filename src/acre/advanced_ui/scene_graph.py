@@ -21,6 +21,18 @@ class SceneNode:
     readiness: float = 1.0  # 0.0 = empty slots, 1.0 = fully populated
     parent_id: Optional[str] = None
     properties: Dict[str, Any] = field(default_factory=dict)
+    instance_id: Optional[str] = None
+    semantic_entity_ref: Optional[str] = None
+    data_binding: Dict[str, Any] = field(default_factory=dict)
+    layout: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.instance_id is None:
+            self.instance_id = self.id
+        if self.layout and "layout" not in self.properties:
+            self.properties["layout"] = self.layout
+        elif "layout" in self.properties and not self.layout:
+            self.layout = self.properties["layout"]
 
 
 @dataclass
@@ -57,7 +69,15 @@ class SceneGraph:
     def get_data_flow_edges(self) -> List[SceneEdge]:
         return [e for e in self.edges if e.edge_type == "DATA_FLOW_TO"]
 
-    def validate_integrity(self, allow_duplicate_types: bool = False) -> Tuple[bool, List[str]]:
+    def has_edge(self, source_id: str, target_id: str, edge_type: Optional[str] = None) -> bool:
+        """Checks if a directed edge exists between source and target."""
+        for e in self.edges:
+            if e.source_id == source_id and e.target_id == target_id:
+                if edge_type is None or e.edge_type == edge_type:
+                    return True
+        return False
+
+    def validate_integrity(self, allow_duplicate_types: bool = True) -> Tuple[bool, List[str]]:
         """Checks graph integrity: orphaned nodes, broken references, circular parents."""
         errors: List[str] = []
         if self.root_id not in self.nodes:

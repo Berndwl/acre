@@ -166,8 +166,8 @@ def test_conversational_patching_removal(engine: ReferenceInteractionEngine, gro
 
 
 def test_scenario_gallery_scenarios_count():
-    """Verify that all 28 gallery scenarios are valid and present."""
-    assert len(REFERENCE_SCENARIOS) == 28
+    """Verify that all 30 gallery scenarios are valid and present."""
+    assert len(REFERENCE_SCENARIOS) == 30
     for sc in REFERENCE_SCENARIOS:
         assert sc.id
         assert sc.title
@@ -182,13 +182,13 @@ def test_rest_api_endpoints(api_client: TestClient):
     res = api_client.get("/api/genui/components")
     assert res.status_code == 200
     components = res.json()
-    assert len(components) == 60
+    assert len(components) == 100
 
     # 2. Scenario listing
     res = api_client.get("/api/genui/scenarios")
     assert res.status_code == 200
     scenarios = res.json()
-    assert len(scenarios) == 28
+    assert len(scenarios) == 30
 
     # 3. Generate scene graph
     res = api_client.post("/api/genui/generate", json={
@@ -206,8 +206,8 @@ def test_rest_api_endpoints(api_client: TestClient):
     res = api_client.get("/api/genui/diagnostics")
     assert res.status_code == 200
     diag = res.json()
-    assert diag["total_registered_components"] == 60
-    assert diag["total_scenarios"] == 28
+    assert diag["total_registered_components"] == 100
+    assert diag["total_scenarios"] == 30
     assert diag["frozen_architecture_version"] == "v7.0-GA"
 
     # 5. Data endpoint

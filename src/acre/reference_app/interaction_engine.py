@@ -59,12 +59,17 @@ class ReferenceInteractionEngine:
         action_name = event.action.lower()
         payload = event.payload
 
-        # Find matching node by id or component_id
+        # Find matching node by id, instance_id, or component_id (preferring exact instance match)
         target_node: Optional[SceneNode] = None
         for n in sg.nodes.values():
-            if n.id == event.component_id or n.component_id == event.component_id:
+            if n.id == event.component_id or getattr(n, "instance_id", None) == event.component_id:
                 target_node = n
                 break
+        if not target_node:
+            for n in sg.nodes.values():
+                if n.component_id == event.component_id:
+                    target_node = n
+                    break
 
         if not target_node:
             return sg, {"status": "error", "message": f"Component '{event.component_id}' not found in scene."}
@@ -274,13 +279,67 @@ class ReferenceInteractionEngine:
                 props[k] = v
             updated_fields["updated_props"] = list(new_props.keys())
 
-        # 17. Generic Field Edit
-        elif action_name in ["edit_field", "update_value"]:
-            field_name = payload.get("field")
-            val = payload.get("value")
-            if field_name:
-                props[field_name] = val
-                updated_fields[field_name] = val
+        # 18. Countdown Timer Actions
+        elif action_name in ["start_timer", "play_timer"]:
+            props["is_running"] = True
+            rem = props.get("remaining_seconds", props.get("total_seconds", 900))
+            props["started_at"] = time.time()
+            props["target_end_timestamp"] = time.time() + rem
+            updated_fields["is_running"] = True
+            updated_fields["remaining_seconds"] = rem
+
+        elif action_name in ["pause_timer", "stop_timer"]:
+            props["is_running"] = False
+            updated_fields["is_running"] = False
+
+        elif action_name in ["reset_timer"]:
+            props["is_running"] = False
+            tot = props.get("total_seconds", 900)
+            props["remaining_seconds"] = tot
+            updated_fields["remaining_seconds"] = tot
+            updated_fields["is_running"] = False
+
+        elif action_name in ["adjust_duration"]:
+            delta = payload.get("delta_seconds", 60)
+            rem = max(0, props.get("remaining_seconds", 900) + delta)
+            props["remaining_seconds"] = rem
+            props["total_seconds"] = max(props.get("total_seconds", 900), rem)
+            updated_fields["remaining_seconds"] = rem
+
+        # 19. Date Range Picker Filter Actions
+        elif action_name in ["change_range", "select_range", "apply_range"]:
+            r_label = payload.get("range") or payload.get("label") or "Selected Period"
+            props["current_range"] = r_label
+            props["selected_range"] = r_label
+            props["selected_preset"] = r_label
+            if "start_date" in payload:
+                props["start_date"] = payload["start_date"]
+            if "end_date" in payload:
+                props["end_date"] = payload["end_date"]
+            updated_fields["current_range"] = r_label
+
+        # ── Reactive Dataflow Propagation across DATA_FLOW_TO edges ──
+        downstream_edges = [e for e in sg.edges if e.source_id == target_node.id and e.edge_type == "DATA_FLOW_TO"]
+        if downstream_edges:
+            propagated_nodes: List[str] = []
+            for edge in downstream_edges:
+                downstream = sg.nodes.get(edge.target_id)
+                if not downstream:
+                    continue
+                d_props = downstream.properties
+                if action_name in ["change_range", "select_range", "apply_range"]:
+                    r_label = payload.get("range") or props.get("current_range", "Selected Period")
+                    if downstream.component_id == "kpi_card":
+                        d_props["period"] = r_label
+                        propagated_nodes.append(downstream.id)
+                    elif "chart" in downstream.component_id:
+                        d_props["subtitle"] = f"Filtered by {r_label}"
+                        propagated_nodes.append(downstream.id)
+                    elif downstream.component_id == "data_table":
+                        d_props["subtitle"] = f"Filtered by {r_label}"
+                        propagated_nodes.append(downstream.id)
+            if propagated_nodes:
+                updated_fields["propagated_to"] = propagated_nodes
 
         return sg, {"status": "success", "action": action_name, "updated_fields": updated_fields}
 
@@ -294,43 +353,16 @@ class ReferenceInteractionEngine:
         q_low = correction_query.lower()
         sg = copy.deepcopy(current_scene)
 
-        # Case A: Component Replacement via declarative schema intents (multilingual)
-        for schema in self.registry.list_all():
-            if any(intent in q_low or intent.replace("_", " ") in q_low for intent in schema.supported_intents):
-                if schema.id == "bar_chart":
-                    for n in list(sg.nodes.values()):
-                        if n.component_id in ["line_chart", "area_chart"]:
-                            old_data = n.properties
-                            n.component_id = "bar_chart"
-                            n.label = schema.title
-                            if "labels" in old_data and "series" in old_data:
-                                n.properties["categories"] = old_data.get("labels", [])
-                                n.properties["values"] = old_data.get("series", [{}])[0].get("data", [])
-                            return GroundedSceneResult(
-                                query=correction_query,
-                                canonical_graph=prior_graph,
-                                scene_graph=sg,
-                                bound_components=[n.component_id for n in sg.get_components()],
-                                props_per_component={n.component_id: n.properties for n in sg.get_components()},
-                                action_polarity=prior_graph.action_polarity,
-                                execution_policy=prior_graph.execution_policy,
-                                validation_state=ValidationState.VALID,
-                                is_valid_dag=sg.validate_dag(),
-                                latency_breakdown_ms={"patcher": 0.04},
-                                total_latency_ms=0.04,
-                            )
-
         # Case B: Component Removal via Action Polarity & Graph Exclusions
         action_analysis = self.action_guardrail.analyze_action(correction_query)
-        patch_res = self.patcher.apply_correction(prior_graph, correction_query)
-        patched_graph = patch_res.patched_graph
+        if action_analysis.is_selective_exclusion or action_analysis.is_negated:
+            patch_res = self.patcher.apply_correction(prior_graph, correction_query)
+            patched_graph = patch_res.patched_graph
+            if action_analysis.is_selective_exclusion:
+                patched_graph.action_polarity = ActionPolarity.SELECTIVE_EXCLUSION
+            elif action_analysis.is_negated:
+                patched_graph.action_polarity = ActionPolarity.NEGATED
 
-        if action_analysis.is_selective_exclusion:
-            patched_graph.action_polarity = ActionPolarity.SELECTIVE_EXCLUSION
-        elif action_analysis.is_negated:
-            patched_graph.action_polarity = ActionPolarity.NEGATED
-
-        if patched_graph.action_polarity in (ActionPolarity.NEGATED, ActionPolarity.SELECTIVE_EXCLUSION):
             excluded_items = [str(e).lower().strip() for e in action_analysis.excluded_items]
             excluded_items += [str(itm.value).lower().strip() for itm in patched_graph.get_nodes_by_type(SemanticNodeType.ITEM) if itm.attributes.get("is_excluded")]
             removed_types = set()
@@ -342,14 +374,22 @@ class ReferenceInteractionEngine:
                     elif prior_node.node_type == SemanticNodeType.EVENT:
                         removed_types.add("calendar_card")
 
+            GENERIC_FAMILY_WORDS = {"chart", "card", "list", "table", "view", "picker", "form", "item", "widget", "feed", "grid", "panel"}
             for schema in self.registry.list_all():
-                schema_name_words = set(schema.id.split("_") + schema.title.lower().split())
+                schema_norm = schema.id.replace("_", " ")
                 for ex in excluded_items:
                     ex_clean = ex.replace("_", " ").strip()
-                    if any(w in ex_clean for w in schema_name_words if len(w) > 3) or any(intent in ex_clean or ex_clean in intent for intent in schema.supported_intents):
+                    # 1. Exact match on normalized schema id
+                    if schema_norm in ex_clean or ex_clean in schema_norm:
+                        if ex_clean not in GENERIC_FAMILY_WORDS:
+                            removed_types.add(schema.id)
+                            continue
+                    # 2. Distinctive identifier word match (e.g. "donut", "expense", "weather", "calendar")
+                    distinctive_words = [w for w in schema.id.split("_") if w not in GENERIC_FAMILY_WORDS and len(w) > 2]
+                    if distinctive_words and any(w in ex_clean.split() for w in distinctive_words):
                         removed_types.add(schema.id)
 
-            node_ids_to_del = [n.id for n in sg.nodes.values() if n.component_id in removed_types]
+            node_ids_to_del = [n.id for n in sg.nodes.values() if n.component_id and (n.component_id in removed_types or any(ex in n.id.lower() or ex in n.label.lower() for ex in excluded_items if ex not in GENERIC_FAMILY_WORDS))]
             for nid in node_ids_to_del:
                 sg.nodes.pop(nid, None)
                 sg.edges = [e for e in sg.edges if e.source_id != nid and e.target_id != nid]
@@ -368,7 +408,46 @@ class ReferenceInteractionEngine:
                     total_latency_ms=0.05,
                 )
 
+        # Case A: Component Replacement via declarative schema intents (multilingual)
+        chart_types = ["area_chart", "bar_chart", "line_chart", "donut_chart", "scatter_plot", "radar_chart"]
+        for target_cid in chart_types:
+            schema = self.registry.get(target_cid)
+            if not schema:
+                continue
+            intents_match = any(intent in q_low or intent.replace("_", " ") in q_low for intent in schema.supported_intents)
+            if intents_match or target_cid in q_low or target_cid.replace("_", " ") in q_low:
+                # Find matching chart node to replace
+                chart_nodes = [n for n in sg.nodes.values() if n.component_id and ("chart" in n.component_id or n.component_id in chart_types)]
+                if chart_nodes:
+                    target_node = chart_nodes[0]
+                    # If specific chart qualified (e.g. "sales chart" or "traffic chart")
+                    for cn in chart_nodes:
+                        if ("sale" in q_low and "sale" in cn.id.lower()) or ("traffic" in q_low and "traffic" in cn.id.lower()):
+                            target_node = cn
+                            break
+                    old_data = target_node.properties
+                    target_node.component_id = schema.id
+                    target_node.label = f"{target_node.label.rsplit(' ', 1)[0]} {schema.title}"
+                    if "categories" in old_data and "values" in old_data:
+                        target_node.properties["categories"] = old_data["categories"]
+                        target_node.properties["values"] = old_data["values"]
+                    return GroundedSceneResult(
+                        query=correction_query,
+                        canonical_graph=prior_graph,
+                        scene_graph=sg,
+                        bound_components=[n.component_id for n in sg.get_components() if n.component_id],
+                        props_per_component={n.component_id: n.properties for n in sg.get_components() if n.component_id},
+                        action_polarity=prior_graph.action_polarity,
+                        execution_policy=prior_graph.execution_policy,
+                        validation_state=ValidationState.VALID,
+                        is_valid_dag=sg.validate_dag(),
+                        latency_breakdown_ms={"patcher": 0.04},
+                        total_latency_ms=0.04,
+                    )
+
         # Case C: Slot-level Graph Patch (e.g. "No, 13:30 is the reminder time")
+        patch_res = self.patcher.apply_correction(prior_graph, correction_query)
+        patched_graph = patch_res.patched_graph
 
         # Update matching component props from the patched graph
         for node in sg.get_components():

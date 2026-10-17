@@ -72,6 +72,32 @@ class GroundingResult:
 
 
 @dataclass
+class GroundedComponentInstance:
+    """Instance-specific declarative component binding with independent identity, props, state, and layout."""
+    instance_id: str
+    component_type: str
+    semantic_entity_ref: str
+    props: Dict[str, Any]
+    data_binding: Dict[str, Any] = field(default_factory=dict)
+    state: Dict[str, Any] = field(default_factory=dict)
+    layout: Dict[str, Any] = field(default_factory=dict)
+    provenance: Dict[str, str] = field(default_factory=dict)
+    schema: Optional[UniversalComponentSchema] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "instance_id": self.instance_id,
+            "component_type": self.component_type,
+            "semantic_entity_ref": self.semantic_entity_ref,
+            "props": self.props,
+            "data_binding": self.data_binding,
+            "state": self.state,
+            "layout": self.layout,
+            "provenance": self.provenance,
+        }
+
+
+@dataclass
 class GroundedSceneResult:
     """Full execution output from natural language input to interactive scene."""
     query: str
@@ -87,11 +113,13 @@ class GroundedSceneResult:
     total_latency_ms: float
     pipeline_result: Optional[StructuredPipelineResult] = None
     grounding_results: Dict[str, GroundingResult] = field(default_factory=dict)
+    instances: List[GroundedComponentInstance] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "query": self.query,
             "bound_components": self.bound_components,
+            "instances": [inst.to_dict() for inst in self.instances],
             "props_per_component": self.props_per_component,
             "action_polarity": self.action_polarity.value,
             "execution_policy": self.execution_policy.value,
@@ -118,6 +146,10 @@ class GroundedSceneResult:
                         "node_type": n.node_type,
                         "label": n.label,
                         "component_id": n.component_id,
+                        "instance_id": n.instance_id or n.id,
+                        "semantic_entity_ref": n.semantic_entity_ref,
+                        "data_binding": n.data_binding,
+                        "layout": n.layout or n.properties.get("layout", {}),
                         "properties": n.properties,
                         "field_provenance": (self.grounding_results[n.component_id].field_provenance if (n.component_id and n.component_id in self.grounding_results) else {}),
                     }
@@ -193,11 +225,17 @@ class UniversalSchemaGrounder:
             g_res = self.ground(graph, schema)
             grounding_results[comp_id] = g_res
             props_per_comp[comp_id] = g_res.bound_props
+        # ── 3b. Ground Distinct Component Instances (Multi-Instance Architecture)
+        instances = self._ground_instances(graph, pipe_res, target_components, query, grounding_results)
+        all_bound_types = [inst.component_type for inst in instances]
+        for inst in instances:
+            if inst.component_type not in props_per_comp:
+                props_per_comp[inst.component_type] = inst.props
         breakdown["props_grounding"] = (time.perf_counter() - t0) * 1000
 
         # ── 4. Compose Hierarchical SceneGraph DAG
         t0 = time.perf_counter()
-        scene_graph = self._compose_scene_graph(target_components, props_per_comp, query)
+        scene_graph = self._compose_scene_graph(instances, query)
         is_dag_valid = scene_graph.validate_dag()
         breakdown["scene_composition"] = (time.perf_counter() - t0) * 1000
 
@@ -207,7 +245,8 @@ class UniversalSchemaGrounder:
             query=query,
             canonical_graph=graph,
             scene_graph=scene_graph,
-            bound_components=target_components,
+            bound_components=all_bound_types,
+            instances=instances,
             props_per_component=props_per_comp,
             action_polarity=pipe_res.action_polarity,
             execution_policy=pipe_res.execution_policy,
@@ -332,6 +371,32 @@ class UniversalSchemaGrounder:
             if "calendar_day_view" not in selected:
                 selected.append("calendar_day_view")
 
+        # Multi-Instance Containers (Dashboard, Timers)
+        if any(c.id == "container_timers" for c in graph.get_nodes_by_type(SemanticNodeType.CONTAINER)):
+            if "countdown_timer" not in selected:
+                selected.append("countdown_timer")
+
+        if any(c.id == "container_dashboard" for c in graph.get_nodes_by_type(SemanticNodeType.CONTAINER)):
+            if "kpi_card" not in selected:
+                selected.insert(0, "kpi_card")
+            q_text = (graph.query or "").lower()
+            if any(k in q_text for k in ["chart", "grafiek", "diagram", "charts", "bar", "line", "donut", "churn", "traffic", "dashboard"]):
+                for cid in ["bar_chart", "line_chart", "donut_chart"]:
+                    if cid not in selected:
+                        selected.append(cid)
+            if any(k in q_text for k in ["order", "orders", "bestelling", "table", "tabel", "recent", "dashboard"]):
+                if "data_table" not in selected:
+                    selected.append("data_table")
+            if any(k in q_text for k in ["filter", "timeframe", "date", "period", "range", "picker", "dashboard"]):
+                if "date_range_picker" not in selected:
+                    selected.append("date_range_picker")
+            if any(k in q_text for k in ["sidebar", "navigation", "nav", "menu", "shell", "saas"]):
+                if "sidebar_navigation" not in selected:
+                    selected.append("sidebar_navigation")
+            if any(k in q_text for k in ["activity", "feed", "log", "audit", "stream", "activiteit", "dashboard"]):
+                if "activity_feed" not in selected:
+                    selected.append("activity_feed")
+
         # Default fallback
         if not selected:
             selected.append("info_card")
@@ -399,8 +464,10 @@ class UniversalSchemaGrounder:
             props["due_date"] = dates[0].value
             provenance["due_date"] = dates[0].id
         if "offset" in schema.props and durations:
-            props["offset"] = durations[0].value
-            provenance["offset"] = durations[0].id
+            iso_offsets = [d for d in durations if str(d.value).startswith("-PT") or "offset" in d.id]
+            target_dur = iso_offsets[0] if iso_offsets else durations[0]
+            props["offset"] = target_dur.value
+            provenance["offset"] = target_dur.id
 
         # ── 2. Person & Attendee Bindings
         if "person" in schema.props and persons:
@@ -651,16 +718,365 @@ class UniversalSchemaGrounder:
             confidence_metadata={"node_count": len(graph.nodes), "edge_count": len(graph.edges)},
         )
 
+    def _ground_instances(
+        self,
+        graph: CanonicalSemanticGraph,
+        pipe_res: StructuredPipelineResult,
+        target_components: List[str],
+        query: str,
+        grounding_results: Dict[str, GroundingResult],
+    ) -> List[GroundedComponentInstance]:
+        """Grounds distinct, instance-aware components with independent identities, props, and bindings."""
+        instances: List[GroundedComponentInstance] = []
+        q_low = query.lower()
+
+        # ── Scenario A: Multi-Timer Group (CONTAINS_TIMER edges)
+        timer_edges = [e for e in graph.edges if e.relation == SemanticRelationType.CONTAINS_TIMER]
+        if timer_edges:
+            schema = self.get_schema("countdown_timer")
+            for idx, edge in enumerate(timer_edges):
+                d_node = graph.get_node(edge.target)
+                if not d_node:
+                    continue
+                dur_val = int(d_node.value or 15)
+                unit = d_node.attributes.get("unit", "minutes")
+                total_sec = dur_val * 60 if unit == "minutes" else (dur_val * 3600 if unit == "hours" else dur_val)
+                label = d_node.attributes.get("label") or f"{dur_val}-Minute Timer"
+                clean_slug = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_") or f"timer_{idx+1}"
+                inst_id = f"countdown_timer_{idx+1}"
+
+                inst_props = {
+                    "title": label,
+                    "total_seconds": total_sec,
+                    "duration_seconds": total_sec,
+                    "duration_minutes": dur_val if unit == "minutes" else dur_val * 60,
+                    "remaining_seconds": total_sec,
+                    "is_running": False,
+                    "sound_alert": True,
+                }
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id=inst_id,
+                        component_type="countdown_timer",
+                        semantic_entity_ref=d_node.id,
+                        props=inst_props,
+                        data_binding={"provider": "local_timer", "initial_seconds": total_sec},
+                        state={"is_running": False, "remaining_seconds": total_sec},
+                        layout={"section": "timers_grid", "col_span": 4 if len(timer_edges) <= 3 else 3},
+                        provenance={"total_seconds": d_node.id, "duration_minutes": d_node.id},
+                        schema=schema,
+                    )
+                )
+            return instances
+
+        # ── Scenario B: Multi-Metric Dashboard / Executive SaaS Dashboard
+        metric_edges = [e for e in graph.edges if e.relation == SemanticRelationType.CONTAINS_METRIC]
+        is_dashboard = (
+            bool(graph.get_node("container_dashboard"))
+            or any(k in q_low for k in ["dashboard", "saas", "cockpit", "kontrollzentrum", "tableau de bord"])
+            or len(metric_edges) >= 2
+        )
+
+        if is_dashboard and metric_edges:
+            # 1. Navigation Shell if requested
+            if any(k in q_low for k in ["sidebar", "navigation", "nav", "menu", "shell", "saas"]):
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="sidebar_nav",
+                        component_type="sidebar_navigation",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "app_title": "ACRE SaaS Console",
+                            "active_item": "dashboard",
+                            "items": [
+                                {"id": "dashboard", "label": "Executive Dashboard", "icon": "home"},
+                                {"id": "analytics", "label": "Analytics & Metrics", "icon": "chart-bar"},
+                                {"id": "orders", "label": "Recent Orders", "icon": "shopping-cart"},
+                                {"id": "customers", "label": "Customers & CRM", "icon": "users"},
+                                {"id": "settings", "label": "Settings & Audit", "icon": "cog"},
+                            ],
+                        },
+                        layout={"section": "sidebar", "col_span": 12},
+                        schema=self.get_schema("sidebar_navigation"),
+                    )
+                )
+
+            # 2. Reactive Filter Bar / Date Range Picker
+            if any(k in q_low for k in ["filter", "timeframe", "date", "period", "range", "picker", "dashboard"]):
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="filter_date_range",
+                        component_type="date_range_picker",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Dashboard Timeframe Filter",
+                            "current_range": "Last 30 Days",
+                            "start_date": "2026-09-17",
+                            "end_date": "2026-10-17",
+                            "presets": ["Today", "Last 7 Days", "Last 30 Days", "This Quarter", "Year to Date"],
+                        },
+                        data_binding={"provider": "filter_state", "field": "date_range"},
+                        state={"range": "Last 30 Days"},
+                        layout={"section": "filters_bar", "col_span": 12},
+                        schema=self.get_schema("date_range_picker"),
+                    )
+                )
+
+            # 3. Independent KPI Card Instances
+            kpi_schema = self.get_schema("kpi_card")
+            seen_kpi_slugs: Set[str] = set()
+            for idx, edge in enumerate(metric_edges):
+                m_node = graph.get_node(edge.target)
+                if not m_node:
+                    continue
+                raw_val = str(m_node.raw_text or m_node.value).lower()
+
+                if any(k in raw_val for k in ["omzet", "revenue", "erlöse", "chiffre", "ganancias", "营业额", "mrr"]):
+                    slug = "revenue"
+                    props = {
+                        "title": "Total Revenue",
+                        "metric": "Total Revenue",
+                        "value": "€ 124,500",
+                        "delta": "+14.2%",
+                        "change": "+14.2%",
+                        "trend": "up",
+                        "icon": "currency-euro",
+                        "period": "vs last month",
+                    }
+                elif any(k in raw_val for k in ["active", "gebruiker", "user", "nutzer", "utilisateur", "usuario", "用户"]):
+                    slug = "active_users"
+                    props = {
+                        "title": "Active Users",
+                        "metric": "Active Users",
+                        "value": "8,420",
+                        "delta": "+5.1%",
+                        "change": "+5.1%",
+                        "trend": "up",
+                        "icon": "users",
+                        "period": "vs last month",
+                    }
+                elif any(k in raw_val for k in ["client", "customer", "klant", "kunde", "cliente", "客户"]):
+                    slug = "new_customers"
+                    props = {
+                        "title": "New Customers",
+                        "metric": "New Customers",
+                        "value": "1,240",
+                        "delta": "+12.8%",
+                        "change": "+12.8%",
+                        "trend": "up",
+                        "icon": "user-plus",
+                        "period": "vs last month",
+                    }
+                elif any(k in raw_val for k in ["sale", "order", "bestelling", "commande", "pedido", "订单", "ventas", "verkoop"]):
+                    slug = "sales"
+                    props = {
+                        "title": "Sales Volume",
+                        "metric": "Sales Volume",
+                        "value": "3,150",
+                        "delta": "+8.4%",
+                        "change": "+8.4%",
+                        "trend": "up",
+                        "icon": "shopping-cart",
+                        "period": "vs last month",
+                    }
+                elif any(k in raw_val for k in ["visitor", "bezoeker", "besucher", "visiteur", "visita", "访客"]):
+                    slug = "visitors"
+                    props = {
+                        "title": "Website Visitors",
+                        "metric": "Website Visitors",
+                        "value": "45,200",
+                        "delta": "+18.3%",
+                        "change": "+18.3%",
+                        "trend": "up",
+                        "icon": "globe",
+                        "period": "vs last month",
+                    }
+                else:
+                    slug = re.sub(r"[^a-z0-9]+", "_", raw_val).strip("_") or f"metric_{idx+1}"
+                    m_title = str(m_node.raw_text or m_node.value).title()
+                    props = {
+                        "title": m_title,
+                        "metric": m_title,
+                        "value": "2,450",
+                        "delta": "+4.2%",
+                        "change": "+4.2%",
+                        "trend": "up",
+                        "icon": "chart-bar",
+                        "period": "vs last month",
+                    }
+
+                # If this metric is solely part of a chart qualifier (e.g. traffic line chart), skip from KPI cards
+                if "chart" in q_low and any(f"{slug} {ct}" in q_low for ct in ["chart", "line", "bar", "donut", "area"]):
+                    pre_chart = q_low.split("chart")[0]
+                    if slug not in pre_chart and raw_val not in pre_chart:
+                        continue
+
+                if slug in seen_kpi_slugs:
+                    continue
+                seen_kpi_slugs.add(slug)
+
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id=f"kpi_{slug}",
+                        component_type="kpi_card",
+                        semantic_entity_ref=m_node.id,
+                        props=props,
+                        data_binding={"provider": "mock", "dataset": "dashboard_metrics", "field": slug},
+                        state={"selected": False},
+                        layout={"section": "metrics_grid", "col_span": 3 if len(metric_edges) >= 4 else 4},
+                        provenance={"title": m_node.id, "value": m_node.id},
+                        schema=kpi_schema,
+                    )
+                )
+
+            # 4. Multi-Chart Grid (Bar, Line, Donut) if charts requested
+            if any(k in q_low for k in ["chart", "grafiek", "diagram", "charts", "bar", "line", "donut", "churn", "traffic", "dashboard"]):
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="chart_sales_breakdown",
+                        component_type="bar_chart",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Monthly Sales & Orders Breakdown",
+                            "categories": ["May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+                            "values": [340, 420, 480, 530, 610, 680],
+                            "series": [{"name": "Sales Volume", "data": [340, 420, 480, 530, 610, 680]}],
+                        },
+                        data_binding={"provider": "mock", "dataset": "dashboard_metrics", "field": "sales_series"},
+                        layout={"section": "charts_grid", "col_span": 4},
+                        schema=self.get_schema("bar_chart"),
+                    )
+                )
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="chart_revenue_trend",
+                        component_type="line_chart",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Revenue & Traffic Growth (2026)",
+                            "categories": ["May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+                            "values": [85, 92, 105, 118, 125, 142],
+                            "series": [{"name": "Revenue (k€)", "data": [85, 92, 105, 118, 125, 142]}],
+                        },
+                        data_binding={"provider": "mock", "dataset": "dashboard_metrics", "field": "revenue_trend"},
+                        layout={"section": "charts_grid", "col_span": 4},
+                        schema=self.get_schema("line_chart"),
+                    )
+                )
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="chart_channel_distribution",
+                        component_type="donut_chart",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Acquisition Channels & Churn Rate",
+                            "labels": ["Organic Search", "Direct", "Referral", "Paid Social"],
+                            "values": [45, 25, 18, 12],
+                            "categories": ["Organic Search", "Direct", "Referral", "Paid Social"],
+                        },
+                        data_binding={"provider": "mock", "dataset": "dashboard_metrics", "field": "channels"},
+                        layout={"section": "charts_grid", "col_span": 4},
+                        schema=self.get_schema("donut_chart"),
+                    )
+                )
+
+            # 5. Data Table (Recent Orders / Transactions)
+            if any(k in q_low for k in ["order", "orders", "bestelling", "table", "tabel", "recent", "dashboard"]):
+                orders_ds = DATA_PROVIDER.get_dataset("orders_activity")
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="table_orders",
+                        component_type="data_table",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Recent Customer Transactions & Orders",
+                            "columns": ["Order ID", "Customer", "Amount", "Status", "Date"],
+                            "rows": list(orders_ds.records) if orders_ds else [],
+                        },
+                        data_binding={"provider": "mock", "dataset": "orders_activity"},
+                        layout={"section": "data_grid", "col_span": 8},
+                        schema=self.get_schema("data_table"),
+                    )
+                )
+
+            # 6. Activity Feed / Audit Log
+            if any(k in q_low for k in ["activity", "feed", "log", "audit", "stream", "activiteit", "dashboard"]):
+                logs_ds = DATA_PROVIDER.get_dataset("audit_logs")
+                instances.append(
+                    GroundedComponentInstance(
+                        instance_id="feed_activity",
+                        component_type="activity_feed",
+                        semantic_entity_ref="container_dashboard",
+                        props={
+                            "title": "Live Team Activity Stream",
+                            "activities": list(logs_ds.records) if logs_ds else [],
+                        },
+                        data_binding={"provider": "mock", "dataset": "audit_logs"},
+                        layout={"section": "data_grid", "col_span": 4},
+                        schema=self.get_schema("activity_feed"),
+                    )
+                )
+
+            return instances
+
+        # ── Scenario C: Default Standard Grounding (1 instance per target component)
+        for idx, comp_id in enumerate(target_components):
+            schema = self.get_schema(comp_id)
+            if not schema:
+                continue
+            g_res = grounding_results.get(comp_id)
+            b_props = g_res.bound_props if g_res else getattr(schema, "default_props", {})
+            prov = g_res.field_provenance if g_res else {}
+
+            instances.append(
+                GroundedComponentInstance(
+                    instance_id=f"node_{comp_id}_{idx}",
+                    component_type=comp_id,
+                    semantic_entity_ref=comp_id,
+                    props=b_props,
+                    data_binding={},
+                    state={},
+                    layout={"col_span": 1 if len(target_components) > 1 else 3},
+                    provenance=prov,
+                    schema=schema,
+                )
+            )
+
+        return instances
+
     def _compose_scene_graph(
         self,
-        component_ids: List[str],
-        props_per_comp: Dict[str, Dict[str, Any]],
-        query: str,
+        instances: Any,
+        query: Any = "",
+        title_or_query: str = "",
     ) -> SceneGraph:
         """Assembles a clean, acyclic SceneGraph DAG with reactive inter-component edges."""
+        # Support legacy callers passing (comp_ids, props_per_comp, title)
+        if instances and isinstance(instances[0], str):
+            comp_ids = instances
+            props_per_comp = query if isinstance(query, dict) else {}
+            query = title_or_query or "Generated Scene"
+            real_instances: List[GroundedComponentInstance] = []
+            for cid in comp_ids:
+                schema = self.registry.get(cid)
+                real_instances.append(
+                    GroundedComponentInstance(
+                        instance_id=cid,
+                        component_type=cid,
+                        semantic_entity_ref=cid,
+                        props=props_per_comp.get(cid, {}),
+                        data_binding={},
+                        state={},
+                        layout={"col_span": 4},
+                        provenance={},
+                        schema=schema,
+                    )
+                )
+            instances = real_instances
+
         sg = SceneGraph(
             graph_id=f"scene_{int(time.time()*1000)}",
-            title=f"Generated Scene for: {query[:30]}",
+            title=f"Generated Scene for: {str(query)[:30]}",
             root_id="root_container",
         )
 
@@ -669,50 +1085,64 @@ class UniversalSchemaGrounder:
             id="root_container",
             node_type="CONTAINER",
             label="Workspace Layout Container",
-            properties={"layout": {"type": "responsive_grid", "columns": min(len(component_ids), 3)}},
+            properties={"layout": {"type": "responsive_grid", "columns": min(max(len(instances), 1), 3)}},
         )
         sg.add_node(root_node)
 
+        # Add Component Instance Nodes
         comp_node_ids: Dict[str, str] = {}
-
-        # Add Component Nodes
-        for idx, comp_id in enumerate(component_ids):
-            schema = self.get_schema(comp_id)
-            if not schema:
-                continue
-            node_id = f"node_{comp_id}_{idx}"
-            comp_node_ids[comp_id] = node_id
-            default_p = getattr(schema, "default_props", {})
-            title = getattr(schema, "title", comp_id)
-            props = props_per_comp.get(comp_id, default_p)
-
-            comp_node = SceneNode(
-                id=node_id,
+        for inst in instances:
+            node = SceneNode(
+                id=inst.instance_id,
                 node_type="COMPONENT",
-                label=title,
-                component_id=comp_id,
-                data=props,
-                properties=dict(props, layout={"col_span": 1 if len(component_ids) > 1 else 3}),
+                label=inst.props.get("title") or inst.props.get("label") or (inst.schema.title if inst.schema else inst.component_type),
+                component_id=inst.component_type,
+                instance_id=inst.instance_id,
+                semantic_entity_ref=inst.semantic_entity_ref,
+                data_binding=inst.data_binding,
+                layout=inst.layout,
+                data=inst.props,
+                properties=dict(inst.props, layout=inst.layout),
             )
-            sg.add_node(comp_node)
-            sg.add_edge("root_container", node_id, "PARENT_OF")
+            sg.add_node(node)
+            sg.add_edge("root_container", node.id, "PARENT_OF")
+            comp_node_ids[inst.component_type] = inst.instance_id
 
         # Add Inter-Component Reactive Data Flow Edges (Section 8: Composition)
-        # KPI Card -> Comparison Card
-        if "kpi_card" in comp_node_ids and "comparison_card" in comp_node_ids:
-            sg.add_edge(comp_node_ids["kpi_card"], comp_node_ids["comparison_card"], "DATA_FLOW_TO")
+        filter_instances = [i for i in instances if i.component_type in ("date_range_picker", "filter_bar", "segmented_control")]
+        kpi_instances = [i for i in instances if i.component_type == "kpi_card"]
+        chart_instances = [i for i in instances if "chart" in i.component_type or i.component_type in ("bar_chart", "line_chart", "area_chart", "donut_chart", "scatter_plot", "radar_chart")]
+        table_instances = [i for i in instances if i.component_type in ("data_table", "task_list", "interactive_checklist")]
 
-        # Filter Bar -> Task List or Data Table
+        # 1. Filters flow to all downstream data consumers
+        for f_inst in filter_instances:
+            for k_inst in kpi_instances:
+                sg.add_edge(f_inst.instance_id, k_inst.instance_id, "DATA_FLOW_TO")
+            for c_inst in chart_instances:
+                sg.add_edge(f_inst.instance_id, c_inst.instance_id, "DATA_FLOW_TO")
+            for t_inst in table_instances:
+                sg.add_edge(f_inst.instance_id, t_inst.instance_id, "DATA_FLOW_TO")
+
+        # 2. KPI Card -> Charts
+        for k_inst in kpi_instances:
+            for c_inst in chart_instances:
+                if not sg.has_edge(k_inst.instance_id, c_inst.instance_id):
+                    sg.add_edge(k_inst.instance_id, c_inst.instance_id, "DATA_FLOW_TO")
+                break
+
+        # 3. KPI Card -> Comparison Card
+        comp_cards = [i for i in instances if i.component_type == "comparison_card"]
+        for k_inst in kpi_instances:
+            for cmp_inst in comp_cards:
+                sg.add_edge(k_inst.instance_id, cmp_inst.instance_id, "DATA_FLOW_TO")
+
+        # 4. Filter Bar -> Task List or Data Table (Legacy fallback)
         if "filter_bar" in comp_node_ids and "task_list" in comp_node_ids:
-            sg.add_edge(comp_node_ids["filter_bar"], comp_node_ids["task_list"], "DATA_FLOW_TO")
+            if not sg.has_edge(comp_node_ids["filter_bar"], comp_node_ids["task_list"]):
+                sg.add_edge(comp_node_ids["filter_bar"], comp_node_ids["task_list"], "DATA_FLOW_TO")
         if "filter_bar" in comp_node_ids and "data_table" in comp_node_ids:
-            sg.add_edge(comp_node_ids["filter_bar"], comp_node_ids["data_table"], "DATA_FLOW_TO")
-
-        # KPI Card -> Line Chart / Bar Chart
-        if "kpi_card" in comp_node_ids and "line_chart" in comp_node_ids:
-            sg.add_edge(comp_node_ids["kpi_card"], comp_node_ids["line_chart"], "DATA_FLOW_TO")
-        if "kpi_card" in comp_node_ids and "bar_chart" in comp_node_ids:
-            sg.add_edge(comp_node_ids["kpi_card"], comp_node_ids["bar_chart"], "DATA_FLOW_TO")
+            if not sg.has_edge(comp_node_ids["filter_bar"], comp_node_ids["data_table"]):
+                sg.add_edge(comp_node_ids["filter_bar"], comp_node_ids["data_table"], "DATA_FLOW_TO")
 
         return sg
 

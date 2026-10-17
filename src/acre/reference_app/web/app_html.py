@@ -3,11 +3,11 @@
 Implements:
 - 4 Primary Application Screens:
   1. Generative Workspace (multi-component dynamic layout, prompt input, conversational modifications)
-  2. Component Library (searchable catalog of 60 components with props schemas and live previews)
+  2. Component Library (searchable catalog of 100 components with props schemas and live previews)
   3. Developer Inspector (real-time pipeline breakdown, SVG canonical graph, DAG visualizer, latency)
-  4. Scenario Gallery (28 diverse end-to-end runnable scenarios)
-- Interactive Component Renderers for all 60 components across 6 families
-- State management and interaction event dispatching (toggle tasks, sort tables, step wizards, cart adjustments)
+  4. Scenario Gallery (30 diverse end-to-end runnable scenarios)
+- Interactive Component Renderers for 100 components across 6 families
+- State management and interaction event dispatching (toggle tasks, sort tables, step wizards, cart adjustments, timers, filters)
 - Light/Dark theme switching adhering to Section 12 design specifications
 """
 
@@ -69,7 +69,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
             v7.0-GA Reference App
           </span>
           <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-            60 Universal Components
+            100 Universal Components
           </span>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400">Universal Declarative Semantic UI with Zero-Parser Extensibility</p>
@@ -84,7 +84,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       </button>
       <button onclick="switchTab('library')" id="tab-btn-library" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-        Component Library (60)
+        Component Library (100)
       </button>
       <button onclick="switchTab('inspector')" id="tab-btn-inspector" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
@@ -92,7 +92,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       </button>
       <button onclick="switchTab('gallery')" id="tab-btn-gallery" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        Scenario Gallery (28)
+        Scenario Gallery (30)
       </button>
     </nav>
 
@@ -190,7 +190,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       </div>
 
       <!-- Dynamic Scene Container -->
-      <div id="scene-canvas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="scene-canvas" class="grid grid-cols-1 md:grid-cols-12 gap-6">
         <!-- Components dynamically rendered here -->
       </div>
 
@@ -212,12 +212,12 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     </div>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SCREEN 2: COMPONENT LIBRARY (60 SCHEMAS) -->
+    <!-- SCREEN 2: COMPONENT LIBRARY (100 SCHEMAS) -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <div id="screen-library" class="space-y-6 hidden">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold tracking-tight">Universal Component Library (60 Components)</h2>
+          <h2 class="text-xl font-bold tracking-tight">Universal Component Library (100 Components)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Full registry of declarative schemas across 6 functional families</p>
         </div>
         <div class="flex items-center gap-3">
@@ -228,13 +228,13 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
 
       <!-- Family Filters -->
       <div class="flex flex-wrap gap-2 text-xs font-mono" id="family-pills">
-        <button onclick="setLibraryFamily('all')" class="fam-pill px-3 py-1 rounded-full bg-indigo-600 text-white font-bold" data-fam="all">All (60)</button>
-        <button onclick="setLibraryFamily('information')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="information">Information (10)</button>
-        <button onclick="setLibraryFamily('visualization')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="visualization">Visualization (10)</button>
-        <button onclick="setLibraryFamily('forms')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="forms">Forms & Input (10)</button>
-        <button onclick="setLibraryFamily('productivity')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="productivity">Productivity (10)</button>
+        <button onclick="setLibraryFamily('all')" class="fam-pill px-3 py-1 rounded-full bg-indigo-600 text-white font-bold" data-fam="all">All (100)</button>
+        <button onclick="setLibraryFamily('information')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="information">Information (16)</button>
+        <button onclick="setLibraryFamily('visualization')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="visualization">Visualization (17)</button>
+        <button onclick="setLibraryFamily('forms')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="forms">Forms & Input (17)</button>
+        <button onclick="setLibraryFamily('productivity')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="productivity">Productivity (16)</button>
         <button onclick="setLibraryFamily('commerce')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="commerce">Commerce & Finance (8)</button>
-        <button onclick="setLibraryFamily('workflow')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="workflow">Workflow & Utility (12)</button>
+        <button onclick="setLibraryFamily('workflow')" class="fam-pill px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700" data-fam="workflow">Workflow & Utility (26)</button>
       </div>
 
       <!-- Library Grid -->
@@ -540,9 +540,33 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
 
       compNodes.forEach(node => {
         const cardWrapper = document.createElement('div');
-        const colSpan = (compNodes.length === 1) ? 'col-span-full' : (compNodes.length === 2) ? 'col-span-1 md:col-span-1' : 'col-span-1';
-        cardWrapper.className = `card-panel rounded-2xl p-5 shadow-sm space-y-4 ${colSpan} transition-all duration-200`;
+        const layout = node.layout || (node.properties && node.properties.layout) || {};
+        const span = layout.col_span;
+        let colSpanClass = 'col-span-12';
+        if (span === 3) {
+          colSpanClass = 'col-span-12 sm:col-span-6 lg:col-span-3';
+        } else if (span === 4) {
+          colSpanClass = 'col-span-12 md:col-span-6 lg:col-span-4';
+        } else if (span === 6) {
+          colSpanClass = 'col-span-12 md:col-span-6';
+        } else if (span === 8) {
+          colSpanClass = 'col-span-12 lg:col-span-8';
+        } else if (span === 12) {
+          colSpanClass = 'col-span-12';
+        } else {
+          if (compNodes.length === 1) colSpanClass = 'col-span-12';
+          else if (compNodes.length === 2) colSpanClass = 'col-span-12 md:col-span-6';
+          else if (compNodes.length === 3) colSpanClass = 'col-span-12 md:col-span-4';
+          else if (compNodes.length === 4) colSpanClass = 'col-span-12 sm:col-span-6 lg:col-span-3';
+          else colSpanClass = 'col-span-12 md:col-span-6 lg:col-span-4';
+        }
+        cardWrapper.className = `card-panel rounded-2xl p-5 shadow-sm space-y-4 ${colSpanClass} transition-all duration-200`;
         cardWrapper.id = `rendered-${node.id}`;
+
+        const isMultiInstance = node.instance_id && node.instance_id !== node.component_id;
+        const instanceBadge = isMultiInstance
+          ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200/50 dark:border-indigo-800/50">${node.instance_id}</span>`
+          : '';
 
         // Header with live Data Editor trigger
         cardWrapper.innerHTML = `
@@ -550,6 +574,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
             <div class="flex items-center gap-2">
               <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">${node.label}</h3>
+              ${instanceBadge}
             </div>
             <div class="flex items-center gap-2">
               <button onclick="openDataEditor('${node.id}')" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1 border border-slate-200/60 dark:border-slate-700/60" title="Pas data en eigenschappen live aan">
@@ -2679,7 +2704,625 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
         `;
       }
 
-      // ── Styled Declarative Fallback (No Raw JSON) ─────────────────────
+      // ── New Productivity & Workflow Renderers ──────────────────────────
+      else if (cid === 'countdown_timer') {
+        const dur = p.duration_seconds || 1500;
+        let rem = p.remaining_seconds !== undefined ? p.remaining_seconds : dur;
+        const isRunning = !!p.is_running;
+        const mins = Math.floor(rem / 60);
+        const secs = rem % 60;
+        const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const pct = Math.max(0, Math.min(100, Math.round(((dur - rem) / (dur || 1)) * 100)));
+
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 dark:text-slate-300">${p.title || 'Timer'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase ${isRunning ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 animate-pulse' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">
+                ${isRunning ? 'Running' : 'Paused'}
+              </span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center py-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div id="timer-display-${node.id}" class="text-4xl font-black font-mono tracking-wider ${isRunning ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'}">
+                ${timeStr}
+              </div>
+              <div class="w-48 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden mt-3">
+                <div id="timer-bar-${node.id}" class="bg-indigo-600 h-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="dispatchComponentAction('${node.id}', '${isRunning ? 'pause_timer' : 'start_timer'}', {})"
+                      class="px-4 py-2 rounded-lg ${isRunning ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'} font-semibold text-xs transition shadow-sm flex items-center gap-1.5">
+                <span>${isRunning ? '⏸ Pause' : '▶ Start'}</span>
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'reset_timer', {})"
+                      class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-xs transition">
+                ↺ Reset
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'adjust_duration', { delta_seconds: 60 })"
+                      class="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-indigo-600 font-mono text-xs transition" title="Add 1 minute">
+                +1m
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'adjust_duration', { delta_seconds: -60 })"
+                      class="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-indigo-600 font-mono text-xs transition" title="Subtract 1 minute">
+                -1m
+              </button>
+            </div>
+          </div>
+        `;
+
+        window.activeTimers = window.activeTimers || {};
+        if (window.activeTimers[node.id]) clearInterval(window.activeTimers[node.id]);
+        if (isRunning && rem > 0) {
+          window.activeTimers[node.id] = setInterval(() => {
+            rem--;
+            if (rem < 0) {
+              clearInterval(window.activeTimers[node.id]);
+              return;
+            }
+            const m = Math.floor(rem / 60);
+            const s = rem % 60;
+            const el = document.getElementById(`timer-display-${node.id}`);
+            const bar = document.getElementById(`timer-bar-${node.id}`);
+            if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (bar) bar.style.width = `${Math.round(((dur - rem) / (dur || 1)) * 100)}%`;
+          }, 1000);
+        }
+      }
+      else if (cid === 'stopwatch_timer') {
+        const isRunning = !!p.is_running;
+        const elapsed = p.elapsed_seconds || 0;
+        const m = Math.floor(elapsed / 60);
+        const s = elapsed % 60;
+        const timeStr = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.0`;
+        const laps = p.laps || [];
+
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 dark:text-slate-300">Stopwatch</span>
+              <span class="font-mono text-[10px] text-slate-400">${laps.length} laps</span>
+            </div>
+            <div class="text-center py-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div class="text-3xl font-black font-mono tracking-wider text-slate-900 dark:text-white">${timeStr}</div>
+            </div>
+            <div class="flex justify-center gap-2">
+              <button onclick="dispatchComponentAction('${node.id}', '${isRunning ? 'stop' : 'start'}', {})"
+                      class="px-4 py-1.5 rounded-lg ${isRunning ? 'bg-rose-600' : 'bg-emerald-600'} text-white font-semibold text-xs">
+                ${isRunning ? 'Stop' : 'Start'}
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'lap', {})"
+                      class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs">
+                Lap
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'reset', {})"
+                      class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-semibold text-xs">
+                Reset
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'pomodoro_clock') {
+        const mode = p.mode || 'focus';
+        const rem = p.remaining_seconds || 1500;
+        const m = Math.floor(rem / 60);
+        const s = rem % 60;
+        const timeStr = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex rounded-lg bg-slate-100 dark:bg-slate-900 p-1 text-[11px] font-semibold">
+              <button class="flex-1 py-1 rounded text-center ${mode === 'focus' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">Focus (25m)</button>
+              <button class="flex-1 py-1 rounded text-center ${mode === 'short_break' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">Short Break</button>
+              <button class="flex-1 py-1 rounded text-center ${mode === 'long_break' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">Long Break</button>
+            </div>
+            <div class="text-center py-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div class="text-4xl font-black font-mono text-indigo-600 dark:text-indigo-400">${timeStr}</div>
+              <div class="text-[11px] text-slate-400 mt-1">Session ${p.current_session || 1} of 4</div>
+            </div>
+            <div class="flex justify-center gap-2">
+              <button onclick="dispatchComponentAction('${node.id}', '${p.is_running ? 'pause_timer' : 'start_timer'}', {})"
+                      class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs">
+                ${p.is_running ? 'Pause' : 'Start Focus'}
+              </button>
+              <button onclick="dispatchComponentAction('${node.id}', 'reset_timer', {})"
+                      class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs">
+                Reset
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'date_range_picker') {
+        const presets = p.preset_options || ['Today', 'Last 7 Days', 'Last 30 Days', 'This Quarter', 'Year to Date'];
+        const selected = p.selected_range || 'Last 30 Days';
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <span>📅</span>
+                <span>${p.label || 'Date Range Filter'}</span>
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
+                Active: ${selected}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${presets.map(opt => `
+                <button onclick="dispatchComponentAction('${node.id}', 'select_range', { range: '${opt}' })"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${selected === opt ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div class="pt-1 flex items-center gap-2 text-xs">
+              <input type="date" id="range-start-${node.id}" value="${p.start_date || '2026-09-17'}"
+                     class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1 text-slate-700 dark:text-slate-300 focus:outline-none">
+              <span class="text-slate-400 font-mono">→</span>
+              <input type="date" id="range-end-${node.id}" value="${p.end_date || '2026-10-17'}"
+                     class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1 text-slate-700 dark:text-slate-300 focus:outline-none">
+              <button onclick="const s=document.getElementById('range-start-${node.id}').value; const e=document.getElementById('range-end-${node.id}').value; dispatchComponentAction('${node.id}', 'apply_range', { range: 'Custom', start_date: s, end_date: e });"
+                      class="px-3 py-1 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs hover:opacity-90 transition">
+                Apply
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'sidebar_navigation') {
+        const items = p.nav_items || [
+          { id: 'dashboard', label: 'Dashboard', icon: '📊', badge: 'Live' },
+          { id: 'analytics', label: 'Analytics', icon: '📈' },
+          { id: 'customers', label: 'Customers', icon: '👥', badge: '1.4k' },
+          { id: 'orders', label: 'Orders', icon: '📦' },
+          { id: 'settings', label: 'Settings', icon: '⚙️' }
+        ];
+        const active = p.active_item || 'dashboard';
+        container.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <div class="h-7 w-7 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">Ω</div>
+              <div>
+                <div class="font-bold text-xs text-slate-900 dark:text-white">${p.app_name || 'ACRE SaaS Platform'}</div>
+                <div class="text-[10px] text-slate-400">${p.user_name || 'Admin Workspace'}</div>
+              </div>
+            </div>
+            <nav class="space-y-1">
+              ${items.map(it => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer transition ${it.id === active ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                  <div class="flex items-center gap-2">
+                    <span>${it.icon || '•'}</span>
+                    <span>${it.label}</span>
+                  </div>
+                  ${it.badge ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${it.id === active ? 'bg-indigo-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'}">${it.badge}</span>` : ''}
+                </div>
+              `).join('')}
+            </nav>
+          </div>
+        `;
+      }
+      else if (cid === 'top_navbar') {
+        const crumbs = p.breadcrumbs || ['Dashboard', 'Overview'];
+        container.innerHTML = `
+          <div class="flex items-center justify-between text-xs py-1">
+            <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 font-medium">
+              ${crumbs.map((c, i) => `<span>${c}</span>${i < crumbs.length - 1 ? '<span class="text-slate-300 dark:text-slate-600">/</span>' : ''}`).join('')}
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-500 font-mono">
+                <span>🔍 Search</span>
+                <span class="px-1 rounded bg-slate-200 dark:bg-slate-700 text-[9px]">⌘K</span>
+              </div>
+              <div class="h-6 w-6 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-[10px]">A</div>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'command_palette') {
+        const commands = p.commands || [
+          { title: 'Create new project', shortcut: '⌘N', category: 'General' },
+          { title: 'Search orders and revenue', shortcut: '⌘F', category: 'Navigation' },
+          { title: 'Open team permissions', shortcut: '⌘P', category: 'Settings' }
+        ];
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="relative">
+              <input type="text" placeholder="Type a command or search..."
+                     class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500">
+            </div>
+            <div class="space-y-1">
+              ${commands.map(cmd => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 cursor-pointer text-xs transition">
+                  <span class="text-slate-700 dark:text-slate-300">${cmd.title}</span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">${cmd.shortcut || '↵'}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'code_editor_card') {
+        const lang = p.language || 'typescript';
+        const code = p.code || 'export interface UserSession {\n  id: string;\n  tenantId: string;\n  role: "admin" | "member";\n  isActive: boolean;\n}';
+        const lines = code.split('\n');
+        container.innerHTML = `
+          <div class="rounded-xl overflow-hidden border border-slate-800 bg-[#0d1117] text-[#c9d1d9] font-mono text-xs shadow-md">
+            <div class="flex items-center justify-between px-3 py-2 bg-[#161b22] border-b border-slate-800 text-[11px]">
+              <span class="text-slate-400 font-bold">${p.filename || `snippet.${lang}`}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-indigo-400 font-bold uppercase">${lang}</span>
+            </div>
+            <div class="p-3 overflow-x-auto">
+              <pre class="leading-relaxed"><code>${lines.map((l, idx) => `<span class="text-slate-600 select-none mr-3">${String(idx+1).padStart(2, ' ')}</span>${l.replace(/</g, '&lt;').replace(/>/g, '&gt;')}`).join('\n')}</code></pre>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'file_tree_viewer') {
+        const tree = p.tree_data || [
+          { name: 'src', type: 'folder', children: ['index.ts', 'scene_graph.ts', 'components/'] },
+          { name: 'tests', type: 'folder', children: ['test_scene.py', 'test_grounder.py'] },
+          { name: 'package.json', type: 'file' }
+        ];
+        container.innerHTML = `
+          <div class="space-y-1 font-mono text-xs">
+            <div class="font-bold text-slate-500 pb-1 border-b border-slate-100 dark:border-slate-800">📂 ${p.root_label || 'Project Root'}</div>
+            ${tree.map(nodeItem => `
+              <div class="space-y-1 pl-2">
+                <div class="flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+                  <span>${nodeItem.type === 'folder' ? '📁' : '📄'}</span>
+                  <span class="font-semibold">${nodeItem.name}</span>
+                </div>
+                ${nodeItem.children ? nodeItem.children.map(ch => `
+                  <div class="pl-6 text-slate-500 dark:text-slate-400 text-[11px] flex items-center gap-1">
+                    <span>${ch.endsWith('/') ? '📁' : '•'}</span>
+                    <span>${ch}</span>
+                  </div>
+                `).join('') : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      else if (cid === 'audit_log_viewer') {
+        const events = p.events || [
+          { timestamp: '14:22:01', user: 'admin@acre.dev', action: 'API_KEY_CREATED', severity: 'info', ip: '192.168.1.1' },
+          { timestamp: '13:58:19', user: 'alice@acre.dev', action: 'ROLE_MODIFIED', severity: 'warn', ip: '10.0.0.42' },
+          { timestamp: '12:30:45', user: 'system', action: 'SCHEMA_MIGRATED', severity: 'info', ip: 'internal' }
+        ];
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-500 pb-1 border-b border-slate-100 dark:border-slate-800">
+              <span class="font-bold">Security Audit Log</span>
+              <span class="font-mono text-[10px]">${events.length} events logged</span>
+            </div>
+            <div class="space-y-1.5">
+              ${events.map(ev => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
+                  <div class="space-y-0.5">
+                    <div class="font-bold font-mono text-[11px] text-slate-800 dark:text-slate-200">${ev.action}</div>
+                    <div class="text-[10px] text-slate-400">${ev.user} · ${ev.ip}</div>
+                  </div>
+                  <div class="text-right space-y-0.5">
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase font-mono ${ev.severity === 'warn' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-400' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400'}">${ev.severity}</span>
+                    <div class="text-[10px] font-mono text-slate-400">${ev.timestamp}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'permissions_matrix') {
+        const roles = p.roles || ['Admin', 'Manager', 'Member', 'Viewer'];
+        const perms = p.permissions || ['Read', 'Write', 'Delete', 'Administer'];
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-mono text-[10px]">
+                  <th class="py-1.5 px-2">Role</th>
+                  ${perms.map(perm => `<th class="py-1.5 px-2 text-center">${perm}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                ${roles.map((r, idx) => `
+                  <tr>
+                    <td class="py-2 px-2 font-bold text-slate-800 dark:text-slate-200">${r}</td>
+                    ${perms.map((_, pIdx) => `
+                      <td class="py-2 px-2 text-center">
+                        <input type="checkbox" ${(idx === 0 || pIdx < 2) ? 'checked' : ''} class="rounded text-indigo-600 focus:ring-indigo-500">
+                      </td>
+                    `).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      else if (cid === 'feature_flag_manager') {
+        const flags = p.flags || [
+          { key: 'generative_dashboards_v2', name: 'GenUI Multi-Instance', enabled: true, rollout: 100 },
+          { key: 'dark_mode_v2', name: 'High Contrast Dark Theme', enabled: true, rollout: 50 },
+          { key: 'ai_copilot_assistant', name: 'AI Copilot Assistant', enabled: false, rollout: 0 }
+        ];
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500 pb-1 border-b border-slate-100 dark:border-slate-800">
+              <span class="font-bold">Feature Flags (${p.environment || 'Production'})</span>
+              <span class="font-mono text-[10px] text-emerald-600">● Live</span>
+            </div>
+            <div class="space-y-2">
+              ${flags.map(f => `
+                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-bold text-slate-900 dark:text-white">${f.name}</div>
+                      <div class="font-mono text-[10px] text-slate-400">${f.key}</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" ${f.enabled ? 'checked' : ''} class="sr-only peer">
+                      <div class="w-8 h-4 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                  </div>
+                  <div class="flex items-center gap-2 text-[10px] font-mono text-slate-500">
+                    <span>Rollout:</span>
+                    <div class="flex-1 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                      <div class="bg-indigo-600 h-full" style="width: ${f.rollout || 0}%"></div>
+                    </div>
+                    <span>${f.rollout || 0}%</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'api_key_manager') {
+        const keys = p.keys || [
+          { name: 'Production API Key', prefix: 'pk_live_49f8...', created: '2026-09-01', active: true },
+          { name: 'Development Webhook', prefix: 'pk_test_88a2...', created: '2026-10-10', active: true }
+        ];
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs pb-1 border-b border-slate-100 dark:border-slate-800">
+              <span class="font-bold text-slate-700 dark:text-slate-300">API Access Tokens</span>
+              <button class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[10px]">+ Generate Key</button>
+            </div>
+            <div class="space-y-2">
+              ${keys.map(k => `
+                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
+                  <div>
+                    <div class="font-bold text-slate-800 dark:text-slate-200">${k.name}</div>
+                    <div class="font-mono text-[11px] text-slate-500">${k.prefix}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-mono text-[10px]">Copy</button>
+                    <button class="px-2 py-1 rounded bg-rose-50 dark:bg-rose-950 text-rose-600 text-[10px] font-semibold">Revoke</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'radar_chart') {
+        const categories = p.categories || ['Performance', 'Reliability', 'Security', 'Coverage', 'Usability'];
+        const values = p.values || [90, 85, 95, 80, 88];
+        const count = categories.length;
+        const radius = 65;
+        const cx = 100;
+        const cy = 100;
+        const points = values.map((val, idx) => {
+          const angle = (Math.PI * 2 / count) * idx - Math.PI / 2;
+          const r = (val / 100) * radius;
+          return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+        }).join(' ');
+
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="font-bold">${p.title || 'Multi-Dimensional Assessment'}</span>
+              <span class="font-mono text-[10px]">Radar Metric</span>
+            </div>
+            <div class="flex justify-center">
+              <svg viewBox="0 0 200 200" class="w-48 h-48 overflow-visible">
+                <circle cx="100" cy="100" r="20" fill="none" stroke="#cbd5e1" stroke-dasharray="2,2" class="dark:stroke-slate-700"/>
+                <circle cx="100" cy="100" r="45" fill="none" stroke="#cbd5e1" stroke-dasharray="2,2" class="dark:stroke-slate-700"/>
+                <circle cx="100" cy="100" r="65" fill="none" stroke="#94a3b8" class="dark:stroke-slate-600"/>
+                <polygon points="${points}" fill="rgba(99, 102, 241, 0.25)" stroke="#6366f1" stroke-width="2"/>
+                ${categories.map((cat, idx) => {
+                  const angle = (Math.PI * 2 / count) * idx - Math.PI / 2;
+                  const lx = (cx + (radius + 18) * Math.cos(angle)).toFixed(1);
+                  const ly = (cy + (radius + 18) * Math.sin(angle)).toFixed(1);
+                  return `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="8" fill="#64748b" font-weight="600">${cat}</text>`;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'heatmap_chart') {
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span class="font-bold">${p.title || 'Activity Intensity Heatmap'}</span>
+              <div class="flex items-center gap-1 text-[9px] font-mono">
+                <span>Less</span>
+                <span class="h-2 w-2 rounded bg-slate-200 dark:bg-slate-800"></span>
+                <span class="h-2 w-2 rounded bg-indigo-300"></span>
+                <span class="h-2 w-2 rounded bg-indigo-500"></span>
+                <span class="h-2 w-2 rounded bg-indigo-700"></span>
+                <span>More</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 pt-1">
+              ${Array.from({ length: 28 }).map((_, i) => {
+                const intens = (i * 7 + 13) % 4;
+                const colors = ['bg-slate-100 dark:bg-slate-800', 'bg-indigo-200 dark:bg-indigo-950', 'bg-indigo-400 dark:bg-indigo-700', 'bg-indigo-600'];
+                return `<div class="h-6 rounded ${colors[intens]} flex items-center justify-center text-[9px] font-mono text-white/80" title="Day ${i+1}: ${intens * 25}%">${i+1}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'cohort_table') {
+        const cohorts = [
+          { name: 'Aug 2026', size: '1,200', ret: ['100%', '84%', '68%', '52%', '45%'] },
+          { name: 'Sep 2026', size: '1,450', ret: ['100%', '86%', '71%', '58%'] },
+          { name: 'Oct 2026', size: '1,820', ret: ['100%', '89%', '74%'] },
+        ];
+        container.innerHTML = `
+          <div class="overflow-x-auto space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.title || 'User Retention Cohort Matrix'}</div>
+            <table class="w-full text-left text-xs font-mono">
+              <thead>
+                <tr class="text-[10px] text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-1">Cohort</th>
+                  <th class="py-1">Users</th>
+                  <th class="py-1 text-center">M0</th>
+                  <th class="py-1 text-center">M1</th>
+                  <th class="py-1 text-center">M2</th>
+                  <th class="py-1 text-center">M3</th>
+                  <th class="py-1 text-center">M4</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                ${cohorts.map(c => `
+                  <tr>
+                    <td class="py-1.5 font-bold text-slate-800 dark:text-slate-200">${c.name}</td>
+                    <td class="py-1.5 text-slate-500">${c.size}</td>
+                    ${[0, 1, 2, 3, 4].map(idx => {
+                      const val = c.ret[idx];
+                      if (!val) return '<td class="py-1.5 text-center text-slate-300">-</td>';
+                      const num = parseInt(val);
+                      const bg = num >= 80 ? 'bg-indigo-600 text-white' : num >= 60 ? 'bg-indigo-500 text-white' : num >= 45 ? 'bg-indigo-300 text-slate-900' : 'bg-slate-200 text-slate-700';
+                      return `<td class="py-1.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] ${bg}">${val}</span></td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      else if (cid === 'rating_input') {
+        const val = p.value || 4;
+        container.innerHTML = `
+          <div class="space-y-2 text-center py-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.label || 'Customer Satisfaction Rating'}</div>
+            <div class="flex items-center justify-center gap-1.5 text-2xl cursor-pointer">
+              ${[1, 2, 3, 4, 5].map(star => `
+                <span onclick="dispatchComponentAction('${node.id}', 'rate', { value: ${star} })"
+                      class="${star <= val ? 'text-amber-400 hover:scale-110' : 'text-slate-300 dark:text-slate-700 hover:text-amber-300'} transition">★</span>
+              `).join('')}
+            </div>
+            <div class="text-[11px] font-mono text-slate-400">${val} out of 5 stars</div>
+          </div>
+        `;
+      }
+      else if (cid === 'stat_card') {
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>${p.label || 'Stat'}</span>
+              <span>${p.icon || '📌'}</span>
+            </div>
+            <div class="text-2xl font-black text-slate-900 dark:text-white">${p.value || '100%'}</div>
+            <div class="text-[11px] text-slate-400">${p.subtext || 'Live metric'}</div>
+          </div>
+        `;
+      }
+      else if (cid === 'system_status_widget') {
+        const services = p.services || [
+          { name: 'Core API Gateway', status: 'operational', uptime: '99.98%' },
+          { name: 'Gemma 2 Embeddings', status: 'operational', uptime: '99.99%' },
+          { name: 'Database Replication', status: 'operational', uptime: '100%' }
+        ];
+        container.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-800 dark:text-slate-200">System Infrastructure</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400">All Operational</span>
+            </div>
+            <div class="space-y-1.5">
+              ${services.map(s => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-300">${s.name}</span>
+                  </div>
+                  <span class="font-mono text-[10px] text-slate-400">${s.uptime}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'timesheet_table') {
+        const entries = p.entries || [
+          { day: 'Mon', project: 'ACRE GenUI Core', hours: 7.5 },
+          { day: 'Tue', project: 'Multi-Instance DAG', hours: 8.0 },
+          { day: 'Wed', project: 'Component Registry (100)', hours: 8.5 }
+        ];
+        const total = entries.reduce((acc, e) => acc + (e.hours || 0), 0);
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-500 pb-1 border-b border-slate-100 dark:border-slate-800">
+              <span class="font-bold">Weekly Timesheet</span>
+              <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">Total: ${total.toFixed(1)} hrs</span>
+            </div>
+            <div class="space-y-1">
+              ${entries.map(e => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold font-mono text-slate-500 w-8">${e.day}</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${e.project}</span>
+                  </div>
+                  <span class="font-mono font-bold text-slate-900 dark:text-white">${e.hours}h</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'segmented_control') {
+        const options = p.options || ['Weekly', 'Monthly', 'Quarterly', 'Annual'];
+        const sel = p.selected || 'Monthly';
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.label || 'Frequency View'}</div>
+            <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800/80 p-1 text-xs font-semibold">
+              ${options.map(opt => `
+                <button onclick="dispatchComponentAction('${node.id}', 'select_segment', { value: '${opt}' })"
+                        class="flex-1 py-1.5 rounded-lg text-center transition ${opt === sel ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm font-bold' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      else if (cid === 'color_picker') {
+        const swatches = p.presets || ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+        const curr = p.color || '#4f46e5';
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">${p.label || 'Brand Theme Color'}</div>
+            <div class="flex items-center gap-2">
+              ${swatches.map(col => `
+                <div onclick="dispatchComponentAction('${node.id}', 'change_color', { color: '${col}' })"
+                     class="h-7 w-7 rounded-lg cursor-pointer transition hover:scale-110 shadow-sm flex items-center justify-center"
+                     style="background-color: ${col}">
+                  ${col === curr ? '<span class="text-white text-xs font-bold">✓</span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
       else {
         container.innerHTML = `
           <div class="space-y-3 text-xs">

@@ -83,6 +83,32 @@ class ReferenceDataProvider:
                 {"metric": "Server P95 Latency", "value": "0.317 ms", "delta": "-12.0%", "trend": "up", "period": "Real-time"},
                 {"metric": "Customer Churn Rate", "value": "1.2%", "delta": "-0.4%", "trend": "up", "period": "Q3 2026"},
             ],
+            "dashboard_metrics": [
+                {"metric": "Today's Money", "value": "$53k", "delta": "+55%", "comparison": "than last week", "icon": "wallet", "trend": "up"},
+                {"metric": "Today's Users", "value": "2,300", "delta": "+3%", "comparison": "than last month", "icon": "users", "trend": "up"},
+                {"metric": "New Clients", "value": "3,462", "delta": "-2%", "comparison": "than yesterday", "icon": "user-plus", "trend": "down"},
+                {"metric": "Sales", "value": "$103,430", "delta": "+5%", "comparison": "than yesterday", "icon": "shopping-cart", "trend": "up"},
+                {"metric": "Orders", "value": "1,240", "delta": "+12%", "comparison": "than last week", "icon": "package", "trend": "up"},
+            ],
+            "projects": [
+                {"id": "proj_1", "name": "Material XD Version", "budget": "$14,000", "status": "In Progress", "completion": 60, "members": ["David", "Elena"]},
+                {"id": "proj_2", "name": "Add Progress Track", "budget": "$3,000", "status": "In Progress", "completion": 10, "members": ["Sarah"]},
+                {"id": "proj_3", "name": "Fix Platform Errors", "budget": "Not set", "status": "Done", "completion": 100, "members": ["Carlos", "Elena"]},
+                {"id": "proj_4", "name": "Launch Web App", "budget": "$20,500", "status": "Done", "completion": 100, "members": ["David", "Sarah"]},
+                {"id": "proj_5", "name": "Redesign Ecommerce", "budget": "$500", "status": "In Progress", "completion": 25, "members": ["David"]},
+            ],
+            "orders_activity": [
+                {"id": "act_1", "title": "$2400, Design changes", "timestamp": "22 DEC 7:20 PM", "type": "finance", "icon": "bell"},
+                {"id": "act_2", "title": "New order #1832412", "timestamp": "21 DEC 11 PM", "type": "order", "icon": "code"},
+                {"id": "act_3", "title": "Server payments for April", "timestamp": "21 DEC 9:34 PM", "type": "server", "icon": "server"},
+                {"id": "act_4", "title": "New card added for order #4395137", "timestamp": "20 DEC 2:20 AM", "type": "payment", "icon": "credit-card"},
+                {"id": "act_5", "title": "Unlock packages for development", "timestamp": "18 DEC 4:54 AM", "type": "package", "icon": "box"},
+            ],
+            "audit_logs": [
+                {"id": "log_1", "timestamp": "2026-10-17 15:42:01", "user": "admin@acre.internal", "action": "API Key Generated", "resource": "Production Key", "ip": "192.168.1.10", "status": "success"},
+                {"id": "log_2", "timestamp": "2026-10-17 14:10:22", "user": "david@acre.internal", "action": "Role Updated", "resource": "Elena -> Systems Lead", "ip": "192.168.1.15", "status": "success"},
+                {"id": "log_3", "timestamp": "2026-10-17 12:05:49", "user": "system_worker", "action": "Schema Sync", "resource": "100 Component Registry", "ip": "127.0.0.1", "status": "success"},
+            ],
         }
 
 

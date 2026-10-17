@@ -1673,6 +1673,1154 @@ class UniversalComponentRegistry:
             example_queries=["Show my complete agenda overview", "Daily schedule summary", "Overzicht van mijn dagplanning"],
         ))
 
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY D (EXTENDED): TIME & PLANNING (Components 61 - 66)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 61. Countdown Timer
+        self.register(UniversalComponentSchema(
+            id="countdown_timer",
+            title="Countdown Timer",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Precision countdown timer with target timestamp calculation, sound alerts, pause/resume, and reset controls.",
+            supported_intents=["countdown_timer", "timer", "countdown", "timer_card", "pomodoro_timer"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["start_timer", "pause_timer", "reset_timer", "adjust_duration"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Countdown Timer"),
+                "total_seconds": UniversalPropContract(name="total_seconds", expected_type="int", default=900),
+                "duration_minutes": UniversalPropContract(name="duration_minutes", expected_type="int", default=15),
+                "remaining_seconds": UniversalPropContract(name="remaining_seconds", expected_type="int", default=900),
+                "is_running": UniversalPropContract(name="is_running", expected_type="bool", default=False),
+                "sound_alert": UniversalPropContract(name="sound_alert", expected_type="bool", default=True),
+            },
+            default_props={"title": "15-Minute Focus Timer", "total_seconds": 900, "duration_minutes": 15, "remaining_seconds": 900, "is_running": False, "sound_alert": True},
+            data_binding_shape="record",
+            accessibility_role="status",
+            example_queries=["Set a 15-minute timer", "Create a 35-minute oven countdown", "Meeting countdown 50 minutes"],
+        ))
+
+        # 62. Stopwatch
+        self.register(UniversalComponentSchema(
+            id="stopwatch",
+            title="Digital Stopwatch",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Monotonic high-precision stopwatch with elapsed millisecond tracking, start/pause, and lap recording.",
+            supported_intents=["stopwatch", "stopwatch_timer", "lap_timer", "chronometer"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["start_stopwatch", "pause_stopwatch", "record_lap", "reset_stopwatch"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Stopwatch"),
+                "elapsed_ms": UniversalPropContract(name="elapsed_ms", expected_type="int", default=0),
+                "is_running": UniversalPropContract(name="is_running", expected_type="bool", default=False),
+                "laps": UniversalPropContract(name="laps", expected_type="list", default=[]),
+            },
+            default_props={"title": "Benchmarking Stopwatch", "elapsed_ms": 0, "is_running": False, "laps": []},
+            data_binding_shape="record",
+            accessibility_role="status",
+            example_queries=["Start a stopwatch", "Precision lap timer", "Digital chronometer"],
+        ))
+
+        # 63. Pomodoro Timer
+        self.register(UniversalComponentSchema(
+            id="pomodoro_timer",
+            title="Pomodoro Productivity Clock",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Structured interval timer alternating between focused work blocks, short rests, and long breaks with session tallies.",
+            supported_intents=["pomodoro_timer", "pomodoro", "focus_clock", "productivity_timer"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["start_phase", "skip_phase", "reset_session"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Pomodoro Focus"),
+                "work_minutes": UniversalPropContract(name="work_minutes", expected_type="int", default=25),
+                "break_minutes": UniversalPropContract(name="break_minutes", expected_type="int", default=5),
+                "long_break_minutes": UniversalPropContract(name="long_break_minutes", expected_type="int", default=15),
+                "session_count": UniversalPropContract(name="session_count", expected_type="int", default=1),
+                "current_phase": UniversalPropContract(name="current_phase", expected_type="str", default="work", allowed_values=["work", "short_break", "long_break"]),
+            },
+            default_props={"title": "Sprint Focus Clock", "work_minutes": 25, "break_minutes": 5, "long_break_minutes": 15, "session_count": 2, "current_phase": "work"},
+            data_binding_shape="record",
+            accessibility_role="status",
+            example_queries=["Start a pomodoro timer", "25 minute work interval with 5 min break", "Focus productivity clock"],
+        ))
+
+        # 64. Timezone Multi-Clock
+        self.register(UniversalComponentSchema(
+            id="timezone_clock",
+            title="World Timezone Multi-Clock",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Multi-city international clock display calculating wall-clock times, active working hours, and UTC offsets.",
+            supported_intents=["timezone_clock", "world_clock", "timezones", "international_time"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["add_timezone", "remove_timezone"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Global Team Timezones"),
+                "clocks": UniversalPropContract(name="clocks", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Global Engineering Hubs",
+                "clocks": [
+                    {"city": "Amsterdam", "timezone": "Europe/Amsterdam", "time": "17:30", "utc_offset": "+02:00", "is_primary": True},
+                    {"city": "San Francisco", "timezone": "America/Los_Angeles", "time": "08:30", "utc_offset": "-07:00", "is_primary": False},
+                    {"city": "Tokyo", "timezone": "Asia/Tokyo", "time": "00:30", "utc_offset": "+09:00", "is_primary": False},
+                    {"city": "London", "timezone": "Europe/London", "time": "16:30", "utc_offset": "+01:00", "is_primary": False},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show world clock for team", "Compare time in Amsterdam, London and Tokyo", "Timezone clock"],
+        ))
+
+        # 65. Date Range Picker
+        self.register(UniversalComponentSchema(
+            id="date_range_picker",
+            title="Date Range Filter",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Interactive dual calendar date-range selector with quick presets (Today, Last 7 Days, Month to Date) for filtering dashboards.",
+            supported_intents=["date_range_picker", "date_range", "date_filter", "time_window"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["select_range", "apply_preset"],
+            props={
+                "start_date": UniversalPropContract(name="start_date", expected_type="str", default="2026-10-01"),
+                "end_date": UniversalPropContract(name="end_date", expected_type="str", default="2026-10-17"),
+                "selected_preset": UniversalPropContract(name="selected_preset", expected_type="str", default="Month to Date"),
+                "presets": UniversalPropContract(name="presets", expected_type="list", default=["Today", "Last 7 Days", "Last 30 Days", "Month to Date", "Year to Date"]),
+            },
+            default_props={"start_date": "2026-10-01", "end_date": "2026-10-17", "selected_preset": "Month to Date", "presets": ["Today", "Last 7 Days", "Last 30 Days", "Month to Date", "Year to Date"]},
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Filter by date range", "Select last 30 days", "Date range selector for report"],
+        ))
+
+        # 66. Time Tracking Sheet
+        self.register(UniversalComponentSchema(
+            id="time_tracking_sheet",
+            title="Time Tracking Ledger",
+            category="productivity",
+            family=ComponentFamily.PRODUCTIVITY,
+            semantic_description="Tabular time-tracking sheet recording project task durations, billable statuses, hourly rates, and summary totals.",
+            supported_intents=["time_tracking_sheet", "timesheet", "time_tracking", "log_hours"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["add_entry", "toggle_billable"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Weekly Timesheet"),
+                "total_hours": UniversalPropContract(name="total_hours", expected_type="float", default=38.5),
+                "entries": UniversalPropContract(name="entries", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "October Sprint Time Log",
+                "total_hours": 34.5,
+                "entries": [
+                    {"task": "ACRE Generative UI Multi-Instance Engine", "project": "ACRE Core", "hours": 14.5, "billable": True, "date": "Oct 16"},
+                    {"task": "Component Registry 100-Schema Expansion", "project": "ACRE Core", "hours": 12.0, "billable": True, "date": "Oct 17"},
+                    {"task": "Playwright Headless Browser Testing", "project": "QA & Test", "hours": 8.0, "billable": True, "date": "Oct 17"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show my weekly timesheet", "Log hours for project", "Time tracking overview"],
+        ))
+
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY F (EXTENDED): SAAS LAYOUT & NAVIGATION (Components 67 - 72)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 67. Sidebar Navigation
+        self.register(UniversalComponentSchema(
+            id="sidebar_navigation",
+            title="SaaS Sidebar Navigation",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Vertical application navigation sidebar with brand header, categorized menu items, icon glyphs, badge indicators, and active route states.",
+            supported_intents=["sidebar_navigation", "sidebar", "nav_menu", "app_sidebar", "sidebar_nav"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["navigate_route"],
+            props={
+                "brand_name": UniversalPropContract(name="brand_name", expected_type="str", default="ACRE Platform"),
+                "brand_logo": UniversalPropContract(name="brand_logo", expected_type="str", default="⚡"),
+                "items": UniversalPropContract(name="items", expected_type="list", default=[]),
+                "account_pages": UniversalPropContract(name="account_pages", expected_type="list", default=[]),
+            },
+            default_props={
+                "brand_name": "ACRE Dashboard",
+                "brand_logo": "⚡",
+                "items": [
+                    {"id": "nav_dash", "label": "Dashboard", "icon": "layout-dashboard", "href": "/dashboard", "active": True},
+                    {"id": "nav_tables", "label": "Tables & Records", "icon": "table", "href": "/tables", "active": False},
+                    {"id": "nav_billing", "label": "Billing & Plans", "icon": "credit-card", "href": "/billing", "active": False},
+                    {"id": "nav_analytics", "label": "Analytics", "icon": "bar-chart", "href": "/analytics", "active": False, "badge": "New"},
+                    {"id": "nav_notifications", "label": "Notifications", "icon": "bell", "href": "/notifications", "active": False, "badge": "4"},
+                ],
+                "account_pages": [
+                    {"id": "nav_profile", "label": "User Profile", "icon": "user", "href": "/profile"},
+                    {"id": "nav_settings", "label": "Settings", "icon": "settings", "href": "/settings"},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="navigation",
+            example_queries=["Add a sidebar navigation menu", "SaaS admin dashboard layout with navigation", "Linker navigatiemenu"],
+        ))
+
+        # 68. Top Navigation Header
+        self.register(UniversalComponentSchema(
+            id="top_navigation",
+            title="Top Navigation Header",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Horizontal application header bar providing hierarchical breadcrumb trails, global search input, quick action icons, and notification alerts.",
+            supported_intents=["top_navigation", "navbar", "header_nav", "app_header"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["search_global", "toggle_notifications"],
+            props={
+                "page_title": UniversalPropContract(name="page_title", expected_type="str", default="Dashboard"),
+                "breadcrumbs": UniversalPropContract(name="breadcrumbs", expected_type="list", default=[]),
+                "search_placeholder": UniversalPropContract(name="search_placeholder", expected_type="str", default="Type here to search..."),
+                "user_name": UniversalPropContract(name="user_name", expected_type="str", default="Admin"),
+                "notifications_count": UniversalPropContract(name="notifications_count", expected_type="int", default=3),
+            },
+            default_props={
+                "page_title": "Overview Dashboard",
+                "breadcrumbs": [{"label": "Pages", "href": "#"}, {"label": "Dashboard", "href": "#"}],
+                "search_placeholder": "Search metrics, users, transactions...",
+                "user_name": "Bernd",
+                "notifications_count": 3
+            },
+            data_binding_shape="record",
+            accessibility_role="banner",
+            example_queries=["Add top navbar with breadcrumbs", "Application header with search bar", "Navigatie header bovenin"],
+        ))
+
+        # 69. Command Palette
+        self.register(UniversalComponentSchema(
+            id="command_palette",
+            title="Command Palette (Cmd+K)",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Spotlight search and fast-action command palette modal with keyboard navigation, shortcuts, and grouped recommendations.",
+            supported_intents=["command_palette", "quick_search", "spotlight", "command_k"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["execute_command"],
+            props={
+                "placeholder": UniversalPropContract(name="placeholder", expected_type="str", default="Type a command or search..."),
+                "recent_commands": UniversalPropContract(name="recent_commands", expected_type="list", default=[]),
+                "is_open": UniversalPropContract(name="is_open", expected_type="bool", default=True),
+            },
+            default_props={
+                "placeholder": "What would you like to do?",
+                "recent_commands": [
+                    {"title": "Create New Task", "category": "Productivity", "shortcut": "⌘N"},
+                    {"title": "Export Monthly Revenue Report", "category": "Finance", "shortcut": "⌘E"},
+                    {"title": "Toggle Dark Mode", "category": "Preferences", "shortcut": "⌘D"},
+                    {"title": "Open Server Health Monitor", "category": "System", "shortcut": "⌘H"},
+                ],
+                "is_open": True
+            },
+            data_binding_shape="record",
+            accessibility_role="dialog",
+            example_queries=["Show command palette", "Cmd+K search modal", "Snelzoekvenster met shortcuts"],
+        ))
+
+        # 70. User Account Menu
+        self.register(UniversalComponentSchema(
+            id="user_account_menu",
+            title="User Account & Profile Menu",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Compact user account widget with avatar, status badge, organization role, and quick settings menu items.",
+            supported_intents=["user_account_menu", "account_menu", "user_dropdown", "profile_menu"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["select_menu_item"],
+            props={
+                "user_name": UniversalPropContract(name="user_name", expected_type="str", default="David Miller"),
+                "user_email": UniversalPropContract(name="user_email", expected_type="str", default="david@example.com"),
+                "avatar_url": UniversalPropContract(name="avatar_url", expected_type="str", default=""),
+                "role": UniversalPropContract(name="role", expected_type="str", default="Administrator"),
+                "menu_items": UniversalPropContract(name="menu_items", expected_type="list", default=[]),
+            },
+            default_props={
+                "user_name": "Elena Rostova",
+                "user_email": "elena.rostova@enterprise.com",
+                "role": "Lead Architect (Admin)",
+                "menu_items": [
+                    {"label": "Account Settings", "icon": "user"},
+                    {"label": "API Keys & Security", "icon": "key"},
+                    {"label": "Billing & Invoices", "icon": "credit-card"},
+                    {"label": "Sign Out", "icon": "log-out", "danger": True},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["User account menu widget", "Profile dropdown with settings", "Gebruikersmenu met rol en avatar"],
+        ))
+
+        # 71. Split Pane
+        self.register(UniversalComponentSchema(
+            id="split_pane",
+            title="Split Pane Layout Container",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Two-pane resizable layout container dividing workspace area horizontally or vertically with adjustable ratios.",
+            supported_intents=["split_pane", "split_view", "two_pane", "dual_pane"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["adjust_split"],
+            props={
+                "orientation": UniversalPropContract(name="orientation", expected_type="str", default="horizontal", allowed_values=["horizontal", "vertical"]),
+                "split_ratio": UniversalPropContract(name="split_ratio", expected_type="float", default=0.5),
+                "left_title": UniversalPropContract(name="left_title", expected_type="str", default="Primary View"),
+                "right_title": UniversalPropContract(name="right_title", expected_type="str", default="Secondary View"),
+            },
+            default_props={"orientation": "horizontal", "split_ratio": 0.5, "left_title": "Source Document", "right_title": "Generated SceneGraph"},
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Split screen workspace", "Dual pane comparison view", "Horizontaal gesplitst scherm"],
+        ))
+
+        # 72. Resizable Grid
+        self.register(UniversalComponentSchema(
+            id="resizable_grid",
+            title="Dynamic Dashboard Grid",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Configurable multi-column dashboard grid supporting responsive breakpoints, drag-and-drop tiles, and custom row heights.",
+            supported_intents=["resizable_grid", "dashboard_grid", "layout_grid", "flexible_grid"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["reorder_tiles"],
+            props={
+                "columns": UniversalPropContract(name="columns", expected_type="int", default=4),
+                "gap": UniversalPropContract(name="gap", expected_type="int", default=6),
+                "panels": UniversalPropContract(name="panels", expected_type="list", default=[]),
+            },
+            default_props={
+                "columns": 4,
+                "gap": 6,
+                "panels": [
+                    {"id": "p1", "title": "Revenue Stats", "col_span": 2},
+                    {"id": "p2", "title": "Active Users", "col_span": 2},
+                    {"id": "p3", "title": "Conversion Funnel", "col_span": 4},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Flexible dashboard grid", "4-column analytics layout", "Dynamisch grid voor widgets"],
+        ))
+
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY B (EXTENDED): ADVANCED DATA & ANALYTICS (Components 73 - 79)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 73. Heatmap Chart
+        self.register(UniversalComponentSchema(
+            id="heatmap_chart",
+            title="Activity Heatmap Matrix",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Two-dimensional matrix intensity map visualizing activity density across days of the week and hours of the day.",
+            supported_intents=["heatmap_chart", "heatmap", "activity_matrix", "density_map"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["hover_cell"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="User Activity Heatmap"),
+                "x_labels": UniversalPropContract(name="x_labels", expected_type="list", default=[]),
+                "y_labels": UniversalPropContract(name="y_labels", expected_type="list", default=[]),
+                "matrix_data": UniversalPropContract(name="matrix_data", expected_type="list", default=[]),
+                "color_scale": UniversalPropContract(name="color_scale", expected_type="str", default="indigo"),
+            },
+            default_props={
+                "title": "Hourly Traffic Density",
+                "x_labels": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"],
+                "y_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                "matrix_data": [
+                    [12, 5, 45, 92, 85, 34],
+                    [15, 8, 52, 98, 91, 40],
+                    [10, 6, 48, 95, 88, 38],
+                    [14, 7, 50, 96, 89, 42],
+                    [18, 9, 60, 105, 95, 55],
+                    [25, 12, 35, 68, 75, 60],
+                    [20, 10, 30, 62, 70, 50],
+                ],
+                "color_scale": "emerald"
+            },
+            data_binding_shape="matrix",
+            accessibility_role="table",
+            example_queries=["Show activity heatmap by hour", "Traffic density heatmap", "Uurlijkse heatmap van activiteit"],
+        ))
+
+        # 74. Radar Chart
+        self.register(UniversalComponentSchema(
+            id="radar_chart",
+            title="Radar / Spider Chart",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Multi-axis polar spider chart comparing multi-dimensional capability scores or performance metrics against benchmarks.",
+            supported_intents=["radar_chart", "spider_chart", "polar_chart", "multivariate_chart"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=[],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Skill & Performance Radar"),
+                "categories": UniversalPropContract(name="categories", expected_type="list", default=[]),
+                "series": UniversalPropContract(name="series", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "System Architecture Capabilities",
+                "categories": ["Throughput", "Latency", "Reasoning", "Robustness", "Scalability", "Security"],
+                "series": [
+                    {"name": "ACRE v7.0", "values": [95, 98, 92, 96, 90, 94]},
+                    {"name": "Baseline Model", "values": [65, 70, 60, 75, 70, 80]},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Show radar chart of capabilities", "Spider diagram comparing performance", "Radargrafiek van vaardigheden"],
+        ))
+
+        # 75. Treemap Chart
+        self.register(UniversalComponentSchema(
+            id="treemap_chart",
+            title="Hierarchical Treemap",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Proportional area tile map displaying hierarchical category spending, disk allocations, or market capitalization sizes.",
+            supported_intents=["treemap_chart", "treemap", "tile_map", "proportional_area"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["drilldown_tile"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Resource Allocation Treemap"),
+                "categories": UniversalPropContract(name="categories", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Cloud Infrastructure Cost Breakdown",
+                "categories": [
+                    {"name": "Compute (EC2)", "value": 14500, "percentage": "45%", "color": "bg-indigo-600"},
+                    {"name": "Storage (S3)", "value": 7200, "percentage": "22%", "color": "bg-sky-500"},
+                    {"name": "Databases (RDS)", "value": 5400, "percentage": "17%", "color": "bg-emerald-500"},
+                    {"name": "Networking (CDN)", "value": 3200, "percentage": "10%", "color": "bg-amber-500"},
+                    {"name": "Security & WAF", "value": 1900, "percentage": "6%", "color": "bg-rose-500"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show treemap of budget distribution", "Hierarchical cost treemap", "Treemap van kostenverdeling"],
+        ))
+
+        # 76. Cohort Retention Table
+        self.register(UniversalComponentSchema(
+            id="cohort_table",
+            title="User Retention Cohort Table",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="SaaS retention grid tracking user retention percentages across sequential months for onboarding cohorts.",
+            supported_intents=["cohort_table", "retention_table", "cohort_analysis", "retention_matrix"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=[],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Monthly Retention Cohorts"),
+                "cohorts": UniversalPropContract(name="cohorts", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "SaaS Subscription Cohorts (2026)",
+                "cohorts": [
+                    {"cohort": "May 2026", "users": 1200, "m0": 100, "m1": 78, "m2": 65, "m3": 58, "m4": 54},
+                    {"cohort": "Jun 2026", "users": 1450, "m0": 100, "m1": 82, "m2": 70, "m3": 62, "m4": None},
+                    {"cohort": "Jul 2026", "users": 1600, "m0": 100, "m1": 85, "m2": 74, "m3": None, "m4": None},
+                    {"cohort": "Aug 2026", "users": 1820, "m0": 100, "m1": 88, "m2": None, "m3": None, "m4": None},
+                    {"cohort": "Sep 2026", "users": 2100, "m0": 100, "m1": None, "m2": None, "m3": None, "m4": None},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show cohort retention table", "Customer retention matrix", "Cohortentabel van gebruikersbehoud"],
+        ))
+
+        # 77. Pivot Table
+        self.register(UniversalComponentSchema(
+            id="pivot_table",
+            title="Multi-Dimensional Pivot Table",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Interactive cross-tabulation pivot table summarizing multi-dimensional categorical data with row/column totals.",
+            supported_intents=["pivot_table", "cross_tab", "summary_matrix", "pivot_grid"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["switch_dimension"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Sales by Region and Product"),
+                "row_dimension": UniversalPropContract(name="row_dimension", expected_type="str", default="Region"),
+                "col_dimension": UniversalPropContract(name="col_dimension", expected_type="str", default="Category"),
+                "rows": UniversalPropContract(name="rows", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Regional Revenue by Product Family",
+                "row_dimension": "Region",
+                "col_dimension": "Quarter",
+                "rows": [
+                    {"label": "North America", "q1": "$42,000", "q2": "$48,500", "q3": "$54,200", "total": "$144,700"},
+                    {"label": "Europe (EMEA)", "q1": "$36,500", "q2": "$39,200", "q3": "$44,800", "total": "$120,500"},
+                    {"label": "Asia-Pacific", "q1": "$28,000", "q2": "$32,400", "q3": "$38,100", "total": "$98,500"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show pivot table of sales", "Cross-tabulation by region and quarter", "Draaitabel van omzet"],
+        ))
+
+        # 78. Metric Trend Grid
+        self.register(UniversalComponentSchema(
+            id="metric_trend_grid",
+            title="Metric Trend Grid with Sparklines",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Compact dashboard multi-card grid presenting key performance indicators alongside micro SVG sparkline trends.",
+            supported_intents=["metric_trend_grid", "sparkline_grid", "kpi_trends", "stats_grid"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=[],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Key SaaS Metrics"),
+                "metrics": UniversalPropContract(name="metrics", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Platform Vital Signs",
+                "metrics": [
+                    {"title": "MRR", "value": "$84,250", "change": "+8.4%", "is_positive": True, "points": [50, 55, 62, 68, 74, 84]},
+                    {"title": "Active Users", "value": "12,450", "change": "+14.2%", "is_positive": True, "points": [8, 9, 10, 11, 12, 12.4]},
+                    {"title": "API Error Rate", "value": "0.04%", "change": "-0.02%", "is_positive": True, "points": [0.12, 0.09, 0.08, 0.06, 0.05, 0.04]},
+                    {"title": "Avg Response Time", "value": "42 ms", "change": "-18%", "is_positive": True, "points": [65, 58, 52, 48, 45, 42]},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show metric grid with sparklines", "SaaS KPI trends overview", "Statistieken raster met trendlijnen"],
+        ))
+
+        # 79. Conversion Funnel Chart
+        self.register(UniversalComponentSchema(
+            id="funnel_chart",
+            title="Conversion Funnel Chart",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Stepped pipeline conversion funnel displaying visitor volume, qualification rates, and stage drop-off percentages.",
+            supported_intents=["funnel_chart", "funnel", "conversion_funnel", "sales_funnel"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=[],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Sign-up Conversion Funnel"),
+                "stages": UniversalPropContract(name="stages", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Marketing to Customer Funnel",
+                "stages": [
+                    {"name": "Website Visitors", "count": 25000, "conversion_pct": "100%", "dropoff_pct": "0%"},
+                    {"name": "Sign-ups (Free Trial)", "count": 4200, "conversion_pct": "16.8%", "dropoff_pct": "-83.2%"},
+                    {"name": "Activated Workspaces", "count": 2800, "conversion_pct": "11.2%", "dropoff_pct": "-33.3%"},
+                    {"name": "Paid Subscriptions", "count": 950, "conversion_pct": "3.8%", "dropoff_pct": "-66.1%"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show marketing conversion funnel", "Sales pipeline funnel chart", "Conversietrechter grafiek"],
+        ))
+
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY A & D (EXTENDED): FILES, MEDIA & EDITORS (Components 80 - 85)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 80. File Tree
+        self.register(UniversalComponentSchema(
+            id="file_tree",
+            title="Hierarchical File Tree",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Collapsible nested directory tree representing project folder structures, file types, and sizes with selection state.",
+            supported_intents=["file_tree", "directory_tree", "folder_view", "project_tree"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["toggle_folder", "select_file"],
+            props={
+                "root_name": UniversalPropContract(name="root_name", expected_type="str", default="project-root"),
+                "nodes": UniversalPropContract(name="nodes", expected_type="list", default=[]),
+            },
+            default_props={
+                "root_name": "acre-generative-ui",
+                "nodes": [
+                    {"name": "src", "type": "folder", "is_expanded": True, "children": [
+                        {"name": "universal_grounder.py", "type": "file", "size": "34 KB"},
+                        {"name": "component_registry.py", "type": "file", "size": "108 KB"},
+                        {"name": "scene_graph.py", "type": "file", "size": "12 KB"},
+                    ]},
+                    {"name": "tests", "type": "folder", "is_expanded": False, "children": [
+                        {"name": "test_genui_browser_e2e.py", "type": "file", "size": "8 KB"},
+                    ]},
+                    {"name": "package.json", "type": "file", "size": "1.2 KB"},
+                    {"name": "README.md", "type": "file", "size": "4.8 KB"},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="tree",
+            example_queries=["Show project file tree", "Directory structure view", "Mappenstructuur en bestandenboom"],
+        ))
+
+        # 81. Image Gallery
+        self.register(UniversalComponentSchema(
+            id="image_gallery",
+            title="Image Asset Gallery",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Responsive multi-image thumbnail grid with lightbox preview, aspect-ratio clipping, and caption tags.",
+            supported_intents=["image_gallery", "gallery", "photo_grid", "media_gallery"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["select_image"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Project Image Gallery"),
+                "images": UniversalPropContract(name="images", expected_type="list", default=[]),
+                "selected_index": UniversalPropContract(name="selected_index", expected_type="int", default=0),
+            },
+            default_props={
+                "title": "UI Design Concepts & Screenshots",
+                "selected_index": 0,
+                "images": [
+                    {"url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&auto=format&fit=crop&q=60", "caption": "Executive SaaS Dashboard", "tag": "Dashboard"},
+                    {"url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&auto=format&fit=crop&q=60", "caption": "Financial Performance Charts", "tag": "Analytics"},
+                    {"url": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500&auto=format&fit=crop&q=60", "caption": "Modern Workspace Layout", "tag": "Workspace"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show image gallery of designs", "Photo thumbnail grid", "Afbeeldingengalerij van concepten"],
+        ))
+
+        # 82. Audio Player Bar
+        self.register(UniversalComponentSchema(
+            id="audio_player",
+            title="Audio Player Bar",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Compact media audio player with scrub timeline, waveform preview, play/pause, volume control, and track metadata.",
+            supported_intents=["audio_player", "audio", "sound_player", "podcast_player"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["play_audio", "pause_audio", "seek_audio"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Audio Recording"),
+                "artist": UniversalPropContract(name="artist", expected_type="str", default="ACRE Media"),
+                "duration_seconds": UniversalPropContract(name="duration_seconds", expected_type="int", default=184),
+                "current_time": UniversalPropContract(name="current_time", expected_type="int", default=42),
+                "is_playing": UniversalPropContract(name="is_playing", expected_type="bool", default=False),
+            },
+            default_props={"title": "Client Debrief - Sprint 42", "artist": "Elena & Bernd", "duration_seconds": 210, "current_time": 45, "is_playing": False},
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Audio player for meeting recording", "Play audio memo", "Audiospeler voor vergaderopname"],
+        ))
+
+        # 83. Video Player
+        self.register(UniversalComponentSchema(
+            id="video_player",
+            title="Responsive Video Player",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Responsive video playback frame supporting play/pause, progress timeline, fullscreen, and resolution selectors.",
+            supported_intents=["video_player", "video", "media_player", "video_embed"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["toggle_play", "toggle_fullscreen"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Video Stream"),
+                "source_url": UniversalPropContract(name="source_url", expected_type="str", default=""),
+                "duration": UniversalPropContract(name="duration", expected_type="str", default="04:15"),
+                "is_playing": UniversalPropContract(name="is_playing", expected_type="bool", default=False),
+                "resolution": UniversalPropContract(name="resolution", expected_type="str", default="1080p"),
+            },
+            default_props={"title": "ACRE Generative UI Demonstration", "source_url": "", "duration": "03:45", "is_playing": False, "resolution": "1080p 60fps"},
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Show video player with demo", "Video walkthrough player", "Videospeler voor demo"],
+        ))
+
+        # 84. Code Editor Box
+        self.register(UniversalComponentSchema(
+            id="code_editor",
+            title="Monospace Code Editor Box",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Monospace code viewer/editor with syntax language pills, line numbering, copy button, and editable code buffer.",
+            supported_intents=["code_editor", "code_snippet", "code_box", "code_viewer"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["copy_code", "edit_code"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Source Code"),
+                "language": UniversalPropContract(name="language", expected_type="str", default="python"),
+                "code": UniversalPropContract(name="code", expected_type="str", default=""),
+                "line_numbers": UniversalPropContract(name="line_numbers", expected_type="bool", default=True),
+                "read_only": UniversalPropContract(name="read_only", expected_type="bool", default=True),
+            },
+            default_props={
+                "title": "universal_grounder.py",
+                "language": "python",
+                "line_numbers": True,
+                "read_only": True,
+                "code": "def ground_instances(graph, registry):\n    \"\"\"Multi-instance semantic grounding.\"\"\"\n    instances = []\n    for metric in graph.get_metrics():\n        instances.append(create_kpi_card(metric))\n    return instances"
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Show code snippet in python", "Code editor box with line numbers", "Codeblok met kopieerknop"],
+        ))
+
+        # 85. Markdown Document Editor
+        self.register(UniversalComponentSchema(
+            id="markdown_editor",
+            title="Markdown Document Editor",
+            category="information",
+            family=ComponentFamily.INFORMATION,
+            semantic_description="Dual-pane or split prose Markdown editor with live formatting preview, word count counter, and toolbar actions.",
+            supported_intents=["markdown_editor", "markdown_viewer", "document_editor", "prose_editor"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["switch_mode", "update_content"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Documentation Editor"),
+                "content": UniversalPropContract(name="content", expected_type="str", default=""),
+                "mode": UniversalPropContract(name="mode", expected_type="str", default="split", allowed_values=["split", "edit", "preview"]),
+                "word_count": UniversalPropContract(name="word_count", expected_type="int", default=120),
+            },
+            default_props={
+                "title": "Release Notes (v7.0-GA)",
+                "mode": "split",
+                "word_count": 85,
+                "content": "# ACRE Generative UI v7.0\n\n- Support for **100 declarative components**\n- Multi-instance **SaaS dashboard** composition\n- Zero language-specific heuristics"
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Markdown document editor", "Write release notes in markdown", "Markdown editor met live preview"],
+        ))
+
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY C (EXTENDED): INTERACTIVE CONTROLS (Components 86 - 92)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 86. Color Picker
+        self.register(UniversalComponentSchema(
+            id="color_picker",
+            title="Color Palette Picker",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Hex and RGB color palette selector providing preset theme swatches, custom hex input, and live color previews.",
+            supported_intents=["color_picker", "color_select", "theme_color", "palette"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["select_color"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="Brand Accent Color"),
+                "selected_color": UniversalPropContract(name="selected_color", expected_type="str", default="#4f46e5"),
+                "palette_presets": UniversalPropContract(name="palette_presets", expected_type="list", default=[]),
+                "format": UniversalPropContract(name="format", expected_type="str", default="hex"),
+            },
+            default_props={
+                "label": "Primary Accent Color",
+                "selected_color": "#4f46e5",
+                "format": "hex",
+                "palette_presets": ["#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#1e293b"]
+            },
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Select brand color", "Color picker widget", "Kleurkiezer voor thema"],
+        ))
+
+        # 87. Rating Input
+        self.register(UniversalComponentSchema(
+            id="rating_input",
+            title="Star Rating Control",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Interactive 5-star customer review rating input with half-star precision, score label, and total review count.",
+            supported_intents=["rating_input", "star_rating", "rating", "review_stars"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["set_rating"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="Customer Satisfaction Rating"),
+                "value": UniversalPropContract(name="value", expected_type="float", default=4.5),
+                "max_stars": UniversalPropContract(name="max_stars", expected_type="int", default=5),
+                "allow_half": UniversalPropContract(name="allow_half", expected_type="bool", default=True),
+                "review_count": UniversalPropContract(name="review_count", expected_type="int", default=128),
+            },
+            default_props={"label": "Platform Satisfaction Score", "value": 4.8, "max_stars": 5, "allow_half": True, "review_count": 256},
+            data_binding_shape="record",
+            accessibility_role="region",
+            example_queries=["Customer star rating input", "Rate satisfaction out of 5 stars", "Beoordelingssterren invoer"],
+        ))
+
+        # 88. Tag Input Chips
+        self.register(UniversalComponentSchema(
+            id="tag_input",
+            title="Tag Input Chips",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Interactive chip badge tag editor supporting dynamic addition on Enter, individual chip removal, and maximum count limits.",
+            supported_intents=["tag_input", "tags", "chip_input", "badge_input"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["add_tag", "remove_tag"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="Tags & Categories"),
+                "tags": UniversalPropContract(name="tags", expected_type="list", default=[]),
+                "placeholder": UniversalPropContract(name="placeholder", expected_type="str", default="Add a tag and press Enter..."),
+                "max_tags": UniversalPropContract(name="max_tags", expected_type="int", default=10),
+            },
+            default_props={
+                "label": "Article Categories",
+                "placeholder": "Add tag...",
+                "max_tags": 8,
+                "tags": ["Engineering", "SaaS", "GenerativeUI", "Architecture"]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Tag input field", "Add tags to project", "Labels en tags toevoegen"],
+        ))
+
+        # 89. Segmented Control Switcher
+        self.register(UniversalComponentSchema(
+            id="segmented_control",
+            title="Segmented Pill Control",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Modern segmented pill button switch enabling mutual exclusion choice between 2 to 5 options with instant state transitions.",
+            supported_intents=["segmented_control", "pill_switch", "view_toggle", "mode_selector"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["select_segment"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="View Mode"),
+                "options": UniversalPropContract(name="options", expected_type="list", default=[]),
+                "selected_id": UniversalPropContract(name="selected_id", expected_type="str", default="monthly"),
+            },
+            default_props={
+                "label": "Aggregation Period",
+                "selected_id": "monthly",
+                "options": [
+                    {"id": "daily", "label": "Daily"},
+                    {"id": "weekly", "label": "Weekly"},
+                    {"id": "monthly", "label": "Monthly"},
+                    {"id": "quarterly", "label": "Quarterly"},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="radiogroup",
+            example_queries=["Segmented pill control for period", "Switch between daily weekly monthly", "Pill schakelaar voor weergave"],
+        ))
+
+        # 90. Range Slider
+        self.register(UniversalComponentSchema(
+            id="range_slider",
+            title="Numeric Range Slider",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Dual-thumb or single-thumb slider control selecting bounded numeric values across a continuous range with units.",
+            supported_intents=["range_slider", "slider", "interval_slider", "numeric_range"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["update_slider_value"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="Price Range Filter"),
+                "min_val": UniversalPropContract(name="min_val", expected_type="float", default=0.0),
+                "max_val": UniversalPropContract(name="max_val", expected_type="float", default=1000.0),
+                "step": UniversalPropContract(name="step", expected_type="float", default=10.0),
+                "current_min": UniversalPropContract(name="current_min", expected_type="float", default=50.0),
+                "current_max": UniversalPropContract(name="current_max", expected_type="float", default=650.0),
+                "unit": UniversalPropContract(name="unit", expected_type="str", default="€"),
+            },
+            default_props={"label": "Monthly Budget Allowance", "min_val": 0.0, "max_val": 5000.0, "step": 50.0, "current_min": 500.0, "current_max": 3500.0, "unit": "€"},
+            data_binding_shape="record",
+            accessibility_role="slider",
+            example_queries=["Budget range slider", "Slider from 0 to 1000 euro", "Bereik schuifregelaar"],
+        ))
+
+        # 91. Combobox Autocomplete
+        self.register(UniversalComponentSchema(
+            id="combobox_autocomplete",
+            title="Typeahead Combobox Select",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Searchable select input with typeahead dropdown autocomplete, keyboard arrow navigation, and subtitle pills.",
+            supported_intents=["combobox_autocomplete", "autocomplete", "combobox", "search_select"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["select_combobox_item"],
+            props={
+                "label": UniversalPropContract(name="label", expected_type="str", default="Assignee"),
+                "placeholder": UniversalPropContract(name="placeholder", expected_type="str", default="Search team member..."),
+                "selected_id": UniversalPropContract(name="selected_id", expected_type="str", default=""),
+                "items": UniversalPropContract(name="items", expected_type="list", default=[]),
+            },
+            default_props={
+                "label": "Project Lead Selection",
+                "placeholder": "Type name or department...",
+                "selected_id": "usr_2",
+                "items": [
+                    {"id": "usr_1", "label": "David Miller", "subtext": "Frontend Lead (david@example.com)"},
+                    {"id": "usr_2", "label": "Elena Rostova", "subtext": "Systems Architect (elena@example.com)"},
+                    {"id": "usr_3", "label": "Carlos Gomez", "subtext": "Semantics Engineer (carlos@example.com)"},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="combobox",
+            example_queries=["Autocomplete search dropdown", "Typeahead selector for contacts", "Zoekbare selectiebox"],
+        ))
+
+        # 92. Reorderable Priority List
+        self.register(UniversalComponentSchema(
+            id="reorderable_list",
+            title="Reorderable Priority List",
+            category="forms",
+            family=ComponentFamily.FORMS,
+            semantic_description="Interactive reorderable list allowing items to be shifted up, down, or dragged to adjust priority hierarchy.",
+            supported_intents=["reorderable_list", "sortable_list", "priority_order", "rank_items"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["move_item_up", "move_item_down"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Sprint Priority Ranking"),
+                "items": UniversalPropContract(name="items", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Release Roadmap Priorities",
+                "items": [
+                    {"id": "it_1", "text": "Multi-Instance Grounding Engine", "badge": "P0", "order": 1},
+                    {"id": "it_2", "text": "100-Component Universal Registry", "badge": "P0", "order": 2},
+                    {"id": "it_3", "text": "Playwright Headless Browser Test Suite", "badge": "P1", "order": 3},
+                    {"id": "it_4", "text": "Documentation & Performance Benchmarks", "badge": "P2", "order": 4},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="list",
+            example_queries=["Reorderable priority list", "Rank tasks by priority", "Rangschikbare prioriteitenlijst"],
+        ))
+
+        # ═══════════════════════════════════════════════════════════════════
+        # FAMILY F (EXTENDED): SAAS WORKFLOWS & GOVERNANCE (Components 93 - 100)
+        # ═══════════════════════════════════════════════════════════════════
+
+        # 93. Audit Log
+        self.register(UniversalComponentSchema(
+            id="audit_log",
+            title="Security & System Audit Log",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Chronological security audit trail recording system events, authenticated user actions, IP addresses, and outcome status.",
+            supported_intents=["audit_log", "security_log", "activity_audit", "system_log"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["filter_logs", "export_logs"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Security Audit Trail"),
+                "logs": UniversalPropContract(name="logs", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Enterprise System Audit Trail",
+                "logs": [
+                    {"timestamp": "2026-10-17 15:42:01", "user": "admin@acre.internal", "action": "API Key Generated", "resource": "Production Key", "ip": "192.168.1.10", "status": "success"},
+                    {"timestamp": "2026-10-17 14:10:22", "user": "david@acre.internal", "action": "Role Updated", "resource": "Elena -> Systems Lead", "ip": "192.168.1.15", "status": "success"},
+                    {"timestamp": "2026-10-17 12:05:49", "user": "system_worker", "action": "Schema Sync", "resource": "100 Component Registry", "ip": "127.0.0.1", "status": "success"},
+                    {"timestamp": "2026-10-17 09:30:14", "user": "unknown", "action": "Failed Login Attempt", "resource": "Auth Gateway", "ip": "45.33.32.156", "status": "danger"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show security audit log", "System audit trail", "Beveiligingslogboek van acties"],
+        ))
+
+        # 94. Permissions Matrix
+        self.register(UniversalComponentSchema(
+            id="permissions_matrix",
+            title="Role-Based Permissions Matrix (RBAC)",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Role-based access control matrix displaying read, write, delete, and admin permissions across user roles and system resources.",
+            supported_intents=["permissions_matrix", "rbac_matrix", "roles_permissions", "access_control"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["toggle_permission"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Role & Permission Matrix"),
+                "roles": UniversalPropContract(name="roles", expected_type="list", default=[]),
+                "resources": UniversalPropContract(name="resources", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Access Control Configuration",
+                "roles": ["Admin", "Editor", "Viewer"],
+                "resources": [
+                    {"resource": "SceneGraph Generation", "Admin": True, "Editor": True, "Viewer": True},
+                    {"resource": "Component Schema Editing", "Admin": True, "Editor": True, "Viewer": False},
+                    {"resource": "API Key Management", "Admin": True, "Editor": False, "Viewer": False},
+                    {"resource": "User Billing & Plans", "Admin": True, "Editor": False, "Viewer": False},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show permissions matrix", "RBAC role permissions table", "Toegangsrechten matrix"],
+        ))
+
+        # 95. Bulk Action Toolbar
+        self.register(UniversalComponentSchema(
+            id="bulk_action_toolbar",
+            title="Bulk Action Floating Toolbar",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Contextual floating action bar activated when multiple items are selected in tables or lists to perform batch actions.",
+            supported_intents=["bulk_action_toolbar", "bulk_actions", "batch_actions", "selection_bar"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["execute_bulk_action", "clear_selection"],
+            props={
+                "selected_count": UniversalPropContract(name="selected_count", expected_type="int", default=4),
+                "is_visible": UniversalPropContract(name="is_visible", expected_type="bool", default=True),
+                "actions": UniversalPropContract(name="actions", expected_type="list", default=[]),
+            },
+            default_props={
+                "selected_count": 4,
+                "is_visible": True,
+                "actions": [
+                    {"id": "act_export", "label": "Export CSV", "icon": "download", "variant": "secondary"},
+                    {"id": "act_tag", "label": "Add Tag", "icon": "tag", "variant": "secondary"},
+                    {"id": "act_archive", "label": "Archive", "icon": "archive", "variant": "secondary"},
+                    {"id": "act_delete", "label": "Delete Selected", "icon": "trash", "variant": "danger"},
+                ]
+            },
+            data_binding_shape="record",
+            accessibility_role="toolbar",
+            example_queries=["Bulk action toolbar for table", "Batch operations bar", "Bulk actiebalk voor selecties"],
+        ))
+
+        # 96. Collaborative Comment Thread
+        self.register(UniversalComponentSchema(
+            id="comment_thread",
+            title="Collaborative Comment Thread",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Collaborative team discussion thread with threaded replies, author avatars, timestamps, and reaction likes.",
+            supported_intents=["comment_thread", "comments", "discussion", "team_notes"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["post_comment", "like_comment"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Project Discussion"),
+                "comments": UniversalPropContract(name="comments", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Design Feedback Thread",
+                "comments": [
+                    {"id": "c1", "author": "David Miller", "avatar": "DM", "timestamp": "2 hours ago", "message": "The multi-instance grid layout looks great! All 4 KPI cards fit perfectly on desktop.", "likes": 3},
+                    {"id": "c2", "author": "Elena Rostova", "avatar": "ER", "timestamp": "45 mins ago", "message": "Verified responsive breakpoint behavior. On tablets it transitions to a clean 2x2 grid.", "likes": 2},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Show comment thread", "Discussion comments feed", "Opmerkingen en discussiedraad"],
+        ))
+
+        # 97. Approval Workflow Queue
+        self.register(UniversalComponentSchema(
+            id="approval_queue",
+            title="Approval Workflow Queue",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Workflow approval queue displaying pending requests with one-click Approve and Reject buttons, requester info, and status tags.",
+            supported_intents=["approval_queue", "approvals", "pending_requests", "workflow_queue"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["approve_request", "reject_request"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Pending Approval Queue"),
+                "requests": UniversalPropContract(name="requests", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Expense & Budget Approvals",
+                "requests": [
+                    {"id": "req_1", "requester": "Carlos Gomez", "type": "GPU Cloud Compute Allowance", "date": "Oct 16", "amount": "$1,450.00", "status": "pending"},
+                    {"id": "req_2", "requester": "Lisa Chen", "type": "Software License Renewal", "date": "Oct 15", "amount": "$420.00", "status": "pending"},
+                    {"id": "req_3", "requester": "Sarah Connor", "type": "Hardware Lab Equipment", "date": "Oct 14", "amount": "$2,890.00", "status": "approved"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show approval queue", "Pending expense approvals", "Goedkeuringswachtrij voor aanvragen"],
+        ))
+
+        # 98. Inline Editable Table
+        self.register(UniversalComponentSchema(
+            id="inline_editable_table",
+            title="Inline Editable Data Table",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Interactive spreadsheet-style data table supporting direct inline cell editing with real-time value validation and save actions.",
+            supported_intents=["inline_editable_table", "editable_table", "spreadsheet_grid", "live_table"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["edit_cell", "save_cell"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Editable Record Table"),
+                "columns": UniversalPropContract(name="columns", expected_type="list", default=[]),
+                "rows": UniversalPropContract(name="rows", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Inventory Price & Stock Ledger",
+                "columns": [
+                    {"key": "sku", "label": "SKU", "editable": False},
+                    {"key": "product", "label": "Product Name", "editable": True},
+                    {"key": "stock", "label": "Stock Qty", "editable": True},
+                    {"key": "unit_price", "label": "Unit Price", "editable": True},
+                ],
+                "rows": [
+                    {"id": "r1", "sku": "SKU-101", "product": "Noise-Cancelling Headphones", "stock": 45, "unit_price": "€ 249.00"},
+                    {"id": "r2", "sku": "SKU-102", "product": "Mechanical Keyboard", "stock": 80, "unit_price": "€ 149.00"},
+                    {"id": "r3", "sku": "SKU-103", "product": "Ultra-Wide Monitor", "stock": 12, "unit_price": "€ 599.00"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Editable data table", "Spreadsheet table with inline editing", "Bewerkbare tabel"],
+        ))
+
+        # 99. API Key Manager
+        self.register(UniversalComponentSchema(
+            id="api_key_manager",
+            title="SaaS API Key & Secret Manager",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Developer credentials manager displaying masked API keys, creation timestamps, scope permissions, and token revocation actions.",
+            supported_intents=["api_key_manager", "api_keys", "developer_tokens", "api_credentials"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["generate_key", "revoke_key", "copy_key"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="API Keys & Access Tokens"),
+                "keys": UniversalPropContract(name="keys", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Production & Staging API Keys",
+                "keys": [
+                    {"name": "Production Server Key", "prefix": "acre_live_9a8f...", "created": "2026-08-12", "last_used": "2 mins ago", "scopes": "Read / Write"},
+                    {"name": "Staging Sandbox Token", "prefix": "acre_test_4b2c...", "created": "2026-10-01", "last_used": "1 hour ago", "scopes": "Read Only"},
+                    {"name": "CI/CD Test Runner", "prefix": "acre_ci_1e0d...", "created": "2026-10-15", "last_used": "Just now", "scopes": "Full Admin"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="table",
+            example_queries=["Show API keys manager", "Manage developer access tokens", "API sleutel beheer"],
+        ))
+
+        # 100. Feature Flag Manager
+        self.register(UniversalComponentSchema(
+            id="feature_flag_manager",
+            title="Feature Flag & Rollout Toggles",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Feature flag management console controlling progressive rollouts, percentage sliders, environment scoping, and instant kill-switches.",
+            supported_intents=["feature_flag_manager", "feature_flags", "rollout_toggles", "feature_toggles"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["toggle_flag", "update_rollout"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Feature Toggles"),
+                "flags": UniversalPropContract(name="flags", expected_type="list", default=[]),
+            },
+            default_props={
+                "title": "Production Feature Flags",
+                "flags": [
+                    {"key": "genui_multi_instance", "name": "Multi-Instance SceneGraph", "enabled": True, "rollout_pct": 100, "env": "Production"},
+                    {"key": "gemma2_embedding_cache", "name": "Gemma Embedding 2 Vector Cache", "enabled": True, "rollout_pct": 100, "env": "Production"},
+                    {"key": "saas_dashboard_layout", "name": "Responsive SaaS Dashboard Grid", "enabled": True, "rollout_pct": 100, "env": "Production"},
+                    {"key": "experimental_gdc_repair", "name": "Neural GDC Autonomous Scene Repair", "enabled": False, "rollout_pct": 15, "env": "Staging"},
+                ]
+            },
+            data_binding_shape="list_records",
+            accessibility_role="region",
+            example_queries=["Feature flags management console", "Toggle feature rollouts", "Feature flags en uitrol schakelaars"],
+        ))
+
 
 # Singleton default registry
 UNIVERSAL_COMPONENT_REGISTRY = UniversalComponentRegistry()

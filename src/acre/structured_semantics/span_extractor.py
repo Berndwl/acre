@@ -334,47 +334,103 @@ class MultilingualSpanExtractor:
                 )
             )
 
-        # Durations (e.g. 3 days, 5 dagen, 3 Tage, 3 jours, 3 días, 3天)
-        duration_pat = r"\b(\d+)\s*(?:days?|dagen?|tage|jours?|días?|天)(?![a-zA-Z0-9])"
+        # General Durations across units: minutes, hours, days, seconds
+        # e.g. 15-minute, 35-minute, 50-minute, 15 min, 35 minuten, 2 hours, 3 days
+        duration_pat = r"\b(\d+)\s*(?:-\s*|\s)?(?:(min(?:ute[ns]?|uten?|utos?)?|分钟)|(h(?:our[es]?|ours?|unden?|eures?|oras?)?|小时)|(sec(?:ond[es]?|onden?|undos?)?|秒)|(days?|dagen?|tage|jours?|días?|天))(?![a-zA-Z0-9])"
         for m in re.finditer(duration_pat, t, re.IGNORECASE):
+            raw = m.group(0)
+            val = int(m.group(1))
+            unit = "days"
+            if m.group(2):
+                unit = "minutes"
+            elif m.group(3):
+                unit = "hours"
+            elif m.group(4):
+                unit = "seconds"
+            elif m.group(5):
+                unit = "days"
+
+            # If followed by offset markers, let temporal_engine handle reminder offsets cleanly
+            post_context = t[m.end():m.end() + 30].lower()
+            if any(post_context.startswith(w) for w in [" van tevoren", " voor", " before", " prior", " vorher", " vor", " avant", " antes", " 提前"]):
+                continue
+
+            # Check context word immediately following (e.g. "break", "oven timer", "meeting countdown")
+            post_span = t[m.end():m.end() + 25].strip().split(",")[0].split(".")[0].strip()
+            label = ""
+            if post_span:
+                words = post_span.split()
+                if words and words[0].lower() not in ("and", "en", "und", "et", "y", "with", "met", "for", "voor", "für", "pour", "para"):
+                    label = " ".join(words[:2]).strip()
+
             spans.append(
                 ExtractedSpan(
-                    text=m.group(0),
+                    text=raw,
                     start=m.start(),
                     end=m.end(),
                     node_type=SemanticNodeType.DURATION,
-                    normalized_value=int(m.group(1)),
+                    normalized_value=val,
                     confidence=0.95,
-                    attributes={"unit": "days"},
+                    attributes={"unit": unit, "label": label.title() if label else ""},
                 )
             )
 
-        # ── 7. Metrics & KPIs: e.g. omzet, revenue, Erlöse, chiffre d'affaires, ganancias, EBITDA, CPU, memory
+        # ── 7. Metrics & KPIs: e.g. revenue, active users, customers, orders, visitors, views, CPU, memory
         metric_keywords = [
-            ("omzet", "omzet"), ("revenue", "revenue"), ("sales", "sales"),
-            ("erlöse", "Erlöse"), ("umsatz", "Umsatz"),
-            ("chiffre d'affaires", "chiffre d'affaires"),
-            ("ganancias", "ganancias"), ("ingresos", "ingresos"),
-            ("ebitda", "ebitda"), ("deckungsbeitrag", "deckungsbeitrag"),
-            ("marge brute", "marge brute"), ("beneficio neto", "beneficio neto"),
+            # Revenue & Sales
+            ("omzet", "Revenue"), ("revenue", "Revenue"), ("sales", "Sales"),
+            ("erlöse", "Erlöse"), ("umsatz", "Umsatz"), ("verkoop", "Sales"),
+            ("chiffre d'affaires", "Chiffre d'affaires"), ("ventes", "Ventes"),
+            ("ganancias", "Ganancias"), ("ingresos", "Ingresos"), ("ventas", "Ventas"),
+            ("ebitda", "EBITDA"), ("deckungsbeitrag", "Deckungsbeitrag"),
+            ("marge brute", "Marge brute"), ("beneficio neto", "Beneficio neto"),
             ("营业额", "营业额"), ("净利润", "净利润"), ("营收", "营收"), ("销售额", "销售额"),
+            # Users & Customers
+            ("active users", "Active Users"), ("actieve gebruikers", "Actieve Gebruikers"),
+            ("aktive nutzer", "Aktive Nutzer"), ("utilisateurs actifs", "Utilisateurs Actifs"),
+            ("usuarios activos", "Usuarios Activos"), ("活跃用户", "活跃用户"),
+            ("users", "Users"), ("gebruikers", "Gebruikers"), ("benutzer", "Benutzer"),
+            ("utilisateurs", "Utilisateurs"), ("usuarios", "Usuarios"), ("用户", "用户"),
+            ("new customers", "New Customers"), ("nieuwe klanten", "Nieuwe Klanten"),
+            ("neukunden", "Neukunden"), ("nouveaux clients", "Nouveaux Clients"),
+            ("nuevos clientes", "Nuevos Clientes"), ("新客户", "新客户"),
+            ("customers", "Customers"), ("klanten", "Klanten"), ("kunden", "Kunden"),
+            ("clients", "Clients"), ("clientes", "Clientes"), ("客户", "客户"),
+            # Orders, Traffic & Operations
+            ("orders", "Orders"), ("bestellingen", "Bestellingen"), ("bestellungen", "Bestellungen"),
+            ("commandes", "Commandes"), ("pedidos", "Pedidos"), ("订单", "订单"),
+            ("visitors", "Visitors"), ("bezoekers", "Bezoekers"), ("besucher", "Besucher"),
+            ("visiteurs", "Visiteurs"), ("visitas", "Visitas"), ("访客", "访客"),
+            ("views", "Views"), ("weergaven", "Weergaven"), ("aufrufe", "Aufrufe"),
+            ("vues", "Vues"), ("vistas", "Vistas"), ("浏览量", "浏览量"),
+            ("traffic", "Traffic"), ("verkeer", "Verkeer"), ("verkehr", "Verkehr"),
+            ("trafic", "Trafic"), ("tráfico", "Tráfico"), ("流量", "流量"),
+            ("support ticket volume", "Support Tickets"), ("support tickets", "Support Tickets"),
+            ("support ticket", "Support Tickets"), ("tickets", "Tickets"), ("ticket", "Tickets"),
+            ("工单", "工单"),
+            # System Metrics
             ("cpu", "CPU"), ("memory", "Memory"), ("geheugen", "Geheugen"),
             ("speicher", "Speicher"), ("mémoire", "Mémoire"), ("memoria", "Memoria"),
             ("cpu 使用率", "CPU"), ("cpu-gebruik", "CPU"), ("cpu-auslastung", "CPU"),
-            ("temperatuur", "temperatuur"), ("temperature", "temperature"),
+            ("temperatuur", "Temperatuur"), ("temperature", "Temperature"),
         ]
+        # Sort by length descending to match multi-word phrases first ("active users" before "users")
+        metric_keywords.sort(key=lambda x: len(x[0]), reverse=True)
+
         for kw, canonical in metric_keywords:
             for m in re.finditer(rf"\b{re.escape(kw)}\b" if any(ord(c) < 128 for c in kw) else re.escape(kw), t, re.IGNORECASE):
-                spans.append(
-                    ExtractedSpan(
-                        text=m.group(0),
-                        start=m.start(),
-                        end=m.end(),
-                        node_type=SemanticNodeType.METRIC,
-                        normalized_value=canonical,
-                        confidence=0.95,
+                # Avoid overlapping spans
+                if not any(s.start <= m.start() and m.end() <= s.end for s in spans):
+                    spans.append(
+                        ExtractedSpan(
+                            text=m.group(0),
+                            start=m.start(),
+                            end=m.end(),
+                            node_type=SemanticNodeType.METRIC,
+                            normalized_value=canonical,
+                            confidence=0.95,
+                        )
                     )
-                )
 
         # ── 8. Proper Names / Attendees
         for name in self.COMMON_PROPER_NAMES:

@@ -294,6 +294,15 @@ class StructuredSemanticsPipelineV6:
         is_interview = any(k in q_low for k in ["interview", "candidate", "applicant", "sollicitatie", "recrutement", "面试"])
         is_unseen_domain = any(k in q_low for k in ["thermostat", "thermostaat", "rent", "rental", "table for", "reserve table", "reorder", "sku", "trattoria", "osteria"]) or is_interview
 
+        is_timer_explicit = any(k in q_low for k in ["timer", "timers", "countdown", "stopwatch", "pomodoro", "chronometer", "afteltimer", "stoppuhr", "compte à rebours", "temporizador", "minutero", "计时器", "倒计时"])
+        is_timer_query = is_timer_explicit or (
+            any(d.attributes.get("unit") in ("minutes", "seconds") for d in graph.get_nodes_by_type(SemanticNodeType.DURATION))
+            and not has_event_kw
+            and not has_persons
+            and not temporal_res.offset_node
+            and not any(kw in q_low for kw in self.REMINDER_KEYWORDS)
+        )
+
         should_create_event = (
             (has_event_kw or has_persons)
             and not has_flight
@@ -302,6 +311,7 @@ class StructuredSemanticsPipelineV6:
             and not is_medication
             and not is_reminder_correction
             and not is_unseen_domain
+            and not is_timer_query
             and not graph.get_nodes_by_type(SemanticNodeType.TASK)
             and not action_analysis.is_negated
         )
@@ -377,10 +387,10 @@ class StructuredSemanticsPipelineV6:
         # ── 6c. Collections & List Items (Shopping, Tasks, Files, Contacts)
         is_contact_query = any(k in q_low for k in ["contacten", "contacts", "contact", "kontakte", "contactos", "联系人"])
         is_file_query = len(graph.get_nodes_by_type(SemanticNodeType.FILE)) > 0 or any(k in q_low for k in ["bestand", "bestanden", "file", "files", "fichiers", "archivos", "dateien", "文件"])
-        is_list_query = any(k in q_low for k in [
+        is_list_query = (any(k in q_low for k in [
             "lijst", "list", "liste", "lista", "列表", "boodschappen", "shopping", "groceries", "einkauf",
             "taak", "taken", "task", "tasks", "aufgabe", "aufgaben", "tâche", "tâches", "tarea", "tareas", "任务", "todo", "checklist"
-        ]) or any(k in q_low for k in ["koop", "buy", "kaufe", "achète", "compra", "买"])
+        ]) or any(k in q_low for k in ["koop", "buy", "kaufe", "achète", "compra", "买"])) and not has_reminder_kw and not is_reminder_correction
 
         if is_contact_query:
             c_node = SemanticNode(
@@ -527,6 +537,40 @@ class StructuredSemanticsPipelineV6:
                         graph.add_node(c_node)
                         graph.add_edge(container_node.id, c_node.id, SemanticRelationType.REFERS_TO)
 
+        # ── 6d. Multi-Instance Dashboard, Metrics, Charts, and Timers ──
+        duration_nodes = graph.get_nodes_by_type(SemanticNodeType.DURATION)
+        if is_timer_query and duration_nodes:
+            t_container = SemanticNode(
+                id="container_timers",
+                node_type=SemanticNodeType.CONTAINER,
+                value="timer_group",
+                raw_text="timers",
+                attributes={"layout": "timers_grid"},
+                provenance=ProvenanceType.EXPLICIT_PROMPT,
+            )
+            graph.add_node(t_container)
+            for d in duration_nodes:
+                graph.add_edge(t_container.id, d.id, SemanticRelationType.CONTAINS_TIMER)
+
+        metric_nodes = graph.get_nodes_by_type(SemanticNodeType.METRIC)
+        is_dashboard_query = any(k in q_low for k in ["dashboard", "saas", "cockpit", "kontrollzentrum", "tableau de bord", "panel de control", "仪表盘", "面板"]) or (len(metric_nodes) >= 2)
+
+        if is_dashboard_query or len(metric_nodes) >= 2 or (metric_nodes and graph.metadata.get("presentation_intent") == "chart"):
+            dash_container = SemanticNode(
+                id="container_dashboard",
+                node_type=SemanticNodeType.CONTAINER,
+                value="dashboard",
+                raw_text="dashboard",
+                attributes={"layout": "dashboard"},
+                provenance=ProvenanceType.EXPLICIT_PROMPT,
+            )
+            graph.add_node(dash_container)
+            for m in metric_nodes:
+                if graph.metadata.get("presentation_intent") == "chart" and not any(k in q_low for k in ["kpi", "metric", "stat"]):
+                    graph.add_edge(dash_container.id, m.id, SemanticRelationType.CONTAINS_CHART)
+                else:
+                    graph.add_edge(dash_container.id, m.id, SemanticRelationType.CONTAINS_METRIC)
+
         # ── 7. Relation Extraction (Exp 3)
         t0 = time.perf_counter()
         self.relation_extractor.extract_relations(graph, raw_query=query)
@@ -535,6 +579,13 @@ class StructuredSemanticsPipelineV6:
         # ── 8. Primary Intent Determination & Uncertainty Assessment (Exp 10)
         t0 = time.perf_counter()
         intents: List[str] = []
+        if is_timer_query:
+            intents.append("countdown_timer")
+        if is_dashboard_query or len(metric_nodes) >= 2:
+            intents.append("kpi_card")
+        if graph.metadata.get("presentation_intent") == "chart" and metric_nodes:
+            intents.append("line_chart")
+            intents.append("bar_chart")
         if any(m.attributes.get("semantic_role") in ("allocated_budget", "actual_spending") for m in graph.get_nodes_by_type(SemanticNodeType.MONEY) + graph.get_nodes_by_type(SemanticNodeType.NUMERIC)) or any(k in q_low for k in ["budget", "begroting", "presupuesto", "预算", "etat"]):
             intents.append("track_budget")
         if is_contact_query:

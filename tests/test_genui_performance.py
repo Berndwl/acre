@@ -26,7 +26,7 @@ def test_grounding_performance_scaling(grounder: UniversalSchemaGrounder):
     """Measures latency across scaling component set sizes (1, 3, 5, 10, 20)."""
     # Sample component subsets from the 60 registered components
     all_schemas = grounder.registry.list_all()
-    assert len(all_schemas) == 60
+    assert len(all_schemas) == 100
     
     component_subsets = {
         1: [all_schemas[0].id],
