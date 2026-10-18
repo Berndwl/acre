@@ -2408,15 +2408,15 @@ class UniversalComponentRegistry:
             supported_ui_actions=["select_color"],
             props={
                 "label": UniversalPropContract(name="label", expected_type="str", default="Brand Accent Color"),
-                "selected_color": UniversalPropContract(name="selected_color", expected_type="str", default="#4f46e5"),
+                "selected_color": UniversalPropContract(name="selected_color", expected_type="str", default="#007ea7"),
                 "palette_presets": UniversalPropContract(name="palette_presets", expected_type="list", default=[]),
                 "format": UniversalPropContract(name="format", expected_type="str", default="hex"),
             },
             default_props={
                 "label": "Primary Accent Color",
-                "selected_color": "#4f46e5",
+                "selected_color": "#007ea7",
                 "format": "hex",
-                "palette_presets": ["#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#1e293b"]
+                "palette_presets": ["#007ea7", "#00a8e8", "#20a995", "#d99a28", "#da7463", "#8aae7a", "#003459", "#00171f"]
             },
             data_binding_shape="record",
             accessibility_role="region",
@@ -2821,6 +2821,207 @@ class UniversalComponentRegistry:
             example_queries=["Feature flags management console", "Toggle feature rollouts", "Feature flags en uitrol schakelaars"],
         ))
 
+        # ═══════════════════════════════════════════════════════════════════
+        # UNIVERSAL DIAGRAM ENGINE COMPONENTS (Tier 1 & Tier 2)
+        # ═══════════════════════════════════════════════════════════════════
 
-# Singleton default registry
+        # 101. Diagram Viewer
+        self.register(UniversalComponentSchema(
+            id="diagram_viewer",
+            title="Diagram Viewer",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Renders declarative Mermaid diagrams (flowcharts, sequence, state, ER, class, Gantt) with pan/zoom and source copying.",
+            supported_intents=["diagram_viewer", "diagram", "mermaid_diagram", "architecture_diagram", "system_diagram", "render_diagram"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["copy_code", "zoom_in", "zoom_out", "reset_zoom", "toggle_view"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Workflow & Architecture Diagram"),
+                "diagram_type": UniversalPropContract(name="diagram_type", expected_type="str", default="flowchart", allowed_values=["flowchart", "sequence", "state", "er", "gantt", "class", "mindmap"]),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default="flowchart TD\n    start([Start]) --> step1[Process]\n    step1 --> finish([Finish])"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+                "direction": UniversalPropContract(name="direction", expected_type="str", default="TD"),
+                "interactive": UniversalPropContract(name="interactive", expected_type="bool", default=True),
+            },
+            default_props={
+                "title": "Workflow & Architecture Diagram",
+                "diagram_type": "flowchart",
+                "mermaid_code": "flowchart TD\n    start([Start]) --> step1[Process Request]\n    step1 --> dec{Check Valid?}\n    dec -->|Yes| approved[Approved & Processed]\n    dec -->|No| rejected[Rejected / Retry]\n    approved --> finish([Finish])\n    rejected --> finish",
+                "diagram_model": {
+                    "diagram_type": "flowchart",
+                    "direction": "TD",
+                    "nodes": [
+                        {"id": "start", "label": "Start", "kind": "start", "position": {"x": 250, "y": 30}},
+                        {"id": "step1", "label": "Process Request", "kind": "process", "position": {"x": 250, "y": 110}},
+                        {"id": "dec", "label": "Check Valid?", "kind": "decision", "position": {"x": 250, "y": 190}},
+                        {"id": "approved", "label": "Approved & Processed", "kind": "process", "position": {"x": 120, "y": 280}},
+                        {"id": "rejected", "label": "Rejected / Retry", "kind": "process", "position": {"x": 380, "y": 280}},
+                        {"id": "finish", "label": "Finish", "kind": "end", "position": {"x": 250, "y": 370}},
+                    ],
+                    "edges": [
+                        {"id": "e1", "source": "start", "target": "step1", "kind": "directed"},
+                        {"id": "e2", "source": "step1", "target": "dec", "kind": "directed"},
+                        {"id": "e3", "source": "dec", "target": "approved", "kind": "conditional_true", "label": "Yes"},
+                        {"id": "e4", "source": "dec", "target": "rejected", "kind": "conditional_false", "label": "No"},
+                        {"id": "e5", "source": "approved", "target": "finish", "kind": "directed"},
+                        {"id": "e6", "source": "rejected", "target": "finish", "kind": "directed"},
+                    ]
+                },
+                "direction": "TD",
+                "interactive": True,
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="region",
+            example_queries=["Show workflow diagram", "Visualize architecture diagram", "Mermaid stroomdiagram tonen"],
+        ))
+
+        # 102. Diagram Editor
+        self.register(UniversalComponentSchema(
+            id="diagram_editor",
+            title="Interactive Diagram Editor",
+            category="workflow",
+            family=ComponentFamily.WORKFLOW,
+            semantic_description="Visual interactive node-edge canvas editor allowing dragging, connecting, and editing diagram nodes with live Mermaid synchronization.",
+            supported_intents=["diagram_editor", "edit_diagram", "interactive_graph", "flowchart_editor", "graph_editor"],
+            supported_actions=[ActionMode.VIEW, ActionMode.EDIT],
+            supported_ui_actions=["add_node", "remove_node", "update_node", "connect_nodes", "disconnect_nodes", "switch_view", "export_code"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Interactive Diagram Editor"),
+                "diagram_type": UniversalPropContract(name="diagram_type", expected_type="str", default="flowchart"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default=""),
+                "read_only": UniversalPropContract(name="read_only", expected_type="bool", default=False),
+            },
+            default_props={
+                "title": "Interactive Diagram Editor",
+                "diagram_type": "flowchart",
+                "diagram_model": {
+                    "diagram_type": "flowchart",
+                    "direction": "TD",
+                    "nodes": [
+                        {"id": "start", "label": "Input Data", "kind": "start", "position": {"x": 200, "y": 40}},
+                        {"id": "validate", "label": "Validate Schema", "kind": "decision", "position": {"x": 200, "y": 130}},
+                        {"id": "save", "label": "Save to DB", "kind": "database", "position": {"x": 200, "y": 230}},
+                    ],
+                    "edges": [
+                        {"id": "e1", "source": "start", "target": "validate", "kind": "directed"},
+                        {"id": "e2", "source": "validate", "target": "save", "kind": "conditional_true", "label": "Valid"},
+                    ]
+                },
+                "mermaid_code": "flowchart TD\n    start([Input Data]) --> validate{Validate Schema}\n    validate -->|Valid| save[(Save to DB)]",
+                "read_only": False,
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="application",
+            example_queries=["Edit diagram interactively", "Interactive node graph editor", "Bewerk diagram visueel"],
+        ))
+
+        # 103. Flowchart Diagram
+        self.register(UniversalComponentSchema(
+            id="flowchart_diagram",
+            title="Flowchart Diagram",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Specialized flowchart visualization supporting decision logic, algorithmic paths, process steps, and branch loops.",
+            supported_intents=["flowchart_diagram", "flowchart", "process_flow", "workflow_diagram", "stroomdiagram", "flow_diagram"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["copy_code", "zoom_in", "zoom_out", "reset_zoom"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Process Flowchart"),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default="flowchart TD\n    A[Step 1] --> B[Step 2]"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+                "direction": UniversalPropContract(name="direction", expected_type="str", default="TD"),
+            },
+            default_props={
+                "title": "Process Flowchart",
+                "mermaid_code": "flowchart TD\n    start([Start]) --> check{Inventory Check}\n    check -->|In Stock| ship[Ship Package]\n    check -->|Out of Stock| reorder[Notify Supplier]\n    ship --> finish([Done])\n    reorder --> finish",
+                "diagram_model": {},
+                "direction": "TD",
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="region",
+            example_queries=["Create flowchart for order processing", "Workflow steps with decisions", "Stroomdiagram voor bestellingen"],
+        ))
+
+        # 104. Sequence Diagram
+        self.register(UniversalComponentSchema(
+            id="sequence_diagram",
+            title="Sequence Diagram",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Actor and service sequence diagram visualizing message passing, asynchronous events, and API request-response lifecycles.",
+            supported_intents=["sequence_diagram", "sequence", "message_flow", "api_sequence", "actor_interaction", "sequencediagram"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["copy_code", "zoom_in", "zoom_out"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Service Sequence Diagram"),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default="sequenceDiagram\n    Alice->>Bob: Hello"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+            },
+            default_props={
+                "title": "Authentication Sequence",
+                "mermaid_code": "sequenceDiagram\n    autonumber\n    actor Client as \"User / Client\"\n    participant Auth as \"Auth Gateway\"\n    participant DB as \"User Database\"\n    Client->>Auth: POST /login (credentials)\n    Auth->>DB: Query user hash\n    DB-->>Auth: Record match\n    Auth-->>Client: 200 OK (JWT Token)",
+                "diagram_model": {},
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="region",
+            example_queries=["Sequence diagram of authentication", "Show message flow between client and server", "Sequenzdiagramm für API"],
+        ))
+
+        # 105. State Diagram
+        self.register(UniversalComponentSchema(
+            id="state_diagram",
+            title="State Machine Diagram",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="State machine and lifecycle diagram depicting states, transitions, guard conditions, and terminal states.",
+            supported_intents=["state_diagram", "state_machine", "status_transitions", "lifecycle_diagram", "toestandsdiagram"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["copy_code", "zoom_in", "zoom_out"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="State Machine Lifecycle"),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default="stateDiagram-v2\n    [*] --> Active\n    Active --> [*]"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+            },
+            default_props={
+                "title": "Order Lifecycle State Machine",
+                "mermaid_code": "stateDiagram-v2\n    [*] --> Placed\n    Placed --> Paid: payment_received\n    Placed --> Cancelled: customer_cancel\n    Paid --> Shipped: dispatch\n    Shipped --> Delivered: carrier_confirm\n    Delivered --> [*]\n    Cancelled --> [*]",
+                "diagram_model": {},
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="region",
+            example_queries=["State machine for order status", "Lifecycle transitions diagram", "Toestandsdiagram voor levenscyclus"],
+        ))
+
+        # 106. Entity-Relationship Diagram (ERD)
+        self.register(UniversalComponentSchema(
+            id="er_diagram",
+            title="Entity-Relationship Diagram",
+            category="visualization",
+            family=ComponentFamily.VISUALIZATION,
+            semantic_description="Relational data model diagram showing entities, attributes, primary/foreign keys, and 1:1, 1:N, N:M cardinalities.",
+            supported_intents=["er_diagram", "entity_relationship", "database_schema", "data_model", "entiteit_relatie", "erd"],
+            supported_actions=[ActionMode.VIEW],
+            supported_ui_actions=["copy_code", "zoom_in", "zoom_out"],
+            props={
+                "title": UniversalPropContract(name="title", expected_type="str", default="Database Entity-Relationship"),
+                "mermaid_code": UniversalPropContract(name="mermaid_code", expected_type="str", default="erDiagram\n    USER ||--o{ ORDER : places"),
+                "diagram_model": UniversalPropContract(name="diagram_model", expected_type="dict", default={}),
+            },
+            default_props={
+                "title": "E-Commerce Database Schema",
+                "mermaid_code": "erDiagram\n    CUSTOMER ||--o{ ORDER : places\n    ORDER ||--|{ LINE_ITEM : contains\n    PRODUCT ||--o{ LINE_ITEM : includes\n    CUSTOMER {\n        string id PK\n        string name\n        string email\n    }\n    ORDER {\n        string order_id PK\n        string customer_id FK\n        float total\n    }",
+                "diagram_model": {},
+            },
+            data_binding_shape="record",
+            responsive_behavior="full-width",
+            accessibility_role="region",
+            example_queries=["Entity relationship diagram for database", "ERD of customers and orders", "Database schema relaties visualiseren"],
+        ))
+
 UNIVERSAL_COMPONENT_REGISTRY = UniversalComponentRegistry()

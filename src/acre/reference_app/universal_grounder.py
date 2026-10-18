@@ -397,6 +397,38 @@ class UniversalSchemaGrounder:
                 if "activity_feed" not in selected:
                     selected.append("activity_feed")
 
+        # ── Diagram Engine Grounding (Universal Diagram Primitives)
+        q_diag_text = (graph.query or query or "").lower()
+        is_diag_query = (
+            any(c.node_type == SemanticNodeType.DIAGRAM for c in graph.nodes.values())
+            or graph.metadata.get("presentation_intent") == "diagram"
+            or any(k in q_diag_text for k in [
+                "flowchart", "stroomdiagram", "sequence diagram", "sequencediagram", "state diagram",
+                "toestandsdiagram", "er diagram", "mindmap", "diagram", "diagramme", "diagrama",
+                "workflow diagram", "process flow", "entity relationship"
+            ])
+        ) and not any(c.id == "container_dashboard" for c in graph.get_nodes_by_type(SemanticNodeType.CONTAINER))
+
+        if is_diag_query:
+            if any(k in q_diag_text for k in ["editor", "edit", "bewerk", "interactive", "interactief", "canvas"]):
+                if "diagram_editor" not in selected:
+                    selected.append("diagram_editor")
+            elif any(k in q_diag_text for k in ["sequence", "sequenz", "séquence", "secuencia", "api call", "message flow"]):
+                if "sequence_diagram" not in selected:
+                    selected.append("sequence_diagram")
+            elif any(k in q_diag_text for k in ["state", "toestand", "zustand", "état", "estado", "lifecycle"]):
+                if "state_diagram" not in selected:
+                    selected.append("state_diagram")
+            elif any(k in q_diag_text for k in ["erd", "entity relationship", "entiteit relatie", "database schema"]) or re.search(r"\ber\s+diagram\b", q_diag_text):
+                if "er_diagram" not in selected:
+                    selected.append("er_diagram")
+            elif any(k in q_diag_text for k in ["flowchart", "stroomdiagram", "flow", "workflow", "process flow"]):
+                if "flowchart_diagram" not in selected:
+                    selected.append("flowchart_diagram")
+            else:
+                if "diagram_viewer" not in selected:
+                    selected.append("diagram_viewer")
+
         # Default fallback
         if not selected:
             selected.append("info_card")
@@ -435,6 +467,36 @@ class UniversalSchemaGrounder:
                 validation_errors=[],
                 clarification_required=False,
                 confidence_metadata={"zero_parser": True},
+            )
+
+        # ── Diagram Engine Component Grounding
+        DIAGRAM_COMPONENTS = {"diagram_viewer", "diagram_editor", "flowchart_diagram", "sequence_diagram", "state_diagram", "er_diagram"}
+        if schema.id in DIAGRAM_COMPONENTS:
+            from acre.advanced_ui.diagram_grounding import build_diagram_model
+            from acre.advanced_ui.mermaid_compiler import MermaidCompiler
+
+            cdm = build_diagram_model(graph=graph, target_comp_id=schema.id, query=graph.query)
+            mermaid_code = MermaidCompiler.compile(cdm)
+            diag_props = dict(getattr(schema, "default_props", {}))
+            diag_props["diagram_model"] = cdm.to_dict()
+            diag_props["mermaid_code"] = mermaid_code
+            diag_props["diagram_type"] = cdm.diagram_type.value
+            diag_props["direction"] = cdm.direction
+            if cdm.title:
+                diag_props["title"] = cdm.title
+
+            prov = {
+                "diagram_model": "canonical_diagram_model",
+                "mermaid_code": "deterministic_mermaid_compiler",
+                "diagram_type": "canonical_diagram_model",
+            }
+            return GroundingResult(
+                component_id=schema.id,
+                bound_props=diag_props,
+                field_provenance=prov,
+                validation_errors=[],
+                clarification_required=False,
+                confidence_metadata={"diagram_engine": True},
             )
 
         props: Dict[str, Any] = dict(getattr(schema, "default_props", {}))

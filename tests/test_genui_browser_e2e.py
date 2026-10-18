@@ -100,7 +100,9 @@ def test_generate_and_interact_with_task_list(browser_page: Page):
     browser_page.locator("#generate-btn").click()
     
     # 3. Wait for scene canvas to contain rendered component card
-    browser_page.wait_for_selector("#scene-canvas .card-panel", state="visible", timeout=10000)
+    # The collection no longer triggers inference on page load. This request may
+    # include the local model's cold start rather than using a prewarmed model.
+    browser_page.wait_for_selector("#scene-canvas .card-panel", state="visible", timeout=30000)
     
     # Verify execution status bar updated
     browser_page.wait_for_selector("#execution-status-bar", state="visible")
@@ -108,19 +110,19 @@ def test_generate_and_interact_with_task_list(browser_page: Page):
     assert "DAG Valid" in dag_text
     
     # 4. Check that task items are rendered inside the card
-    task_items = browser_page.locator("#scene-canvas li, #scene-canvas [data-item-id], #scene-canvas input[type='checkbox']")
+    task_items = browser_page.locator("#scene-canvas li, #scene-canvas [data-item-id], #scene-canvas input[type='checkbox'], #scene-canvas [role='checkbox']")
     assert task_items.count() > 0
     
     # 5. Click first checkbox to trigger interactive action
-    first_checkbox = browser_page.locator("#scene-canvas input[type='checkbox']").first
-    initial_checked = first_checkbox.is_checked()
+    first_checkbox = browser_page.locator("#scene-canvas").get_by_role("checkbox").first
+    initial_checked = first_checkbox.get_attribute("aria-checked") == "true"
     first_checkbox.click()
     
     # Allow client-side event dispatch and state update
     time.sleep(0.5)
     
     # Verify state toggled
-    new_checked = first_checkbox.is_checked()
+    new_checked = first_checkbox.get_attribute("aria-checked") == "true"
     assert new_checked != initial_checked
 
 
@@ -135,8 +137,8 @@ def test_component_library_tab(browser_page: Page):
     assert cards.count() >= 20  # Total 60 rendered
     
     # Check that filter buttons exist
-    assert browser_page.locator("button:has-text('Forms')").is_visible()
-    assert browser_page.locator("button:has-text('Visualization')").is_visible()
+    assert browser_page.locator("button[data-fam='forms']").is_visible()
+    assert browser_page.locator("button[data-fam='visualization']").is_visible()
 
 
 def test_developer_inspector_tab(browser_page: Page):

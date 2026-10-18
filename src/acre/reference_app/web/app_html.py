@@ -17,21 +17,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACRE · Generative UI Reference Application (v7.0-GA)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
     :root {
       --bg: #f8fafc;
       --card-bg: #ffffff;
@@ -53,6 +39,8 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     .card-panel { background-color: var(--card-bg); border: 1px solid var(--border); }
     .tab-active { border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="/api/genui/assets/components.css">
+  <script src="/api/genui/assets/components.js"></script>
 </head>
 <body class="min-h-screen flex flex-col transition-colors duration-200">
 
@@ -60,7 +48,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
   <header class="card-panel border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-50 backdrop-blur bg-white/90 dark:bg-slate-900/90">
     <div class="flex items-center space-x-4">
       <div class="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-white text-lg shadow-md shadow-indigo-500/20">
-        Ω7
+        a
       </div>
       <div>
         <div class="flex items-center gap-2">
@@ -84,7 +72,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       </button>
       <button onclick="switchTab('library')" id="tab-btn-library" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-        Component Library (100)
+        Components
       </button>
       <button onclick="switchTab('inspector')" id="tab-btn-inspector" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
@@ -92,7 +80,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       </button>
       <button onclick="switchTab('gallery')" id="tab-btn-gallery" class="py-2 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        Scenario Gallery (30)
+        Scenarios
       </button>
     </nav>
 
@@ -215,10 +203,11 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     <!-- SCREEN 2: COMPONENT LIBRARY (100 SCHEMAS) -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <div id="screen-library" class="space-y-6 hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="library-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold tracking-tight">Universal Component Library (100 Components)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Full registry of declarative schemas across 6 functional families</p>
+          <div class="library-kicker"><i></i><span id="component-count">Component collection</span></div>
+          <h2>Interactive components.</h2>
+          <p>Interactive components for the interfaces you imagine. Explore a component, try its controls, and bring it into your workspace.</p>
         </div>
         <div class="flex items-center gap-3">
           <input type="text" id="lib-search" placeholder="Search components, props..." oninput="filterComponentLibrary()"
@@ -284,6 +273,29 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
                   <!-- Provenance rows rendered dynamically -->
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <!-- Diagram Engine Model & Mermaid DSL Inspector -->
+          <div class="card-panel rounded-xl p-5 space-y-3" id="diagram-inspector-card">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Universal Diagram Engine (AST & Mermaid DSL)</h3>
+              <span id="diagram-inspector-badge" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">Deterministic AST Compiler</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+              <div>
+                <div class="text-slate-400 mb-1 flex justify-between items-center">
+                  <span>Canonical Diagram Model (JSON AST)</span>
+                </div>
+                <pre id="diagram-ast-pre" class="p-3 bg-slate-900 text-slate-200 rounded-lg max-h-56 overflow-auto text-[11px]">No active diagram in scene.</pre>
+              </div>
+              <div>
+                <div class="text-slate-400 mb-1 flex justify-between items-center">
+                  <span>Generated Mermaid DSL</span>
+                  <button onclick="copyDiagramInspectorDsl()" class="text-indigo-400 hover:text-indigo-300 text-[10px]">Copy</button>
+                </div>
+                <pre id="diagram-dsl-pre" class="p-3 bg-slate-900 text-emerald-400 rounded-lg max-h-56 overflow-auto text-[11px]">No active diagram in scene.</pre>
+              </div>
             </div>
           </div>
         </div>
@@ -353,15 +365,42 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     let componentsCatalog = [];
     let scenariosCatalog = [];
     let activeLibraryFamily = 'all';
+    let componentActionQueue = Promise.resolve();
+    let sceneRevision = 0;
+    let libraryPreviewObserver = null;
+    let mermaidLoading = null;
+    const mermaidPreviews = new Map();
+
+    function ensureMermaid() {
+      if (window.mermaid) return Promise.resolve();
+      if (!mermaidLoading) mermaidLoading = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/api/genui/assets/mermaid.js';
+        script.onload = resolve;
+        script.onerror = () => { mermaidLoading = null; reject(new Error('Unable to load diagram renderer')); };
+        document.head.appendChild(script);
+      });
+      return mermaidLoading;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
 
     // Theme Management
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
       localStorage.setItem('acre_theme', isDark ? 'dark' : 'light');
+      for (const [id, preview] of mermaidPreviews) {
+        if (document.getElementById(id)) renderMermaidSvg(id, preview.code, preview.nodeId);
+        else mermaidPreviews.delete(id);
+      }
     }
     if (localStorage.getItem('acre_theme') === 'dark') {
       document.documentElement.classList.add('dark');
     }
+    document.documentElement.dataset.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 
     // Tab Switching
     function switchTab(tabId) {
@@ -480,6 +519,9 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     // Action Dispatcher (Standard Event Contract)
     async function dispatchComponentAction(componentId, actionName, payload) {
       if (!currentScene) return;
+      const revision = sceneRevision;
+      componentActionQueue = componentActionQueue.then(async () => {
+      if (revision !== sceneRevision) return;
       try {
         const res = await fetch('/api/genui/action', {
           method: 'POST',
@@ -491,8 +533,9 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
             current_scene: currentScene
           })
         });
+        if (!res.ok) throw new Error('Unable to save component changes');
         const data = await res.json();
-        if (data.scene_graph) {
+        if (revision === sceneRevision && data.scene_graph) {
           currentScene = data.scene_graph;
           renderSceneFromGraph(currentScene);
           const editorCard = document.getElementById('data-editor-card');
@@ -502,13 +545,19 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
         }
       } catch (err) {
         console.error('Error dispatching action:', err);
+        document.getElementById('gen-error-message').textContent = err.message;
+        document.getElementById('gen-error-banner').classList.remove('hidden');
       }
+      });
+      return componentActionQueue;
     }
 
     // Render Scene Result from API
     function renderSceneResult(data) {
+      sceneRevision += 1;
       currentScene = data.scene_graph;
       currentPriorGraph = data.canonical_graph;
+      document.getElementById('conversational-bar').classList.remove('hidden');
       lastGenData = data;
 
       // Update status bar
@@ -530,16 +579,19 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     // Render Scene Nodes into DOM
     function renderSceneFromGraph(sceneGraph) {
       const canvas = document.getElementById('scene-canvas');
-      canvas.innerHTML = '';
-
       const compNodes = Object.values(sceneGraph.nodes).filter(n => n.node_type === 'COMPONENT');
+      const liveIds = new Set(compNodes.map(n => 'rendered-' + n.id));
+      Array.from(canvas.children).forEach(el => {
+        if (!liveIds.has(el.id)) { window.AcreComponents?.unmountWithin(el); el.remove(); }
+      });
       if (compNodes.length === 0) {
         canvas.innerHTML = '<div class="col-span-full py-12 text-center text-slate-400">No components generated.</div>';
         return;
       }
 
-      compNodes.forEach(node => {
-        const cardWrapper = document.createElement('div');
+      compNodes.forEach((node, nodeIndex) => {
+        const existing = document.getElementById(`rendered-${node.id}`);
+        const cardWrapper = existing || document.createElement('div');
         const layout = node.layout || (node.properties && node.properties.layout) || {};
         const span = layout.col_span;
         let colSpanClass = 'col-span-12';
@@ -569,24 +621,20 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
           : '';
 
         // Header with live Data Editor trigger
-        cardWrapper.innerHTML = `
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
-            <div class="flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">${node.label}</h3>
-              ${instanceBadge}
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="openDataEditor('${node.id}')" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1 border border-slate-200/60 dark:border-slate-700/60" title="Pas data en eigenschappen live aan">
-                <span>✏️</span>
-                <span>Data aanpassen</span>
-              </button>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${node.component_id}</span>
-            </div>
+        if (!existing) cardWrapper.innerHTML = `
+          <div class="component-meta">
+            <h3>${escapeHtml(node.label || node.component_id)}</h3>
+            <button type="button" title="Edit component data">Edit data ↗</button>
           </div>
           <div class="comp-body-container pt-1" id="body-${node.id}"></div>
         `;
-        canvas.appendChild(cardWrapper);
+        cardWrapper.querySelector('.component-meta h3').textContent = node.label || node.component_id;
+        cardWrapper.querySelector('.component-meta button').onclick = () => openDataEditor(node.id);
+        if (!existing) canvas.appendChild(cardWrapper);
+        else if (canvas.children[nodeIndex] !== cardWrapper) {
+          if (canvas.moveBefore) canvas.moveBefore(cardWrapper, canvas.children[nodeIndex] || null);
+          else canvas.insertBefore(cardWrapper, canvas.children[nodeIndex] || null);
+        }
 
         const bodyContainer = cardWrapper.querySelector(`#body-${node.id}`);
         mountComponentRenderer(node, bodyContainer);
@@ -880,12 +928,413 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     }
 
     // ═════════════════════════════════════════════════════════════════════
-    // INTERACTIVE COMPONENT RENDERERS (Covering all 60 components)
+    // UNIVERSAL DIAGRAM ENGINE RENDERERS & VISUAL CANVAS EDITOR
+    // ═════════════════════════════════════════════════════════════════════
+
+    const diagramZoomState = {};
+
+    function toggleDiagramSource(nodeId) {
+      const srcEl = document.getElementById(`diagram-source-${nodeId}`);
+      const btn = document.getElementById(`toggle-src-btn-${nodeId}`);
+      if (!srcEl || !btn) return;
+      const isHidden = srcEl.classList.contains('hidden');
+      if (isHidden) {
+        srcEl.classList.remove('hidden');
+        btn.textContent = 'Hide DSL';
+      } else {
+        srcEl.classList.add('hidden');
+        btn.textContent = 'DSL Code';
+      }
+    }
+
+    function copyDiagramCode(nodeId) {
+      const node = currentScene && currentScene.nodes ? currentScene.nodes[nodeId] : null;
+      const code = node && node.properties ? (node.properties.mermaid_code || '') : '';
+      if (code) {
+        navigator.clipboard.writeText(code);
+        const btn = document.getElementById(`copy-btn-${nodeId}`);
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = `<span class="text-emerald-500 font-bold">✓ Copied</span>`;
+          setTimeout(() => { btn.innerHTML = orig; }, 1500);
+        }
+      }
+    }
+
+    function zoomDiagram(nodeId, factor) {
+      const target = document.querySelector(`#diagram-viewport-${nodeId} .diagram-pan-target`);
+      if (!target) return;
+      diagramZoomState[nodeId] = (diagramZoomState[nodeId] || 1.0) * factor;
+      diagramZoomState[nodeId] = Math.min(Math.max(diagramZoomState[nodeId], 0.3), 3.0);
+      target.style.transform = `scale(${diagramZoomState[nodeId]})`;
+    }
+
+    function resetDiagramZoom(nodeId) {
+      const target = document.querySelector(`#diagram-viewport-${nodeId} .diagram-pan-target`);
+      if (!target) return;
+      diagramZoomState[nodeId] = 1.0;
+      target.style.transform = 'scale(1.0)';
+    }
+
+    async function applyManualDsl(nodeId) {
+      const ta = document.getElementById(`raw-dsl-textarea-${nodeId}`);
+      if (!ta) return;
+      const newDsl = ta.value;
+      await dispatchComponentAction(nodeId, 'update_mermaid_code', { code: newDsl });
+    }
+
+    function renderDiagramViewer(node, container) {
+      const p = node.properties || {};
+      const code = p.mermaid_code || 'flowchart TD\n  start([Start]) --> finish([Finish])';
+      const title = p.title || 'Diagram';
+      const dtype = p.diagram_type || 'flowchart';
+      const diagId = 'mermaid-' + node.id.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+      container.innerHTML = `
+        <div class="space-y-3" id="wrapper-${node.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-200 dark:border-indigo-800">
+                ${dtype.toUpperCase()}
+              </span>
+              <span class="font-medium text-slate-700 dark:text-slate-300">${title}</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono">
+              <button onclick="toggleDiagramSource('${node.id}')" id="toggle-src-btn-${node.id}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] transition">
+                DSL Code
+              </button>
+              <button onclick="copyDiagramCode('${node.id}')" id="copy-btn-${node.id}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] transition flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                <span>Copy</span>
+              </button>
+              <button onclick="zoomDiagram('${node.id}', 1.2)" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px]">
+                +
+              </button>
+              <button onclick="zoomDiagram('${node.id}', 0.8)" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px]">
+                -
+              </button>
+              <button onclick="resetDiagramZoom('${node.id}')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px]">
+                ↺
+              </button>
+            </div>
+          </div>
+
+          <div id="diagram-source-${node.id}" class="hidden">
+            <div class="relative">
+              <textarea id="raw-dsl-textarea-${node.id}" rows="6" class="w-full p-3 font-mono text-xs bg-slate-900 text-emerald-400 rounded-lg border border-slate-700 focus:outline-none resize-y">${code}</textarea>
+              <button onclick="applyManualDsl('${node.id}')" class="absolute bottom-2 right-2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-[11px] font-semibold">Apply Changes</button>
+            </div>
+          </div>
+
+          <div id="diagram-viewport-${node.id}" class="overflow-auto max-h-[500px] p-4 bg-slate-50/60 dark:bg-slate-900/40 rounded-xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-center min-h-[220px]">
+            <div id="${diagId}" class="diagram-pan-target transition-transform duration-150 origin-center text-center">
+              <div class="animate-pulse text-xs text-slate-400">Rendering diagram...</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        renderMermaidSvg(diagId, code, node.id);
+      }, 50);
+    }
+
+    async function renderMermaidSvg(elementId, code, nodeId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      for (const id of mermaidPreviews.keys()) if (!document.getElementById(id)) mermaidPreviews.delete(id);
+      const renderState = {code, nodeId};
+      mermaidPreviews.set(elementId, renderState);
+      if (!window.mermaid) {
+        try { await ensureMermaid(); } catch {
+          el.innerHTML = '<pre class="acre-code">' + escapeHtml(code) + '</pre>';
+          return;
+        }
+      }
+      if (!el.isConnected) return;
+      try {
+        const uniqueId = 'svg_' + elementId + '_' + Math.random().toString(36).substr(2, 9);
+        const isDark = document.documentElement.classList.contains('dark');
+        const themeStyle = getComputedStyle(document.documentElement);
+        const themeToken = name => themeStyle.getPropertyValue(name).trim();
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'base',
+          fontFamily: 'Inter, sans-serif',
+          themeVariables: {
+            darkMode: isDark,
+            primaryColor: themeToken('--brand-soft'),
+            primaryTextColor: themeToken('--ink'),
+            primaryBorderColor: themeToken('--chart-1'),
+            lineColor: themeToken('--chart-1'),
+            secondaryColor: themeToken('--warning-soft'),
+            tertiaryColor: themeToken('--data-soft'),
+            edgeLabelBackground: themeToken('--surface')
+          }
+        });
+        const { svg } = await mermaid.render(uniqueId, code);
+        if (el.isConnected && mermaidPreviews.get(elementId) === renderState) el.innerHTML = svg;
+      } catch (err) {
+        console.warn('Mermaid rendering warning:', err);
+        el.innerHTML = `
+          <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg text-left text-xs space-y-2">
+            <div class="font-semibold text-amber-800 dark:text-amber-300">Mermaid Render Preview</div>
+            <pre class="font-mono text-[11px] text-slate-700 dark:text-slate-300 overflow-x-auto whitespace-pre">${escapeHtml(code)}</pre>
+          </div>
+        `;
+      }
+    }
+
+    // Interactive Diagram Editor & Visual Graph Canvas
+    function renderDiagramEditor(node, container) {
+      const p = node.properties || {};
+      const dModel = p.diagram_model || { nodes: [], edges: [] };
+      const code = p.mermaid_code || '';
+      const isReadOnly = p.read_only === true;
+
+      container.innerHTML = `
+        <div class="space-y-3" id="editor-wrapper-${node.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${!isReadOnly ? `
+                <button onclick="editorAddNode('${node.id}', 'process')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-200 dark:border-indigo-800 flex items-center gap-1 transition">
+                  <span>+</span> Step
+                </button>
+                <button onclick="editorAddNode('${node.id}', 'decision')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950 dark:hover:bg-amber-900 text-amber-600 dark:text-amber-400 font-semibold border border-amber-200 dark:border-amber-800 flex items-center gap-1 transition">
+                  <span>◇</span> Decision
+                </button>
+                <button onclick="editorAddNode('${node.id}', 'database')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950 dark:hover:bg-emerald-900 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 transition">
+                  <span>⛃</span> Data
+                </button>
+                <button onclick="editorToggleDirection('${node.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium transition">
+                  ↕ ${dModel.direction || 'TD'}
+                </button>
+              ` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleEditorViewMode('${node.id}')" id="editor-view-toggle-${node.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition">
+                Toggle DSL
+              </button>
+              <button onclick="copyDiagramCode('${node.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition">
+                Export Mermaid
+              </button>
+            </div>
+          </div>
+
+          <div id="editor-dsl-view-${node.id}" class="hidden">
+            <textarea rows="7" class="w-full p-3 font-mono text-xs bg-slate-900 text-emerald-400 rounded-lg border border-slate-700 focus:outline-none resize-y">${code}</textarea>
+          </div>
+
+          <div id="editor-canvas-view-${node.id}" class="relative bg-slate-50 dark:bg-slate-950/70 rounded-xl border border-slate-200 dark:border-slate-800 h-[380px] overflow-hidden select-none" style="background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px); background-size: 16px 16px;">
+            <svg id="editor-svg-layer-${node.id}" class="absolute inset-0 w-full h-full pointer-events-none z-0">
+              <defs>
+                <marker id="arrow-${node.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--brand)" />
+                </marker>
+              </defs>
+            </svg>
+            <div id="editor-nodes-layer-${node.id}" class="absolute inset-0 w-full h-full z-10 pointer-events-auto"></div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        mountInteractiveGraphNodes(node.id, dModel);
+      }, 50);
+    }
+
+    function toggleEditorViewMode(nodeId) {
+      const dslView = document.getElementById(`editor-dsl-view-${nodeId}`);
+      const canvasView = document.getElementById(`editor-canvas-view-${nodeId}`);
+      const btn = document.getElementById(`editor-view-toggle-${nodeId}`);
+      if (!dslView || !canvasView || !btn) return;
+      if (dslView.classList.contains('hidden')) {
+        dslView.classList.remove('hidden');
+        canvasView.classList.add('hidden');
+        btn.textContent = 'Visual Canvas';
+      } else {
+        dslView.classList.add('hidden');
+        canvasView.classList.remove('hidden');
+        btn.textContent = 'Toggle DSL';
+      }
+    }
+
+    function editorAddNode(nodeId, kind) {
+      const label = kind === 'decision' ? 'Check Condition?' : (kind === 'database' ? 'Data Store' : 'New Step');
+      const id = 'step_' + Math.random().toString(36).substr(2, 6);
+      dispatchComponentAction(nodeId, 'add_diagram_node', {
+        id: id,
+        label: label,
+        kind: kind,
+        position: { x: 180 + Math.random() * 80, y: 120 + Math.random() * 60 }
+      });
+    }
+
+    function editorToggleDirection(nodeId) {
+      dispatchComponentAction(nodeId, 'toggle_diagram_direction', {});
+    }
+
+    function mountInteractiveGraphNodes(nodeId, dModel) {
+      const nodesContainer = document.getElementById(`editor-nodes-layer-${nodeId}`);
+      const svgLayer = document.getElementById(`editor-svg-layer-${nodeId}`);
+      if (!nodesContainer || !svgLayer) return;
+
+      nodesContainer.innerHTML = '';
+      const nodes = dModel.nodes || [];
+      const edges = dModel.edges || [];
+
+      nodes.forEach((n, idx) => {
+        const nodeEl = document.createElement('div');
+        const pos = n.position || { x: 80 + (idx % 3) * 160, y: 40 + Math.floor(idx / 3) * 100 };
+        nodeEl.id = `graph-node-${nodeId}-${n.id}`;
+        nodeEl.className = 'absolute cursor-move transition-shadow hover:shadow-lg rounded-xl flex items-center justify-between px-3 py-2 text-xs font-semibold';
+        nodeEl.style.left = `${pos.x}px`;
+        nodeEl.style.top = `${pos.y}px`;
+        nodeEl.style.minWidth = '130px';
+
+        if (n.kind === 'decision' || n.shape === 'diamond') {
+          nodeEl.className += ' bg-amber-500/10 dark:bg-amber-950/60 border-2 border-amber-500 text-amber-700 dark:text-amber-300';
+        } else if (n.kind === 'database' || n.shape === 'cylinder') {
+          nodeEl.className += ' bg-emerald-500/10 dark:bg-emerald-950/60 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300';
+        } else if (n.kind === 'start' || n.kind === 'end') {
+          nodeEl.className += ' bg-sky-500/10 dark:bg-sky-950/60 border-2 border-sky-500 text-sky-700 dark:text-sky-300 rounded-full';
+        } else {
+          nodeEl.className += ' bg-white dark:bg-slate-900 border-2 border-indigo-500 text-slate-800 dark:text-slate-100 shadow-sm';
+        }
+
+        nodeEl.innerHTML = `
+          <div class="flex-1 truncate select-none" ondblclick="editNodeLabelPrompt('${nodeId}', '${n.id}', '${escapeHtml(n.label)}')">${escapeHtml(n.label)}</div>
+          <button onclick="event.stopPropagation(); dispatchComponentAction('${nodeId}', 'remove_diagram_node', { node_id: '${n.id}' })" class="ml-2 text-slate-400 hover:text-rose-500 text-xs">×</button>
+        `;
+
+        let startX, startY, origX, origY;
+        nodeEl.onmousedown = (e) => {
+          if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+          e.preventDefault();
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = parseFloat(nodeEl.style.left) || 0;
+          origY = parseFloat(nodeEl.style.top) || 0;
+
+          document.onmousemove = (me) => {
+            const dx = me.clientX - startX;
+            const dy = me.clientY - startY;
+            const newX = Math.max(10, origX + dx);
+            const newY = Math.max(10, origY + dy);
+            nodeEl.style.left = `${newX}px`;
+            nodeEl.style.top = `${newY}px`;
+            n.position = { x: newX, y: newY };
+            redrawEdges(nodeId, nodes, edges, svgLayer);
+          };
+
+          document.onmouseup = () => {
+            document.onmousemove = null;
+            document.onmouseup = null;
+            const curX = parseFloat(nodeEl.style.left) || 0;
+            const curY = parseFloat(nodeEl.style.top) || 0;
+            dispatchComponentAction(nodeId, 'move_diagram_node', {
+              node_id: n.id,
+              position: { x: curX, y: curY }
+            });
+          };
+        };
+
+        nodesContainer.appendChild(nodeEl);
+      });
+
+      redrawEdges(nodeId, nodes, edges, svgLayer);
+    }
+
+    function redrawEdges(nodeId, nodes, edges, svgLayer) {
+      if (!svgLayer) return;
+      const defs = svgLayer.querySelector('defs');
+      svgLayer.innerHTML = '';
+      if (defs) svgLayer.appendChild(defs);
+
+      const nodeMap = {};
+      nodes.forEach(n => {
+        const el = document.getElementById(`graph-node-${nodeId}-${n.id}`);
+        if (el) {
+          nodeMap[n.id] = {
+            x: el.offsetLeft + el.offsetWidth / 2,
+            y: el.offsetTop + el.offsetHeight / 2
+          };
+        } else if (n.position) {
+          nodeMap[n.id] = { x: n.position.x + 65, y: n.position.y + 20 };
+        }
+      });
+
+      edges.forEach(e => {
+        const s = nodeMap[e.source];
+        const t = nodeMap[e.target];
+        if (!s || !t) return;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const dx = t.x - s.x;
+        const dy = t.y - s.y;
+        const cx1 = s.x + dx * 0.5;
+        const cy1 = s.y;
+        const cx2 = s.x + dx * 0.5;
+        const cy2 = t.y;
+        path.setAttribute('d', `M ${s.x} ${s.y} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${t.x} ${t.y}`);
+        path.setAttribute('stroke', '#6366f1');
+        path.setAttribute('stroke-width', '2');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('marker-end', `url(#arrow-${nodeId})`);
+        if (e.style === 'dotted') path.setAttribute('stroke-dasharray', '4 4');
+        svgLayer.appendChild(path);
+
+        if (e.label || e.condition) {
+          const lblText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lblText.setAttribute('x', String((s.x + t.x) / 2));
+          lblText.setAttribute('y', String((s.y + t.y) / 2 - 4));
+          lblText.setAttribute('fill', '#818cf8');
+          lblText.setAttribute('font-size', '10px');
+          lblText.setAttribute('font-family', 'JetBrains Mono, monospace');
+          lblText.setAttribute('text-anchor', 'middle');
+          lblText.textContent = e.label || e.condition;
+          svgLayer.appendChild(lblText);
+        }
+      });
+    }
+
+    function editNodeLabelPrompt(nodeId, nId, curLabel) {
+      const newLabel = prompt('Edit step label:', curLabel);
+      if (newLabel && newLabel.trim() !== curLabel) {
+        dispatchComponentAction(nodeId, 'edit_diagram_node', {
+          node_id: nId,
+          label: newLabel.trim()
+        });
+      }
+    }
+
+    function copyDiagramInspectorDsl() {
+      const pre = document.getElementById('diagram-dsl-pre');
+      if (pre && pre.textContent) {
+        navigator.clipboard.writeText(pre.textContent);
+      }
+    }
+
+    // ═════════════════════════════════════════════════════════════════════
+    // INTERACTIVE COMPONENT RENDERERS (Covering all 100 components)
     // ═════════════════════════════════════════════════════════════════════
 
     function mountComponentRenderer(node, container) {
       const cid = node.component_id;
       const p = node.properties || {};
+      if (window.AcreComponents?.mount(node, container, false)) return;
+      container.classList.add('acre-diagram');
+
+      // ── Universal Diagram Engine Components (Tier 1 & Tier 2) ───────────
+      if (['diagram_viewer', 'flowchart_diagram', 'sequence_diagram', 'state_diagram', 'er_diagram'].includes(cid)) {
+        renderDiagramViewer(node, container);
+        return;
+      }
+      if (cid === 'diagram_editor') {
+        renderDiagramEditor(node, container);
+        return;
+      }
 
       // ── Family D: Productivity ──────────────────────────────────────
       if (cid === 'task_list' || cid === 'todo_list_card') {
@@ -1113,11 +1562,11 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
           <div class="space-y-2">
             <div class="text-xs font-bold text-slate-800 dark:text-slate-200">${p.title || 'Trend Line Chart'}</div>
             <svg viewBox="0 0 300 110" class="w-full h-24 overflow-visible">
-              <polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="${pts}" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" points="${pts}" stroke-linecap="round" stroke-linejoin="round"/>
               ${series.map((v, i) => {
                 const x = 20 + i * (260 / (series.length - 1));
                 const y = 90 - (v / maxV) * 70;
-                return `<circle cx="${x}" cy="${y}" r="3.5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5"/>`;
+                return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--brand)" stroke="#ffffff" stroke-width="1.5"/>`;
               }).join('')}
             </svg>
             <div class="flex justify-between text-[10px] font-mono text-slate-400 px-2">
@@ -1386,7 +1835,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
                 <text x="${pad}" y="${pad - 14}" fill="#94a3b8">${p.y_label || 'Y'}</text>
                 ${plotPts.map(pt => `
                   <g>
-                    <circle cx="${pt.cx}" cy="${pt.cy}" r="4.5" fill="#6366f1" stroke="#ffffff" stroke-width="1.5"/>
+                    <circle cx="${pt.cx}" cy="${pt.cy}" r="4.5" fill="var(--brand)" stroke="#ffffff" stroke-width="1.5"/>
                     <text x="${pt.cx}" y="${pt.cy - 7}" fill="#475569" class="dark:fill-slate-300 font-bold" text-anchor="middle">${pt.label || ''}</text>
                   </g>
                 `).join('')}
@@ -1436,7 +1885,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
             <div class="relative flex flex-col items-center justify-center pt-2">
               <svg viewBox="0 0 180 100" class="w-40 h-24 overflow-visible">
                 <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" class="dark:stroke-slate-800"/>
-                <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="#6366f1" stroke-width="14" stroke-linecap="round"
+                <path d="M 20 90 A 70 70 0 0 1 160 90" fill="none" stroke="var(--brand)" stroke-width="14" stroke-linecap="round"
                       stroke-dasharray="220" stroke-dashoffset="${220 - pct * 220}"/>
               </svg>
               <div class="text-2xl font-black text-slate-900 dark:text-white -mt-7">${val} <span class="text-xs font-normal text-slate-400">${p.unit || '%'}</span></div>
@@ -1502,7 +1951,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
                 </linearGradient>
               </defs>
               <polygon fill="url(#area-grad-${node.id})" points="${areaPts}"/>
-              <polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="${polyPts}" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline fill="none" stroke="var(--brand)" stroke-width="2.5" points="${polyPts}" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <div class="flex justify-between text-[10px] font-mono text-slate-400 px-1">
               ${labels.map(l => `<span>${l}</span>`).join('')}
@@ -3132,7 +3581,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
                 <circle cx="100" cy="100" r="20" fill="none" stroke="#cbd5e1" stroke-dasharray="2,2" class="dark:stroke-slate-700"/>
                 <circle cx="100" cy="100" r="45" fill="none" stroke="#cbd5e1" stroke-dasharray="2,2" class="dark:stroke-slate-700"/>
                 <circle cx="100" cy="100" r="65" fill="none" stroke="#94a3b8" class="dark:stroke-slate-600"/>
-                <polygon points="${points}" fill="rgba(99, 102, 241, 0.25)" stroke="#6366f1" stroke-width="2"/>
+                <polygon points="${points}" fill="rgba(99, 102, 241, 0.25)" stroke="var(--brand)" stroke-width="2"/>
                 ${categories.map((cat, idx) => {
                   const angle = (Math.PI * 2 / count) * idx - Math.PI / 2;
                   const lx = (cx + (radius + 18) * Math.cos(angle)).toFixed(1);
@@ -3350,6 +3799,14 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       try {
         const res = await fetch('/api/genui/components');
         componentsCatalog = await res.json();
+        document.getElementById('component-count').textContent = `${componentsCatalog.length} interactive components`;
+        document.querySelectorAll('.fam-pill').forEach(pill => {
+          const family = pill.dataset.fam;
+          const count = family === 'all' ? componentsCatalog.length : componentsCatalog.filter(c => c.family === family).length;
+          const name = family === 'all' ? 'All' : ({information:'Information', visualization:'Charts', forms:'Input', productivity:'Productivity', commerce:'Commerce', workflow:'Workflow'})[family];
+          pill.textContent = `${name} · ${count}`;
+          pill.setAttribute('aria-pressed', family === activeLibraryFamily ? 'true' : 'false');
+        });
         renderLibraryGrid();
       } catch (err) {
         console.error('Failed to load components:', err);
@@ -3359,6 +3816,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
     function setLibraryFamily(fam) {
       activeLibraryFamily = fam;
       document.querySelectorAll('.fam-pill').forEach(p => {
+        p.setAttribute('aria-pressed', p.getAttribute('data-fam') === fam ? 'true' : 'false');
         if (p.getAttribute('data-fam') === fam) {
           p.className = 'fam-pill px-3 py-1 rounded-full bg-indigo-600 text-white font-bold';
         } else {
@@ -3376,46 +3834,83 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
       const q = (document.getElementById('lib-search')?.value || '').toLowerCase();
       const grid = document.getElementById('library-grid');
       if (!grid) return;
-
-      const filtered = componentsCatalog.filter(c => {
-        const matchFam = (activeLibraryFamily === 'all' || c.family === activeLibraryFamily);
-        const matchQ = c.id.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) || c.description.toLowerCase().includes(q);
-        return matchFam && matchQ;
+      libraryPreviewObserver?.disconnect();
+      window.AcreComponents?.unmountWithin(grid);
+      grid.replaceChildren();
+      const featured = ['task_list', 'bar_chart', 'accordion_card', 'range_slider', 'countdown_timer', 'tabs_card', 'dropdown_select', 'tag_input', 'reorderable_list', 'sidebar_navigation', 'file_tree', 'expense_breakdown', 'timezone_clock', 'split_pane', 'notification_center', 'text_input'];
+      const rank = c => featured.includes(c.id) ? featured.indexOf(c.id) : window.AcreComponents?.describe(c.id).origin === 'bencho-source' ? 20 : 30;
+      const filtered = componentsCatalog.filter(c => (activeLibraryFamily === 'all' || c.family === activeLibraryFamily) && [c.id, c.title, c.description, ...Object.keys(c.props || {})].join(' ').toLowerCase().includes(q)).sort((a, b) => rank(a) - rank(b));
+      document.getElementById('component-count').textContent = `${filtered.length} of ${componentsCatalog.length} interactive components`;
+      if (!filtered.length) {
+        const empty = document.createElement('p');
+        empty.className = 'acre-empty col-span-full';
+        empty.textContent = 'No components found. Try another search.';
+        grid.appendChild(empty);
+        return;
+      }
+      const mountPreview = target => {
+        const c = componentsCatalog.find(item => item.id === target.dataset.component);
+        if (!c || target.dataset.mounted) return;
+        target.dataset.mounted = 'true';
+        const node = {id: 'preview_' + c.id, component_id: c.id, label: c.title, node_type: 'COMPONENT', properties: structuredClone(c.default_props)};
+        if (!window.AcreComponents?.mount(node, target, true)) {
+          target.classList.add('acre-diagram');
+          mountComponentRenderer(node, target);
+        }
+      };
+      libraryPreviewObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) { mountPreview(entry.target); libraryPreviewObserver.unobserve(entry.target); } });
+      }, {rootMargin: '120px'});
+      filtered.forEach(c => {
+        const origin = window.AcreComponents?.describe(c.id);
+        const card = document.createElement('div');
+        card.className = 'library-card';
+        card.dataset.componentId = c.id;
+        const stage = document.createElement('div');
+        stage.className = 'library-stage';
+        const preview = document.createElement('div');
+        preview.className = 'library-preview';
+        preview.dataset.component = c.id;
+        preview.setAttribute('aria-label', c.title + ' preview');
+        stage.appendChild(preview);
+        const footer = document.createElement('div');
+        footer.className = 'library-card-footer';
+        const info = document.createElement('div');
+        const title = document.createElement('h3');
+        title.textContent = c.title;
+        const subtitle = document.createElement('small');
+        subtitle.textContent = origin?.origin === 'bencho-source' ? 'Bencho / ' + origin.title : c.family.charAt(0).toUpperCase() + c.family.slice(1);
+        if (origin?.origin === 'bencho-source') { const dot = document.createElement('i'); dot.className = 'source-dot'; subtitle.prepend(dot); subtitle.title = 'Original Bencho markup, CSS and motion with ACRE data bindings'; }
+        info.append(title, subtitle);
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = 'Open ↗';
+        open.setAttribute('aria-label', 'Open ' + c.title + ' in workspace');
+        open.onclick = () => openLibraryComponent(c.id);
+        footer.append(info, open);
+        card.append(stage, footer);
+        grid.appendChild(card);
+        libraryPreviewObserver.observe(preview);
       });
-
-      grid.innerHTML = filtered.map(c => `
-        <div class="card-panel rounded-2xl p-5 shadow-sm space-y-3 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">${c.family}</span>
-              <span class="text-xs font-mono text-slate-400">${c.id}</span>
-            </div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">${c.title}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.description}</p>
-            
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-              <div class="text-[11px] font-bold text-slate-400 uppercase font-mono">Props Contract:</div>
-              <div class="p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono space-y-1">
-                ${Object.entries(c.props).map(([pName, p]) => `
-                  <div class="flex justify-between text-slate-600 dark:text-slate-300">
-                    <span class="text-indigo-600 dark:text-indigo-400">${pName}</span>
-                    <span class="text-slate-400">${p.type}${p.required ? ' (req)' : ''}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">
-            <button onclick="setPromptAndRun('${c.example_queries[0] || ('Show ' + c.title)}')"
-                    class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition">
-              Render in Workspace
-            </button>
-          </div>
-        </div>
-      `).join('');
     }
 
+    function openLibraryComponent(componentId) {
+      const c = componentsCatalog.find(item => item.id === componentId);
+      if (!c) return;
+      const id = 'library_' + c.id;
+      sceneRevision += 1;
+      currentPriorGraph = null;
+      currentScene = {graph_id: 'library_scene', title: c.title, nodes: {[id]: {id, component_id: c.id, node_type: 'COMPONENT', label: c.title, properties: structuredClone(c.default_props), layout: {col_span: 6}}}, edges: []};
+      switchTab('workspace');
+      renderSceneFromGraph(currentScene);
+      document.getElementById('execution-status-bar').classList.remove('hidden');
+      document.getElementById('stat-components').textContent = '1';
+      document.getElementById('stat-dag').textContent = 'Component preview';
+      document.getElementById('stat-latency').textContent = '—';
+      document.getElementById('conversational-bar').classList.add('hidden');
+    }
+
+    // ═════════════════════════════════════════════════════════════════════
     // ═════════════════════════════════════════════════════════════════════
     // SCENARIO GALLERY SCREEN LOGIC
     // ═════════════════════════════════════════════════════════════════════
@@ -3510,19 +4005,34 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
           const y = 50 + Math.floor(idx / 5) * 70;
           return `
             <g transform="translate(${x}, ${y})">
-              <rect width="100" height="35" rx="8" fill="#4f46e5" fill-opacity="0.15" stroke="#6366f1" stroke-width="1.5"/>
-              <text x="50" y="16" font-size="9" fill="#818cf8" text-anchor="middle" font-weight="bold">${n.node_type}</text>
+              <rect width="100" height="35" rx="8" fill="var(--brand)" fill-opacity="0.15" stroke="var(--brand)" stroke-width="1.5"/>
+              <text x="50" y="16" font-size="9" fill="var(--brand-text)" text-anchor="middle" font-weight="bold">${n.node_type}</text>
               <text x="50" y="28" font-size="10" fill="#ffffff" text-anchor="middle">${String(n.value).slice(0, 12)}</text>
             </g>
           `;
         });
         svg.innerHTML = nodeEls.join('');
       }
+
+      // Render Diagram Engine AST & DSL if diagram node present
+      const diagAstPre = document.getElementById('diagram-ast-pre');
+      const diagDslPre = document.getElementById('diagram-dsl-pre');
+      if (diagAstPre && diagDslPre && d.scene_graph && d.scene_graph.nodes) {
+        const diagNode = Object.values(d.scene_graph.nodes).find(n => n.properties && n.properties.mermaid_code);
+        if (diagNode) {
+          const p = diagNode.properties;
+          diagAstPre.textContent = JSON.stringify(p.diagram_model || {}, null, 2);
+          diagDslPre.textContent = p.mermaid_code || '';
+        } else {
+          diagAstPre.textContent = 'No active diagram component in scene.';
+          diagDslPre.textContent = 'No active diagram component in scene.';
+        }
+      }
     }
 
-    // Auto-run initial demo on load
+    // Open the component collection without starting model inference on page load.
     window.addEventListener('DOMContentLoaded', () => {
-      executePrompt('Show my tasks for today, add a calendar preview for tomorrow, and display a breakdown of my monthly expenses.');
+      switchTab('library');
     });
   </script>
 </body>

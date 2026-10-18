@@ -14,9 +14,11 @@ Exposes:
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from acre.advanced_ui.scene_graph import SceneEdge, SceneGraph, SceneNode
@@ -31,6 +33,18 @@ from acre.reference_app.universal_grounder import UNIVERSAL_GROUNDER
 from acre.structured_semantics.canonical_graph import CanonicalSemanticGraph
 
 router = APIRouter(prefix="/api/genui", tags=["Generative UI Reference App"])
+
+
+@router.get("/assets/{filename}", include_in_schema=False)
+def component_asset(filename: str) -> FileResponse:
+    """Serve the checked-in component bundle; no Node runtime is needed in production."""
+    if filename not in {"components.js", "components.css", "mermaid.js", "Inter-Regular.woff2", "Inter-Medium.woff2", "Inter-Semibold.woff2"}:
+        raise HTTPException(status_code=404, detail="Unknown component asset")
+    asset = Path(__file__).parent / "web" / "assets" / filename
+    if not asset.is_file():
+        raise HTTPException(status_code=503, detail="Component bundle missing; run npm run build in web/frontend")
+    media_type = "font/woff2" if filename.endswith(".woff2") else "text/javascript" if filename.endswith(".js") else "text/css"
+    return FileResponse(asset, media_type=media_type)
 
 
 # ── Request / Response Models ──────────────────────────────────────────

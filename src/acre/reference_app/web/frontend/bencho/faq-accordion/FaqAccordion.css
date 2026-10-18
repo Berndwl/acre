@@ -1,0 +1,87 @@
+/* ══ FAQ accordion (lab/FaqAccordion.tsx) ═══════════════════════
+   Questions with hairlines between them, no box. The answer row
+   eases 0fr→1fr, and its words ease in one after another. */
+.fqa {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));
+  --fqa-soft: color-mix(in srgb, var(--fill-on, #17181a) 72%, var(--fill-slab, #ffffff));
+  --fqa-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));
+  --fqa-line: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);}
+
+.fqa-list { width: 100%; }
+
+.fqa-item + .fqa-item { border-top: 1px solid var(--fqa-line); }
+
+.fqa-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;}
+
+.fqa-q > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.fqa-q:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--signal, #2231dd); border-radius: 6px; }
+
+.fqa-mark {
+  flex: none;
+  color: var(--fqa-mute);
+  transition: rotate 220ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;}
+
+.fqa-q:hover .fqa-mark { color: var(--fill-on, var(--ink)); }
+
+/* the plus turns into a cross; the chevron flips */
+.fqa-list[data-icon="Plus"] .fqa-item[data-open] .fqa-mark { rotate: 135deg; }
+
+.fqa-list[data-icon="Chevron"] .fqa-item[data-open] .fqa-mark { rotate: 180deg; }
+
+.fqa-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1);}
+
+.fqa-item[data-open] .fqa-a { grid-template-rows: 1fr; }
+
+.fqa-a > div { min-height: 0; overflow: hidden; }
+
+.fqa-a p {
+  margin: 0;
+  padding: 0 24px 16px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--fqa-soft);
+  letter-spacing: -0.01em;}
+
+/* each word its own piece: out of a soft blur and 6px low, a beat
+   after the one before; closing is one quick fade, all together */
+.fqa-a p > span {
+  display: inline-block;
+  margin-right: 0.25em;
+  opacity: 0;
+  translate: 0 6px;
+  filter: blur(4px);
+  transition: opacity 160ms ease, translate 160ms ease, filter 160ms ease;}
+
+.fqa-item[data-open] .fqa-a p > span {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), translate 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(60ms + var(--k) * 10ms);}
+
+@media (prefers-reduced-motion: reduce) {
+  .fqa-a, .fqa-mark, .fqa-a p > span { transition: none; filter: none; translate: none; }
+}

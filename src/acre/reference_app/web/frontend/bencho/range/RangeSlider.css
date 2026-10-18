@@ -1,0 +1,136 @@
+.rgn {
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  transition: --rgn-a 160ms cubic-bezier(0.22, 1, 0.36, 1), --rgn-b 160ms cubic-bezier(0.22, 1, 0.36, 1);}
+
+.rgn-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  padding: 0 var(--rgn-r);}
+
+.rgn-bars:not([data-on]) { display: none; }
+
+.rgn-bars i {
+  flex: 1 1 0;
+  height: calc(var(--rgn-h) * 100%);
+  border-radius: 3px 3px 1.5px 1.5px;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+  transform-origin: 50% 100%;
+  scale: 1 0.8;
+  transition:
+    scale 420ms var(--rgn-ease, cubic-bezier(0.24, 1.34, 0.38, 1)),
+    background 220ms ease;}
+
+.rgn-bars i[data-in] { background: var(--ink); scale: 1 1; }
+
+/* Dots: a square grid — columns one pitch wide with no gap, the dots
+   repeated one pitch apart upward, each the same circle centred in its
+   cell. Out of range a column shrinks evenly, so the dots stay round */
+.rgn-bars[data-look="Dots"] { gap: 0; }
+
+.rgn-bars[data-look="Dots"] i {
+  flex: none;
+  width: var(--rgn-pitch);
+  height: calc(var(--rgn-dots) * var(--rgn-pitch));
+  border-radius: 0;
+  color: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #ffffff));
+  background: radial-gradient(circle at 50% 50%, currentColor 0 calc(var(--rgn-dot) / 2 - 0.35px), transparent calc(var(--rgn-dot) / 2 + 0.35px)) 50% 100% / var(--rgn-pitch) var(--rgn-pitch) repeat-y;}
+
+.rgn-bars[data-look="Dots"] i:not([data-in]) { scale: 0.9; }
+
+.rgn-bars[data-look="Dots"] i[data-in] { color: var(--ink); scale: 1; }
+
+/* Lines: each column a hairline, evenly spaced */
+.rgn-bars[data-look="Lines"] { justify-content: space-between; gap: 0; }
+
+.rgn-bars[data-look="Lines"] i { flex: none; width: 1.5px; border-radius: 999px; }
+
+.rgn-line { position: relative; height: 24px; margin-top: 12px; }
+
+.rgn-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--rgn-r);
+  right: var(--rgn-r);
+  height: 2px;
+  border-radius: 999px;
+  translate: 0 -50%;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);}
+
+.rgn-sel {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--rgn-r) + var(--rgn-a) * (100% - 2 * var(--rgn-r)));
+  width: calc((var(--rgn-b) - var(--rgn-a)) * (100% - 2 * var(--rgn-r)));
+  height: 2px;
+  border-radius: 999px;
+  translate: 0 -50%;
+  background: var(--ink);}
+
+/* the grips carry the slider semantics and the keyboard; what you
+   see and drag is the price tag sitting on the same spot */
+.rgn-grip {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 24px;
+  translate: -50% -50%;
+  opacity: 0;
+  outline: none;}
+
+.rgn-lo { left: calc(var(--rgn-r) + var(--rgn-a) * (100% - 2 * var(--rgn-r))); }
+
+.rgn-hi { left: calc(var(--rgn-r) + var(--rgn-b) * (100% - 2 * var(--rgn-r))); }
+
+/* the tags sit ON the line, at the two ends of the range; the line
+   passes under them */
+.rgn-labels { position: absolute; inset: 0; pointer-events: none; }
+
+/* each price in a tag. The words are drawn here, sharp; the tags'
+   shapes are drawn again in .rgn-blobs below them, under a goo filter,
+   so neighbouring tags fuse like drops instead of overlapping */
+.rgn-label {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--fill-on, #17181a) 72%, var(--fill-slab, #ffffff));
+  transition: color 160ms ease, scale 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0em;}
+
+.rgn-goo-defs { position: absolute; width: 0; height: 0; }
+
+/* the colour the fused shape is painted in: the tags' own */
+.rgn-goo-fill { flood-color: var(--on-ink); }
+
+/* the shapes: solid ink so the filter can cut them cleanly, faded as a
+   whole afterwards — opacity on the layer applies after the filter */
+/* opaque, so the line stops at the tag's edge: a light tag on the line */
+.rgn-blobs { position: absolute; inset: 0; }
+
+.rgn-blob { background: var(--on-ink); color: transparent; }
+
+.rgn-label-lo { left: calc(var(--rgn-r) + var(--rgn-a) * (100% - 2 * var(--rgn-r))); }
+
+.rgn-label-hi { left: calc(var(--rgn-r) + var(--rgn-b) * (100% - 2 * var(--rgn-r))); }
+
+.rgn[data-drag="lo"] .rgn-label-lo,
+.rgn[data-drag="hi"] .rgn-label-hi { color: var(--ink); scale: 1.06; }
+
+/* keyboard focus on a grip shows on its tag */
+.rgn:has(.rgn-lo:focus-visible) .rgn-label-lo:not(.rgn-blob),
+.rgn:has(.rgn-hi:focus-visible) .rgn-label-hi:not(.rgn-blob) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

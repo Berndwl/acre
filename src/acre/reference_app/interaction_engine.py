@@ -318,6 +318,94 @@ class ReferenceInteractionEngine:
                 props["end_date"] = payload["end_date"]
             updated_fields["current_range"] = r_label
 
+        # 20. Diagram Actions (Diagram Viewer & Interactive Canvas Editor)
+        elif action_name in [
+            "add_diagram_node", "remove_diagram_node", "delete_diagram_node",
+            "update_diagram_node", "edit_diagram_node", "move_diagram_node",
+            "add_diagram_edge", "connect_diagram_nodes", "remove_diagram_edge",
+            "toggle_diagram_direction", "update_mermaid_code"
+        ]:
+            from acre.advanced_ui.diagram_model import CanonicalDiagramModel, DiagramNode, DiagramEdge, NodeKind, EdgeKind
+            from acre.advanced_ui.mermaid_compiler import MermaidCompiler
+
+            d_model_dict = props.get("diagram_model") or {}
+            cdm = CanonicalDiagramModel.from_dict(d_model_dict) if d_model_dict else CanonicalDiagramModel()
+
+            if action_name == "add_diagram_node":
+                nid = payload.get("id") or f"node_{len(cdm.nodes)+1}"
+                lbl = payload.get("label", "New Step")
+                kind_str = payload.get("kind", "process")
+                try:
+                    kind = NodeKind(kind_str)
+                except ValueError:
+                    kind = NodeKind.PROCESS
+                pos = payload.get("position", {"x": 250, "y": 100})
+                cdm.add_node(DiagramNode(id=nid, label=lbl, kind=kind, position=pos))
+                updated_fields["added_node"] = nid
+
+            elif action_name in ("remove_diagram_node", "delete_diagram_node"):
+                nid = payload.get("node_id") or payload.get("id")
+                if nid:
+                    cdm.remove_node(nid)
+                    updated_fields["removed_node"] = nid
+
+            elif action_name in ("update_diagram_node", "edit_diagram_node"):
+                nid = payload.get("node_id") or payload.get("id")
+                node = cdm.get_node(nid)
+                if node:
+                    if "label" in payload:
+                        node.label = payload["label"]
+                    if "kind" in payload:
+                        try:
+                            node.kind = NodeKind(payload["kind"])
+                        except ValueError:
+                            pass
+                    if "position" in payload:
+                        node.position = payload["position"]
+                    updated_fields["updated_node"] = nid
+
+            elif action_name == "move_diagram_node":
+                nid = payload.get("node_id") or payload.get("id")
+                node = cdm.get_node(nid)
+                if node and "position" in payload:
+                    node.position = payload["position"]
+                    updated_fields["moved_node"] = nid
+
+            elif action_name in ("add_diagram_edge", "connect_diagram_nodes"):
+                src = payload.get("source")
+                tgt = payload.get("target")
+                if src and tgt:
+                    eid = payload.get("id") or f"edge_{src}_{tgt}"
+                    lbl = payload.get("label")
+                    kind_str = payload.get("kind", "directed")
+                    try:
+                        ekind = EdgeKind(kind_str)
+                    except ValueError:
+                        ekind = EdgeKind.DIRECTED
+                    cdm.add_edge(DiagramEdge(id=eid, source=src, target=tgt, label=lbl, kind=ekind))
+                    updated_fields["added_edge"] = eid
+
+            elif action_name == "remove_diagram_edge":
+                eid = payload.get("edge_id") or payload.get("id")
+                if eid:
+                    cdm.remove_edge(eid)
+                    updated_fields["removed_edge"] = eid
+
+            elif action_name == "toggle_diagram_direction":
+                cdm.direction = "LR" if cdm.direction == "TD" else "TD"
+                updated_fields["direction"] = cdm.direction
+
+            elif action_name == "update_mermaid_code":
+                props["mermaid_code"] = payload.get("code", props.get("mermaid_code", ""))
+                updated_fields["mermaid_code"] = props["mermaid_code"]
+
+            if action_name != "update_mermaid_code":
+                new_code = MermaidCompiler.compile(cdm)
+                props["diagram_model"] = cdm.to_dict()
+                props["mermaid_code"] = new_code
+                props["direction"] = cdm.direction
+                updated_fields["mermaid_code"] = new_code
+
         # ── Reactive Dataflow Propagation across DATA_FLOW_TO edges ──
         downstream_edges = [e for e in sg.edges if e.source_id == target_node.id and e.edge_type == "DATA_FLOW_TO"]
         if downstream_edges:
@@ -442,6 +530,39 @@ class ReferenceInteractionEngine:
                         validation_state=ValidationState.VALID,
                         is_valid_dag=sg.validate_dag(),
                         latency_breakdown_ms={"patcher": 0.04},
+                        total_latency_ms=0.04,
+                    )
+
+        # Case D: Conversational Diagram Patching (Node insertion, conversion, deletion, layout)
+        DIAGRAM_COMPONENTS = {"diagram_viewer", "diagram_editor", "flowchart_diagram", "sequence_diagram", "state_diagram", "er_diagram"}
+        diag_nodes = [n for n in sg.nodes.values() if n.component_id in DIAGRAM_COMPONENTS]
+        if diag_nodes:
+            from acre.advanced_ui.diagram_grounding import patch_diagram_model
+            from acre.advanced_ui.diagram_model import CanonicalDiagramModel
+            from acre.advanced_ui.mermaid_compiler import MermaidCompiler
+
+            target_diag = diag_nodes[0]
+            d_dict = target_diag.properties.get("diagram_model") or {}
+            if d_dict:
+                cdm = CanonicalDiagramModel.from_dict(d_dict)
+                cdm, modified, patch_msg = patch_diagram_model(cdm, correction_query)
+                if modified:
+                    new_code = MermaidCompiler.compile(cdm)
+                    target_diag.properties["diagram_model"] = cdm.to_dict()
+                    target_diag.properties["mermaid_code"] = new_code
+                    target_diag.properties["direction"] = cdm.direction
+                    target_diag.data.update(target_diag.properties)
+                    return GroundedSceneResult(
+                        query=correction_query,
+                        canonical_graph=prior_graph,
+                        scene_graph=sg,
+                        bound_components=[n.component_id for n in sg.get_components() if n.component_id],
+                        props_per_component={n.component_id: n.properties for n in sg.get_components() if n.component_id},
+                        action_polarity=prior_graph.action_polarity,
+                        execution_policy=prior_graph.execution_policy,
+                        validation_state=ValidationState.VALID,
+                        is_valid_dag=sg.validate_dag(),
+                        latency_breakdown_ms={"diagram_patcher": 0.04},
                         total_latency_ms=0.04,
                     )
 

@@ -46,6 +46,12 @@ class SemanticNodeType(str, enum.Enum):
     EXAMPLE = "EXAMPLE"
     ATTRIBUTE = "ATTRIBUTE"
     CONCEPT = "CONCEPT"
+    PROCESS = "PROCESS"
+    DECISION = "DECISION"
+    ACTOR = "ACTOR"
+    STATE = "STATE"
+    ENTITY = "ENTITY"
+    DIAGRAM = "DIAGRAM"
 
 
 class SemanticRelationType(str, enum.Enum):
@@ -76,6 +82,7 @@ class SemanticRelationType(str, enum.Enum):
     CONTAINS_METRIC = "CONTAINS_METRIC"
     CONTAINS_CHART = "CONTAINS_CHART"
     CONTAINS_TIMER = "CONTAINS_TIMER"
+    CONTAINS_DIAGRAM = "CONTAINS_DIAGRAM"
     MEASURES = "MEASURES"
     VIEW_EXISTING = "VIEW_EXISTING"
     CREATE_DRAFT = "CREATE_DRAFT"
@@ -86,6 +93,11 @@ class SemanticRelationType(str, enum.Enum):
     REFERS_TO = "REFERS_TO"
     QUALIFIES = "QUALIFIES"
     APPLIES_TO = "APPLIES_TO"
+    PRECEDES = "PRECEDES"
+    BRANCHES_TO = "BRANCHES_TO"
+    TRANSITIONS_TO = "TRANSITIONS_TO"
+    SENDS_MESSAGE_TO = "SENDS_MESSAGE_TO"
+    RELATION_TO = "RELATION_TO"
 
 
 class ActionPolarity(str, enum.Enum):

@@ -1,0 +1,104 @@
+/* ══ Tag input ═══════════════════════════════════════════ */
+.tgi {
+  position: relative;
+  width: 300px;
+  /* a fixed box, so typing never changes the block's size, with
+     the field in the middle of it — a wrap grows it both ways
+     and the suggestions hang below */
+  height: 188px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));}
+
+.tgi-field {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  background: var(--fill-slab, var(--card));
+  box-shadow: 0 0 0 1px transparent;
+  cursor: text;
+  transition: box-shadow 160ms ease;}
+
+[data-stroke="on"] .tgi-field { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.tgi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 4px 0 12px;
+  border-radius: var(--tgi-in);
+  background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+  letter-spacing: 0em;}
+
+.tgi-chip[data-armed] {
+  background: color-mix(in srgb, #e5484d 14%, var(--fill-slab, #fff));
+  color: #e5484d;}
+
+.tgi-x {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, currentColor 55%, transparent);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;}
+
+.tgi-x:hover {
+  background: color-mix(in srgb, var(--fill-on, #17181a) 6%, transparent);
+  color: currentColor;}
+
+.tgi-input {
+  flex: 1;
+  min-width: 72px;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0em;}
+
+.tgi-input::placeholder { color: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #ffffff)); }
+
+.tgi-menu {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: var(--tgi-r);
+  background: var(--fill-slab, var(--card));
+  box-shadow: none;
+  transform-origin: top center;}
+
+.tgi-menu li {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--tgi-in);
+  font-size: 13px;
+  cursor: pointer;
+  letter-spacing: 0em;}
+
+.tgi-menu li[data-on] { background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff)); }

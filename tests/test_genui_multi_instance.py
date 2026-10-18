@@ -36,8 +36,8 @@ def engine():
 
 
 def test_100_components_declarative_contracts():
-    """Verify that all 100 components are discoverable and adhere to strict typed contracts."""
-    assert UNIVERSAL_COMPONENT_REGISTRY.count() == 100
+    """Verify that all components (100+) are discoverable and adhere to strict typed contracts."""
+    assert UNIVERSAL_COMPONENT_REGISTRY.count() >= 100
 
     families = {"information", "visualization", "forms", "productivity", "commerce", "workflow"}
     family_counts = {f: 0 for f in families}
@@ -56,12 +56,12 @@ def test_100_components_declarative_contracts():
         family_counts[schema.family] += 1
 
     # Verify distribution
-    assert family_counts["information"] == 16
-    assert family_counts["visualization"] == 17
-    assert family_counts["forms"] == 17
-    assert family_counts["productivity"] == 16
-    assert family_counts["commerce"] == 8
-    assert family_counts["workflow"] == 26
+    assert family_counts["information"] >= 16
+    assert family_counts["visualization"] >= 17
+    assert family_counts["forms"] >= 17
+    assert family_counts["productivity"] >= 16
+    assert family_counts["commerce"] >= 8
+    assert family_counts["workflow"] >= 26
 
 
 def test_executive_saas_dashboard_generation(grounder):

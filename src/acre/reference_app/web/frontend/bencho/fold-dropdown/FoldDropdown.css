@@ -1,0 +1,54 @@
+/* ══ Dropdown (lab/FoldDropdown.tsx) ═══════════════════════════
+   The surface and every row are placed by the component from two
+   springs; nothing here moves anything. */
+.fdd { position: relative; user-select: none; font-family: var(--font-ui); color: var(--fill-on, var(--ink)); }
+
+.fdd-anchor { position: absolute; left: 50%; translate: -50% 0; }
+
+.fdd-box { position: absolute; left: 0; top: 0; width: 100%; background: var(--fill-slab, var(--card)); }
+
+[data-stroke="on"] .fdd-box { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.fdd-anchor:has(.fdd-rows:focus-visible) .fdd-box { box-shadow: 0 0 0 2px var(--fill-on, var(--ink)); }
+
+.fdd-rows { position: absolute; inset: 0; outline: none; cursor: pointer; }
+
+.fdd-row {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: max(6px, calc(var(--fdd-r) - 6px));
+  transition: background-color 160ms;
+  letter-spacing: -0.01em;}
+
+/* the chosen row is the selected item, so it keeps medium (the weight rule) */
+.fdd-row[data-chosen] { font-weight: 500; }
+
+/* one solid grey, the ink walked toward the slab — not the ink faded,
+   which lets the ground through and tints the glyph with it */
+.fdd-row svg { flex: none; color: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff)); }
+
+.fdd-row[data-hot] { background: color-mix(in srgb, var(--fill-on, #17181a) 6%, transparent); }
+
+.fdd-row[data-chosen] { z-index: 1; }
+
+.fdd-tick { margin-left: auto; display: flex; }
+
+.fdd-tick svg { color: var(--fill-on, var(--ink)); }
+
+.fdd-chev {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  pointer-events: none;
+  z-index: 2;
+  color: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));}

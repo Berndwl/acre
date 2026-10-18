@@ -1,0 +1,144 @@
+/* ══ World clock (lab/WorldClock.tsx) ═══════════════════════════
+   A list of cities over a dial along the foot. The dial is a ring
+   seen edge on: the component places every tick round it (its
+   offset, its narrowing, its rise toward the back), so all this
+   does is anchor them and draw the hand that stays put. */
+.wck {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--wck-r);
+  background: var(--fill-slab, var(--card));
+  color: var(--fill-on, var(--ink));
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+  --wck-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));
+  --wck-line: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));}
+
+[data-stroke="on"] .wck { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.wck-list { position: relative; }
+
+.wck-row {
+  position: relative;
+  padding: 16px 16px;
+  cursor: pointer;
+  outline: none;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+  background: var(--fill-slab, var(--card));}
+
+.wck-row + .wck-row { border-top: 1px solid var(--wck-line); }
+
+.wck-row:not([data-home]):hover { background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff)); }
+
+.wck-row:focus-visible { box-shadow: inset 0 0 0 2px var(--signal, #2231dd); }
+
+/* home: a quiet grey wash behind the row, nothing louder */
+.wck-row[data-home] {
+  cursor: default;
+  z-index: 1;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));}
+
+/* two columns, the same in every row: the city and the time,
+   centred on one line so each row sits square in its own box */
+.wck-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.02em;}
+
+.wck-city { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 400; white-space: nowrap; }
+
+.wck-time { min-width: 58px; text-align: right; font-weight: 400; white-space: nowrap; }
+
+.wck-off { font-size: 12px; font-weight: 400; letter-spacing: 0em; color: var(--wck-mute); }
+
+/* the dial, along the foot */
+.wck-dial { position: relative; border-top: 1px solid var(--wck-line); }
+
+/* the dial's contents run from the foot of the hand (12 up) to
+   the top of the hour numbers (52 up, the outer ones riding a
+   little higher on the ring), so 64 tall leaves the same 12 of air
+   above as below — measured, not assumed */
+.wck-ruler {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  outline: none;}
+
+.wck-ruler[data-held="true"] { cursor: grabbing; }
+
+.wck-tape { position: absolute; inset: 0; }
+
+.wck-tick {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 1.5px;
+  height: 10px;
+  margin-left: -0.75px;
+  border-radius: 1px;
+  transform-origin: 50% 100%;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #ffffff));}
+
+.wck-tick[data-hour] { height: 18px; background: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff)); }
+
+.wck-hr {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  width: 24px;
+  margin-left: -12px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--wck-mute);
+  transform-origin: 50% 100%;
+  letter-spacing: 0em;}
+
+/* the hand: the one solid mark, full ink, standing in the middle */
+.wck-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--fill-on, #17181a);
+  pointer-events: none;}
+
+.wck-ruler:focus-visible .wck-hand { background: var(--signal, #2231dd); }
+
+.wck-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  /* taller than the 26px line it sits on: the negative margin keeps it
+     from pushing the row (and the block) 2px taller when it appears */
+  margin-block: -4px;
+  padding: 0 12px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  /* the home row is already a 6% wash; the pill takes a firmer step or it vanishes into it */
+  background: color-mix(in srgb, var(--fill-on, #17181a) 16%, var(--fill-slab, #ffffff));
+  color: var(--fill-on, #17181a);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  animation: wck-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0em;}
+
+.wck-now:hover { background: color-mix(in srgb, var(--fill-on, #17181a) 20%, var(--fill-slab, #ffffff)); }
+
+.wck-now:active { scale: 0.96; }
+
+@keyframes wck-in { from { opacity: 0; scale: 0.9; } }

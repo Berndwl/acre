@@ -1,0 +1,69 @@
+/* ══ Tree view ════════════════════════════════════════════
+   One slab, rows on one measure, a 6% wash for hover and a
+   stronger one for the selected file. The marks are the quiet
+   grey; the selected row's text goes to full ink. */
+.tre {
+  position: relative;
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));
+  --tre-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));
+  --tre-wash: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));
+  --tre-pick: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));}
+
+.tre ul, .tre li { list-style: none; margin: 0; padding: 0; }
+
+.tre-card {
+  padding: 8px !important;
+  background: var(--fill-slab, var(--card));
+  border-radius: var(--tre-r);}
+
+[data-stroke="on"] .tre-card { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.tre-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  /* concentric with the card: its corner less the 8px padding */
+  border-radius: max(6px, calc(var(--tre-r) - 6px));
+  background: transparent;
+  color: color-mix(in srgb, var(--fill-on, #17181a) 72%, var(--fill-slab, #ffffff));
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+  letter-spacing: 0em;}
+
+.tre-row:hover { background: var(--tre-wash); }
+
+.tre-row[data-on] { background: var(--tre-pick); color: var(--fill-on, #17181a); font-weight: 500; }
+
+.tre-row:focus-visible { outline: 2px solid var(--signal, #2231dd); outline-offset: -2px; }
+
+.tre-chev, .tre-mark { display: grid; place-items: center; flex: none; color: var(--tre-mute); }
+
+.tre-chev { width: 14px; height: 14px; transition: rotate 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+.tre-chev[data-open] { rotate: 90deg; }
+
+.tre-mark { width: 16px; height: 16px; }
+
+.tre-row[data-on] .tre-mark { color: var(--fill-on, #17181a); }
+
+.tre-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tre-kids { position: relative; overflow: hidden; }
+
+/* one hairline per open folder, down from under its chevron */
+.tre-kids[data-guides]::before {
+  content: "";
+  position: absolute;
+  left: var(--tre-x);
+  top: 2px;
+  bottom: 6px;
+  width: 1px;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);}

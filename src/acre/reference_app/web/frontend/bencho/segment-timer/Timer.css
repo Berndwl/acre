@@ -1,0 +1,161 @@
+/* ══ Segment timer (lab/Timer.tsx) ══════════════════════════════
+   A card holding a dial of sixty ticks, the time in its middle,
+   and the button under it. The lit ticks are what is left. */
+.tmr {
+  position: relative;
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));
+  border-radius: var(--tmr-r);
+  background: var(--fill-slab, var(--card));
+  --tmr-mute: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #ffffff));
+  --tmr-line: color-mix(in srgb, var(--fill-on, #17181a) 12%, var(--fill-slab, #ffffff));}
+
+[data-stroke="on"] .tmr { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.tmr-dial {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  border-radius: 50%;}
+
+.tmr-dial:active { cursor: grabbing; }
+
+.tmr-dial:focus-visible { box-shadow: 0 0 0 2px var(--signal, #2231dd); }
+
+.tmr-tick { stroke: var(--tmr-line); stroke-width: 2.5; stroke-linecap: round; }
+
+.tmr-tick[data-on] { stroke: var(--fill-on, #17181a); transition: opacity 160ms ease; }
+
+.tmr[data-running] .tmr-tick[data-on] { transition: none; }
+
+/* each tick grows inward from its outer end; the swell springs */
+.tmr-arm { transform-box: view-box; transition: scale 420ms var(--tmr-pop); }
+
+.tmr[data-drag] .tmr-arm { transition-duration: 220ms; }
+
+/* the time sits in the dial's middle and lets presses through to it */
+.tmr-read {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  width: 220px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;}
+
+.tmr-time {
+  display: inline-block;
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: scale 420ms var(--tmr-pop);}
+
+/* held, the time lifts toward you */
+.tmr[data-drag] .tmr-time { scale: 1.08; }
+
+/* Price flow's pop in: up from a little below, out of a slight blur,
+   a hair past its mark and back, left to right */
+.tmr-ch { display: inline-block; }
+
+.tmr-ch[data-pop] {
+  animation: tmr-pop 500ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms);}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmr-ch[data-pop] { animation: none; }
+}
+
+/* the button stays centred; reset waits beside it */
+.tmr-ops {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 48px;}
+
+.tmr-go {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-on, #17181a);
+  color: var(--fill-slab, #ffffff);
+  cursor: pointer;
+  /* lets go on the springy curve, so a press bounces back */
+  transition: scale 420ms var(--tmr-pop);}
+
+.tmr-go:active { scale: 0.88; transition-duration: 160ms; transition-timing-function: ease; }
+
+/* the mark lands with a small bounce each time it changes shape */
+.tmr-mark { animation: tmr-mark 420ms var(--tmr-pop) both; }
+
+/* +5, across from reset */
+.tmr-more {
+  position: absolute;
+  right: calc(50% + 40px);
+  top: 6px;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));
+  color: var(--fill-on, #17181a);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: scale 420ms var(--tmr-pop), color 160ms ease;}
+
+.tmr-more:active { scale: 0.88; transition-duration: 160ms; transition-timing-function: ease; }
+
+.tmr-more:disabled { color: var(--tmr-mute); cursor: default; }
+
+.tmr-more:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--fill-slab, #ffffff), 0 0 0 4px var(--signal, #2231dd); }
+
+.tmr-go path { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+.tmr-reset {
+  position: absolute;
+  left: calc(50% + 40px);
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #ffffff));
+  color: var(--tmr-mute);
+  cursor: default;
+  /* always there, so the row stays balanced with +5 across from it;
+     it comes to full ink once there is something to put back */
+  transition: scale 420ms var(--tmr-pop), color 160ms ease;}
+
+.tmr-reset[data-on] { color: var(--fill-on, #17181a); cursor: pointer; }
+
+.tmr-reset[data-on]:active { scale: 0.88; transition-duration: 160ms; }
+
+.tmr-go:focus-visible, .tmr-reset:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--fill-slab, #ffffff), 0 0 0 4px var(--signal, #2231dd); }
+
+@keyframes tmr-pop {
+  from { transform: translateY(0.18em); opacity: 0; filter: blur(2px); }
+  to { transform: none; opacity: 1; filter: blur(0); }}
+
+@keyframes tmr-mark { from { scale: 0.7; } to { scale: 1; } }

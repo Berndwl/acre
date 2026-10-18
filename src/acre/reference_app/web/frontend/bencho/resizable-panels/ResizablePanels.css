@@ -1,0 +1,89 @@
+/* ══ Resizable panels (lab/ResizablePanels.tsx) ══════════════════
+   Three panes on one slab, a hairline between each pair. The line
+   is the divider; a 16px strip over it is what you take hold of,
+   and a small grip appears on it while pointed at, focused or held.
+   Panes clip rather than reflow: a squeezed pane loses its edge,
+   not its layout. */
+.rzp {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--rzp-r);
+  background: var(--fill-slab, #ffffff);
+  font-family: var(--font-ui);
+  color: var(--fill-on, var(--ink));
+  --rzp-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #ffffff));
+  --rzp-faint: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #ffffff));
+  --rzp-line: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+  --rzp-bar: color-mix(in srgb, var(--fill-on, #17181a) 6%, transparent);
+  user-select: none;}
+
+[data-stroke="on"] .rzp { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.rzp[data-drag] { cursor: col-resize; }
+
+.rzp-pane { position: relative; overflow: hidden; height: 100%; }
+
+.rzp-in {
+  box-sizing: border-box;
+  min-width: 72px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;}
+
+.rzp-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;}
+
+.rzp-px {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--rzp-mute);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: 0em;}
+
+.rzp-lines { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+
+.rzp-lines i { display: block; height: 6px; border-radius: 999px; background: var(--rzp-bar); }
+
+.rzp-div {
+  position: relative;
+  flex: none;
+  width: 1px;
+  background: var(--rzp-line);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+  z-index: 1;
+  transition: background-color 160ms ease;}
+
+/* the strip you take hold of is wider than the line you see */
+.rzp-div::before { content: ""; position: absolute; inset: 0 -8px; }
+
+.rzp-grip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--rzp-faint);
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, height 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;}
+
+.rzp-div:hover, .rzp-div[data-live] { background: var(--rzp-faint); }
+
+.rzp-div:hover .rzp-grip, .rzp-div[data-live] .rzp-grip, .rzp-div:focus-visible .rzp-grip { opacity: 1; }
+
+.rzp-div[data-live] .rzp-grip { height: 28px; background: var(--fill-on, var(--ink)); }
+
+.rzp-div:focus-visible { background: var(--signal, #2231dd); }
+
+.rzp-div:focus-visible .rzp-grip { background: var(--signal, #2231dd); }
