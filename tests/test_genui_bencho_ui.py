@@ -47,6 +47,7 @@ def page(component_server):
         # networks must not delay local browser tests.
         page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
         page.route("https://fonts.gstatic.com/**", lambda route: route.abort())
+        page.add_init_script("localStorage.setItem('acre_theme', 'light')")
         page.goto(component_server + "/genui", wait_until="domcontentloaded")
         page.wait_for_selector(".library-card")
         yield page
@@ -158,10 +159,10 @@ def test_source_splitter_and_pomodoro_controls_persist(page):
 
 
 def test_themes_and_mobile_have_no_page_overflow(page):
-    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()") == "#102b3a"
+    assert page.evaluate("getComputedStyle(document.body).color") == "rgb(23, 23, 23)"
     page.locator("header > div:last-child button").click()
     assert page.evaluate("document.documentElement.dataset.theme") == "dark"
-    assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--surface-2').trim()") == "#0b2b3a"
+    assert page.evaluate("getComputedStyle(document.querySelector('.library-stage')).backgroundColor") == "rgb(38, 38, 38)"
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     page.locator("#lib-search").fill("range_slider")
@@ -211,12 +212,13 @@ def test_chart_and_action_colours_work_in_both_themes(page):
     for theme in ('light', 'dark'):
         if theme == 'dark':
             page.locator('header > div:last-child button').click()
-        expected_brand = '#007ea7' if theme == 'light' else '#00a8e8'
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--brand').trim()") == expected_brand
+        expected_brand = '#9d7bf5'
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--reference-purple').trim()") == expected_brand
+        assert page.locator('.library-kicker i').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(91, 141, 239)'
         page.locator('#lib-search').fill('donut_chart')
         page.wait_for_selector('.library-preview svg circle:nth-child(2)')
         colours = page.locator('.library-preview svg circle').evaluate_all('els => els.slice(1).map(el => getComputedStyle(el).stroke)')
-        assert len(set(colours)) >= 3
+        assert set(colours) == {'rgb(157, 123, 245)', 'rgb(91, 141, 239)', 'rgb(154, 184, 219)', 'rgb(242, 196, 109)'}
         for colour in colours:
             channels = [float(v.strip()) for v in colour.removeprefix('rgb(').removesuffix(')').split(',')]
             assert max(channels) - min(channels) > 30

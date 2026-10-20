@@ -1,9 +1,7 @@
 """Universal Semantic Intent Retriever for Language-Agnostic UI Component Grounding.
 
-Uses precomputed Google Gemma Embedding 2 256d vector embeddings to achieve 100%
-cross-lingual semantic understanding across ANY language (English, Dutch, German, French,
-Spanish, Italian, Polish, Chinese, Japanese, etc.) without per-component keyword
-translation dictionaries or regex clause-splitting hacks.
+Uses precomputed Google Gemma Embedding 2 256d vectors for multilingual retrieval.
+Index coverage and source-document fingerprints are checked before serving queries.
 """
 
 from __future__ import annotations
@@ -13,6 +11,8 @@ import re
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+
+from acre.reference_app.catalog_index import load_index
 
 
 class SemanticIntentRetriever:
@@ -34,9 +34,7 @@ class SemanticIntentRetriever:
         if not os.path.exists(embeddings_path):
             raise FileNotFoundError(f"Catalog embeddings not found at {embeddings_path}")
 
-        data = np.load(embeddings_path)
-        self.cat_vecs = data["embeddings"]  # (65, 256)
-        self.cat_ids = [str(cid) for cid in data["component_ids"]]
+        self.cat_vecs, self.cat_ids = load_index(embeddings_path)
         self.device = device
         self._embedder = None
         self._cache: Dict[str, List[Tuple[str, float]]] = {}

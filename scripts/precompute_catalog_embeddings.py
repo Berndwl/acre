@@ -1,51 +1,66 @@
-"""Precomputes Gemma-2 embeddings for all 65 UI component schemas.
-
-Produces src/acre/reference_app/catalog_embeddings.npz for instantaneous,
-language-agnostic semantic component retrieval without keyword dictionaries.
-"""
+"""Build/check the complete GenUI index using a locally cached embedding model."""
 
 from __future__ import annotations
 
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
 import numpy as np
 
-from acre.developer_platform.embeddings import EmbeddingGemma2Embeddings
-from acre.final_validation.unseen_components_phase7 import PHASE7_UNSEEN_SCHEMAS
-from acre.reference_app.component_registry import UNIVERSAL_COMPONENT_REGISTRY
+from acre.reference_app.catalog_index import (
+    DIMENSIONS, INDEX_PATH, catalog_documents, embedding_model,
+    index_manifest, load_index, validate_index,
+)
 
 
-def precompute():
-    embedder = EmbeddingGemma2Embeddings(local_files_only=True, device="cuda")
-    all_schemas = list(UNIVERSAL_COMPONENT_REGISTRY.list_all()) + list(PHASE7_UNSEEN_SCHEMAS.values())
-    component_ids = [s.id for s in all_schemas]
+def precompute(output: Path = INDEX_PATH, *, device: str = "auto", batch_size: int = 8) -> None:
+    from acre.developer_platform.embeddings import EmbeddingGemma2Embeddings
 
-    docs = []
-    for s in all_schemas:
-        props_parts = []
-        for k, v in s.props.items():
-            exp_t = getattr(v, "expected_type", "any")
-            desc = getattr(v, "description", "")
-            props_parts.append(f"{k} ({exp_t}): {desc}")
-        props_str = " ".join(props_parts)
-        intents_str = " ".join(s.supported_intents)
-        examples_str = " ".join(getattr(s, "example_queries", []))
-        doc = (
-            f"{s.title}. Category: {s.category}. Purpose: {s.semantic_description}. "
-            f"Supported Concepts: {intents_str}. Examples: {examples_str}. Properties: {props_str}."
-        )
-        docs.append(doc)
-
-    print(f"Embedding {len(docs)} component contracts with Google Gemma Embedding 2 (256d)...")
-    vecs = np.array(embedder.embed(docs, role="DOCUMENT"), dtype=np.float32)
-
-    # L2 normalize
-    norms = np.linalg.norm(vecs, axis=1, keepdims=True)
-    norms[norms == 0] = 1.0
-    vecs = vecs / norms
-
-    out_path = "src/acre/reference_app/catalog_embeddings.npz"
-    np.savez_compressed(out_path, embeddings=vecs, component_ids=np.array(component_ids))
-    print(f"Successfully saved catalog embeddings to {out_path}! Matrix: {vecs.shape}")
+    documents = catalog_documents()
+    ids = list(documents)
+    model = embedding_model()
+    embedder = EmbeddingGemma2Embeddings(
+        model=model, dimensions=DIMENSIONS, local_files_only=True,
+        device=device, batch_size=batch_size,
+    )
+    print(f"Embedding {len(ids)} component contracts with {model} ({DIMENSIONS}d)...", flush=True)
+    vectors = np.asarray(embedder.embed(list(documents.values()), role="DOCUMENT"), dtype=np.float32)
+    manifest = index_manifest(documents, model)
+    validate_index(vectors, ids, manifest, documents, model)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".npz", delete=False) as tmp:
+            temp_path = Path(tmp.name)
+            np.savez_compressed(tmp, embeddings=vectors, component_ids=np.asarray(ids),
+                                manifest=np.asarray(json.dumps(manifest, sort_keys=True)))
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        load_index(temp_path)
+        os.replace(temp_path, output)
+    finally:
+        if temp_path is not None and temp_path.exists():
+            temp_path.unlink()
+    print(f"Saved {len(ids)} components to {output}; coverage, normalized vectors and manifest verified.", flush=True)
 
 
 if __name__ == "__main__":
-    precompute()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check coverage/manifest without loading a model")
+    parser.add_argument("--output", type=Path, default=INDEX_PATH)
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--batch-size", type=int, default=8)
+    args = parser.parse_args()
+    if args.check:
+        vectors, ids = load_index(args.output)
+        print(f"Catalog index OK: {len(ids)} components, {vectors.shape[1]} dimensions.")
+    else:
+        precompute(args.output, device=args.device, batch_size=args.batch_size)

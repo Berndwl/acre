@@ -1,0 +1,817 @@
+{
+  "note": "External prompt diagnostic only. No official SDK scorer run; no requirement correctness, interaction success, visual score or SOTA comparison is claimed. Prompts contain requested content but no real tool data. Missing requirement numbers mean those numbered clauses were never individually passed to the retriever.",
+  "brief_count": 46,
+  "all_hybrid": true,
+  "briefs_with_requirement_lines_dropped": 27,
+  "all_blocks_demo_count": 28,
+  "needs_clarification_count": 8,
+  "warm_median_ms": 76.75999999999999,
+  "by_band": {
+    "b1": {
+      "count": 10,
+      "requirements_total": 26,
+      "requirements_reached_retrieval": 26,
+      "mean_blocks": 1.2
+    },
+    "b2": {
+      "count": 10,
+      "requirements_total": 51,
+      "requirements_reached_retrieval": 49,
+      "mean_blocks": 1.2
+    },
+    "b3": {
+      "count": 10,
+      "requirements_total": 81,
+      "requirements_reached_retrieval": 64,
+      "mean_blocks": 1.7
+    },
+    "b4": {
+      "count": 8,
+      "requirements_total": 96,
+      "requirements_reached_retrieval": 49,
+      "mean_blocks": 1.25
+    },
+    "b5": {
+      "count": 8,
+      "requirements_total": 135,
+      "requirements_reached_retrieval": 48,
+      "mean_blocks": 1.125
+    }
+  },
+  "records": [
+    {
+      "id": "b1-uptime",
+      "band": "b1",
+      "requirements": 2,
+      "numbered_requirements_reached_retrieval": 2,
+      "clauses_retrieved": 5,
+      "patterns": [
+        "BarChart",
+        "Summary"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 1,
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 104.31
+    },
+    {
+      "id": "b1-profile",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 6,
+      "patterns": [
+        "Form",
+        "Summary"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 1,
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 83.98
+    },
+    {
+      "id": "b1-invoice",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 6,
+      "patterns": [
+        "DataTable",
+        "Form"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 74.85
+    },
+    {
+      "id": "b1-newsletter",
+      "band": "b1",
+      "requirements": 2,
+      "numbered_requirements_reached_retrieval": 2,
+      "clauses_retrieved": 5,
+      "patterns": [
+        "Form"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 70.13
+    },
+    {
+      "id": "b1-meeting",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 6,
+      "patterns": [
+        "Form"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 68.71
+    },
+    {
+      "id": "b1-revenue",
+      "band": "b1",
+      "requirements": 2,
+      "numbered_requirements_reached_retrieval": 2,
+      "clauses_retrieved": 4,
+      "patterns": [
+        "Metrics"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 81.66
+    },
+    {
+      "id": "b1-task",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 5,
+      "patterns": [
+        "Tasks"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 82.96
+    },
+    {
+      "id": "b1-weather",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 7,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 77.27
+    },
+    {
+      "id": "b1-order",
+      "band": "b1",
+      "requirements": 3,
+      "numbered_requirements_reached_retrieval": 3,
+      "clauses_retrieved": 5,
+      "patterns": [
+        "Form"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 87.98
+    },
+    {
+      "id": "b1-poll",
+      "band": "b1",
+      "requirements": 2,
+      "numbered_requirements_reached_retrieval": 2,
+      "clauses_retrieved": 4,
+      "patterns": [
+        "Tasks"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 93.23
+    },
+    {
+      "id": "b2-sales",
+      "band": "b2",
+      "requirements": 5,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 7,
+      "patterns": [
+        "BarChart",
+        "Metrics"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 88.28
+    },
+    {
+      "id": "b2-support",
+      "band": "b2",
+      "requirements": 5,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 7,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 69.55
+    },
+    {
+      "id": "b2-fitness",
+      "band": "b2",
+      "requirements": 4,
+      "numbered_requirements_reached_retrieval": 4,
+      "clauses_retrieved": 6,
+      "patterns": [
+        "Summary"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 93.57
+    },
+    {
+      "id": "b2-job",
+      "band": "b2",
+      "requirements": 6,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Pricing",
+        "Form"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 76.72
+    },
+    {
+      "id": "b2-cafe",
+      "band": "b2",
+      "requirements": 5,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 7,
+      "patterns": [
+        "Pricing"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 77.91
+    },
+    {
+      "id": "b2-budget",
+      "band": "b2",
+      "requirements": 5,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 7,
+      "patterns": [
+        "Metrics",
+        "BarChart"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 104.69
+    },
+    {
+      "id": "b2-course",
+      "band": "b2",
+      "requirements": 6,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Tasks"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 97.65
+    },
+    {
+      "id": "b2-stock",
+      "band": "b2",
+      "requirements": 4,
+      "numbered_requirements_reached_retrieval": 4,
+      "clauses_retrieved": 6,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 104.01
+    },
+    {
+      "id": "b2-standup",
+      "band": "b2",
+      "requirements": 5,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 7,
+      "patterns": [
+        "Form"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 76.8
+    },
+    {
+      "id": "b2-event",
+      "band": "b2",
+      "requirements": 6,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Form",
+        "Pricing"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.3
+    },
+    {
+      "id": "b3-marketing",
+      "band": "b3",
+      "requirements": 8,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "BarChart",
+        "Form"
+      ],
+      "blocks": 3,
+      "sources": {
+        "demo": 3
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 68.41
+    },
+    {
+      "id": "b3-orders",
+      "band": "b3",
+      "requirements": 9,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "DataTable",
+        "Form"
+      ],
+      "blocks": 3,
+      "sources": {
+        "demo": 3
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.93
+    },
+    {
+      "id": "b3-hr",
+      "band": "b3",
+      "requirements": 8,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 69.47
+    },
+    {
+      "id": "b3-server",
+      "band": "b3",
+      "requirements": 8,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.61
+    },
+    {
+      "id": "b3-crm",
+      "band": "b3",
+      "requirements": 9,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart",
+        "Form",
+        "Metrics"
+      ],
+      "blocks": 3,
+      "sources": {
+        "demo": 3
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.88
+    },
+    {
+      "id": "b3-clinic",
+      "band": "b3",
+      "requirements": 7,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 78.71
+    },
+    {
+      "id": "b3-content",
+      "band": "b3",
+      "requirements": 8,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart",
+        "Form"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.11
+    },
+    {
+      "id": "b3-freight",
+      "band": "b3",
+      "requirements": 9,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart",
+        "Pricing"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 81.91
+    },
+    {
+      "id": "b3-finance",
+      "band": "b3",
+      "requirements": 7,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 78.74
+    },
+    {
+      "id": "b3-learning",
+      "band": "b3",
+      "requirements": 8,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 90.25
+    },
+    {
+      "id": "b4-saas",
+      "band": "b4",
+      "requirements": 13,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "BarChart",
+        "Form",
+        "DataTable"
+      ],
+      "blocks": 4,
+      "sources": {
+        "demo": 4
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 76.36
+    },
+    {
+      "id": "b4-hospital",
+      "band": "b4",
+      "requirements": 12,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 70.42
+    },
+    {
+      "id": "b4-retail",
+      "band": "b4",
+      "requirements": 12,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 69.98
+    },
+    {
+      "id": "b4-portfolio",
+      "band": "b4",
+      "requirements": 13,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Tasks"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 72.09
+    },
+    {
+      "id": "b4-bank",
+      "band": "b4",
+      "requirements": 11,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "DataTable",
+        "BarChart"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 65.34
+    },
+    {
+      "id": "b4-power",
+      "band": "b4",
+      "requirements": 12,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 67.07
+    },
+    {
+      "id": "b4-airline",
+      "band": "b4",
+      "requirements": 12,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 78.95
+    },
+    {
+      "id": "b4-creator",
+      "band": "b4",
+      "requirements": 11,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "BarChart"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 64.7
+    },
+    {
+      "id": "b5-exec",
+      "band": "b5",
+      "requirements": 18,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "Pricing"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 67.32
+    },
+    {
+      "id": "b5-city",
+      "band": "b5",
+      "requirements": 17,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [],
+      "blocks": 0,
+      "sources": {},
+      "status": "needs_clarification",
+      "retrieval_mode": "hybrid",
+      "total_ms": 68.61
+    },
+    {
+      "id": "b5-game",
+      "band": "b5",
+      "requirements": 16,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 90.97
+    },
+    {
+      "id": "b5-fund",
+      "band": "b5",
+      "requirements": 17,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Pricing"
+      ],
+      "blocks": 1,
+      "sources": {
+        "demo": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 78.64
+    },
+    {
+      "id": "b5-university",
+      "band": "b5",
+      "requirements": 16,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Metrics",
+        "Pricing"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 2
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 85.32
+    },
+    {
+      "id": "b5-plant",
+      "band": "b5",
+      "requirements": 17,
+      "numbered_requirements_reached_retrieval": 6,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart",
+        "Tasks"
+      ],
+      "blocks": 2,
+      "sources": {
+        "demo": 1,
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 83.76
+    },
+    {
+      "id": "b5-streaming",
+      "band": "b5",
+      "requirements": 16,
+      "numbered_requirements_reached_retrieval": 7,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "BarChart"
+      ],
+      "blocks": 0,
+      "sources": {},
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 74.01
+    },
+    {
+      "id": "b5-disaster",
+      "band": "b5",
+      "requirements": 18,
+      "numbered_requirements_reached_retrieval": 5,
+      "clauses_retrieved": 8,
+      "patterns": [
+        "Summary"
+      ],
+      "blocks": 1,
+      "sources": {
+        "input": 1
+      },
+      "status": "ready",
+      "retrieval_mode": "hybrid",
+      "total_ms": 71.35
+    }
+  ]
+}

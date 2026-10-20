@@ -62,7 +62,7 @@ export function integrate(code, id) {
     replace('const [picked, setPicked] = useState("Project/Components/Button.tsx");', 'const [picked, setPicked] = useField("selected_path", v => v || "");');
   }
   if (id === 'collapsing-sidebar') {
-    replace('const ORB_HUE = 262;', 'const ORB_HUE = 200;');
+    replace('<GradientAvatar seed={WORKSPACE} size={34} radius={0} colors={family(ORB_HUE)} />', '<span style={{display:"block",width:34,height:34,background:"var(--brand)"}} />');
     inject(`const NAV = (acre.items || []).map((n, i) => ({ label: n.label, Icon: [House, Folder, Inbox, Calendar, Settings][i % 5], count: n.badge }));
   const WORKSPACE = acre.brand_name || 'ACRE';`);
     replace('const [open, setOpen] = useState(true);', 'const [open, setOpen] = useField("collapsed", v => !v, v => !v);');

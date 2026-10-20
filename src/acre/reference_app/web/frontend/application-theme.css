@@ -1,65 +1,85 @@
-/* Deep Sea palette over Bencho's geometry and original motion. */
+/* Exact base colours sampled from the user's Traffic reference (2026-10-20).
+   Neutral opacity/motion effects retain the original Bencho behaviour. */
 :root {
-  --bg:#f5fafc; --surface:#edf5f8; --surface-2:#e5f0f5; --surface-3:#d6e8f0;
-  --board:#fff; --canvas-bg:#f5fafc; --card:#edf5f8;
-  --ink:#102b3a; --ink-2:#254857; --ink-3:#436171; --ink-4:#506d7a; --ink-5:#718794;
-  --ink-rgb:16,43,58; --surface-rgb:237,245,248;
-  --pick-rgb:0,126,167;
-  --brand:#007ea7; --brand-hover:#006688; --on-brand:#fff;
-  --brand-soft:#ddf2f8; --brand-text:#006685;
-  --chart-1:#007ea7; --chart-2:#20a995; --chart-3:#d99a28;
-  --chart-4:#da7463; --chart-5:#8aae7a; --chart-6:#3b6177;
-  --chart-label-1:#fff; --chart-label-2:#00171f; --chart-label-3:#00171f;
-  --chart-label-4:#00171f; --chart-label-5:#00171f; --chart-label-6:#fff;
-  --chart-label:#fff; --heat:#167c70; --heat-range:62%;
-  --warning:#aa7016; --warning-soft:#fcf1d8;
-  --data-soft:#e4f3ef;
-  --danger:#be3656; --danger-soft:#fbe8ed; --ember:var(--danger);
-  --accent:var(--brand); --pick:var(--brand); --signal:var(--brand);
-  /* Existing application utility classes share this ramp, including inspectors. */
-  --color-indigo-50:#edf8fc; --color-indigo-100:#ddf2f8; --color-indigo-200:#b6e5f1;
-  --color-indigo-300:#7bd1e9; --color-indigo-400:#37b8df; --color-indigo-500:#009bce;
-  --color-indigo-600:#007ea7; --color-indigo-700:#006685; --color-indigo-800:#07516a;
-  --color-indigo-900:#093d50; --color-indigo-950:#002735;
+  --reference-bg:#171717; --reference-card:#262626; --reference-control:#333333;
+  --reference-white:#ffffff; --reference-purple:#9d7bf5; --reference-blue:#5b8def;
+  --reference-ice:#9ab8db; --reference-yellow:#f2c46d; --reference-red:#e5484d;
+  color-scheme:light;
+  --bg:var(--reference-white); --surface:var(--reference-white); --surface-2:var(--reference-white); --surface-3:var(--reference-control);
+  --board:var(--reference-white); --canvas-bg:var(--bg); --card:var(--surface);
+  --ink:var(--reference-bg); --ink-2:var(--reference-control); --ink-3:var(--reference-control); --ink-4:var(--reference-control); --ink-5:var(--reference-control);
+  --ink-rgb:23,23,23; --surface-rgb:255,255,255; --elev-rgb:255,255,255;
+  --on-ink:var(--reference-white); --on-ink-rgb:255,255,255;
+  --solid:var(--reference-bg); --solid-ink:var(--reference-white); --slab-dark:var(--reference-card);
+  --brand:var(--reference-purple); --brand-hover:var(--reference-purple); --on-brand:var(--reference-bg);
+  --brand-soft:var(--reference-white); --brand-text:var(--reference-bg);
+  --chart-1:var(--reference-purple); --chart-2:var(--reference-blue); --chart-3:var(--reference-ice); --chart-4:var(--reference-yellow);
+  --chart-label-1:var(--reference-bg); --chart-label-2:var(--reference-bg); --chart-label-3:var(--reference-bg); --chart-label-4:var(--reference-bg);
+  --chart-label:var(--reference-bg);
+  --warning:var(--reference-yellow); --warning-soft:var(--reference-control);
+  --data-soft:var(--reference-control); --danger:var(--reference-red); --danger-soft:var(--reference-control);
+  --ok:var(--reference-blue); --ember:var(--reference-red); --signal:var(--reference-blue);
+  --accent:var(--brand); --pick:var(--reference-blue); --pick-rgb:91,141,239;
+  --border:color-mix(in srgb,var(--ink) 16%,transparent);
+  /* Existing utility classes resolve to the same sampled colours. */
+  --color-indigo-50:var(--brand-soft); --color-indigo-100:var(--brand-soft); --color-indigo-200:var(--reference-purple); --color-indigo-300:var(--reference-purple); --color-indigo-400:var(--reference-purple); --color-indigo-500:var(--reference-purple); --color-indigo-600:var(--reference-purple); --color-indigo-700:var(--brand-text); --color-indigo-800:var(--brand-text); --color-indigo-900:var(--reference-control); --color-indigo-950:var(--reference-card);
+  --color-violet-50:var(--brand-soft); --color-violet-100:var(--brand-soft); --color-violet-200:var(--reference-purple); --color-violet-300:var(--reference-purple); --color-violet-400:var(--reference-purple); --color-violet-500:var(--reference-purple); --color-violet-600:var(--reference-purple); --color-violet-700:var(--brand-text); --color-violet-800:var(--brand-text); --color-violet-900:var(--reference-control); --color-violet-950:var(--reference-card);
+  --color-purple-50:var(--brand-soft); --color-purple-100:var(--brand-soft); --color-purple-200:var(--reference-purple); --color-purple-300:var(--reference-purple); --color-purple-400:var(--reference-purple); --color-purple-500:var(--reference-purple); --color-purple-600:var(--reference-purple); --color-purple-700:var(--brand-text); --color-purple-800:var(--brand-text); --color-purple-900:var(--reference-control); --color-purple-950:var(--reference-card);
+  --color-sky-50:var(--brand-soft); --color-sky-100:var(--brand-soft); --color-sky-200:var(--reference-blue); --color-sky-300:var(--reference-blue); --color-sky-400:var(--reference-blue); --color-sky-500:var(--reference-blue); --color-sky-600:var(--reference-blue); --color-sky-700:var(--brand-text); --color-sky-800:var(--brand-text); --color-sky-900:var(--reference-control); --color-sky-950:var(--reference-card);
+  --color-cyan-50:var(--brand-soft); --color-cyan-100:var(--brand-soft); --color-cyan-200:var(--reference-blue); --color-cyan-300:var(--reference-blue); --color-cyan-400:var(--reference-blue); --color-cyan-500:var(--reference-blue); --color-cyan-600:var(--reference-blue); --color-cyan-700:var(--brand-text); --color-cyan-800:var(--brand-text); --color-cyan-900:var(--reference-control); --color-cyan-950:var(--reference-card);
+  --color-blue-50:var(--brand-soft); --color-blue-100:var(--brand-soft); --color-blue-200:var(--reference-blue); --color-blue-300:var(--reference-blue); --color-blue-400:var(--reference-blue); --color-blue-500:var(--reference-blue); --color-blue-600:var(--reference-blue); --color-blue-700:var(--brand-text); --color-blue-800:var(--brand-text); --color-blue-900:var(--reference-control); --color-blue-950:var(--reference-card);
+  --color-green-50:var(--brand-soft); --color-green-100:var(--brand-soft); --color-green-200:var(--reference-ice); --color-green-300:var(--reference-ice); --color-green-400:var(--reference-ice); --color-green-500:var(--reference-ice); --color-green-600:var(--reference-ice); --color-green-700:var(--brand-text); --color-green-800:var(--brand-text); --color-green-900:var(--reference-control); --color-green-950:var(--reference-card);
+  --color-emerald-50:var(--brand-soft); --color-emerald-100:var(--brand-soft); --color-emerald-200:var(--reference-ice); --color-emerald-300:var(--reference-ice); --color-emerald-400:var(--reference-ice); --color-emerald-500:var(--reference-ice); --color-emerald-600:var(--reference-ice); --color-emerald-700:var(--brand-text); --color-emerald-800:var(--brand-text); --color-emerald-900:var(--reference-control); --color-emerald-950:var(--reference-card);
+  --color-teal-50:var(--brand-soft); --color-teal-100:var(--brand-soft); --color-teal-200:var(--reference-ice); --color-teal-300:var(--reference-ice); --color-teal-400:var(--reference-ice); --color-teal-500:var(--reference-ice); --color-teal-600:var(--reference-ice); --color-teal-700:var(--brand-text); --color-teal-800:var(--brand-text); --color-teal-900:var(--reference-control); --color-teal-950:var(--reference-card);
+  --color-amber-50:var(--brand-soft); --color-amber-100:var(--brand-soft); --color-amber-200:var(--reference-yellow); --color-amber-300:var(--reference-yellow); --color-amber-400:var(--reference-yellow); --color-amber-500:var(--reference-yellow); --color-amber-600:var(--reference-yellow); --color-amber-700:var(--brand-text); --color-amber-800:var(--brand-text); --color-amber-900:var(--reference-control); --color-amber-950:var(--reference-card);
+  --color-yellow-50:var(--brand-soft); --color-yellow-100:var(--brand-soft); --color-yellow-200:var(--reference-yellow); --color-yellow-300:var(--reference-yellow); --color-yellow-400:var(--reference-yellow); --color-yellow-500:var(--reference-yellow); --color-yellow-600:var(--reference-yellow); --color-yellow-700:var(--brand-text); --color-yellow-800:var(--brand-text); --color-yellow-900:var(--reference-control); --color-yellow-950:var(--reference-card);
+  --color-orange-50:var(--brand-soft); --color-orange-100:var(--brand-soft); --color-orange-200:var(--reference-yellow); --color-orange-300:var(--reference-yellow); --color-orange-400:var(--reference-yellow); --color-orange-500:var(--reference-yellow); --color-orange-600:var(--reference-yellow); --color-orange-700:var(--brand-text); --color-orange-800:var(--brand-text); --color-orange-900:var(--reference-control); --color-orange-950:var(--reference-card);
+  --color-red-50:var(--brand-soft); --color-red-100:var(--brand-soft); --color-red-200:var(--reference-red); --color-red-300:var(--reference-red); --color-red-400:var(--reference-red); --color-red-500:var(--reference-red); --color-red-600:var(--reference-red); --color-red-700:var(--brand-text); --color-red-800:var(--brand-text); --color-red-900:var(--reference-control); --color-red-950:var(--reference-card);
+  --color-rose-50:var(--brand-soft); --color-rose-100:var(--brand-soft); --color-rose-200:var(--reference-red); --color-rose-300:var(--reference-red); --color-rose-400:var(--reference-red); --color-rose-500:var(--reference-red); --color-rose-600:var(--reference-red); --color-rose-700:var(--brand-text); --color-rose-800:var(--brand-text); --color-rose-900:var(--reference-control); --color-rose-950:var(--reference-card);
+  --color-pink-50:var(--brand-soft); --color-pink-100:var(--brand-soft); --color-pink-200:var(--reference-red); --color-pink-300:var(--reference-red); --color-pink-400:var(--reference-red); --color-pink-500:var(--reference-red); --color-pink-600:var(--reference-red); --color-pink-700:var(--brand-text); --color-pink-800:var(--brand-text); --color-pink-900:var(--reference-control); --color-pink-950:var(--reference-card);
+  --color-slate-50:var(--reference-white); --color-slate-100:var(--reference-white); --color-slate-200:color-mix(in srgb,var(--reference-white) 72%,var(--reference-control)); --color-slate-300:color-mix(in srgb,var(--reference-white) 60%,var(--reference-control)); --color-slate-400:color-mix(in srgb,var(--reference-white) 46%,var(--reference-control)); --color-slate-500:var(--reference-control); --color-slate-600:var(--reference-control); --color-slate-700:var(--reference-card); --color-slate-800:var(--reference-card); --color-slate-900:var(--reference-card); --color-slate-950:var(--reference-bg);
+  --color-gray-50:var(--reference-white); --color-gray-100:var(--reference-white); --color-gray-200:color-mix(in srgb,var(--reference-white) 72%,var(--reference-control)); --color-gray-300:color-mix(in srgb,var(--reference-white) 60%,var(--reference-control)); --color-gray-400:color-mix(in srgb,var(--reference-white) 46%,var(--reference-control)); --color-gray-500:var(--reference-control); --color-gray-600:var(--reference-control); --color-gray-700:var(--reference-card); --color-gray-800:var(--reference-card); --color-gray-900:var(--reference-card); --color-gray-950:var(--reference-bg);
+  --color-zinc-50:var(--reference-white); --color-zinc-100:var(--reference-white); --color-zinc-200:color-mix(in srgb,var(--reference-white) 72%,var(--reference-control)); --color-zinc-300:color-mix(in srgb,var(--reference-white) 60%,var(--reference-control)); --color-zinc-400:color-mix(in srgb,var(--reference-white) 46%,var(--reference-control)); --color-zinc-500:var(--reference-control); --color-zinc-600:var(--reference-control); --color-zinc-700:var(--reference-card); --color-zinc-800:var(--reference-card); --color-zinc-900:var(--reference-card); --color-zinc-950:var(--reference-bg);
+  --color-neutral-50:var(--reference-white); --color-neutral-100:var(--reference-white); --color-neutral-200:color-mix(in srgb,var(--reference-white) 72%,var(--reference-control)); --color-neutral-300:color-mix(in srgb,var(--reference-white) 60%,var(--reference-control)); --color-neutral-400:color-mix(in srgb,var(--reference-white) 46%,var(--reference-control)); --color-neutral-500:var(--reference-control); --color-neutral-600:var(--reference-control); --color-neutral-700:var(--reference-card); --color-neutral-800:var(--reference-card); --color-neutral-900:var(--reference-card); --color-neutral-950:var(--reference-bg);
+  --color-stone-50:var(--reference-white); --color-stone-100:var(--reference-white); --color-stone-200:color-mix(in srgb,var(--reference-white) 72%,var(--reference-control)); --color-stone-300:color-mix(in srgb,var(--reference-white) 60%,var(--reference-control)); --color-stone-400:color-mix(in srgb,var(--reference-white) 46%,var(--reference-control)); --color-stone-500:var(--reference-control); --color-stone-600:var(--reference-control); --color-stone-700:var(--reference-card); --color-stone-800:var(--reference-card); --color-stone-900:var(--reference-card); --color-stone-950:var(--reference-bg);
 }
 :root.dark,:root[data-theme="dark"] {
-  --bg:#00171f; --surface:#06232f; --surface-2:#0b2b3a; --surface-3:#003459;
-  --board:#003459; --canvas-bg:#00171f; --card:#06232f;
-  --ink:#e8f5fb; --ink-2:#c8dfe9; --ink-3:#a5c2d0; --ink-4:#8caab8; --ink-5:#648594;
-  --ink-rgb:232,245,251; --surface-rgb:6,35,47; --on-ink:#00171f;
-  --on-ink-rgb:0,23,31; --elev-rgb:11,43,58; --pick-rgb:0,168,232;
-  --solid:#00171f; --solid-ink:#e8f5fb; --slab-dark:#003459;
-  --brand:#00a8e8; --brand-hover:#43c3f5; --on-brand:#00171f;
-  --brand-soft:#063b4e; --brand-text:#72d4f4;
-  --chart-1:#00a8e8; --chart-2:#20a995; --chart-3:#d99a28;
-  --chart-4:#da7463; --chart-5:#8aae7a; --chart-6:#7ca8c1;
-  --chart-label-1:#00171f; --chart-label-2:#00171f; --chart-label-3:#00171f;
-  --chart-label-4:#00171f; --chart-label-5:#00171f; --chart-label-6:#00171f;
-  --chart-label:#00171f; --heat:#54c9b7; --heat-range:38%;
-  --warning:#e5b85e; --warning-soft:#362d1d;
-  --data-soft:#173b34;
-  --danger:#f18ba5; --danger-soft:#3b222c;
+  color-scheme:dark;
+  --bg:var(--reference-bg); --surface:var(--reference-card); --surface-2:var(--reference-card); --surface-3:var(--reference-control);
+  --board:var(--reference-card); --canvas-bg:var(--reference-bg); --card:var(--reference-card);
+  --ink:var(--reference-white); --ink-2:color-mix(in srgb,var(--ink) 88%,var(--board));
+  --ink-3:color-mix(in srgb,var(--ink) 72%,var(--board)); --ink-4:color-mix(in srgb,var(--ink) 60%,var(--board)); --ink-5:color-mix(in srgb,var(--ink) 46%,var(--board));
+  --ink-rgb:255,255,255; --surface-rgb:38,38,38; --elev-rgb:51,51,51;
+  --on-ink:var(--reference-bg); --on-ink-rgb:23,23,23;
+  --brand-soft:var(--reference-control); --brand-text:var(--reference-white);
+}
+:root,:root.dark,:root[data-theme="dark"] {
+  --ok:var(--reference-blue); --pick:var(--reference-blue); --pick-rgb:91,141,239;
+  --solid:var(--reference-bg); --solid-ink:var(--reference-white);
+  --paper:var(--reference-card); --paper-2:var(--reference-control);
+  --shadow-rgb:23,23,23; --rule:var(--border);
 }
 .acre-ui button,.acre-button { background:var(--brand-soft); color:var(--brand-text); }
-.acre-ui button:hover { background:color-mix(in srgb,var(--brand) 19%,var(--board)); }
+.acre-ui button:hover { background:var(--surface-3); color:var(--reference-white); }
 .acre-ui button.primary { background:var(--brand); color:var(--on-brand); }
-.acre-ui button.primary:hover { background:var(--brand-hover); }
+.acre-ui button.primary:hover { background:var(--brand-hover); color:var(--on-brand); }
 .acre-ui button.ghost { background:transparent; color:var(--ink-3); }
 .acre-ui button.ghost:hover { background:var(--brand-soft); color:var(--brand-text); }
-.acre-ui button.danger { background:var(--danger-soft); color:var(--danger); }
-.acre-ui button.danger:hover { background:color-mix(in srgb,var(--danger) 20%,var(--board)); }
+.acre-ui button.danger { background:var(--danger); color:var(--reference-bg); }
+.acre-ui button.danger:hover { background:var(--danger); }
 .acre-table th button { background:transparent; color:var(--ink-4); }
 .acre-ui input[type=checkbox],.acre-ui input[type=radio],.acre-ui input[type=range] { accent-color:var(--brand); }
 .acre-progress > i { background:var(--brand); }
 .acre-avatar { background:var(--brand-soft); color:var(--brand-text); }
 .acre-pill { background:var(--brand-soft); color:var(--brand-text); }
-.acre-pill[data-status=danger] { background:var(--danger-soft); color:var(--danger); }
-.acre-pill[data-status=warning] { background:var(--warning-soft); color:var(--warning); }
-.acre-pill[data-status=success],.acre-pill[data-status=operational] { background:color-mix(in srgb,var(--ok) 12%,var(--board)); }
+.acre-pill[data-status=danger] { background:var(--danger); color:var(--reference-bg); }
+.acre-pill[data-status=warning] { background:var(--warning); color:var(--reference-bg); }
+.acre-pill[data-status=success],.acre-pill[data-status=operational] { background:var(--reference-ice); color:var(--reference-bg); }
 .acre-calendar button { background:transparent; color:var(--ink-3); }
 .acre-calendar button[aria-pressed=true],.acre-step[data-current=true] > span { background:var(--brand); color:var(--on-brand); }
 .acre-gallery button { outline-color:var(--brand)!important; }
-.acre-ui .lucide-star { color:var(--warning); }
+.acre-ui .lucide-star { color:var(--reference-bg); }
+.dark .acre-ui .lucide-star { color:var(--warning); }
 .acre-treemap { position:relative; height:200px; }
 .acre-treemap > div { position:absolute; border:2px solid var(--board); padding:10px; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; justify-content:end; gap:2px; color:var(--chart-label); }
 .acre-treemap span { font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -69,7 +89,7 @@
 body > header > div:first-child > div:first-child { background:var(--brand)!important; color:var(--on-brand)!important; }
 .tab-active { color:var(--brand-text)!important; border-color:var(--brand)!important; }
 #generate-btn,#conversational-bar button { background:var(--brand)!important; color:var(--on-brand)!important; }
-#family-pills button { background:color-mix(in srgb,var(--brand) 7%,var(--board))!important; color:var(--brand-text)!important; }
+#family-pills button { background:var(--brand-soft)!important; color:var(--brand-text)!important; }
 #family-pills button[aria-pressed="true"] { background:var(--brand)!important; color:var(--on-brand)!important; }
 .library-card-footer button { color:var(--brand-text); }
 .library-card-footer button:hover { color:var(--brand); }
@@ -77,7 +97,7 @@ body > header > div:first-child > div:first-child { background:var(--brand)!impo
 .library-stage:has([data-component-id="heatmap_chart"],[data-component-id="metric_trend_grid"],[data-component-id="funnel_chart"],[data-component-id="kanban_board"],[data-component-id="form_container"],[data-component-id="pricing_comparison"],[data-component-id="markdown_editor"],[data-component-id="pomodoro_timer"]) { height:440px; }
 .bencho-source .chk-fill { background:var(--brand); }
 .bencho-source .chk-tick { stroke:var(--on-brand); }
-.bencho-source .tbb { background:color-mix(in srgb,var(--brand) 9%,var(--board)); }
+.bencho-source .tbb { background:var(--surface-3); }
 .bencho-source .tbb-tile { background:var(--brand); }
 .bencho-source .tbb-tab { color:var(--ink-3); }
 .bencho-source .tbb-tab[data-on] { color:var(--on-brand); }
@@ -85,7 +105,7 @@ body > header > div:first-child > div:first-child { background:var(--brand)!impo
 .bencho-source .tmr-tick[data-on] { stroke:var(--brand); }
 .bencho-source .tmr-more,.bencho-source .tmr-reset { background:var(--brand-soft); color:var(--brand-text); }
 .bencho-source .tmr-more:disabled,.bencho-source .tmr-reset:not([data-on]) { opacity:.45; }
-.bencho-source .stb[data-colour="on"] { --stb-c1:var(--chart-1); --stb-c2:var(--chart-2); --stb-c3:var(--chart-3); --stb-c4:var(--chart-4); --stb-c5:var(--chart-5); --stb-c6:var(--chart-6); --stb-alert:var(--danger); }
+.bencho-source .stb[data-colour="on"] { --stb-c1:var(--chart-1); --stb-c2:var(--chart-2); --stb-c3:var(--chart-3); --stb-c4:var(--chart-4); --stb-c5:var(--chart-1); --stb-c6:var(--chart-2); --stb-alert:var(--danger); }
 .bencho-source .rgn-bars:not([data-look="Dots"]) i[data-in],.bencho-source .rgn-sel { background:var(--brand); }
 .bencho-source .rgn-bars[data-look="Dots"] i[data-in] { color:var(--brand); }
 .bencho-source .tgi-chip { background:var(--brand-soft); color:var(--brand-text); }
@@ -93,7 +113,7 @@ body > header > div:first-child > div:first-child { background:var(--brand)!impo
 .bencho-source .fdd-label { flex:1; min-width:0; }
 .bencho-source .fdd-box { background:var(--brand-soft); }
 .bencho-source .fdd-row[data-chosen],.bencho-source .fdd-tick svg { color:var(--brand-text); }
-.bencho-source .fdd-row[data-hot] { background:color-mix(in srgb,var(--brand) 14%,transparent); }
+.bencho-source .fdd-row[data-hot] { background:var(--surface-3); }
 .bencho-source .rzp-title { overflow:hidden; text-overflow:ellipsis; }
 .bencho-source .tre-row[data-on] { background:var(--brand-soft); color:var(--brand-text); }
 .bencho-source .csb-hl { background:var(--brand-soft); }
@@ -107,8 +127,14 @@ body > header > div:first-child > div:first-child { background:var(--brand)!impo
 .bencho-source .bil-label { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
 .bencho-source .bil-amt { flex-shrink:0; white-space:nowrap; font-size:13px; }
 .acre-diagram button[class] { color:var(--brand-text)!important; background:var(--brand-soft)!important; border-color:transparent; }
-.acre-diagram button[class]:hover { background:color-mix(in srgb,var(--brand) 18%,var(--board))!important; }
+.acre-diagram button[class]:hover { background:var(--surface-3)!important; }
 .acre-diagram button[class*="text-amber"] { color:var(--warning)!important; background:var(--warning-soft)!important; }
 .acre-diagram button[class*="text-emerald"] { color:var(--ok)!important; background:var(--data-soft)!important; }
 .library-stage:has(> .library-preview.acre-diagram) { height:440px; }
 .library-preview.acre-diagram svg[id^="svg_"] { max-height:260px; width:100%; }
+
+.bencho-source .tst-toast[data-kind="success"] .tst-icon { color:var(--reference-ice); }
+.bencho-source .tst-toast[data-kind="warning"] .tst-icon { color:var(--reference-yellow); }
+.bencho-source .tst-toast[data-kind="error"] .tst-icon { color:var(--reference-red); }
+.acre-diagram button[class*="text-amber"] { color:var(--reference-bg)!important; background:var(--reference-yellow)!important; }
+.acre-diagram button[class*="text-emerald"] { color:var(--reference-bg)!important; background:var(--reference-ice)!important; }

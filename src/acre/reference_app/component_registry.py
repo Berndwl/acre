@@ -2408,15 +2408,15 @@ class UniversalComponentRegistry:
             supported_ui_actions=["select_color"],
             props={
                 "label": UniversalPropContract(name="label", expected_type="str", default="Brand Accent Color"),
-                "selected_color": UniversalPropContract(name="selected_color", expected_type="str", default="#007ea7"),
+                "selected_color": UniversalPropContract(name="selected_color", expected_type="str", default="#9d7bf5"),
                 "palette_presets": UniversalPropContract(name="palette_presets", expected_type="list", default=[]),
                 "format": UniversalPropContract(name="format", expected_type="str", default="hex"),
             },
             default_props={
                 "label": "Primary Accent Color",
-                "selected_color": "#007ea7",
+                "selected_color": "#9d7bf5",
                 "format": "hex",
-                "palette_presets": ["#007ea7", "#00a8e8", "#20a995", "#d99a28", "#da7463", "#8aae7a", "#003459", "#00171f"]
+                "palette_presets": ["#9d7bf5", "#5b8def", "#9ab8db", "#f2c46d", "#e5484d", "#171717", "#262626", "#333333", "#ffffff"]
             },
             data_binding_shape="record",
             accessibility_role="region",

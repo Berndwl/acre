@@ -86,6 +86,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
 
     <!-- Theme Toggle & Telemetry -->
     <div class="flex items-center space-x-4 text-xs font-mono">
+      <a href="/genui/v2" id="genui-edge-link" class="text-xs" title="Open de nieuwe shadcn chat-playground">GenUI Edge ↗</a>
       <div class="hidden md:flex items-center gap-2 text-slate-500 dark:text-slate-400">
         <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span>Local CPU (0.32 ms)</span>
@@ -397,7 +398,7 @@ GENUI_REFERENCE_APP_HTML = r'''<!doctype html>
         else mermaidPreviews.delete(id);
       }
     }
-    if (localStorage.getItem('acre_theme') === 'dark') {
+    if (localStorage.getItem('acre_theme') !== 'light') {
       document.documentElement.classList.add('dark');
     }
     document.documentElement.dataset.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';

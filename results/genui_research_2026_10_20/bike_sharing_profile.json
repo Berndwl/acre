@@ -1,0 +1,199 @@
+{
+  "dataset": "UCI Bike Sharing",
+  "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+  "license": "CC BY 4.0 (see UCI source page)",
+  "citation": "Fanaee-T, H. (2013). Bike Sharing. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894",
+  "row_count": 731,
+  "columns": [
+    "instant",
+    "dteday",
+    "season",
+    "yr",
+    "mnth",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "casual",
+    "registered",
+    "cnt"
+  ],
+  "date_range": [
+    "2011-01-01",
+    "2012-12-31"
+  ],
+  "total_rentals": 3292679,
+  "integrity_checks": {
+    "cnt_equals_casual_plus_registered": true
+  },
+  "monthly_totals": [
+    {
+      "month": "2011-01",
+      "rentals": 38189
+    },
+    {
+      "month": "2011-02",
+      "rentals": 48215
+    },
+    {
+      "month": "2011-03",
+      "rentals": 64045
+    },
+    {
+      "month": "2011-04",
+      "rentals": 94870
+    },
+    {
+      "month": "2011-05",
+      "rentals": 135821
+    },
+    {
+      "month": "2011-06",
+      "rentals": 143512
+    },
+    {
+      "month": "2011-07",
+      "rentals": 141341
+    },
+    {
+      "month": "2011-08",
+      "rentals": 136691
+    },
+    {
+      "month": "2011-09",
+      "rentals": 127418
+    },
+    {
+      "month": "2011-10",
+      "rentals": 123511
+    },
+    {
+      "month": "2011-11",
+      "rentals": 102167
+    },
+    {
+      "month": "2011-12",
+      "rentals": 87323
+    },
+    {
+      "month": "2012-01",
+      "rentals": 96744
+    },
+    {
+      "month": "2012-02",
+      "rentals": 103137
+    },
+    {
+      "month": "2012-03",
+      "rentals": 164875
+    },
+    {
+      "month": "2012-04",
+      "rentals": 174224
+    },
+    {
+      "month": "2012-05",
+      "rentals": 195865
+    },
+    {
+      "month": "2012-06",
+      "rentals": 202830
+    },
+    {
+      "month": "2012-07",
+      "rentals": 203607
+    },
+    {
+      "month": "2012-08",
+      "rentals": 214503
+    },
+    {
+      "month": "2012-09",
+      "rentals": 218573
+    },
+    {
+      "month": "2012-10",
+      "rentals": 198841
+    },
+    {
+      "month": "2012-11",
+      "rentals": 152664
+    },
+    {
+      "month": "2012-12",
+      "rentals": 123713
+    }
+  ],
+  "sample_rows": [
+    {
+      "instant": "1",
+      "dteday": "2011-01-01",
+      "season": "1",
+      "yr": "0",
+      "mnth": "1",
+      "holiday": "0",
+      "weekday": "6",
+      "workingday": "0",
+      "weathersit": "2",
+      "temp": "0.344167",
+      "atemp": "0.363625",
+      "hum": "0.805833",
+      "windspeed": "0.160446",
+      "casual": "331",
+      "registered": "654",
+      "cnt": "985"
+    },
+    {
+      "instant": "2",
+      "dteday": "2011-01-02",
+      "season": "1",
+      "yr": "0",
+      "mnth": "1",
+      "holiday": "0",
+      "weekday": "0",
+      "workingday": "0",
+      "weathersit": "2",
+      "temp": "0.363478",
+      "atemp": "0.353739",
+      "hum": "0.696087",
+      "windspeed": "0.248539",
+      "casual": "131",
+      "registered": "670",
+      "cnt": "801"
+    },
+    {
+      "instant": "3",
+      "dteday": "2011-01-03",
+      "season": "1",
+      "yr": "0",
+      "mnth": "1",
+      "holiday": "0",
+      "weekday": "1",
+      "workingday": "1",
+      "weathersit": "1",
+      "temp": "0.196364",
+      "atemp": "0.189405",
+      "hum": "0.437273",
+      "windspeed": "0.248309",
+      "casual": "120",
+      "registered": "1229",
+      "cnt": "1349"
+    }
+  ],
+  "research_point": "cnt is an observed count, not money; season/holiday/weathersit are coded categories, not continuous measures. casual and registered partition cnt and must not be summed again with cnt.",
+  "example_data_contract": {
+    "dataset_id": "uci-bike-sharing-day",
+    "version_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "measure": "cnt",
+    "aggregation": "sum",
+    "group_by": {
+      "column": "dteday",
+      "time_grain": "month"
+    },
+    "unit": "rentals"
+  }
+}

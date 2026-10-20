@@ -5,16 +5,22 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:edge": "node edge-build.mjs",
+    "typecheck:edge": "tsc --project edge/tsconfig.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/inter": "5.3.0",
     "@outpacelabs/avatars": "0.6.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "framer-motion": "14.3.0",
     "lucide-react": "1.59.0",
     "mermaid": "12.2.0",
+    "radix-ui": "^1.8.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
     "@tailwindcss/node": "4.3.3",

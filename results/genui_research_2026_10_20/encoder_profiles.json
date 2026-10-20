@@ -1,0 +1,58 @@
+{
+  "note": "Small local microbenchmark, eight queries per profile, no quality benchmark; exclude first Python/import startup and HTTP/render time. GPU allocated memory is PyTorch allocated memory, not total process VRAM. Cross-profile cosines use FP32 L2-renormalized vectors.",
+  "results": [
+    {
+      "profile": "existing-default",
+      "device": "cuda",
+      "device_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+      "dtype": "torch.bfloat16",
+      "parameters_loaded": 744371488,
+      "load_ms": 4958.78,
+      "warm_query_median_ms": 70.41,
+      "warm_query_times_ms": [
+        70.45,
+        67.93,
+        73.26,
+        69.05,
+        70.37,
+        67.81,
+        70.98,
+        80.21
+      ],
+      "gpu_allocated_mb": 1440.4,
+      "gpu_peak_allocated_mb": 1443.1
+    },
+    {
+      "profile": "text-only",
+      "device": "cuda",
+      "device_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+      "dtype": "torch.bfloat16",
+      "parameters_loaded": 271002624,
+      "load_ms": 2662.64,
+      "warm_query_median_ms": 67.25,
+      "warm_query_times_ms": [
+        60.86,
+        65.61,
+        67.57,
+        66.93,
+        72.09,
+        59.32,
+        67.93,
+        74.78
+      ],
+      "gpu_allocated_mb": 525.0,
+      "gpu_peak_allocated_mb": 528.5
+    }
+  ],
+  "same_query_cosines": [
+    0.9999999403953552,
+    0.9999999403953552,
+    1.0,
+    0.9999998807907104,
+    1.0,
+    1.0,
+    1.0,
+    0.9999999403953552
+  ],
+  "max_abs_vector_difference": 0.0
+}

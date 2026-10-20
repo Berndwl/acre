@@ -51,14 +51,16 @@ The six diagram components retain the existing diagram engine and editor with
 the shared palette applied, including refresh on theme changes. No registry entry
 falls back to a JSON property dump.
 
-* Bencho supplies the component geometry and motion. The requested **Deep Sea**
-  colour system in `application-theme.css` replaces the original neutral ramps:
-  cool white/light blue surfaces in light mode, petrol/navy in dark mode, blue
-  actions (`#007EA7`) and cyan active states (`#00A8E8`) in dark mode. Charts add
-  teal, amber, coral, sage and steel; there is no purple in the theme. `palette.ts`
-  shares the categorical order and contrasting tile labels with source adapters.
-  Heatmaps use a separate sequential teal ramp. Existing indigo utility classes
-  are mapped to the same Deep Sea ramp, including developer/editor controls.
+* Bencho supplies the component geometry and motion. The palette is sampled from
+  the user's **Traffic** screenshot (20 October 2026): background `#171717`, card
+  `#262626`, controls `#333333`, white `#FFFFFF`, and chart colours `#9D7BF5`,
+  `#5B8DEF`, `#9AB8DB`, `#F2C46D`. Negative/error data uses `#E5484D`.
+  `application-theme.css` defines these base colours; neutral opacity and source
+  motion effects remain. `palette.ts` cycles the four data colours, with dark tile
+  labels and discrete heatmap bands. No extra categorical hues or teal ramps.
+  Dark is the initial theme; an explicitly saved light preference is respected.
+  Light mode reverses the same neutral colours and retains the exact accents.
+  Source snapshots stay untouched; app adapters and overrides apply the palette.
 * Use Inter at 400/500/600; text hierarchy comes from size, spacing and ink level.
   Keep monospace for actual code and diagnostic values.
 * Default surfaces have no decorative gradients or elevation. Use restrained

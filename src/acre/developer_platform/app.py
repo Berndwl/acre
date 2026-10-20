@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
+import logging
 from pathlib import Path
 from typing import Iterable, Set, Tuple
 
@@ -10,12 +12,14 @@ from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.routing import APIRoute
+from starlette.concurrency import run_in_threadpool
 
 from src.acre.api.developer_platform_routes import router as platform_router
 from src.acre.api.public_decision_routes import router as decision_router
 from src.acre.api.goal_routes import router as goal_router
 from src.acre.demos.shapeshift import ShapeShiftCompareRequest
 from src.acre.reference_app.api import router as genui_router
+from src.acre.reference_app.edge.api import router as genui_edge_router
 from src.acre.reference_app.web.app_html import GENUI_REFERENCE_APP_HTML
 from src.acre.ui.developer_platform_playground import DEVELOPER_PLATFORM_PLAYGROUND
 from src.acre.ui.examples_gallery import examples_gallery
@@ -111,7 +115,17 @@ def _research_app() -> FastAPI:
 
 def create_app(enable_research: bool | None = None) -> FastAPI:
     research_enabled = enable_research if enable_research is not None else os.environ.get("ACRE_ENABLE_RESEARCH_API", "false").lower() == "true"
-    app = FastAPI(title="ACRE Public API", version="1.1.0", openapi_version="3.1.0", openapi_tags=TAGS,
+    @asynccontextmanager
+    async def lifespan(_app):
+        if os.getenv("ACRE_GENUI_EDGE_PREWARM", "0").lower() in {"1", "true", "yes"}:
+            from src.acre.reference_app.edge.engine import ENGINE
+            try:
+                await run_in_threadpool(ENGINE.warmup)
+            except RuntimeError as exc:
+                logging.getLogger(__name__).warning("%s; lexical GenUI remains available", exc)
+        yield
+
+    app = FastAPI(title="ACRE Public API", version="1.1.0", openapi_version="3.1.0", openapi_tags=TAGS, lifespan=lifespan,
         description="ACRE is a verified control runtime. Use POST /v1/runs for bounded execution or POST /v1/goals for a persistent objective.")
     product = _selected(platform_router, PUBLIC_OPERATIONS)
     advanced = _selected(decision_router, {("POST", "/v1/next")})
@@ -121,6 +135,7 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
     product.routes.extend(goals.routes)
     app.include_router(product)
     app.include_router(genui_router)
+    app.include_router(genui_edge_router)
 
     @app.exception_handler(HTTPException)
     async def stable_http_error(_request: Request, exc: HTTPException):

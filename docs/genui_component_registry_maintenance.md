@@ -100,6 +100,24 @@ elif action_name in ["start_recording", "stop_recording"]:
 ```
 
 ### Step 4: Run Tests
+Rebuild the semantic retrieval index whenever a component or its indexed description,
+intents, examples or property descriptions change. The builder reads the complete
+registry plus the Phase 7 domain extensions; the size is not hard-coded.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/precompute_catalog_embeddings.py
+.\.venv\Scripts\python.exe scripts/precompute_catalog_embeddings.py --check
+.\.venv\Scripts\python.exe -m pytest tests/test_genui_catalog_index.py -q
+```
+
+The builder uses the locally cached EmbeddingGemma 2 model, chooses CPU/CUDA
+automatically (override with `--device`), and publishes vectors and the manifest
+atomically in `catalog_embeddings.npz`. `--check` needs no embedding model.
+The runtime validates component coverage, source-document fingerprints, model ID,
+dimensions and normalized finite vectors on initialization. A stale index fails
+with the rebuild command instead of silently omitting components. Restart a running
+server after rebuilding the NPZ; Python autoreload may not watch binary files.
+
 Run `pytest tests/test_genui_multi_instance.py tests/test_genui_component_library.py` to verify:
 - 100% schema contract compliance.
 - 0 missing default props.
