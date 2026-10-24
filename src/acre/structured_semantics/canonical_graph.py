@@ -55,6 +55,11 @@ class SemanticNodeType(str, enum.Enum):
 
 
 class SemanticRelationType(str, enum.Enum):
+    SUPPORTED_BY = "SUPPORTED_BY"
+    SELECTS = "SELECTS"
+    USES_SCHEMA = "USES_SCHEMA"
+    RENDERED_AS = "RENDERED_AS"
+    SEMANTICALLY_SIMILAR = "SEMANTICALLY_SIMILAR"
     INVOLVES_PERSON = "INVOLVES_PERSON"
     STARTS_AT = "STARTS_AT"
     ENDS_AT = "ENDS_AT"
@@ -118,6 +123,8 @@ class ExecutionPolicy(str, enum.Enum):
 
 
 class ProvenanceType(str, enum.Enum):
+    SOURCE_DOCUMENT = "SOURCE_DOCUMENT"
+    MACHINE_PROPOSAL = "MACHINE_PROPOSAL"
     EXPLICIT_PROMPT = "EXPLICIT_PROMPT"
     TEMPORAL_RESOLVED = "TEMPORAL_RESOLVED"
     CONTEXT_INFERRED = "CONTEXT_INFERRED"

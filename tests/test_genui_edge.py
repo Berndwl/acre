@@ -96,6 +96,7 @@ def test_contract_rejects_malformed_or_executable_payloads(payload):
 
 
 class FakeEmbeddings:
+    dimensions = 8
     model = "test-model"
     cache_namespace = "test-provider-v1"
 

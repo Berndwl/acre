@@ -5,7 +5,7 @@ from pathlib import Path
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1] / "src/acre/reference_app/web/frontend/edge/ui"
-COMPONENTS = ["button", "card", "badge", "input", "label", "textarea", "checkbox", "switch", "separator", "table", "tabs", "alert", "progress"]
+COMPONENTS = ["button", "card", "badge", "input", "label", "textarea", "checkbox", "switch", "separator", "table", "tabs", "alert", "progress", "radio-group", "sheet", "resizable"]
 
 
 def fetch(name):

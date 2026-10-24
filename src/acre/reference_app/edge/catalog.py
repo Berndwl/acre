@@ -20,6 +20,11 @@ EXAMPLES = [
     {"title": "Kies je abonnement", "description": "Vergelijk plannen naast elkaar", "prompt": "Vergelijk de prijzen van abonnementen", "followup": "Voeg een contactformulier toe"},
 ]
 
+DATA_EXAMPLES = [
+    {"title": "Echte fietsverhuur", "description": "731 dagen aan echte UCI-waarnemingen", "prompt": "Toon kerncijfers en een grafiek van verhuur per maand in 2011", "followup": "Voeg een tabel van verhuur per maand toe", "dataset_id": "bike-sharing"},
+    {"title": "Twee reeksen vergelijken", "description": "Aparte instanties, dezelfde databron", "prompt": "Toon twee grafieken per maand voor geregistreerde en incidentele gebruikers", "followup": "Wijzig alleen de tweede grafiek naar per jaar", "dataset_id": "bike-sharing"},
+]
+
 DEMOS = {
     "Metrics": {"items": [{"label": "Omzet", "value": "€ 24.580", "detail": "+12,8% deze maand"}, {"label": "Bestellingen", "value": "384", "detail": "+8,2% deze maand"}, {"label": "Conversie", "value": "3,6%", "detail": "+0,4 procentpunt"}]},
     "DataTable": {"columns": ["Bestelling", "Klant", "Status", "Bedrag"], "rows": [["ORD-1024", "Noor de Vries", "Betaald", "€ 249"], ["ORD-1025", "Milan Bakker", "In behandeling", "€ 129"], ["ORD-1026", "Sara Visser", "Betaald", "€ 389"], ["ORD-1027", "Adam Smit", "Verzonden", "€ 79"]]},

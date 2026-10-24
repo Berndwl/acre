@@ -32,6 +32,7 @@ python -m uvicorn src.acre.developer_platform.app:app --host 127.0.0.1 --port 80
 Then open:
 
 - Examples: `http://127.0.0.1:8000/examples`
+- Interactive platform demos: `http://127.0.0.1:8000/showcase` — [12 independent capability examples and five business workflows](docs/acre_product_showcase.md)
 - ACRE × ShapeShift comparison: `http://127.0.0.1:8000/demos/shapeshift`
 - Playground: `http://127.0.0.1:8000/playground`
 - GenUI Edge chat playground (shadcn): `http://127.0.0.1:8000/genui/v2` — [architecture, local Gemma setup and research](docs/genui_edge_playground.md)

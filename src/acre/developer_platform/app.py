@@ -117,6 +117,10 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
     research_enabled = enable_research if enable_research is not None else os.environ.get("ACRE_ENABLE_RESEARCH_API", "false").lower() == "true"
     @asynccontextmanager
     async def lifespan(_app):
+        from src.acre.reference_app.edge.review_api import store as review_store
+        await run_in_threadpool(review_store().restore_runs)
+        from src.acre.reference_app.edge.chat_api import service as chat_service
+        await run_in_threadpool(chat_service().restore)
         if os.getenv("ACRE_GENUI_EDGE_PREWARM", "0").lower() in {"1", "true", "yes"}:
             from src.acre.reference_app.edge.engine import ENGINE
             try:
@@ -134,8 +138,14 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
     goals = _selected(goal_router, PUBLIC_OPERATIONS)
     product.routes.extend(goals.routes)
     app.include_router(product)
-    app.include_router(genui_router)
-    app.include_router(genui_edge_router)
+    app.include_router(genui_router, include_in_schema=False)
+    app.include_router(genui_edge_router, include_in_schema=False)
+    from src.acre.reference_app.showcase import router as showcase_router
+    app.include_router(showcase_router, include_in_schema=False)
+    from src.acre.reference_app.showcase_workflows import router as showcase_workflows_router
+    app.include_router(showcase_workflows_router, include_in_schema=False)
+    from src.acre.reference_app.showcase_playground import router as showcase_playground_router
+    app.include_router(showcase_playground_router, include_in_schema=False)
 
     @app.exception_handler(HTTPException)
     async def stable_http_error(_request: Request, exc: HTTPException):

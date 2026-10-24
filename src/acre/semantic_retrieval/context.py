@@ -12,6 +12,8 @@ Provides:
 from __future__ import annotations
 
 import hashlib
+from collections import OrderedDict
+from copy import deepcopy
 import re
 import time
 from dataclasses import dataclass, field
@@ -111,6 +113,56 @@ class SharedEmbeddingManager:
         self._session_contexts: Dict[str, Dict[str, SemanticEmbeddingContext]] = {}
         self.metrics = EmbeddingInstrumentationMetrics()
         self._lock = RLock()
+        self._role_cache = OrderedDict()
+
+    def embed_many(self, texts: Sequence[str], role: str = "QUERY") -> List[SemanticEmbeddingContext]:
+        """Exact, bounded, role/provider-aware batch cache for production callers.
+
+        The older normalized-prompt API remains available for its prototype users.
+        This path preserves case, punctuation, amounts and identifiers.
+        """
+        from acre.developer_platform.embeddings import embed_with_role, provider_namespace
+        import math
+        role = role.upper()
+        if role not in {"QUERY", "DOCUMENT", "GENERIC"}:
+            raise ValueError("Invalid embedding role")
+        started = time.perf_counter()
+        with self._lock:
+            provider = self._ensure_provider()
+            namespace = provider_namespace(provider)
+            keys = [(namespace, self.dimensions, role, text) for text in texts]
+            missing = list(dict.fromkeys(key for key in keys if key not in self._role_cache))
+            if missing:
+                rows = embed_with_role(provider, [key[3] for key in missing], role)
+                for key, row in zip(missing, rows):
+                    if len(row) < self.dimensions:
+                        raise ValueError("Embedding dimension is too small")
+                    row = row[:self.dimensions]
+                    length = math.sqrt(sum(x * x for x in row))
+                    if not length or not math.isfinite(length):
+                        raise ValueError("Invalid embedding vector")
+                    self._role_cache[key] = SemanticEmbeddingContext(
+                        query=key[3], normalized_query=key[3], vector=[x / length for x in row],
+                        model_identity=getattr(provider, "model", namespace), dimensions=self.dimensions,
+                        role=role, device=getattr(provider, "_resolved_device", None) or "unknown",
+                        precision=getattr(provider, "_resolved_precision", None) or "unknown",
+                        provenance="MODEL_INFERENCE", metadata={"provider_namespace": namespace},
+                    )
+                self.metrics.gpu_forward_calls += 1  # Legacy metric counts forward batches, including CPU.
+            result = []
+            for key in keys:
+                context = deepcopy(self._role_cache[key])
+                if key not in missing:
+                    context.provenance = "CACHE_HIT"
+                    self.metrics.calls_avoided += 1
+                    self.metrics.cache_hits_exact += 1
+                self._role_cache.move_to_end(key)
+                result.append(context)
+            while len(self._role_cache) > 512:
+                self._role_cache.popitem(last=False)
+            self.metrics.total_requests += len(texts)
+            self.metrics.total_lookup_overhead_ms += (time.perf_counter() - started) * 1000
+            return result
 
     def _ensure_provider(self) -> Any:
         if self.provider is None:
@@ -222,4 +274,5 @@ class SharedEmbeddingManager:
             self._exact_cache.clear()
             self._normalized_cache.clear()
             self._session_contexts.clear()
+            self._role_cache.clear()
             self.metrics = EmbeddingInstrumentationMetrics()

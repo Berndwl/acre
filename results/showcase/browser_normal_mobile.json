@@ -1,0 +1,2706 @@
+{
+  "id": "36b46d1b-2429-445e-8230-f76c27b8477e",
+  "revision": 4,
+  "status": "completed",
+  "created_at": "2026-10-22T09:45:23.928812+00:00",
+  "source": "Product: Arc bureaulamp\nMerk: Lumenwerk\nArtikelnummer: ARC-204\nPrijs per stuk: € 49,00\nPrijs per doos (6 stuks): € 264,00\nBeschikbaarheid: Op voorraad",
+  "company": "Noordlicht Supply",
+  "review_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+  "run": {
+    "id": "run_5692fbb6360644308ab9fe513cd584df",
+    "status": "VERIFIED_SUCCESS",
+    "events": [
+      {
+        "event_id": "evt_bd29bdb52ffb482b82380473c4c1c57e",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 1,
+        "type": "RUN_CREATED",
+        "timestamp": "2026-10-22T09:45:25.137294+00:00",
+        "data": {
+          "goal": "Werk de gecontroleerde inkoopprijs van ARC-204 bij en controleer het opgeslagen record.",
+          "execution_mode": "MANAGED",
+          "semantic_policy": "NO_MODEL",
+          "response_mode": "RAW",
+          "capabilities": [
+            "showcase.795ef9c2658f.catalog_read",
+            "showcase.795ef9c2658f.price_update"
+          ],
+          "supplied_capability_arguments": {
+            "showcase.795ef9c2658f.catalog_read": {
+              "session_id": "36b46d1b-2429-445e-8230-f76c27b8477e",
+              "product_id": "ARC-204"
+            },
+            "showcase.795ef9c2658f.price_update": {
+              "session_id": "36b46d1b-2429-445e-8230-f76c27b8477e",
+              "product_id": "ARC-204",
+              "price_cents": 4900,
+              "new_version": 2
+            }
+          },
+          "semantic_contract": null,
+          "deterministic_argument_bindings": {},
+          "stop_when_observed": {},
+          "parent_goal_id": null,
+          "goal_revision": null,
+          "origin": "SHOWCASE",
+          "trigger_event_id": null,
+          "target_requirement_ids": []
+        },
+        "provenance": {
+          "source": "ACRE_RUNTIME"
+        }
+      },
+      {
+        "event_id": "evt_e080b22612ab44e897cb32c7c9a141d3",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 2,
+        "type": "ACTION_PREPARED",
+        "timestamp": "2026-10-22T09:45:25.137604+00:00",
+        "data": {
+          "action_id": "act_bdfb89e04449450f976ed53d9cd85ab5",
+          "capability": "showcase.795ef9c2658f.catalog_read",
+          "arguments": {
+            "session_id": "36b46d1b-2429-445e-8230-f76c27b8477e",
+            "product_id": "ARC-204"
+          },
+          "expected_effects": [],
+          "side_effect": "READ_ONLY",
+          "executor_id": "showcase-catalog-795ef9c2658f",
+          "purpose": "EXECUTE"
+        },
+        "provenance": {
+          "source": "ACRE_DECISION"
+        }
+      },
+      {
+        "event_id": "evt_df4e582877ea4fbabd529f1f9080e5f6",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 3,
+        "type": "ACTION_EXECUTION_STARTED",
+        "timestamp": "2026-10-22T09:45:25.137649+00:00",
+        "data": {
+          "action_id": "act_bdfb89e04449450f976ed53d9cd85ab5",
+          "executor_id": "showcase-catalog-795ef9c2658f"
+        },
+        "provenance": {
+          "source": "ACRE_RUNTIME"
+        }
+      },
+      {
+        "event_id": "evt_6d4c1128a87e423cb030717b806738dc",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 4,
+        "type": "ACTION_EXECUTION_COMPLETED",
+        "timestamp": "2026-10-22T09:45:25.138685+00:00",
+        "data": {
+          "action_id": "act_bdfb89e04449450f976ed53d9cd85ab5",
+          "executor_id": "showcase-catalog-795ef9c2658f",
+          "status": "EXECUTED_UNVERIFIED"
+        },
+        "provenance": {
+          "source": "TOOL_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_e34bf1d2c29d4f75b5db3b11aefd5b73",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 5,
+        "type": "STATE_OBSERVED",
+        "timestamp": "2026-10-22T09:45:25.138700+00:00",
+        "data": {
+          "capability": "showcase.795ef9c2658f.catalog_read",
+          "state": {
+            "catalog.price_cents": 5400,
+            "catalog.version": 1,
+            "catalog.product_id": "ARC-204"
+          }
+        },
+        "provenance": {
+          "source": "ENVIRONMENT_OBSERVATION"
+        }
+      },
+      {
+        "event_id": "evt_f53f8b1c9f36494194eb1631a5f6d12d",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 6,
+        "type": "EVIDENCE_RECORDED",
+        "timestamp": "2026-10-22T09:45:25.138767+00:00",
+        "data": {
+          "evidence_id": "ev_e1d8debd6af442a59ecb204e55083080",
+          "capability": "showcase.795ef9c2658f.catalog_read",
+          "action_id": "act_bdfb89e04449450f976ed53d9cd85ab5",
+          "status": "OBSERVED",
+          "evidence_revision": 1
+        },
+        "provenance": {
+          "source": "TOOL_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_94bc94d4d6e8424b8e789bd21ef7963f",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 7,
+        "type": "ACTION_PREPARED",
+        "timestamp": "2026-10-22T09:45:25.138860+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "capability": "showcase.795ef9c2658f.price_update",
+          "arguments": {
+            "session_id": "36b46d1b-2429-445e-8230-f76c27b8477e",
+            "product_id": "ARC-204",
+            "price_cents": 4900,
+            "new_version": 2
+          },
+          "expected_effects": [
+            {
+              "key": "catalog.price_cents",
+              "expected": 4900,
+              "required": true
+            },
+            {
+              "key": "catalog.version",
+              "expected": 2,
+              "required": true
+            }
+          ],
+          "side_effect": "SIDE_EFFECT",
+          "executor_id": "showcase-catalog-795ef9c2658f",
+          "purpose": "EXECUTE"
+        },
+        "provenance": {
+          "source": "ACRE_DECISION"
+        }
+      },
+      {
+        "event_id": "evt_eee945517bbf4b029d190ef0f9a6bdbf",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 8,
+        "type": "ACTION_EXECUTION_STARTED",
+        "timestamp": "2026-10-22T09:45:25.138885+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "executor_id": "showcase-catalog-795ef9c2658f"
+        },
+        "provenance": {
+          "source": "ACRE_RUNTIME"
+        }
+      },
+      {
+        "event_id": "evt_4027f29a825a4494b92a6654a1b15c52",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 9,
+        "type": "ACTION_EXECUTION_COMPLETED",
+        "timestamp": "2026-10-22T09:45:25.146943+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "executor_id": "showcase-catalog-795ef9c2658f",
+          "status": "EXECUTED_UNVERIFIED"
+        },
+        "provenance": {
+          "source": "TOOL_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_f9a9ae1b28074ff8a0146282311e9995",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 10,
+        "type": "VERIFICATION_STARTED",
+        "timestamp": "2026-10-22T09:45:25.146961+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "capability": "showcase.795ef9c2658f.catalog_read"
+        },
+        "provenance": {
+          "source": "ACRE_RUNTIME"
+        }
+      },
+      {
+        "event_id": "evt_232c8261c79a4d10b9acae9ff1e66640",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 11,
+        "type": "EFFECT_VERIFIED",
+        "timestamp": "2026-10-22T09:45:25.148122+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "effect": {
+            "path": "catalog.price_cents",
+            "equals": 4900
+          },
+          "actual": 4900,
+          "result": "VERIFIED"
+        },
+        "provenance": {
+          "source": "VERIFIED_CURRENT_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_f583bc977f5a460c8db7332d17f7d1ee",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 12,
+        "type": "EFFECT_VERIFIED",
+        "timestamp": "2026-10-22T09:45:25.148137+00:00",
+        "data": {
+          "action_id": "act_f32a5a1ae07e470ea42dae83ec80ed1b",
+          "effect": {
+            "path": "catalog.version",
+            "equals": 2
+          },
+          "actual": 2,
+          "result": "VERIFIED"
+        },
+        "provenance": {
+          "source": "VERIFIED_CURRENT_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_141205338b9947699468adcfe36a3ca0",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 13,
+        "type": "GOAL_VERIFIED",
+        "timestamp": "2026-10-22T09:45:25.148162+00:00",
+        "data": {
+          "result": {
+            "catalog.price_cents": 4900,
+            "catalog.version": 2,
+            "catalog.product_id": "ARC-204"
+          }
+        },
+        "provenance": {
+          "source": "VERIFIED_CURRENT_RESULT"
+        }
+      },
+      {
+        "event_id": "evt_3079cb42f82748ecae9b5be665e19402",
+        "run_id": "run_5692fbb6360644308ab9fe513cd584df",
+        "sequence": 14,
+        "type": "RUN_COMPLETED",
+        "timestamp": "2026-10-22T09:45:25.148171+00:00",
+        "data": {
+          "status": "VERIFIED_SUCCESS"
+        },
+        "provenance": {
+          "source": "ACRE_RUNTIME"
+        }
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "model_input_tokens": 0,
+      "model_output_tokens": 0,
+      "response_finalization_model_calls": 0,
+      "observations": 1,
+      "actions": 1,
+      "verification_observations": 1,
+      "repair_actions": 0
+    },
+    "before": {
+      "id": "ARC-204",
+      "name": "Arc bureaulamp",
+      "category": "Verlichting",
+      "price_cents": 5400,
+      "version": 1,
+      "stock": 38,
+      "color": "sage"
+    },
+    "after": {
+      "id": "ARC-204",
+      "name": "Arc bureaulamp",
+      "category": "Verlichting",
+      "price_cents": 4900,
+      "version": 2,
+      "stock": 38,
+      "color": "sage"
+    },
+    "mode": "normal",
+    "verified": true,
+    "repaired": false
+  },
+  "busy": false,
+  "view": "execution",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Controleer de leveranciersupdate"
+    },
+    {
+      "role": "assistant",
+      "text": "Er staan twee prijzen in het bericht. Kies de prijs per stuk voordat de catalogus wordt bijgewerkt."
+    },
+    {
+      "role": "assistant",
+      "text": "De inkoopprijs is opgeslagen en onafhankelijk teruggelezen uit de democatalogus."
+    }
+  ],
+  "stages": [
+    {
+      "type": "extract",
+      "title": "Leveranciersbericht geanalyseerd",
+      "at": "2026-10-22T09:45:24.324243+00:00",
+      "detail": "5 velden · bronregels · exacte bronfragmenten",
+      "review_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6"
+    },
+    {
+      "type": "review",
+      "title": "Prijskeuze bevestigd",
+      "at": "2026-10-22T09:45:24.599996+00:00",
+      "detail": "EUR 264.00 · per doos (6 stuks)"
+    },
+    {
+      "type": "review",
+      "title": "Prijskeuze bevestigd",
+      "at": "2026-10-22T09:45:24.889998+00:00",
+      "detail": "EUR 49.00 · per stuk"
+    },
+    {
+      "type": "execute",
+      "title": "Cataloguswijziging gecontroleerd",
+      "at": "2026-10-22T09:45:25.148965+00:00",
+      "detail": "5400 → 4900 cent · recordversie 2",
+      "run_id": "run_5692fbb6360644308ab9fe513cd584df"
+    }
+  ],
+  "scope": "isolated_fictional_company_real_local_execution",
+  "catalog": [
+    {
+      "id": "ARC-204",
+      "name": "Arc bureaulamp",
+      "category": "Verlichting",
+      "price_cents": 4900,
+      "version": 2,
+      "stock": 38,
+      "color": "sage"
+    },
+    {
+      "id": "FLD-082",
+      "name": "Fold stoel",
+      "category": "Meubilair",
+      "price_cents": 12500,
+      "version": 1,
+      "stock": 16,
+      "color": "clay"
+    },
+    {
+      "id": "HAL-110",
+      "name": "Halo pendel",
+      "category": "Verlichting",
+      "price_cents": 8900,
+      "version": 1,
+      "stock": 21,
+      "color": "sand"
+    }
+  ],
+  "review": {
+    "protocol": "acre.review/1",
+    "id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+    "revision": 6,
+    "status": "finalized",
+    "source": {
+      "kind": "text",
+      "url": null,
+      "text": "Product: Arc bureaulamp\nMerk: Lumenwerk\nArtikelnummer: ARC-204\nPrijs per stuk: € 49,00\nPrijs per doos (6 stuks): € 264,00\nBeschikbaarheid: Op voorraad",
+      "sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47",
+      "input_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47",
+      "created_at": "2026-10-22T09:45:24.297311+00:00"
+    },
+    "fields": [
+      {
+        "id": "product_name",
+        "label": "Productnaam",
+        "candidates": [
+          {
+            "id": "766a82f61beaaef5305c",
+            "value": "Arc bureaulamp",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 9,
+                "end": 23,
+                "quote": "Arc bureaulamp"
+              }
+            ]
+          }
+        ],
+        "status": "confirmed",
+        "value": "Arc bureaulamp",
+        "selected_id": "766a82f61beaaef5305c",
+        "normalized": null
+      },
+      {
+        "id": "brand",
+        "label": "Merk",
+        "candidates": [
+          {
+            "id": "d4b88fbcef6416c149af",
+            "value": "Lumenwerk",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 30,
+                "end": 39,
+                "quote": "Lumenwerk"
+              }
+            ]
+          }
+        ],
+        "status": "confirmed",
+        "value": "Lumenwerk",
+        "selected_id": "d4b88fbcef6416c149af",
+        "normalized": null
+      },
+      {
+        "id": "sku",
+        "label": "Artikelnummer",
+        "candidates": [
+          {
+            "id": "181b06af95bf6ae3b32e",
+            "value": "ARC-204",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 55,
+                "end": 62,
+                "quote": "ARC-204"
+              }
+            ]
+          }
+        ],
+        "status": "confirmed",
+        "value": "ARC-204",
+        "selected_id": "181b06af95bf6ae3b32e",
+        "normalized": null
+      },
+      {
+        "id": "price",
+        "label": "Prijs",
+        "candidates": [
+          {
+            "id": "ed1513f3c9610763940a",
+            "value": "EUR 49.00 · per stuk",
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            },
+            "method": "price_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 63,
+                "end": 86,
+                "quote": "Prijs per stuk: € 49,00"
+              }
+            ]
+          },
+          {
+            "id": "042574829527f4d064bb",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            },
+            "method": "price_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 87,
+                "end": 121,
+                "quote": "Prijs per doos (6 stuks): € 264,00"
+              }
+            ]
+          }
+        ],
+        "status": "confirmed",
+        "value": "EUR 49.00 · per stuk",
+        "selected_id": "ed1513f3c9610763940a",
+        "normalized": {
+          "amount": "49.00",
+          "currency": "EUR",
+          "basis": "per stuk"
+        }
+      },
+      {
+        "id": "availability",
+        "label": "Beschikbaarheid",
+        "candidates": [
+          {
+            "id": "6e098ed7973dccebcea8",
+            "value": "Op voorraad",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 139,
+                "end": 150,
+                "quote": "Op voorraad"
+              }
+            ]
+          }
+        ],
+        "status": "confirmed",
+        "value": "Op voorraad",
+        "selected_id": "6e098ed7973dccebcea8",
+        "normalized": null
+      }
+    ],
+    "baseline": [
+      {
+        "field_id": "product_name",
+        "status": "proposed",
+        "candidates": [
+          {
+            "id": "766a82f61beaaef5305c",
+            "value": "Arc bureaulamp",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 9,
+                "end": 23,
+                "quote": "Arc bureaulamp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "field_id": "brand",
+        "status": "proposed",
+        "candidates": [
+          {
+            "id": "d4b88fbcef6416c149af",
+            "value": "Lumenwerk",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 30,
+                "end": 39,
+                "quote": "Lumenwerk"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "field_id": "sku",
+        "status": "proposed",
+        "candidates": [
+          {
+            "id": "181b06af95bf6ae3b32e",
+            "value": "ARC-204",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 55,
+                "end": 62,
+                "quote": "ARC-204"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "field_id": "price",
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "id": "ed1513f3c9610763940a",
+            "value": "EUR 49.00 · per stuk",
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            },
+            "method": "price_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 63,
+                "end": 86,
+                "quote": "Prijs per stuk: € 49,00"
+              }
+            ]
+          },
+          {
+            "id": "042574829527f4d064bb",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            },
+            "method": "price_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 87,
+                "end": 121,
+                "quote": "Prijs per doos (6 stuks): € 264,00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "field_id": "availability",
+        "status": "proposed",
+        "candidates": [
+          {
+            "id": "6e098ed7973dccebcea8",
+            "value": "Op voorraad",
+            "normalized": null,
+            "method": "label_rule",
+            "score": null,
+            "support": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "evidence": [
+              {
+                "start": 139,
+                "end": 150,
+                "quote": "Op voorraad"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "action_id": "a52271d6-238b-4e69-853e-139b6f0119d0",
+        "revision": 1,
+        "at": "2026-10-22T09:45:24.312336+00:00",
+        "action": {
+          "type": "confirm_singles"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "proposed",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "proposed",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "proposed",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "ambiguous",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "availability",
+            "status": "proposed",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "ambiguous",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      },
+      {
+        "action_id": "ad1b4267-4a69-4286-881a-c1006c9c0af4",
+        "revision": 2,
+        "at": "2026-10-22T09:45:24.575299+00:00",
+        "action": {
+          "type": "accept_candidate",
+          "field_id": "price",
+          "candidate_id": "042574829527f4d064bb"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "ambiguous",
+            "value": null,
+            "selected_id": null,
+            "normalized": null
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      },
+      {
+        "action_id": "f15c697b-9267-4614-8ebe-acbe5418c2ce",
+        "revision": 3,
+        "at": "2026-10-22T09:45:24.590192+00:00",
+        "action": {
+          "type": "finalize"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      },
+      {
+        "action_id": "45db9720-ee3f-4df3-aacd-58a090ad7076",
+        "revision": 4,
+        "at": "2026-10-22T09:45:24.858633+00:00",
+        "action": {
+          "type": "reopen"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      },
+      {
+        "action_id": "f49cd626-7082-4017-911b-8c39c88008c2",
+        "revision": 5,
+        "at": "2026-10-22T09:45:24.871736+00:00",
+        "action": {
+          "type": "accept_candidate",
+          "field_id": "price",
+          "candidate_id": "ed1513f3c9610763940a"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 264.00 · per doos (6 stuks)",
+            "selected_id": "042574829527f4d064bb",
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 49.00 · per stuk",
+            "selected_id": "ed1513f3c9610763940a",
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      },
+      {
+        "action_id": "fbe2ddae-890a-482c-8959-c5c854f5698d",
+        "revision": 6,
+        "at": "2026-10-22T09:45:24.881442+00:00",
+        "action": {
+          "type": "finalize"
+        },
+        "before": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 49.00 · per stuk",
+            "selected_id": "ed1513f3c9610763940a",
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ],
+        "after": [
+          {
+            "id": "product_name",
+            "status": "confirmed",
+            "value": "Arc bureaulamp",
+            "selected_id": "766a82f61beaaef5305c",
+            "normalized": null
+          },
+          {
+            "id": "brand",
+            "status": "confirmed",
+            "value": "Lumenwerk",
+            "selected_id": "d4b88fbcef6416c149af",
+            "normalized": null
+          },
+          {
+            "id": "sku",
+            "status": "confirmed",
+            "value": "ARC-204",
+            "selected_id": "181b06af95bf6ae3b32e",
+            "normalized": null
+          },
+          {
+            "id": "price",
+            "status": "confirmed",
+            "value": "EUR 49.00 · per stuk",
+            "selected_id": "ed1513f3c9610763940a",
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            }
+          },
+          {
+            "id": "availability",
+            "status": "confirmed",
+            "value": "Op voorraad",
+            "selected_id": "6e098ed7973dccebcea8",
+            "normalized": null
+          }
+        ]
+      }
+    ],
+    "diagnostics": {
+      "backend": "rules",
+      "extractor_version": "product-v1",
+      "total_ms": 1.23,
+      "llm_calls": 0,
+      "verified_model_spans": 0,
+      "rejected_spans": 0,
+      "score_kind": "no_model_scores",
+      "pipeline_ms": 3.03
+    },
+    "patterns": [
+      {
+        "component": "ReviewExtraction",
+        "field_ids": [
+          "product_name",
+          "brand",
+          "sku",
+          "price",
+          "availability"
+        ]
+      }
+    ],
+    "schema": {
+      "id": "product",
+      "label": "Productgegevens",
+      "task": "extract_product"
+    },
+    "instruction": "Controleer de nieuwe inkoopprijs per stuk voor artikel ARC-204.",
+    "routing": {
+      "method": "rules",
+      "schema_id": "product",
+      "task_id": "extract_product",
+      "selection_origin": "human",
+      "task_candidates": [],
+      "schema_candidates": [],
+      "pattern_candidates": [],
+      "embedding_calls": 0
+    },
+    "graph": {
+      "graph_id": "review_cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+      "version": "v6.0",
+      "query": "Controleer de nieuwe inkoopprijs per stuk voor artikel ARC-204.",
+      "language": null,
+      "action_polarity": "POSITIVE",
+      "execution_policy": "VIEW",
+      "nodes": [
+        {
+          "id": "source",
+          "node_type": "FILE",
+          "value": "Aangeleverde tekst",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "source",
+            "sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "task",
+          "node_type": "ACTION",
+          "value": "extract_product",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "task"
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "schema",
+          "node_type": "CONCEPT",
+          "value": "Productgegevens",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "schema",
+            "schema_id": "product"
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "field_product_name",
+          "node_type": "ATTRIBUTE",
+          "value": "Arc bureaulamp",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "field",
+            "field_id": "product_name",
+            "label": "Productnaam",
+            "status": "confirmed",
+            "candidate_count": 1
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_product_name_766a82f61beaaef5305c",
+          "node_type": "ENTITY",
+          "value": "Arc bureaulamp",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "product_name",
+            "candidate_id": "766a82f61beaaef5305c",
+            "proposal_methods": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "normalized": null,
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_9_23",
+          "node_type": "ATTRIBUTE",
+          "value": "Arc bureaulamp",
+          "raw_text": "Arc bureaulamp",
+          "span": [
+            9,
+            23
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "field_brand",
+          "node_type": "ATTRIBUTE",
+          "value": "Lumenwerk",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "field",
+            "field_id": "brand",
+            "label": "Merk",
+            "status": "confirmed",
+            "candidate_count": 1
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_brand_d4b88fbcef6416c149af",
+          "node_type": "ENTITY",
+          "value": "Lumenwerk",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "brand",
+            "candidate_id": "d4b88fbcef6416c149af",
+            "proposal_methods": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "normalized": null,
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_30_39",
+          "node_type": "ATTRIBUTE",
+          "value": "Lumenwerk",
+          "raw_text": "Lumenwerk",
+          "span": [
+            30,
+            39
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "field_sku",
+          "node_type": "ATTRIBUTE",
+          "value": "ARC-204",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "field",
+            "field_id": "sku",
+            "label": "Artikelnummer",
+            "status": "confirmed",
+            "candidate_count": 1
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_sku_181b06af95bf6ae3b32e",
+          "node_type": "ENTITY",
+          "value": "ARC-204",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "sku",
+            "candidate_id": "181b06af95bf6ae3b32e",
+            "proposal_methods": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "normalized": null,
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_55_62",
+          "node_type": "ATTRIBUTE",
+          "value": "ARC-204",
+          "raw_text": "ARC-204",
+          "span": [
+            55,
+            62
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "field_price",
+          "node_type": "ATTRIBUTE",
+          "value": "EUR 49.00 · per stuk",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "field",
+            "field_id": "price",
+            "label": "Prijs",
+            "status": "confirmed",
+            "candidate_count": 2
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_price_ed1513f3c9610763940a",
+          "node_type": "MONEY",
+          "value": "EUR 49.00 · per stuk",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "price",
+            "candidate_id": "ed1513f3c9610763940a",
+            "proposal_methods": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "normalized": {
+              "amount": "49.00",
+              "currency": "EUR",
+              "basis": "per stuk"
+            },
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_63_86",
+          "node_type": "ATTRIBUTE",
+          "value": "Prijs per stuk: € 49,00",
+          "raw_text": "Prijs per stuk: € 49,00",
+          "span": [
+            63,
+            86
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_price_042574829527f4d064bb",
+          "node_type": "MONEY",
+          "value": "EUR 264.00 · per doos (6 stuks)",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "price",
+            "candidate_id": "042574829527f4d064bb",
+            "proposal_methods": [
+              {
+                "method": "price_rule",
+                "score": null
+              }
+            ],
+            "normalized": {
+              "amount": "264.00",
+              "currency": "EUR",
+              "basis": "per doos (6 stuks)"
+            },
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_87_121",
+          "node_type": "ATTRIBUTE",
+          "value": "Prijs per doos (6 stuks): € 264,00",
+          "raw_text": "Prijs per doos (6 stuks): € 264,00",
+          "span": [
+            87,
+            121
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "field_availability",
+          "node_type": "ATTRIBUTE",
+          "value": "Op voorraad",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "field",
+            "field_id": "availability",
+            "label": "Beschikbaarheid",
+            "status": "confirmed",
+            "candidate_count": 1
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "candidate_availability_6e098ed7973dccebcea8",
+          "node_type": "ENTITY",
+          "value": "Op voorraad",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "candidate",
+            "field_id": "availability",
+            "candidate_id": "6e098ed7973dccebcea8",
+            "proposal_methods": [
+              {
+                "method": "label_rule",
+                "score": null
+              }
+            ],
+            "normalized": null,
+            "evidence_verified": false
+          },
+          "provenance": "MACHINE_PROPOSAL",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "AMBIGUOUS"
+        },
+        {
+          "id": "evidence_139_150",
+          "node_type": "ATTRIBUTE",
+          "value": "Op voorraad",
+          "raw_text": "Op voorraad",
+          "span": [
+            139,
+            150
+          ],
+          "attributes": {
+            "kind": "source_fragment",
+            "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47"
+          },
+          "provenance": "SOURCE_DOCUMENT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_1",
+          "node_type": "ACTION",
+          "value": "confirm_singles",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 1,
+            "at": "2026-10-22T09:45:24.312336+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_2",
+          "node_type": "ACTION",
+          "value": "accept_candidate",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 2,
+            "at": "2026-10-22T09:45:24.575299+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_3",
+          "node_type": "ACTION",
+          "value": "finalize",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 3,
+            "at": "2026-10-22T09:45:24.590192+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_4",
+          "node_type": "ACTION",
+          "value": "reopen",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 4,
+            "at": "2026-10-22T09:45:24.858633+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_5",
+          "node_type": "ACTION",
+          "value": "accept_candidate",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 5,
+            "at": "2026-10-22T09:45:24.871736+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "action_6",
+          "node_type": "ACTION",
+          "value": "finalize",
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "review_action",
+            "revision": 6,
+            "at": "2026-10-22T09:45:24.881442+00:00"
+          },
+          "provenance": "USER_CORRECTION",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        },
+        {
+          "id": "pattern_ReviewExtraction",
+          "node_type": "STATE",
+          "value": {
+            "component": "ReviewExtraction",
+            "field_ids": [
+              "product_name",
+              "brand",
+              "sku",
+              "price",
+              "availability"
+            ]
+          },
+          "raw_text": "",
+          "span": [
+            0,
+            0
+          ],
+          "attributes": {
+            "kind": "ui_pattern"
+          },
+          "provenance": "EXPLICIT_PROMPT",
+          "confidence": 0.0,
+          "is_inferred": false,
+          "validation_state": "VALID"
+        }
+      ],
+      "edges": [
+        {
+          "source": "task",
+          "relation": "USES_SCHEMA",
+          "target": "schema",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "task",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "SOURCE_IMPORT",
+          "attributes": {}
+        },
+        {
+          "source": "schema",
+          "relation": "HAS_ATTRIBUTE",
+          "target": "field_product_name",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "field_product_name",
+          "relation": "HAS_VALUE",
+          "target": "candidate_product_name_766a82f61beaaef5305c",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_product_name_766a82f61beaaef5305c",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_9_23",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_9_23",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "field_product_name",
+          "relation": "SELECTS",
+          "target": "candidate_product_name_766a82f61beaaef5305c",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {
+            "scope": "human_review_not_independent_truth"
+          }
+        },
+        {
+          "source": "schema",
+          "relation": "HAS_ATTRIBUTE",
+          "target": "field_brand",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "field_brand",
+          "relation": "HAS_VALUE",
+          "target": "candidate_brand_d4b88fbcef6416c149af",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_brand_d4b88fbcef6416c149af",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_30_39",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_30_39",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "field_brand",
+          "relation": "SELECTS",
+          "target": "candidate_brand_d4b88fbcef6416c149af",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {
+            "scope": "human_review_not_independent_truth"
+          }
+        },
+        {
+          "source": "schema",
+          "relation": "HAS_ATTRIBUTE",
+          "target": "field_sku",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "field_sku",
+          "relation": "HAS_VALUE",
+          "target": "candidate_sku_181b06af95bf6ae3b32e",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_sku_181b06af95bf6ae3b32e",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_55_62",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_55_62",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "field_sku",
+          "relation": "SELECTS",
+          "target": "candidate_sku_181b06af95bf6ae3b32e",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {
+            "scope": "human_review_not_independent_truth"
+          }
+        },
+        {
+          "source": "schema",
+          "relation": "HAS_ATTRIBUTE",
+          "target": "field_price",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "field_price",
+          "relation": "HAS_VALUE",
+          "target": "candidate_price_ed1513f3c9610763940a",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_price_ed1513f3c9610763940a",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_63_86",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_63_86",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "field_price",
+          "relation": "SELECTS",
+          "target": "candidate_price_ed1513f3c9610763940a",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {
+            "scope": "human_review_not_independent_truth"
+          }
+        },
+        {
+          "source": "field_price",
+          "relation": "HAS_VALUE",
+          "target": "candidate_price_042574829527f4d064bb",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_price_042574829527f4d064bb",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_87_121",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_87_121",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "schema",
+          "relation": "HAS_ATTRIBUTE",
+          "target": "field_availability",
+          "confidence": 1.0,
+          "provenance": "SERVER_REGISTRY",
+          "attributes": {}
+        },
+        {
+          "source": "field_availability",
+          "relation": "HAS_VALUE",
+          "target": "candidate_availability_6e098ed7973dccebcea8",
+          "confidence": 1.0,
+          "provenance": "EXTRACTION_PROPOSAL",
+          "attributes": {}
+        },
+        {
+          "source": "candidate_availability_6e098ed7973dccebcea8",
+          "relation": "SUPPORTED_BY",
+          "target": "evidence_139_150",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {
+            "scope": "verbatim_span_only"
+          }
+        },
+        {
+          "source": "evidence_139_150",
+          "relation": "REFERS_TO",
+          "target": "source",
+          "confidence": 1.0,
+          "provenance": "EXACT_SOURCE_SPAN",
+          "attributes": {}
+        },
+        {
+          "source": "field_availability",
+          "relation": "SELECTS",
+          "target": "candidate_availability_6e098ed7973dccebcea8",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {
+            "scope": "human_review_not_independent_truth"
+          }
+        },
+        {
+          "source": "action_1",
+          "relation": "APPLIES_TO",
+          "target": "task",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "action_2",
+          "relation": "APPLIES_TO",
+          "target": "field_price",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "action_3",
+          "relation": "APPLIES_TO",
+          "target": "task",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "action_4",
+          "relation": "APPLIES_TO",
+          "target": "task",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "action_5",
+          "relation": "APPLIES_TO",
+          "target": "field_price",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "action_6",
+          "relation": "APPLIES_TO",
+          "target": "task",
+          "confidence": 1.0,
+          "provenance": "USER_INPUT",
+          "attributes": {}
+        },
+        {
+          "source": "task",
+          "relation": "RENDERED_AS",
+          "target": "pattern_ReviewExtraction",
+          "confidence": 1.0,
+          "provenance": "ACRE_DECISION",
+          "attributes": {}
+        }
+      ],
+      "uncertainty_flags": [],
+      "metadata": {
+        "review_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+        "review_revision": 6,
+        "source_sha256": "36bafccc1bddbe2c39fcd8c83263e245ccf3460cbb65cb5691ce736480564a47",
+        "verification_scope": "human_review",
+        "independent_source_truth_verified": false,
+        "embedded_nodes": 0,
+        "embeddings_disabled": true
+      }
+    },
+    "acre_decision": {
+      "decision_id": "dec_c750b191040b4b13b9193f7e31fd4bc4",
+      "request_id": null,
+      "session_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+      "next": "no_action",
+      "selected": "no_action",
+      "mode": "NO_ACTION",
+      "reason": "The goal is already satisfied; no action is needed.",
+      "missing_information": [],
+      "evidence_used": [
+        "product_name",
+        "brand",
+        "sku",
+        "price",
+        "availability",
+        "review_complete"
+      ],
+      "provenance_summary": {
+        "USER_INPUT": 5,
+        "UNSPECIFIED": 1
+      },
+      "model_required": false,
+      "support": "SUFFICIENT"
+    },
+    "acre": {
+      "request_id": "req_480f60f5f94a489d809d4f6e23e314d8",
+      "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+      "workspace_id": "local",
+      "status": "VERIFIED_SUCCESS",
+      "goal": "Controleer de nieuwe inkoopprijs per stuk voor artikel ARC-204.",
+      "original_request": "Controleer de nieuwe inkoopprijs per stuk voor artikel ARC-204.",
+      "execution_mode": "MANAGED",
+      "semantic_policy": "LOCAL_ONLY",
+      "capabilities": [],
+      "capability_mode": "EXPLICIT",
+      "capability_groups": [],
+      "capability_policy": {},
+      "capability_discovery": {},
+      "response": {
+        "mode": "RAW"
+      },
+      "outputs": {
+        "answer": null,
+        "decision": null
+      },
+      "answer": null,
+      "result": {
+        "review_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+        "revision": 6,
+        "schema_id": "product",
+        "graph_id": "review_cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+        "field_statuses": {
+          "product_name": "confirmed",
+          "brand": "confirmed",
+          "sku": "confirmed",
+          "price": "confirmed",
+          "availability": "confirmed"
+        },
+        "review_finalized": true,
+        "label_origin": "human_review_not_independent_truth"
+      },
+      "pending_action": null,
+      "question": null,
+      "investigation": null,
+      "parent_goal_id": null,
+      "goal_revision": null,
+      "origin": "GENUI_REVIEW",
+      "trigger_event_id": null,
+      "target_requirement_ids": [],
+      "usage": {
+        "model_calls": 0,
+        "model_input_tokens": 0,
+        "model_output_tokens": 0,
+        "response_finalization_model_calls": 0,
+        "observations": 0,
+        "actions": 0,
+        "verification_observations": 0,
+        "repair_actions": 0
+      },
+      "timing": {
+        "total_ms": 2.848199917934835,
+        "model_ms": 0,
+        "response_finalization_ms": 0,
+        "execution_ms": 2.4712999584153295,
+        "verification_ms": 0,
+        "trace_overhead_ms": 0.38570002652704716
+      },
+      "actions": [],
+      "created_at": "2026-10-22T09:45:24.297179+00:00",
+      "updated_at": "2026-10-22T09:45:24.882054+00:00",
+      "links": {
+        "self": "/v1/runs/run_6cff4f8d6f394c349a0c091ea761eff4",
+        "trace": "/v1/runs/run_6cff4f8d6f394c349a0c091ea761eff4/trace",
+        "events": "/v1/runs/run_6cff4f8d6f394c349a0c091ea761eff4/events"
+      },
+      "trace_events": [
+        {
+          "event_id": "evt_ed045c81ed314f349fcd9f50aae1669b",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 1,
+          "type": "RUN_CREATED",
+          "timestamp": "2026-10-22T09:45:24.297217+00:00",
+          "data": {
+            "workflow_id": "cf491597-1dd2-4ceb-9626-d5e04e93c9e6",
+            "steps": [
+              "import_source",
+              "select_task_schema",
+              "extract_fields",
+              "build_graph"
+            ],
+            "origin": "GENUI_REVIEW"
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_6ad7d3f3ad7f48bc8f1812025436949f",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 2,
+          "type": "WORKFLOW_STEP_STARTED",
+          "timestamp": "2026-10-22T09:45:24.297265+00:00",
+          "data": {
+            "step": "import_source"
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_ba77692058984fd6b11cfacb8654edc8",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 3,
+          "type": "WORKFLOW_STEP_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.297328+00:00",
+          "data": {
+            "step": "import_source",
+            "elapsed_ms": 0.057
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_3f5163ad342e4579be0a5fc059f52c2a",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 4,
+          "type": "WORKFLOW_STEP_STARTED",
+          "timestamp": "2026-10-22T09:45:24.297345+00:00",
+          "data": {
+            "step": "select_task_schema"
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_46cd76204c364c4090f15b28c61bd9f8",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 5,
+          "type": "WORKFLOW_STEP_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.297364+00:00",
+          "data": {
+            "step": "select_task_schema",
+            "elapsed_ms": 0.018
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_cf0892ba5e5a4b3da8097188b7f5f445",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 6,
+          "type": "WORKFLOW_STEP_STARTED",
+          "timestamp": "2026-10-22T09:45:24.297379+00:00",
+          "data": {
+            "step": "extract_fields"
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_99d793ee4c614f4484510372bd057442",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 7,
+          "type": "WORKFLOW_STEP_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.298655+00:00",
+          "data": {
+            "step": "extract_fields",
+            "elapsed_ms": 1.268
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_465e13333a7e43c2b01840e0b198497b",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 8,
+          "type": "WORKFLOW_STEP_STARTED",
+          "timestamp": "2026-10-22T09:45:24.298787+00:00",
+          "data": {
+            "step": "build_graph"
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_58a99a5cd25e4d53822d82670aa6549e",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 9,
+          "type": "WORKFLOW_STEP_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.299926+00:00",
+          "data": {
+            "step": "build_graph",
+            "elapsed_ms": 1.128
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_9d78c332a5074320b52d1630ddb4017c",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 10,
+          "type": "USER_INPUT_REQUIRED",
+          "timestamp": "2026-10-22T09:45:24.299977+00:00",
+          "data": {
+            "revision": 0,
+            "question": {
+              "component": "ClarifyChoice",
+              "field_id": "price",
+              "question": "Welke waarde wil je gebruiken voor prijs?",
+              "candidate_ids": [
+                "ed1513f3c9610763940a",
+                "042574829527f4d064bb"
+              ],
+              "allow_manual": true,
+              "allow_skip": true
+            },
+            "verification_scope": "pending_human_review",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_d6a8fffb8dab4154a7666bb8106a0b55",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 11,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.313267+00:00",
+          "data": {
+            "revision": 1,
+            "action": {
+              "type": "confirm_singles"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_304e131973984cb8ac03c09ca0aaf43c",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 12,
+          "type": "USER_INPUT_REQUIRED",
+          "timestamp": "2026-10-22T09:45:24.313307+00:00",
+          "data": {
+            "revision": 1,
+            "question": {
+              "component": "ClarifyChoice",
+              "field_id": "price",
+              "question": "Welke waarde wil je gebruiken voor prijs?",
+              "candidate_ids": [
+                "ed1513f3c9610763940a",
+                "042574829527f4d064bb"
+              ],
+              "allow_manual": true,
+              "allow_skip": true
+            },
+            "verification_scope": "pending_human_review",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_27a35ebd4d074943b3ed5b2a4b76a1dd",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 13,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.576643+00:00",
+          "data": {
+            "revision": 2,
+            "action": {
+              "type": "accept_candidate",
+              "field_id": "price",
+              "candidate_id": "042574829527f4d064bb"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_9577ba3da25e47a0ba93a7cbd5bd84ec",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 14,
+          "type": "USER_INPUT_REQUIRED",
+          "timestamp": "2026-10-22T09:45:24.576696+00:00",
+          "data": {
+            "revision": 2,
+            "question": {
+              "component": "ReviewExtraction",
+              "question": "Beoordeel de velden en rond de controle af."
+            },
+            "verification_scope": "pending_human_review",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_38b811a02820432db2b4223718fde163",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 15,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.591082+00:00",
+          "data": {
+            "revision": 3,
+            "action": {
+              "type": "finalize"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_adaa9d99e7a14794a6b09be513089fc2",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 16,
+          "type": "RUN_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.591115+00:00",
+          "data": {
+            "revision": 3,
+            "question": null,
+            "verification_scope": "review_workflow_completed",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_f2db3168e33f43c8b36f405d1b418ccf",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 17,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.859399+00:00",
+          "data": {
+            "revision": 4,
+            "action": {
+              "type": "reopen"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_8698eb89401648d7bd70b3757dc39c43",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 18,
+          "type": "USER_INPUT_REQUIRED",
+          "timestamp": "2026-10-22T09:45:24.859427+00:00",
+          "data": {
+            "revision": 4,
+            "question": {
+              "component": "ReviewExtraction",
+              "question": "Beoordeel de velden en rond de controle af."
+            },
+            "verification_scope": "pending_human_review",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_cc03ac65c1994f0b8beb399baae12fbf",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 19,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.872344+00:00",
+          "data": {
+            "revision": 5,
+            "action": {
+              "type": "accept_candidate",
+              "field_id": "price",
+              "candidate_id": "ed1513f3c9610763940a"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_7635b11d12334150903e4d5460ad8883",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 20,
+          "type": "USER_INPUT_REQUIRED",
+          "timestamp": "2026-10-22T09:45:24.872369+00:00",
+          "data": {
+            "revision": 5,
+            "question": {
+              "component": "ReviewExtraction",
+              "question": "Beoordeel de velden en rond de controle af."
+            },
+            "verification_scope": "pending_human_review",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        },
+        {
+          "event_id": "evt_b1211881717e471e996d65167f41bb60",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 21,
+          "type": "USER_REVIEW_RECORDED",
+          "timestamp": "2026-10-22T09:45:24.882024+00:00",
+          "data": {
+            "revision": 6,
+            "action": {
+              "type": "finalize"
+            }
+          },
+          "provenance": {
+            "source": "USER_INPUT"
+          }
+        },
+        {
+          "event_id": "evt_2c1c34971bca4583b194723bc052108f",
+          "run_id": "run_6cff4f8d6f394c349a0c091ea761eff4",
+          "sequence": 22,
+          "type": "RUN_COMPLETED",
+          "timestamp": "2026-10-22T09:45:24.882047+00:00",
+          "data": {
+            "revision": 6,
+            "question": null,
+            "verification_scope": "review_workflow_completed",
+            "independent_source_truth_verified": false
+          },
+          "provenance": {
+            "source": "ACRE_RUNTIME"
+          }
+        }
+      ]
+    }
+  },
+  "write_count": 1
+}

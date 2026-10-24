@@ -1,0 +1,584 @@
+{
+  "at": "2026-10-21T12:38:29.736096+00:00",
+  "note": "Integration smoke only; single synthetic product plus one public scraping test page. Not an independent quality or latency benchmark. Cold means first GLiNER call in this server process; OS cache may be warm.",
+  "records": [
+    {
+      "name": "public_html",
+      "http_status": 200,
+      "http_elapsed_ms": 683.32,
+      "diagnostics": {
+        "backend": "rules",
+        "extractor_version": "product-v1",
+        "total_ms": 654.56,
+        "llm_calls": 0,
+        "verified_model_spans": 0,
+        "rejected_spans": 0,
+        "score_kind": "no_model_scores"
+      },
+      "source_url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+      "source_sha256": "796391f31c20fad36ec065ba95ba259136ed3eac76598a845a0e14d4933eb0a4",
+      "fields": [
+        {
+          "id": "product_name",
+          "status": "missing",
+          "values": []
+        },
+        {
+          "id": "brand",
+          "status": "missing",
+          "values": []
+        },
+        {
+          "id": "sku",
+          "status": "missing",
+          "values": []
+        },
+        {
+          "id": "price",
+          "status": "ambiguous",
+          "values": [
+            {
+              "value": "GBP 51.77 · niet vermeld",
+              "normalized": {
+                "amount": "51.77",
+                "currency": "GBP",
+                "basis": "niet vermeld"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            },
+            {
+              "value": "GBP 0.00 · niet vermeld",
+              "normalized": {
+                "amount": "0.00",
+                "currency": "GBP",
+                "basis": "niet vermeld"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "In stock",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "stock_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "detail": null
+    },
+    {
+      "name": "example_rules",
+      "http_status": 200,
+      "http_elapsed_ms": 24.59,
+      "diagnostics": {
+        "backend": "rules",
+        "extractor_version": "product-v1",
+        "total_ms": 0.28,
+        "llm_calls": 0,
+        "verified_model_spans": 0,
+        "rejected_spans": 0,
+        "score_kind": "no_model_scores"
+      },
+      "source_url": null,
+      "source_sha256": "e474ff7e41217eb24e5b5b106cda6b73c9cd3686aef1528b171749f97362f59e",
+      "fields": [
+        {
+          "id": "product_name",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "ACRE Field Recorder",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Northwind Audio",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sku",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "NW-FR-240",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "status": "ambiguous",
+          "values": [
+            {
+              "value": "EUR 19.95 · per stuk",
+              "normalized": {
+                "amount": "19.95",
+                "currency": "EUR",
+                "basis": "per stuk"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            },
+            {
+              "value": "EUR 119.70 · per doos (6 stuks)",
+              "normalized": {
+                "amount": "119.70",
+                "currency": "EUR",
+                "basis": "per doos (6 stuks)"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Op voorraad",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "detail": null
+    },
+    {
+      "name": "example_gliner_cold",
+      "http_status": 200,
+      "http_elapsed_ms": 34513.19,
+      "diagnostics": {
+        "backend": "gliner",
+        "extractor_version": "product-v1",
+        "total_ms": 34490.25,
+        "llm_calls": 0,
+        "verified_model_spans": 6,
+        "rejected_spans": 0,
+        "score_kind": "uncalibrated_model_score"
+      },
+      "source_url": null,
+      "source_sha256": "e474ff7e41217eb24e5b5b106cda6b73c9cd3686aef1528b171749f97362f59e",
+      "fields": [
+        {
+          "id": "product_name",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "ACRE Field Recorder",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9968915581703186
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Northwind Audio",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9987174272537231
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sku",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "NW-FR-240",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9978654980659485
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "status": "ambiguous",
+          "values": [
+            {
+              "value": "EUR 19.95 · per stuk",
+              "normalized": {
+                "amount": "19.95",
+                "currency": "EUR",
+                "basis": "per stuk"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9876627922058105
+                }
+              ]
+            },
+            {
+              "value": "EUR 119.70 · per doos (6 stuks)",
+              "normalized": {
+                "amount": "119.70",
+                "currency": "EUR",
+                "basis": "per doos (6 stuks)"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.990445613861084
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Op voorraad",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9999184608459473
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "detail": null
+    },
+    {
+      "name": "example_gliner_warm",
+      "http_status": 200,
+      "http_elapsed_ms": 288.11,
+      "diagnostics": {
+        "backend": "gliner",
+        "extractor_version": "product-v1",
+        "total_ms": 265.92,
+        "llm_calls": 0,
+        "verified_model_spans": 6,
+        "rejected_spans": 0,
+        "score_kind": "uncalibrated_model_score"
+      },
+      "source_url": null,
+      "source_sha256": "e474ff7e41217eb24e5b5b106cda6b73c9cd3686aef1528b171749f97362f59e",
+      "fields": [
+        {
+          "id": "product_name",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "ACRE Field Recorder",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9968915581703186
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Northwind Audio",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9987174272537231
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sku",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "NW-FR-240",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9978654980659485
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "status": "ambiguous",
+          "values": [
+            {
+              "value": "EUR 19.95 · per stuk",
+              "normalized": {
+                "amount": "19.95",
+                "currency": "EUR",
+                "basis": "per stuk"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9876627922058105
+                }
+              ]
+            },
+            {
+              "value": "EUR 119.70 · per doos (6 stuks)",
+              "normalized": {
+                "amount": "119.70",
+                "currency": "EUR",
+                "basis": "per doos (6 stuks)"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.990445613861084
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "Op voorraad",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "label_rule",
+                  "score": null
+                },
+                {
+                  "method": "gliner",
+                  "score": 0.9999184608459473
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "detail": null
+    },
+    {
+      "name": "public_html_after_heading_fix",
+      "at": "2026-10-21T12:41:22.928250+00:00",
+      "http_status": 200,
+      "http_elapsed_ms": 692.64,
+      "diagnostics": {
+        "backend": "rules",
+        "extractor_version": "product-v1",
+        "total_ms": 663.18,
+        "llm_calls": 0,
+        "verified_model_spans": 0,
+        "rejected_spans": 0,
+        "score_kind": "no_model_scores"
+      },
+      "source_url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+      "source_sha256": "796391f31c20fad36ec065ba95ba259136ed3eac76598a845a0e14d4933eb0a4",
+      "fields": [
+        {
+          "id": "product_name",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "A Light in the Attic",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "html_h1",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "status": "missing",
+          "values": []
+        },
+        {
+          "id": "sku",
+          "status": "missing",
+          "values": []
+        },
+        {
+          "id": "price",
+          "status": "ambiguous",
+          "values": [
+            {
+              "value": "GBP 51.77 · niet vermeld",
+              "normalized": {
+                "amount": "51.77",
+                "currency": "GBP",
+                "basis": "niet vermeld"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            },
+            {
+              "value": "GBP 0.00 · niet vermeld",
+              "normalized": {
+                "amount": "0.00",
+                "currency": "GBP",
+                "basis": "niet vermeld"
+              },
+              "support": [
+                {
+                  "method": "price_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "status": "proposed",
+          "values": [
+            {
+              "value": "In stock",
+              "normalized": null,
+              "support": [
+                {
+                  "method": "stock_rule",
+                  "score": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

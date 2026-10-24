@@ -1,5 +1,7 @@
 # Naar een sterke GenUI-runtime op edge: onderzoek en experimenten
 
+Dit onderzoeksverslag is gevolgd door [de implementatie en echte GLiNER/Gemma-metingen](genui_edge_implementation_2026_10_20.md). Uitspraken hieronder over ongewijzigde productiecode en niet-gedownloade gewichten beschrijven de eerdere onderzoeksfase.
+
 Onderzocht op 20 oktober 2026. Dit document onderscheidt gepubliceerde resultaten, lokaal gemeten gedrag en voorgestelde experimenten. De productiepipeline is tijdens dit onderzoek niet aangepast.
 
 ## 1. Aanbevolen richting

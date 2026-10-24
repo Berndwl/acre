@@ -110,6 +110,20 @@ def test_embeddinggemma_rejects_unsafe_fp16_and_unsupported_dimensions():
         EmbeddingGemma2Embeddings(dimensions=384)
 
 
+def test_text_only_profile_is_explicit_and_has_its_own_cache_namespace(monkeypatch):
+    import sys
+    calls = []
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(float32="fp32", bfloat16="bf16"))
+    monkeypatch.setitem(sys.modules, "sentence_transformers", SimpleNamespace(SentenceTransformer=lambda *args, **kwargs: calls.append(kwargs) or object()))
+    default = EmbeddingGemma2Embeddings(device="cpu",precision="fp32")
+    text = EmbeddingGemma2Embeddings(device="cpu",precision="fp32",text_only=True)
+    default._load()
+    text._load()
+    assert "config_kwargs" not in calls[0]
+    assert calls[1]["config_kwargs"] == {"vision_config":None,"audio_config":None}
+    assert text.cache_namespace == default.cache_namespace + ":text-only"
+
+
 def test_embeddinggemma_choice_is_bounded_role_aware_and_labels_similarity_confidence():
     embeddings = RoleAwareEmbeddings()
     provider = EmbeddingGemma2ChoiceProvider(embeddings, ambiguity_margin=0.01, temperature=0.1)

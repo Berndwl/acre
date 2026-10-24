@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from collections import OrderedDict
-from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -11,18 +10,16 @@ import time
 
 import numpy as np
 
-from .catalog import CATALOG, DEMOS, fingerprint
-from .contracts import Block, GenerateRequest, UISpec
-from .grounding import extract_content
+from .catalog import CATALOG, fingerprint
+from .contracts import GenerateRequest
 
 INDEX = Path(__file__).with_name("catalog.npz")
-SEMANTIC_MIN_SCORE = 0.60
-SEMANTIC_MIN_MARGIN = 0.04
 STOP = set("a an the de het een van voor met mijn me mij ik je we wij dit dat die deze toon show maak create make geef give please graag en and of or op in per to een als is zijn naar wil zou kunnen kunnen you your aan bij".split())
 
 
 def tokens(text):
-    return set(re.findall(r"[\w-]+", text.casefold())) - STOP
+    aliases = {"grafieken": "grafiek", "tabellen": "tabel", "formulieren": "formulier"}
+    return {aliases.get(word, word) for word in re.findall(r"[\w-]+", text.casefold())} - STOP
 
 
 class EdgeEngine:
@@ -35,12 +32,21 @@ class EdgeEngine:
         self._queries = OrderedDict()
         self._failure = None
         self._retry_after = 0.0
+        self._embedding_manager = None
+
+    def embeddings(self):
+        """Share the provider and exact-role cache with review routing and graph search."""
+        from acre.semantic_retrieval.context import SharedEmbeddingManager
+        with self._lock:
+            provider = self.provider()
+            if self._embedding_manager is None or self._embedding_manager.provider is not provider:
+                self._embedding_manager = SharedEmbeddingManager(provider, dimensions=getattr(provider, 'dimensions', 256))
+            return self._embedding_manager
 
     def provider(self):
         if self._provider is None:
-            # Share the existing GenUI Gemma instance and its inference lock.
-            from acre.structured_semantics.semantic_retriever import SemanticIntentRetriever
-            self._provider = SemanticIntentRetriever.get_instance()._get_embedder()
+            from acre.developer_platform.embeddings import EmbeddingGemma2Embeddings
+            self._provider = EmbeddingGemma2Embeddings(dimensions=256, local_files_only=True, text_only=True)
         return self._provider
 
     def warmup(self):
@@ -79,7 +85,7 @@ class EdgeEngine:
                 except (ValueError, KeyError, OSError):
                     vectors = None
             if vectors is None:
-                vectors = self.normalize(embed_with_role(provider, [item["description"] for item in CATALOG], "DOCUMENT"))
+                vectors = self.normalize([ctx.vector for ctx in self.embeddings().embed_many([item["description"] for item in CATALOG], "DOCUMENT")])
             if persist:
                 np.savez_compressed(self.index_path, vectors=vectors, manifest=json.dumps(manifest))
             self._vectors, self._namespace = vectors, namespace
@@ -103,7 +109,7 @@ class EdgeEngine:
                             semantic = self._queries[key].copy()
                             self._queries.move_to_end(key)
                         else:
-                            query = self.normalize(embed_with_role(self.provider(), clauses, "QUERY"))
+                            query = self.normalize([ctx.vector for ctx in self.embeddings().embed_many(clauses, "QUERY")])
                             semantic = query @ self._vectors.T
                             self._queries[key] = semantic.copy()
                             if len(self._queries) > 256:
@@ -126,66 +132,8 @@ class EdgeEngine:
         return rankings, {"mode": "hybrid" if semantic is not None else "lexical", "model": getattr(self._provider, "model", None) if semantic is not None else None, "cache_hit": cache_hit, "fallback": fallback, "retrieval_ms": round((time.perf_counter() - started) * 1000, 2), "score_kind": "ranking_score_not_probability", "location": "local-service"}
 
     def generate(self, request: GenerateRequest):
-        started = time.perf_counter()
-        prompt = request.prompt.strip()
-        clauses = [part.strip() for part in re.split(r"[;\n]|\s+(?:en|and|plus)\s+", prompt, flags=re.I) if part.strip()][:8]
-        rankings, diagnostics = self.retrieve(clauses, request.retrieval)
-        selected = []
-        for ranked in rankings:
-            best = ranked[0]
-            # An evidence threshold, not a calibrated confidence estimate.
-            semantic_gap = (best["semantic"] or 0) - (ranked[1]["semantic"] or 0)
-            if best["lexical"] > 0 or ((best["semantic"] or 0) >= SEMANTIC_MIN_SCORE and semantic_gap >= SEMANTIC_MIN_MARGIN):
-                if best["component"] not in selected:
-                    selected.append(best["component"])
-        if tokens(prompt) & {"dashboard"}:
-            selected = list(dict.fromkeys(["Metrics", "BarChart", *selected]))
-        remove = bool(re.search(r"\b(verwijder|remove|haal weg|zonder|without)\b", prompt, re.I))
-        append = bool(re.search(r"\b(voeg|add|ook|also)\b", prompt, re.I))
-        edit = bool(re.search(r"\b(pas|wijzig|update|change|verander|hernoem|rename)\b", prompt, re.I))
-        previous = request.previous.model_copy(deep=True) if request.previous else UISpec()
-        layout_intent = bool(re.search(r"\b(grid|naast elkaar|kolommen|columns|onder elkaar|stack)\b", prompt, re.I))
-        blocks = previous.blocks if append or remove or edit or layout_intent else []
-        if remove:
-            blocks = [block for block in blocks if block.content.component not in selected]
-        else:
-            existing = {block.content.component: block for block in blocks}
-            for cid in selected:
-                if cid in existing and not edit:
-                    continue
-                meta = next(item for item in CATALOG if item["id"] == cid)
-                content = {"component": cid, **deepcopy(DEMOS[cid])}
-                source = "demo"
-                if cid in existing:
-                    content, source = existing[cid].content.model_dump(), existing[cid].source
-                if cid == "Summary":
-                    content["text"], source = prompt, "input"
-                if cid == "Form":
-                    requested = tokens(prompt)
-                    field_aliases = {"name": {"naam", "name"}, "email": {"email", "e-mail", "emailadres"}, "message": {"bericht", "message", "feedback"}}
-                    fields = [field for field in content["fields"] if requested & field_aliases.get(field["name"], {field["name"]})]
-                    if fields:
-                        content["fields"] = fields
-                if cid in request.data:
-                    content, source = request.data[cid].model_dump(), "provided"
-                elif grounded := extract_content(cid, prompt):
-                    content, source = grounded, "input"
-                title = existing[cid].title if cid in existing else meta["title"]
-                if quoted := re.search(r'["“]([^"”]{1,160})["”]', prompt):
-                    title = quoted.group(1)
-                new_block = Block(id=cid.lower(), title=title, source=source, content=content)
-                if cid in existing:
-                    blocks = [new_block if block.content.component == cid else block for block in blocks]
-                else:
-                    blocks.append(new_block)
-        layout = "grid" if re.search(r"\b(grid|naast elkaar|kolommen|columns)\b", prompt, re.I) else "stack" if layout_intent else previous.layout if append or remove or edit else "stack"
-        spec = UISpec(layout=layout, blocks=blocks[:12])
-        ambiguous = not selected and not (layout_intent and previous.blocks)
-        message = ("Ik kan deze vraag nog niet betrouwbaar aan een UI koppelen. Probeer een tabel, grafiek, formulier, takenlijst, instellingen of abonnementen." if ambiguous else "De geselecteerde onderdelen zijn verwijderd." if remove else "Hier is je interactieve overzicht. Je kunt onderdelen toevoegen of verwijderen met een vervolgvraag.")
-        if ambiguous:
-            spec = previous
-        diagnostics.update({"total_ms": round((time.perf_counter() - started) * 1000, 2), "llm_calls": 0, "catalog_size": len(CATALOG), "selected": selected, "status": "needs_clarification" if ambiguous else "ready", "candidates": [{"clause": clause, "top": ranked[:3]} for clause, ranked in zip(clauses, rankings)]})
-        return {"message": message, "spec": spec.model_dump(), "diagnostics": diagnostics}
+        from .planner import Planner
+        return Planner(self).generate(request)
 
 
 ENGINE = EdgeEngine()

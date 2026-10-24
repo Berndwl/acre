@@ -1,0 +1,314 @@
+{
+  "at": "2026-10-21T13:23:29.378131+00:00",
+  "note": "Live integration smoke with real local google/embeddinggemma-2 weights and synthetic example records; no independent quality benchmark. Server model was prewarmed. Repeated query uses exact cache.",
+  "restored_native_run_before_review_read": "run_3d55486af2c24ab199822447e3cdd02b",
+  "records": [
+    {
+      "case": "product",
+      "review_id": "5f939eda-6ab1-47b6-9800-adb023bc6e03",
+      "schema": {
+        "id": "product",
+        "label": "Productgegevens",
+        "task": "extract_product"
+      },
+      "routing": {
+        "method": "gemma",
+        "schema_id": "product",
+        "task_id": "extract_product",
+        "selection_origin": "model_proposal",
+        "task_candidates": [
+          {
+            "id": "extract_product",
+            "score": 0.653452
+          },
+          {
+            "id": "unsupported",
+            "score": 0.618829
+          },
+          {
+            "id": "extract_contact",
+            "score": 0.605671
+          }
+        ],
+        "schema_candidates": [
+          {
+            "id": "product",
+            "score": 0.653452
+          },
+          {
+            "id": "contact",
+            "score": 0.605671
+          }
+        ],
+        "pattern_candidates": [
+          {
+            "id": "ReviewExtraction",
+            "score": 0.662838
+          },
+          {
+            "id": "ClarifyChoice",
+            "score": 0.637852
+          }
+        ],
+        "score_kind": "cosine_similarity_not_probability",
+        "namespace": "sentence-transformers:google/embeddinggemma-2:default:256:auto:auto:text-only",
+        "model": "google/embeddinggemma-2",
+        "dimensions": 256,
+        "query_cache_hit": false,
+        "embedding_calls": 3,
+        "elapsed_ms": 486.91,
+        "acceptance_policy": {
+          "minimum_similarity": 0.1,
+          "minimum_schema_margin": 0.025,
+          "locally_calibrated": false
+        }
+      },
+      "pipeline_ms": 649.77,
+      "http_ms": 726.85,
+      "run_id": "run_6ff7a36047b64e2dbce57ded99756071",
+      "graph_nodes": 22,
+      "graph_edges": 33,
+      "embedded_nodes": 6
+    },
+    {
+      "case": "contact",
+      "review_id": "ee015207-3269-4ef0-a74b-7594223508c9",
+      "schema": {
+        "id": "contact",
+        "label": "Contactgegevens",
+        "task": "extract_contact"
+      },
+      "routing": {
+        "method": "gemma",
+        "schema_id": "contact",
+        "task_id": "extract_contact",
+        "selection_origin": "model_proposal",
+        "task_candidates": [
+          {
+            "id": "extract_contact",
+            "score": 0.832055
+          },
+          {
+            "id": "unsupported",
+            "score": 0.667494
+          },
+          {
+            "id": "extract_product",
+            "score": 0.655436
+          }
+        ],
+        "schema_candidates": [
+          {
+            "id": "contact",
+            "score": 0.832055
+          },
+          {
+            "id": "product",
+            "score": 0.655436
+          }
+        ],
+        "pattern_candidates": [
+          {
+            "id": "ReviewExtraction",
+            "score": 0.647572
+          },
+          {
+            "id": "ClarifyChoice",
+            "score": 0.632678
+          }
+        ],
+        "score_kind": "cosine_similarity_not_probability",
+        "namespace": "sentence-transformers:google/embeddinggemma-2:default:256:auto:auto:text-only",
+        "model": "google/embeddinggemma-2",
+        "dimensions": 256,
+        "query_cache_hit": false,
+        "embedding_calls": 1,
+        "elapsed_ms": 146.74,
+        "acceptance_policy": {
+          "minimum_similarity": 0.1,
+          "minimum_schema_margin": 0.025,
+          "locally_calibrated": false
+        }
+      },
+      "pipeline_ms": 314.88,
+      "http_ms": 359.78,
+      "run_id": "run_29944057cd494ab9a357501477048215",
+      "graph_nodes": 16,
+      "graph_edges": 23,
+      "embedded_nodes": 4
+    },
+    {
+      "case": "product_repeat",
+      "review_id": "bb7e93db-1bf6-4597-963a-b31b1f3fba69",
+      "schema": {
+        "id": "product",
+        "label": "Productgegevens",
+        "task": "extract_product"
+      },
+      "routing": {
+        "method": "gemma",
+        "schema_id": "product",
+        "task_id": "extract_product",
+        "selection_origin": "model_proposal",
+        "task_candidates": [
+          {
+            "id": "extract_product",
+            "score": 0.653452
+          },
+          {
+            "id": "unsupported",
+            "score": 0.618829
+          },
+          {
+            "id": "extract_contact",
+            "score": 0.605671
+          }
+        ],
+        "schema_candidates": [
+          {
+            "id": "product",
+            "score": 0.653452
+          },
+          {
+            "id": "contact",
+            "score": 0.605671
+          }
+        ],
+        "pattern_candidates": [
+          {
+            "id": "ReviewExtraction",
+            "score": 0.662838
+          },
+          {
+            "id": "ClarifyChoice",
+            "score": 0.637852
+          }
+        ],
+        "score_kind": "cosine_similarity_not_probability",
+        "namespace": "sentence-transformers:google/embeddinggemma-2:default:256:auto:auto:text-only",
+        "model": "google/embeddinggemma-2",
+        "dimensions": 256,
+        "query_cache_hit": true,
+        "embedding_calls": 0,
+        "elapsed_ms": 1.16,
+        "acceptance_policy": {
+          "minimum_similarity": 0.1,
+          "minimum_schema_margin": 0.025,
+          "locally_calibrated": false
+        }
+      },
+      "pipeline_ms": 4.34,
+      "http_ms": 75.61,
+      "run_id": "run_d28e19c0cf4e499998917a8228af53f5",
+      "graph_nodes": 22,
+      "graph_edges": 33,
+      "embedded_nodes": 6
+    }
+  ],
+  "price_search": {
+    "method": "gemma",
+    "score_kind": "cosine_similarity_not_evidence",
+    "namespace": "sentence-transformers:google/embeddinggemma-2:default:256:auto:auto:text-only",
+    "query_cache_hit": false,
+    "searched_nodes": 6
+  },
+  "search_top_fields": [
+    {
+      "field_id": "price",
+      "score": 0.88678
+    },
+    {
+      "field_id": "price",
+      "score": 0.80801
+    },
+    {
+      "field_id": "availability",
+      "score": 0.76132
+    },
+    {
+      "field_id": "sku",
+      "score": 0.72326
+    },
+    {
+      "field_id": "brand",
+      "score": 0.72195
+    },
+    {
+      "field_id": "product_name",
+      "score": 0.64739
+    }
+  ],
+  "unsupported_task": {
+    "code": "REVIEW_SCHEMA_REQUIRED",
+    "message": "De taak is niet eenduidig ondersteund. Kies expliciet Productgegevens of Contactgegevens, of pas de opdracht aan.",
+    "details": {
+      "routing": {
+        "method": "gemma",
+        "schema_id": "contact",
+        "task_id": "extract_contact",
+        "selection_origin": "model_proposal",
+        "task_candidates": [
+          {
+            "id": "unsupported",
+            "score": 0.752678
+          },
+          {
+            "id": "extract_contact",
+            "score": 0.681571
+          },
+          {
+            "id": "extract_product",
+            "score": 0.676371
+          }
+        ],
+        "schema_candidates": [
+          {
+            "id": "contact",
+            "score": 0.681571
+          },
+          {
+            "id": "product",
+            "score": 0.676371
+          }
+        ],
+        "pattern_candidates": [
+          {
+            "id": "ReviewExtraction",
+            "score": 0.733736
+          },
+          {
+            "id": "ClarifyChoice",
+            "score": 0.68854
+          }
+        ],
+        "score_kind": "cosine_similarity_not_probability",
+        "namespace": "sentence-transformers:google/embeddinggemma-2:default:256:auto:auto:text-only",
+        "model": "google/embeddinggemma-2",
+        "dimensions": 256,
+        "query_cache_hit": false,
+        "embedding_calls": 1,
+        "elapsed_ms": 174.64,
+        "acceptance_policy": {
+          "minimum_similarity": 0.1,
+          "minimum_schema_margin": 0.025,
+          "locally_calibrated": false
+        }
+      }
+    },
+    "request_id": "unavailable"
+  },
+  "lifecycle": {
+    "run_id": "run_29944057cd494ab9a357501477048215",
+    "finalize_reopen_cancel": true,
+    "cancelled_review_id": "ee015207-3269-4ef0-a74b-7594223508c9",
+    "cancelled_revision": 4
+  },
+  "public_v1_operations": 55,
+  "restart_keeps_cancelled_run": true,
+  "real_chromium_with_gemma": {
+    "schema_selection": true,
+    "graph_search_price": true,
+    "source_navigation": true,
+    "page_errors": 0
+  }
+}

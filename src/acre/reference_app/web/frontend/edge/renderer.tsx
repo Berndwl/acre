@@ -12,7 +12,7 @@ import { Separator } from './ui/separator';
 import { Progress } from './ui/progress';
 import { Alert, AlertDescription } from './ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import type { Block, Content, Spec } from './types';
+import type { Block, Content, DataFilter, Region, Spec } from './types';
 
 class BlockBoundary extends React.Component<React.PropsWithChildren, { failed: boolean }> {
   state = { failed: false };
@@ -52,6 +52,19 @@ function ContentView({ content, onChange }: { content: Content; onChange: (conte
   switch (content.component) {
     case 'Metrics': return <div className="metrics-grid">{content.items.map((item, i) => <div className="metric" key={i}><span>{item.label}</span><strong>{item.value}</strong><small>{item.detail}</small></div>)}</div>;
     case 'DataTable': return <TableView data={content} />;
+    case 'LineChart': {
+      const points = content.series.flatMap(series => series.items.map(item => item.value));
+      const minimum = Math.min(0, ...points), maximum = Math.max(...points, 0.001), range = maximum - minimum || 1;
+      const labels = content.series[0].items.map(item => item.label), palette = ['#61744f', '#4a7e94', '#aa754c', '#8a659d'];
+      const x = (index: number) => 54 + index / Math.max(1, labels.length - 1) * 600;
+      const y = (value: number) => 180 - (value - minimum) / range * 150;
+      const title = content.series.map(series => `${series.label}: ${series.items.map(item => `${item.label} ${item.value}`).join(', ')}`).join('; ');
+      return <div className="live-line-chart"><svg viewBox="0 0 710 225" role="img" aria-label={title}>
+        {[0, 0.5, 1].map(fraction => <g key={fraction}><line x1="54" y1={180 - fraction * 150} x2="654" y2={180 - fraction * 150} stroke="#dfe3d9" strokeDasharray="4 4" /><text x="47" y={184 - fraction * 150} textAnchor="end">{new Intl.NumberFormat('nl-NL', {maximumFractionDigits: 2, notation: maximum > 10000 ? 'compact' : 'standard'}).format(minimum + range * fraction)}</text></g>)}
+        {labels.map((label, index) => index % Math.max(1, Math.ceil(labels.length / 6)) === 0 || index === labels.length - 1 ? <text key={label} x={x(index)} y="207" textAnchor="middle">{label}</text> : null)}
+        {content.series.map((series, index) => <g key={series.label}><polyline fill="none" stroke={palette[index % palette.length]} strokeWidth="2.5" points={series.items.map((item, i) => `${x(i)},${y(item.value)}`).join(' ')} />{series.items.map((item, i) => <circle key={item.label} cx={x(i)} cy={y(item.value)} r="3" fill={palette[index % palette.length]}><title>{series.label} · {item.label}: {item.value}</title></circle>)}</g>)}
+      </svg><div className="live-line-legend">{content.series.map((series, index) => <span key={series.label}><i style={{background: palette[index % palette.length]}} />{series.label}</span>)}</div><small>{content.unit}</small></div>;
+    }
     case 'BarChart': {
       const max = Math.max(...content.items.map(item => item.value), 1);
       return <div className="bar-chart" role="img" aria-label={content.items.map(item => `${item.label}: ${item.value}`).join(', ')}>{content.items.map((item, i) => <div className="chart-row" key={i}><span>{item.label}</span><Progress aria-label={item.label} value={item.value / max * 100} /><strong>{new Intl.NumberFormat('nl-NL').format(item.value)}</strong></div>)}</div>;
@@ -68,11 +81,30 @@ function ContentView({ content, onChange }: { content: Content; onChange: (conte
   }
 }
 
-export function UIRenderer({ spec, wireframe, onChange }: { spec: Spec; wireframe: boolean; onChange: (spec: Spec) => void }) {
-  return <div className={`ui-spec ${spec.layout === 'grid' ? 'ui-grid' : ''}`} data-testid="ui-spec">
-    {spec.blocks.map(block => <BlockBoundary key={block.id}><Card className={`ui-block ${wireframe ? 'wireframe-block' : ''}`} data-component={block.content.component}>
-      <CardHeader><div className="block-heading"><CardTitle>{block.title}</CardTitle><Badge variant="outline">{block.source === 'demo' ? 'Voorbeelddata' : block.source === 'provided' ? 'Aangeleverde data' : 'Uit je vraag'}</Badge></div></CardHeader>
-      <CardContent>{wireframe ? <div className="wireframe" aria-label={`Wireframe ${block.content.component}`}><span>{block.content.component}</span><div className={`wireframe-shapes shape-${block.content.component}`}><i /><i /><i /></div></div> : <ContentView content={block.content} onChange={content => onChange({ ...spec, blocks: spec.blocks.map(item => item.id === block.id ? { ...item, content } : item) })} />}</CardContent>
-    </Card></BlockBoundary>)}
+function DataControls({ block, rebind }: { block: Block; rebind?: (blockId: string, filters: DataFilter[]) => Promise<void> }) {
+  const id = useId();
+  const filters = block.binding!.plan.filters;
+  const [from, setFrom] = useState(String(filters.find(filter => filter.column === 'dteday' && filter.operator === 'gte')?.value || '2011-01-01'));
+  const [to, setTo] = useState(String(filters.find(filter => filter.column === 'dteday' && filter.operator === 'lte')?.value || '2012-12-31'));
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState('');
+  return <div className="data-controls"><p className="data-provenance">UCI Bike Sharing · {block.binding!.rows_matched} dagen · {block.binding!.unit}</p>
+    <form onSubmit={async event => { event.preventDefault(); if (!rebind) return; setPending(true); setError(''); try { await rebind(block.id, [...filters.filter(filter => filter.column !== 'dteday'), {column:'dteday',operator:'gte',value:from}, {column:'dteday',operator:'lte',value:to}]); } catch (e) { setError(e.message); } finally { setPending(false); } }}>
+      <div><Label htmlFor={`${id}-from`}>Van</Label><Input id={`${id}-from`} type="date" min="2011-01-01" max="2012-12-31" required value={from} onChange={event => setFrom(event.target.value)} /></div>
+      <div><Label htmlFor={`${id}-to`}>Tot</Label><Input id={`${id}-to`} type="date" min={from} max="2012-12-31" required value={to} onChange={event => setTo(event.target.value)} /></div>
+      <Button type="submit" variant="outline" disabled={pending || !rebind}>{pending ? 'Berekenen…' : 'Filter gekoppelde data'}</Button>
+    </form>{error && <p role="alert">{error}</p>}
+    <details><summary>Bron & berekening</summary><p>{block.binding!.attribution}</p><pre>{JSON.stringify(block.binding!.plan, null, 2)}</pre><small>Dataset {block.binding!.dataset_version.slice(0,12)} · resultaat {block.binding!.result_hash.slice(0,12)}</small></details>
   </div>;
+}
+
+export function UIRenderer({ spec, wireframe, onChange, onRebind }: { spec: Spec; wireframe: boolean; onChange: (spec: Spec) => void; onRebind?: (blockId: string, filters: DataFilter[]) => Promise<void> }) {
+  const renderBlock = (block: Block) => <BlockBoundary key={block.id}><Card className={`ui-block ${wireframe ? 'wireframe-block' : ''}`} data-component={block.content.component} data-instance={block.id}>
+      <CardHeader><div className="block-heading"><CardTitle>{block.title}</CardTitle><Badge variant="outline">{block.source === 'dataset' ? 'Echte brondata' : block.source === 'demo' ? 'Voorbeelddata' : block.source === 'provided' ? 'Aangeleverde data' : 'Uit je vraag'}</Badge></div></CardHeader>
+      <CardContent>{wireframe ? <div className="wireframe" aria-label={`Wireframe ${block.content.component}`}><span>{block.content.component}</span><div className={`wireframe-shapes shape-${block.content.component}`}><i /><i /><i /></div></div> : <ContentView content={block.content} onChange={content => onChange({ ...spec, blocks: spec.blocks.map(item => item.id === block.id ? { ...item, content } : item) })} />}</CardContent>
+      {block.binding && !wireframe && <CardContent><DataControls key={block.binding.result_hash} block={block} rebind={onRebind} /></CardContent>}
+    </Card></BlockBoundary>;
+  const regions = new Map((spec.regions || []).map(region => [region.id, region]));
+  const renderRegion = (region: Region, depth=0): React.ReactNode => depth > 8 ? null : <div key={region.id} className={`ui-spec ${region.layout === 'grid' ? 'ui-grid' : ''}`} data-region={region.id}>{region.block_ids.map(id => spec.blocks.find(block => block.id === id)).filter((block): block is Block => !!block).map(renderBlock)}{region.children.map(id => regions.get(id)).filter((child): child is Region => !!child).map(child => renderRegion(child, depth+1))}</div>;
+  return <div data-testid="ui-spec">{regions.has('root') ? renderRegion(regions.get('root')!) : <div className={`ui-spec ${spec.layout === 'grid' ? 'ui-grid' : ''}`}>{spec.blocks.map(renderBlock)}</div>}</div>;
 }

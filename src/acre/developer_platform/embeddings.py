@@ -119,7 +119,7 @@ class EmbeddingGemma2Embeddings:
 
     def __init__(self, model: Optional[str] = None, *, dimensions: int = 256, device: str = "auto",
                  precision: str = "auto", batch_size: int = 16, revision: Optional[str] = None,
-                 local_files_only: bool = False) -> None:
+                 local_files_only: bool = False, text_only: bool = False) -> None:
         if dimensions not in self.SUPPORTED_DIMENSIONS:
             raise ValueError("EmbeddingGemma 2 dimensions must be one of 128, 256, 512 or 768")
         precision = precision.lower().replace("torch.", "")
@@ -134,8 +134,10 @@ class EmbeddingGemma2Embeddings:
         self.batch_size = batch_size
         self.revision = revision
         self.local_files_only = local_files_only
+        self.text_only = text_only
         self.cache_namespace = (
             f"sentence-transformers:{self.model}:{revision or 'default'}:{dimensions}:{device}:{precision}"
+            + (":text-only" if text_only else "")
         )
         self._model: Any = None
         self._resolved_device: Optional[str] = None
@@ -172,6 +174,8 @@ class EmbeddingGemma2Embeddings:
             }
             if self.revision:
                 kwargs["revision"] = self.revision
+            if self.text_only:
+                kwargs["config_kwargs"] = {"vision_config": None, "audio_config": None}
             self._model = SentenceTransformer(self.model, **kwargs)
             self._resolved_device = device
             self._resolved_precision = precision

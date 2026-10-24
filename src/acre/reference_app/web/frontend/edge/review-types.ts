@@ -1,0 +1,21 @@
+export type FieldId = 'product_name' | 'brand' | 'sku' | 'price' | 'availability' | 'person_name' | 'email' | 'phone' | 'company';
+export type Evidence = { start: number; end: number; quote: string };
+export type Candidate = { id: string; value: string; normalized: Record<string, string> | null; method: string; score: number | null; support?: { method: string; score: number | null }[]; evidence: Evidence[] };
+export type ReviewField = { id: FieldId; label: string; status: 'missing' | 'proposed' | 'ambiguous' | 'confirmed' | 'corrected' | 'skipped'; candidates: Candidate[]; value: string | null; selected_id: string | null };
+export type ReviewAction = { type: 'accept_candidate'; field_id: FieldId; candidate_id: string } | { type: 'correct_field'; field_id: FieldId; value: string } | { type: 'skip_field'; field_id: FieldId } | { type: 'confirm_singles' | 'finalize' | 'reopen' | 'integrate' | 'cancel' };
+export type ReviewPattern = { component: 'ReviewExtraction'; field_ids: FieldId[] } | { component: 'ClarifyChoice'; field_id: FieldId; question: string; candidate_ids: string[]; allow_manual: boolean; allow_skip: boolean };
+export type ReviewDocument = {
+  protocol: 'acre.review/1'; id: string; revision: number; status: 'reviewing' | 'finalized' | 'cancelled';
+  source: { kind: string; url: string | null; text: string; sha256: string; input_sha256: string; created_at: string };
+  fields: ReviewField[]; patterns: ReviewPattern[];
+  schema?: { id: string; label: string; task: string };
+  instruction?: string;
+  routing?: { method: 'gemma' | 'rules'; model?: string; namespace?: string; dimensions?: number; selection_origin: string; query_cache_hit?: boolean; elapsed_ms?: number; task_candidates: { id: string; score: number }[]; schema_candidates: { id: string; score: number }[]; pattern_candidates: { id: string; score: number }[] };
+  graph?: { graph_id: string; metadata: { embedded_nodes: number; embedding_namespace?: string }; nodes: { id: string; node_type: string; value: unknown; span: number[]; attributes: Record<string, any> }[]; edges: { source: string; target: string; relation: string; provenance: string; attributes: Record<string, any> }[] };
+  acre?: { run_id: string; status: string; links: { self: string; trace: string }; trace_events: { sequence: number; type: string; data: Record<string, any> }[] };
+  acre_decision?: { decision_id: string; mode: string; selected: string; reason: string };
+  events: { action_id: string; revision: number; at: string; action: ReviewAction; before: unknown; after: unknown }[];
+  diagnostics: { backend: string; extractor_version: string; total_ms: number; pipeline_ms?: number; llm_calls: number; rejected_spans: number; score_kind: string };
+};
+export type ReviewCatalog = { example: string; examples: { title: string; instruction: string; content: string }[]; schemas: { id: string; label: string }[]; backends: { id: 'rules' | 'gliner'; label: string; available: boolean }[] };
+export type RecentReview = { id: string; title: string; revision: number; status: string; updated_at: string };

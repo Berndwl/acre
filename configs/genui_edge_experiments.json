@@ -1,0 +1,20 @@
+{
+  "version": "genui-experiments/1",
+  "native_gemma": {"repo":"google/embeddinggemma-2","revision":"914f7f89142e33e77833254d9c9b90c3cef7303b","dimensions":256,"text_only":true,"precision":"bf16_or_fp32"},
+  "packages": {"gliner":["gliner2==2.1.0","peft==0.21.2"],"decision":["mediapipe==1.1.1"]},
+  "models": {
+    "gliner":{"repo":"fastino/gliner2.5-multi-v1","revision":"cf5593a5d45e3bbf204b9df621b13b1c0cf25ee3","directory":".cache/genui-models/gliner2.5-multi-v1","dependencies":"gliner","weight_file":"model.safetensors","sha256":"c1ff4ec0bc00031c15530b8f3c33d3677f27949e6a0cb52e1247a6224b6c5395"},
+    "gliner_decide":{"repo":"fastino/GLiNER2.5-multi-Decide","revision":"e173bca1f0c4217d7a55b3b0c705d5ece8a0218d","directory":".cache/genui-models/gliner2.5-multi-decide","dependencies":"gliner","weight_file":"model.safetensors","sha256":"9efe0f88c99f2aa794452e9559dc60e98d60d9fa2bf1b60cf2710411b6da5b4e"},
+    "mediapipe":{"repo":"litert-community/embeddinggemma-2-text-270m-litert-lm","revision":"9be6e8b90982095dc05c2bd162e4b954ee4dbac7","directory":".cache/genui-models/gemma-decision","dependencies":"decision","weight_file":"embeddinggemma-2-text-270m.litertlm","sha256":"2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb"}
+  },
+  "training_next": {
+    "enabled":false,
+    "first_experiment":"frozen Gemma features + supervised multilabel/operation heads",
+    "second_experiment":"Gemma retrieval LoRA + hard negatives; GLiNER span supervision as separate arm",
+    "split_unit":"workflow/template family; never random paraphrases",
+    "separate_sets":["train","development","calibration","test"],
+    "precision":"BF16 when supported, FP32 otherwise; no Gemma FP16",
+    "qlora":"Only after a measured VRAM bottleneck and output parity checks; unnecessary for a small frozen-feature head",
+    "new_architecture":"Prototype a small set/graph decoder only after the supervised baselines beat retrieval on held-out complete tasks"
+  }
+}

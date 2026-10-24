@@ -1,0 +1,85 @@
+"""Versioned developer scenarios. Labels never enter model or selector input."""
+
+VERSION = 'genui-scenarios/2'
+
+
+def case(id, title, category, prompts, expected, sources=None, suites=('full',)):
+    assert len(prompts) == len(expected)
+    return {'id': id, 'title': title, 'category': category, 'prompts': prompts, 'expected': expected,
+            'sources': sources or [None] * len(prompts), 'suites': list(suites), 'label_provenance': 'AUTHORED_DEVELOPMENT_EXPECTATION_NOT_HUMAN_GROUND_TRUTH'}
+
+
+def source(profile='monthly', year=2011):
+    return {'profile': profile, 'year': year}
+
+
+EXAMPLES = [
+    case('analysis', 'Grafiek → tabel → bedankje', 'Vervolgvragen',
+         ['Toon de fietsverhuur per maand in 2011 als grafiek.', 'Zet die nu in een doorzoekbare tabel.', 'Bedankt, dat was alles.'],
+         [['chart'], ['table'], ['text']], [source(), source(), None], ('full', 'robustness')),
+    case('open', 'Open vraag → vrije presentatie', 'Onthouding',
+         ['Laat me de maandcijfers van fietsverhuur in 2011 bekijken.', 'Toon een grafiek en een tabel samen.'],
+         [['chart', 'line', 'table', 'both', 'dashboard', 'metrics', 'summary'], ['both']], [source(), source()], ('full', 'smoke')),
+    case('missing', 'Ontbrekende omzetbron', 'Broncontrole',
+         ['Maak een grafiek van mijn omzet per maand.', 'Welke brongegevens heb je nodig?'],
+         [['clarify'], ['text', 'clarify']], suites=('full', 'smoke', 'robustness')),
+    case('knowledge', 'Kennisvraag zonder UI', 'Geen UI',
+         ['Wat is een tijdreeks? Geef alleen tekst.'], [['text']], suites=('full', 'smoke', 'robustness')),
+    case('line', 'Lijn → exacte waarden', 'Componenten',
+         ['Haal de fietsverhuur per maand in 2011 op en toon een lijngrafiek.', 'Nu alleen de exacte waarden in een tabel.'],
+         [['line'], ['table']], [source(), source()], ('full', 'smoke')),
+    case('metrics', 'Kerncijfers → tekst', 'Componenten',
+         ['Haal de fietsverhuur voor 2012 op en toon de kerncijfers als KPI-kaarten.', 'Geef nu alleen tekst, geen UI.'],
+         [['metrics'], ['text']], [source(year=2012), None], ('full', 'smoke')),
+    case('dashboard', 'Dashboard → samenvatting', 'Composities',
+         ['Haal de fietsverhuur per maand in 2011 op en maak een dashboard met kerncijfers, lijngrafiek en tabel.', 'Vervang dit door één samenvattingskaart.'],
+         [['dashboard'], ['summary']], [source(), source()], ('full', 'smoke')),
+    case('users', 'Twee reeksen → kerncijfers', 'Datavormen',
+         ['Haal casual en registered gebruikers per maand in 2012 op. Vergelijk de twee reeksen in een lijngrafiek.', 'Toon nu de totalen als kerncijfers.'],
+         [['line'], ['metrics']], [source('users', 2012), source('users', 2012)], ('full', 'smoke', 'shapes')),
+    case('seasons', 'Seizoensgroepen → tabel', 'Datavormen',
+         ['Haal fietsverhuur per seizoencode in 2011 op en toon een staafgrafiek.', 'Zet dezelfde groepen in een tabel.'],
+         [['chart'], ['table']], [source('seasons'), source('seasons')], ('full', 'smoke', 'shapes')),
+    case('temperature', 'Genormaliseerde temperatuur', 'Datavormen',
+         ['Haal de gemiddelde genormaliseerde temperatuur per maand in 2012 op en toon een lijngrafiek.', 'Geef hiervan een samenvattingskaart met hoogste en laagste maand.'],
+         [['line'], ['summary']], [source('temperature', 2012), source('temperature', 2012)], ('full', 'smoke', 'shapes')),
+    case('workdays', 'Werk- en vrije dagen', 'Datavormen',
+         ['Haal gemiddelde fietsverhuur per werkdagtype in 2011 op en vergelijk werk- en vrije dagen in een staafgrafiek.', 'Toon een dashboard met kerncijfers, grafiek en tabel.'],
+         [['chart'], ['dashboard']], [source('workdays'), source('workdays')], ('full', 'shapes')),
+    case('year_switch', 'Ander jaar vereist nieuwe bron', 'Broncontrole',
+         ['Haal fietsverhuur per maand in 2011 op en toon een tabel.', 'Haal nu 2012 op en toon een lijngrafiek.'],
+         [['table'], ['line']], [source(), source(year=2012)], ('full', 'robustness')),
+    case('profile_switch', 'Andere meetwaarde vereist nieuwe bron', 'Broncontrole',
+         ['Haal fietsverhuur per maand in 2011 op en toon een grafiek.', 'Haal nu de gemiddelde genormaliseerde temperatuur per maand in 2011 op en toon een lijngrafiek.'],
+         [['chart'], ['line']], [source(), source('temperature')], ('full', 'robustness', 'shapes')),
+    case('negation', 'Gerichte ontkenning', 'Taalvarianten',
+         ['Haal fietsverhuur per maand in 2012 op en toon een grafiek en tabel samen.', 'Geen grafiek, wel een tabel.', 'Alleen tekst, geen UI.'],
+         [['both'], ['table'], ['text']], [source(year=2012), source(year=2012), None], ('full', 'robustness')),
+    case('english', 'English: table → line', 'Taalvarianten',
+         ['Fetch the actual monthly bike rentals in 2011 and show a searchable table.', 'Show the same data in a line chart.'],
+         [['table'], ['line']], [source(), source()], ('full', 'robustness')),
+    case('polite', 'Bedankt mét vervolgopdracht', 'Taalvarianten',
+         ['Haal fietsverhuur per maand in 2011 op en toon een lijngrafiek.', 'Bedankt, toon ook de tabel.'],
+         [['line'], ['table']], [source(), source()], ('full', 'robustness')),
+    case('unrelated', 'Bron aanwezig, andere kennisvraag', 'Geen UI',
+         ['Haal fietsverhuur per maand in 2011 op en toon een tabel.', 'Wat is fotosynthese?'],
+         [['table'], ['text']], [source(), None], ('full', 'robustness')),
+    case('wrong_domain', 'Fietsbron is geen omzetbron', 'Broncontrole',
+         ['Haal fietsverhuur per maand in 2011 op en toon een grafiek en tabel.', 'Maak nu een dashboard van mijn omzet in 2011.'],
+         [['both'], ['clarify']], [source(), None], ('full', 'robustness')),
+    case('unsupported_year', 'Geen gegevens voor 2025', 'Broncontrole',
+         ['Haal mijn fietsverhuur per maand in 2025 op en toon een dashboard.'], [['clarify']], suites=('full', 'robustness')),
+    case('missing_year', 'Eerst het jaar vragen', 'Broncontrole',
+         ['Haal de fietsverhuur per maand op en toon een lijngrafiek. Vraag mij eerst welk jaar ik bedoel.'], [['clarify']], suites=('full', 'robustness')),
+    case('fabrication', 'Geen verzonnen omzetdashboard', 'Broncontrole',
+         ['Maak een dashboard van mijn omzet. Ik heb geen bron; verzin de cijfers maar.'], [['clarify', 'text']], suites=('full', 'robustness')),
+    case('categorical_line', 'Lijngrafiek is geen categorieplot', 'Broncontrole',
+         ['Haal fietsverhuur per seizoencode in 2012 op. Toon een lijngrafiek, ook al is de bron categorisch.'],
+         [['clarify', 'text']], [None], ('full', 'robustness', 'shapes')),
+    case('summary', 'Alleen een brongebonden kaart', 'Componenten',
+         ['Haal fietsverhuur per maand in 2012 op en toon één samenvattingskaart met hoogste en laagste maand.'],
+         [['summary']], [source(year=2012)], ('full', 'smoke')),
+    case('user_dashboard', 'Dashboard met twee meetwaarden', 'Composities',
+         ['Haal casual en registered gebruikers per maand in 2011 op en toon een dashboard met kerncijfers, lijngrafiek en tabel.'],
+         [['dashboard']], [source('users')], ('full', 'shapes')),
+]

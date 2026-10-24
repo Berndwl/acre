@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+from dataclasses import asdict, fields
 from copy import deepcopy
 from threading import RLock, Thread
 from time import perf_counter
@@ -63,6 +64,8 @@ class DeveloperPlatformRuntime:
         self.investigations: Dict[str, InvestigationState] = {}; self.investigation_store = InvestigationStore()
         self._decision_provider: Any = None
         self.verified = VerifiedActionRuntime(ObservableFixtureWorld()); self._lock = RLock()
+        self._workflow_cancel_handlers = {}
+        self._workflow_run_ids = set()
 
     def reset(self) -> None:
         with self._lock:
@@ -72,6 +75,85 @@ class DeveloperPlatformRuntime:
             self._decision_provider = None
             self.runs.clear(); self.actions.clear(); self.idempotency.clear(); self.resume_idempotency.clear(); self.investigations.clear(); self.verified = VerifiedActionRuntime(ObservableFixtureWorld())
             EXECUTORS.world.reset()
+            self._workflow_cancel_handlers.clear()
+            self._workflow_run_ids.clear()
+
+    def start_workflow(self, goal: str, steps: List[str], *, workflow_id: str, origin: str) -> RunRecord:
+        """Server-owned local workflows, with real execution and native run/trace APIs.
+
+        Callables are supplied in-process, never through a client context. These
+        workflows do not enter capability discovery or invoke a chat model.
+        """
+        if not steps or len(set(steps)) != len(steps):
+            raise ValueError("Workflow steps must be nonempty and unique")
+        run = RunRecord(_id("run"), _id("req"), "local", goal, "MANAGED", [], "LOCAL_ONLY",
+            {"workflow": {"id": workflow_id, "steps": steps, "completed": [], "revision": -1}},
+            {"max_model_calls": 0}, origin=origin)
+        run.status = "RUNNING"
+        self._event(run, "RUN_CREATED", {"workflow_id": workflow_id, "steps": steps, "origin": origin})
+        with self._lock:
+            self.runs[run.run_id] = run
+            self._workflow_run_ids.add(run.run_id)
+        return run
+
+    def workflow_step(self, run: RunRecord, step: str, operation):
+        state = run.context["workflow"]
+        remaining = state["steps"][len(state["completed"]):]
+        if run.status != "RUNNING" or not remaining or remaining[0] != step:
+            raise ValueError("Workflow step is not eligible")
+        started = perf_counter()
+        self._event(run, "WORKFLOW_STEP_STARTED", {"step": step})
+        try:
+            result = operation()
+        except Exception as exc:
+            run.status = "VERIFIED_FAILURE"
+            self._event(run, "RUN_FAILED", {"step": step, "error_type": type(exc).__name__})
+            raise
+        elapsed = (perf_counter() - started) * 1000
+        state["completed"].append(step)
+        run.timing["execution_ms"] += elapsed
+        self._event(run, "WORKFLOW_STEP_COMPLETED", {"step": step, "elapsed_ms": round(elapsed, 3)})
+        return result
+
+    def workflow_checkpoint(self, run: RunRecord, *, revision: int, question: Optional[Dict[str, Any]],
+                            result: Dict[str, Any], finalized: bool, cancelled: bool = False, action: Optional[Dict[str, Any]] = None) -> None:
+        state = run.context["workflow"]
+        if len(state["completed"]) != len(state["steps"]) or revision <= state["revision"]:
+            raise ValueError("Workflow checkpoint is out of order")
+        state["revision"] = revision
+        if action:
+            self._event(run, "USER_REVIEW_RECORDED", {"revision": revision, "action": action}, "USER_INPUT")
+        run.result = deepcopy(result)
+        run.question = None if cancelled else deepcopy(question)
+        run.status = "CANCELLED" if cancelled else "VERIFIED_SUCCESS" if finalized else "WAITING_FOR_USER"
+        run.timing["total_ms"] = sum(value for key, value in run.timing.items() if key != "total_ms")
+        self._event(run, "RUN_CANCELLED" if cancelled else "RUN_COMPLETED" if finalized else "USER_INPUT_REQUIRED", {
+            "revision": revision, "question": question, "verification_scope": "workflow_cancelled" if cancelled else "review_workflow_completed" if finalized else "pending_human_review",
+            "independent_source_truth_verified": False,
+        })
+
+    def register_workflow_owner(self, run_id, cancel_handler):
+        """The durable workflow owner serializes cancellation with its own commands."""
+        with self._lock:
+            self._workflow_cancel_handlers[run_id] = cancel_handler
+
+    def workflow_snapshot(self, run: RunRecord) -> Dict[str, Any]:
+        return asdict(run)
+
+    def restore_workflow(self, snapshot: Dict[str, Any], *, publish: bool = True) -> RunRecord:
+        """Hydrate a server-stored workflow snapshot, without executing old steps."""
+        allowed = {item.name for item in fields(RunRecord)}
+        run = RunRecord(**{key: deepcopy(value) for key, value in snapshot.items() if key in allowed})
+        if not run.context.get("workflow") or run.actions or run.pending_action_id:
+            raise ValueError("Only self-contained workflow snapshots can be restored")
+        run.trace = [TraceEvent(**event) for event in snapshot.get("trace", [])]
+        if publish:
+            with self._lock:
+                self._workflow_run_ids.add(run.run_id)
+                previous = self.runs.get(run.run_id)
+                if previous is None or previous.context.get("workflow", {}).get("revision", -1) <= run.context["workflow"]["revision"]:
+                    self.runs[run.run_id] = run
+        return run
 
     def _event(self, run: RunRecord, kind: str, data: Dict[str, Any], source: str = "ACRE_RUNTIME") -> TraceEvent:
         started = perf_counter(); event = TraceEvent(_id("evt"), run.run_id, len(run.trace) + 1, kind, now(), _safe(data), {"source": source})
@@ -1316,6 +1398,11 @@ class DeveloperPlatformRuntime:
 
     def cancel(self, run_id: str) -> RunRecord:
         run = self.runs[run_id]
+        if run_id in self._workflow_run_ids:
+            handler = self._workflow_cancel_handlers.get(run_id)
+            if handler is None:
+                raise ValueError('The durable workflow owner is unavailable')
+            return handler()
         if run.status not in {"VERIFIED_SUCCESS","CANCELLED"}: run.status = "CANCELLED"; self._event(run, "RUN_FAILED", {"status":"CANCELLED"}, "USER_REQUEST")
         return run
 

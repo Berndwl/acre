@@ -1,0 +1,139 @@
+{
+  "at": "2026-10-21T15:17:55.992632+00:00",
+  "provider": {
+    "available": true,
+    "models": [
+      "genui-gemma-e4b"
+    ],
+    "model": "genui-gemma-e4b",
+    "endpoint": "http://127.0.0.1:1237/v1",
+    "hidden_states": false,
+    "hidden_states_reason": "De standaard chat/completions-API exposeert geen interne lagen."
+  },
+  "records": [
+    {
+      "id": "0f758a97-99a5-4953-a063-7ff68ecad947",
+      "run_id": "run_aefe77c06cae4927b64bbd9f47855102",
+      "prompt": "Wat is fotosynthese?",
+      "status": "completed",
+      "model": "genui-gemma-e4b",
+      "model_calls": 1,
+      "elapsed_ms": 2289.2,
+      "first_model_event_at_ms": 856.72,
+      "first_text_at_ms": 856.73,
+      "error": null,
+      "ui_mode": "text",
+      "first_ui_at_ms": null,
+      "graph_nodes": 13,
+      "graph_edges": 12,
+      "embedding_model": "google/embeddinggemma-2",
+      "native_status": "VERIFIED_SUCCESS",
+      "source_events": []
+    },
+    {
+      "id": "a71b9d1b-4d00-44fe-af0d-c58c5985da97",
+      "run_id": "run_99b0ad176fbc48808b1beb263ed051d4",
+      "prompt": "Toon een grafiek van fietsverhuur per maand in 2011.",
+      "status": "completed",
+      "model": "genui-gemma-e4b",
+      "model_calls": 2,
+      "elapsed_ms": 2668.08,
+      "first_model_event_at_ms": 756.0,
+      "first_text_at_ms": 1967.01,
+      "error": null,
+      "ui_mode": "chart",
+      "first_ui_at_ms": 1080.63,
+      "graph_nodes": 11,
+      "graph_edges": 10,
+      "embedding_model": "google/embeddinggemma-2",
+      "native_status": "VERIFIED_SUCCESS",
+      "source_events": [
+        {
+          "type": "tool.result",
+          "at_ms": 1079.14
+        },
+        {
+          "type": "ui.upsert",
+          "at_ms": 1080.63,
+          "trigger_at_ms": 1079.14
+        }
+      ],
+      "replay": {
+        "source": "recorded_local_model",
+        "timing_kind": "recorded_event_clock_counterfactual_projection",
+        "expected": null,
+        "comparison_ms": 145.67,
+        "note": "Zelfde events, andere hooks. De eventklok is geen meting van vijf nieuwe modelgeneraties. Geen onafhankelijke kwaliteitsbenchmark.",
+        "results": [
+          {
+            "hook": "input",
+            "ui_mode": "chart",
+            "first_ui_at_ms": 1079.14,
+            "projection_compute_ms": 2.93,
+            "updates": 1,
+            "matches_annotation": null
+          },
+          {
+            "hook": "output",
+            "ui_mode": "chart",
+            "first_ui_at_ms": 2514.16,
+            "projection_compute_ms": 1.42,
+            "updates": 1,
+            "matches_annotation": null
+          },
+          {
+            "hook": "tools",
+            "ui_mode": "chart",
+            "first_ui_at_ms": 1079.14,
+            "projection_compute_ms": 6.95,
+            "updates": 1,
+            "matches_annotation": null
+          },
+          {
+            "hook": "hybrid",
+            "ui_mode": "chart",
+            "first_ui_at_ms": 1079.14,
+            "projection_compute_ms": 1.38,
+            "updates": 1,
+            "matches_annotation": null
+          },
+          {
+            "hook": "final",
+            "ui_mode": "chart",
+            "first_ui_at_ms": 2666.67,
+            "projection_compute_ms": 132.56,
+            "updates": 1,
+            "matches_annotation": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "9bbc2dee-ae00-46e4-bab2-6e3983fbae03",
+      "run_id": "run_ac587e07a88446e1bccb187b802e3ca5",
+      "prompt": "Maak een grafiek van mijn omzet.",
+      "status": "waiting_for_user",
+      "model": "genui-gemma-e4b",
+      "model_calls": 1,
+      "elapsed_ms": 1029.81,
+      "first_model_event_at_ms": 509.35,
+      "first_text_at_ms": 509.36,
+      "error": null,
+      "ui_mode": "clarify",
+      "first_ui_at_ms": 1004.96,
+      "graph_nodes": 11,
+      "graph_edges": 10,
+      "embedding_model": "google/embeddinggemma-2",
+      "native_status": "WAITING_FOR_USER",
+      "source_events": [
+        {
+          "type": "ui.upsert",
+          "at_ms": 1004.96,
+          "trigger_at_ms": 1003.21
+        }
+      ]
+    }
+  ],
+  "independent_quality_benchmark": false,
+  "note": "Three local smoke requests; no latency distribution. Server may be warm and queries cached. No browser-paint measurement."
+}

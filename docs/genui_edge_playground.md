@@ -1,5 +1,9 @@
 # GenUI Edge: shadcn chat-playground
 
+De lokale LLM-koppeling en vergelijking van input-, output- en toolhooks staan in [Chat & replay](genui_chat_lab.md), beschikbaar op `/genui/v2?mode=chatlab`.
+
+De uitbreidingen met compositie, echte databindings, vijf modelroutes en de GLiNER/Gemma-vergelijking staan in [de implementatie en meetresultaten](genui_edge_implementation_2026_10_20.md). De onderstaande tekst beschrijft de oorspronkelijke v2-basis.
+
 Het vervolgonderzoek met actuele ML-kandidaten, echte data en lokale experimenten staat in [Naar een sterke GenUI-runtime op edge](genui_sota_research_2026_10_20.md).
 
 De nieuwe versie staat op `/genui/v2`. Vanuit `/genui` staat rechtsboven een link naar GenUI Edge. De oorspronkelijke componentrenderer blijft apart beschikbaar.
@@ -142,3 +146,7 @@ De lokale rooktest van 28 handgeschreven vragen staat in `results/genui_edge/aud
 ## Grenzen van deze versie
 
 Er zijn acht patrooncontracten en twee layouts, met hoogstens één instantie per patroontype. De selectie werkt per eenvoudige clausule, zonder algemene discourse- of coreferentieparser. Samenvattingen tonen aangeleverde tekst; ze voeren geen inhoudelijke samenvatting uit. De demo is geen volledige shadcn-catalogus, geen algemene UI-codegenerator en nog geen browser-only inferentieruntime. Formulierdata en keuzes zijn sessielokaal en worden bij een paginavernieuwing niet hersteld.
+
+## Extractiewerkbank
+
+Nieuw: `/genui/v2?mode=review` voor brongebonden productextractie, gerichte keuzevragen, opgeslagen menselijke correcties en JSON-/trainingsrecordexport. Zie [gebruik en protocol](genui_extraction_review.md).
