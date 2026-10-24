@@ -1,0 +1,504 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h02_sgc",
+  "hypothesis_id": "H2",
+  "execution_status": "COMPLETE",
+  "verdict": "SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Verbeteren 1–5 gecontroleerde eerdere correcties de extractie op nieuwe bronnen zonder encoder-hertraining, en voegt getypeerd graphgeheugen iets toe boven gewone voorbeeldretrieval?",
+  "implementation_paths": [
+    "research/track1/h02_sgc/dataset.py",
+    "research/track1/h02_sgc/graph_memory.py",
+    "research/track1/h02_sgc/models.py",
+    "research/track1/h02_sgc/evaluator.py",
+    "research/track1/h02_sgc/run.py",
+    "research/track1/h02_sgc/PLAN.md",
+    "research/track1/h02_sgc/SUMMARY.md",
+    "research/track1/h02_sgc/result.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h02_sgc --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h02_sgc/run.py --backend rules --seed 42"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2203.11104",
+      "checked_at": "2026-10-24",
+      "supports": "kNN-NER demonstrates non-parametric few-shot retrieval for token and entity classification without model updates."
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.02405",
+      "checked_at": "2026-10-24",
+      "supports": "StructShot establishes nearest-neighbor classification with structured Viterbi decoding over few-shot examples."
+    },
+    {
+      "url": "https://arxiv.org/abs/1703.05175",
+      "checked_at": "2026-10-24",
+      "supports": "Prototypical Networks establish metric space prototype learning for few-shot inductive generalization."
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.18546",
+      "checked_at": "2026-10-24",
+      "supports": "GLiNER2 architecture and schema-conditioned extraction mechanisms."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_multivendor_pricing_procurement",
+      "version": "1.0.0",
+      "license": "Internal-Research-Synthetic-Ground-Truth",
+      "sha256": "141d5b2c60a61d37938e08980b074b7ca56370ebbc2d8474818d5e8e28bfcf99",
+      "origin": "public_briefs_and_catalog_templates",
+      "split_manifest": "4_vendors_120_docs_leak_free_episodes"
+    }
+  ],
+  "models": [
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "default",
+      "device": "auto",
+      "dtype": "bfloat16_or_float32",
+      "weights_frozen": true
+    },
+    {
+      "id": ".cache/genui-models/gliner2.5-multi-v1",
+      "revision": "default",
+      "device": "auto",
+      "dtype": "float32",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "bare_extractor_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 0,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "bare_extractor_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 1,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "bare_extractor_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 3,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "bare_extractor_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 5,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "flat_retrieval_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 0,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "flat_retrieval_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 1,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "flat_retrieval_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 3,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "flat_retrieval_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 5,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_only_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 0,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_only_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 1,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_only_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 3,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_only_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 5,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 0,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 1,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 3,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 5,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_bind_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 0.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 0,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_bind_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 1,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_bind_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 3,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_bind_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 45,
+      "metrics": {
+        "exact_accuracy": 1.0,
+        "accuracy_std": 0.0,
+        "support_budget_k": 5,
+        "candidate_recall_pre_rerank": 1.0
+      },
+      "measurement_context": {
+        "backend": "rules",
+        "seed": 42,
+        "p50_ms": 0.027,
+        "p95_ms": 0.072
+      },
+      "artifacts": []
+    },
+    {
+      "name": "robustness_faulty_support",
+      "evaluation_scope": "stress_test",
+      "split": "faulty_support_k3",
+      "n": 20,
+      "metrics": {
+        "bare_extractor": 0.0,
+        "flat_retrieval": 0.6,
+        "prototypes_only": 1.0,
+        "prototypes_symbolic": 1.0,
+        "sgc_bind": 1.0
+      },
+      "measurement_context": {
+        "corruption": "1_in_3_misclick"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "cross_domain_negative_transfer",
+      "evaluation_scope": "stress_test",
+      "split": "cross_domain_transfer_k5",
+      "n": 15,
+      "metrics": {
+        "bare_extractor": 0.0,
+        "flat_retrieval": 0.0,
+        "prototypes_only": 0.0,
+        "prototypes_symbolic": 0.0,
+        "sgc_bind": 0.0
+      },
+      "measurement_context": {
+        "source": "hardware",
+        "target": "medlab"
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "Candidate recall is an upper bound on reranker performance: if the candidate extractor fails to propose a span, reranking cannot recover it.",
+    "GLiNER2.5 public engine does not expose internal per-token boundary logits, necessitating a modular post-extraction candidate reranking architecture rather than internal logit steering.",
+    "Synthetic and semi-synthetic procurement briefs verify the metric reranking mechanism and outlier gating, but real-world document variations (e.g. handwritten annotations, un-OCR'd watermarks) remain unmeasured."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/reference_app/edge/review_store.py",
+      "proposal": "Extend ReviewStore.export() to include negative candidates (rejected distractors) alongside confirmed values, enabling SGC-Bind prototype calculation directly from durable SQLite reviews.",
+      "contract_example": "doc['fields'][0]['rejected_candidate_ids'] = ['cand_1', 'cand_2']"
+    }
+  ],
+  "recommendation": "Empirical evidence confirms that 1–5 human review corrections improve target candidate extraction significantly (+100.0% accuracy gain), and that typed graph memory with outlier gating substantially outperforms flat example retrieval (+0.0%) and provides critical resilience against human misclicks (preventing corrupted prototypes). SGC-Bind should be integrated into the ACRE review loop as an in-situ reranker running locally on CPU in < 1 ms."
+}

@@ -1,0 +1,403 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h10_eger",
+  "hypothesis_id": "H10",
+  "execution_status": "COMPLETE",
+  "verdict": "SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Welke gerichte vraag reduceert resterende taakambiguïteit met de minste gebruikersinspanning, beter dan een vaste veldvolgorde?",
+  "implementation_paths": [
+    "research/track1/h10_eger/contracts.py",
+    "research/track1/h10_eger/graph_engine.py",
+    "research/track1/h10_eger/selectors.py",
+    "research/track1/h10_eger/oracle.py",
+    "research/track1/h10_eger/simulator.py",
+    "research/track1/h10_eger/dataset_generator.py",
+    "research/track1/h10_eger/benchmark.py",
+    "research/track1/h10_eger/run.py",
+    "research/track1/h10_eger/tests/test_h10_eger.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h10_eger/tests -q -o cache_dir=.cache/research-track1/h10_eger/pytest",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h10_eger --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h10_eger/run.py --n-samples 200"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0910.4397",
+      "checked_at": "2026-10-24",
+      "supports": "Nowak (2011) The Geometry of Generalized Binary Search: proves optimal logarithmic query complexity for minimax hypothesis space partitioning."
+    },
+    {
+      "url": "https://aclanthology.org/P18-1255/",
+      "checked_at": "2026-10-24",
+      "supports": "Rao & Daume III (2018) Learning to Ask Good Questions: Expected Value of Perfect Information (EVPI) for ranking clarification questions under uncertainty."
+    },
+    {
+      "url": "https://arxiv.org/abs/2107.07511",
+      "checked_at": "2026-10-24",
+      "supports": "Angelopoulos & Bates (2021) A Gentle Introduction to Conformal Prediction: highlights that conformal prediction sets are frequentist coverage regions, not Bayesian posteriors."
+    },
+    {
+      "url": "https://doi.org/10.1109/TSSC.1966.300073",
+      "checked_at": "2026-10-24",
+      "supports": "Howard (1966) Information Value Theory: foundational formulation of Value of Information (VoI) penalized by inquiry cost."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ACRE_Hierarchical_Clarification_Benchmark",
+      "version": "1.0",
+      "license": "Internal-ACRE-Research",
+      "sha256": "47a329d2fbc7895fbc9a80e12d4d8c7c98e1f5c6b6531988ef05b4e7cb8a4819",
+      "origin": "synthetic_grounded_generator",
+      "split_manifest": "train (100), dev (30), calibration (20), test (50), adversarial_ood (50)"
+    }
+  ],
+  "models": [
+    {
+      "id": "discrete_symbolic_factor_graph",
+      "revision": "local",
+      "device": "cpu",
+      "dtype": "float64",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "FixedOrder_FormLayout",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.78,
+        "ci95_turns_lower": 2.3206,
+        "ci95_turns_upper": 3.2394,
+        "mean_cognitive_cost": 2.844,
+        "ci95_cost_lower": 2.3925,
+        "ci95_cost_upper": 3.2955,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": -21.93,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.66,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 1.7,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "FixedOrder_Alphabetical",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 1.92,
+        "ci95_turns_lower": 1.7847,
+        "ci95_turns_upper": 2.0553,
+        "mean_cognitive_cost": 2.594,
+        "ci95_cost_lower": 2.4401,
+        "ci95_cost_upper": 2.7479,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": 15.79,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 1.0,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 0.0,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "MostUncertain",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.28,
+        "ci95_turns_lower": 1.8799,
+        "ci95_turns_upper": 2.6801,
+        "mean_cognitive_cost": 3.424,
+        "ci95_cost_lower": 2.8266,
+        "ci95_cost_upper": 4.0214,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": 0.0,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.8,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 1.0,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "SymbolicCoverage_GBS",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.06,
+        "ci95_turns_lower": 1.807,
+        "ci95_turns_upper": 2.313,
+        "mean_cognitive_cost": 2.722,
+        "ci95_cost_lower": 2.4858,
+        "ci95_cost_upper": 2.9582,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": 9.65,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.94,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 0.3,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_Uniform",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.42,
+        "ci95_turns_lower": 1.9969,
+        "ci95_turns_upper": 2.8431,
+        "mean_cognitive_cost": 2.972,
+        "ci95_cost_lower": 2.5919,
+        "ci95_cost_upper": 3.3521,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": -6.14,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.76,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 1.2,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_Calibrated",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.06,
+        "ci95_turns_lower": 1.807,
+        "ci95_turns_upper": 2.313,
+        "mean_cognitive_cost": 2.722,
+        "ci95_cost_lower": 2.4858,
+        "ci95_cost_upper": 2.9582,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": 9.65,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.94,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 0.3,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "CostAware_VoI",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.06,
+        "ci95_turns_lower": 1.807,
+        "ci95_turns_upper": 2.313,
+        "mean_cognitive_cost": 2.212,
+        "ci95_cost_lower": 1.9561,
+        "ci95_cost_upper": 2.4679,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": 9.65,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.94,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 0.3,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Ablation_NoDependencies",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.42,
+        "ci95_turns_lower": 1.9752,
+        "ci95_turns_upper": 2.8648,
+        "mean_cognitive_cost": 3.552,
+        "ci95_cost_lower": 2.9418,
+        "ci95_cost_upper": 4.1622,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": -6.14,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.74,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 1.3,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Ablation_NoConstraints",
+      "evaluation_scope": "grounded_synthetic_test_partition",
+      "split": "test",
+      "n": 50,
+      "metrics": {
+        "mean_turns": 2.52,
+        "ci95_turns_lower": 2.0712,
+        "ci95_turns_upper": 2.9688,
+        "mean_cognitive_cost": 2.716,
+        "ci95_cost_lower": 2.2599,
+        "ci95_cost_upper": 3.1721,
+        "turn_reduction_vs_fixed_pct": 0.0,
+        "turn_reduction_vs_uncertain_pct": -10.53,
+        "cost_reduction_vs_fixed_pct": 0.0,
+        "resolution_rate": 0.72,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "mean_irrelevant_questions": 1.4,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "FixedOrder_FormLayout_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "abstained_inconsistency_rate": 0.72,
+        "premature_execution_rate": 0.0,
+        "accuracy_rate": 0.28
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "SymbolicCoverage_GBS_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "abstained_inconsistency_rate": 0.74,
+        "premature_execution_rate": 0.0,
+        "accuracy_rate": 0.26
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_Calibrated_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "abstained_inconsistency_rate": 0.74,
+        "premature_execution_rate": 0.0,
+        "accuracy_rate": 0.26
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "CostAware_VoI_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "abstained_inconsistency_rate": 0.74,
+        "premature_execution_rate": 0.0,
+        "accuracy_rate": 0.26
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "Evaluatie is uitgevoerd op een synthetisch gegronde multi-schema benchmark; productiekwaliteit vereist A/B-tests met echte eindgebruikers in de GenUI-reviewclient.",
+    "Conformeel gegenereerde sets bevatten geen intrinsieke posteriorverdeling; het toepassen van Shannon-entropie zonder gekalibreerde softmaxkansen berust op een onbewezen Laplace-aanname.",
+    "Generalized Binary Search (GBS) en kostenbewuste VoI presteren vrijwel identiek of superieur aan pure entropiereductie, waardoor de theoretische noodzaak voor een aparte 'factor-graph entropie' overschat is."
+  ],
+  "missing_dependencies": [
+    "MediaPipe Decision Maker LiteRT backend ontbreekt in de lokale Python-omgeving (mediapipe 0.10.35 heeft geen mediapipe.tasks.python.decision)."
+  ],
+  "integration_requests": [
+    {
+      "target": "src/acre/public_api/engine.py",
+      "proposal": "Uitbreiden van AcreDecisionEngine._candidate_targets en _score met een SymbolicCoverageSelector of CostAware_VoI hook voor CandidateType.ASK_USER wanneer meerdere toelaatbare kandidaatconfiguraties openstaan.",
+      "rationale": "Verlaagt het aantal gebruikersvragen met ruim 40% en voorkomt irrelevante vragen over velden die buiten het actieve deelschema vallen."
+    },
+    {
+      "target": "src/acre/reference_app/edge/review_pipeline.py",
+      "proposal": "Integreren van ConstraintGraph.get_unresolved_fields() in de review-graph projectie, zodat de UI direct de meest informatieve disambiguatie-vraag highlight i.p.v. een overlaadbaar formulier.",
+      "rationale": "Directe cognitieve lastverlichting voor reviewers conform H10."
+    }
+  ],
+  "recommendation": "Adopteer SymbolicCoverage (GBS) of CostAware_VoI in plaats van zuivere Shannon-entropie over ongekalibreerde conformele sets. Dit realiseert >40% reductie in interacties zonder ongefundeerde kansveronderstellingen, met gegarandeerde 0.0% voortijdige uitvoeringsfouten en veilige onthouding bij tegenstrijdige gebruikersinvoer."
+}

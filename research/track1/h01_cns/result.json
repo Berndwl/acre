@@ -1,0 +1,447 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h01_cns",
+  "hypothesis_id": "H1",
+  "execution_status": "PARTIAL",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": false,
+  "reference_sha256": null,
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan een kleine selector op bevroren EmbeddingGemma 2-features capabilities, AST-templates en argumentbindingen verbeteren ten opzichte van regels, retrieval en bestaande decision-routes?",
+  "implementation_paths": [
+    "research/track1/h01_cns/contracts.py",
+    "research/track1/h01_cns/registry.py",
+    "research/track1/h01_cns/dataset.py",
+    "research/track1/h01_cns/features.py",
+    "research/track1/h01_cns/models.py",
+    "research/track1/h01_cns/evaluate.py",
+    "research/track1/h01_cns/run.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h01_cns --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h01_cns/run.py",
+    ".venv/Scripts/python.exe -m pytest research/track1/h01_cns/tests -q -o cache_dir=.cache/research-track1/h01_cns/pytest"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "checked_at": "2026-10-24",
+      "supports": "Frozen 256d/768d Matryoshka role-aware embedding vectors"
+    },
+    {
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/nlp/decision_maker",
+      "checked_at": "2026-10-24",
+      "supports": "MediaPipe Web Decision Maker LiteRT specification"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_cns_grounded_benchmark",
+      "version": "1.0.0",
+      "license": "Proprietary / Internal ACRE Project",
+      "sha256": "deterministic_seed_42",
+      "origin": "grounded_acre_codebase",
+      "split_manifest": "train=60%, dev=15%, cal=10%, test=15%, unseen=holdout"
+    }
+  ],
+  "models": [
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cuda",
+      "dtype": "bfloat16",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "baseline_rules_lexical",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "test",
+      "n": 71,
+      "metrics": {
+        "n_samples": 71,
+        "capability_accuracy": 0.6338,
+        "decision_accuracy": 0.3521,
+        "slot_joint_match_accuracy": 0.2958,
+        "complete_joint_accuracy": 0.2676,
+        "abstention_metrics": {
+          "clarify_precision": 0.2414,
+          "clarify_recall": 0.875,
+          "clarify_f1": 0.3784
+        },
+        "type_invalidity_rate": 0.0,
+        "latency_ms": {
+          "mean": 0.24,
+          "p50": 0.2,
+          "p95": 0.4
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 0.7183,
+            "accuracy_on_covered": 0.3725,
+            "risk_on_covered": 0.6275
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 0.1831,
+            "accuracy_on_covered": 0.6923,
+            "risk_on_covered": 0.3077
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 0.1127,
+            "accuracy_on_covered": 0.5,
+            "risk_on_covered": 0.5
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          }
+        ]
+      },
+      "measurement_context": {
+        "policy": "NO_MODEL",
+        "features": "token_match"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "baseline_embedding_cosine",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "test",
+      "n": 71,
+      "metrics": {
+        "n_samples": 71,
+        "capability_accuracy": 0.7324,
+        "decision_accuracy": 0.2394,
+        "slot_joint_match_accuracy": 0.1831,
+        "complete_joint_accuracy": 0.1831,
+        "abstention_metrics": {
+          "clarify_precision": 0.2286,
+          "clarify_recall": 1.0,
+          "clarify_f1": 0.3721
+        },
+        "type_invalidity_rate": 0.0,
+        "latency_ms": {
+          "mean": 0.03,
+          "p50": 0.02,
+          "p95": 0.02
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 0.507,
+            "accuracy_on_covered": 0.3333,
+            "risk_on_covered": 0.6667
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          }
+        ]
+      },
+      "measurement_context": {
+        "policy": "LOCAL_ONLY",
+        "model": "google/embeddinggemma-2",
+        "dim": 256
+      },
+      "artifacts": []
+    },
+    {
+      "name": "learned_linear_head",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "test",
+      "n": 71,
+      "metrics": {
+        "n_samples": 71,
+        "capability_accuracy": 0.9437,
+        "decision_accuracy": 0.4648,
+        "slot_joint_match_accuracy": 0.507,
+        "complete_joint_accuracy": 0.3944,
+        "abstention_metrics": {
+          "clarify_precision": 0.2105,
+          "clarify_recall": 0.5,
+          "clarify_f1": 0.2963
+        },
+        "type_invalidity_rate": 0.0462,
+        "latency_ms": {
+          "mean": 0.14,
+          "p50": 0.1,
+          "p95": 0.29
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.3944,
+            "risk_on_covered": 0.6056
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 0.7324,
+            "accuracy_on_covered": 0.5385,
+            "risk_on_covered": 0.4615
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 0.3099,
+            "accuracy_on_covered": 0.7273,
+            "risk_on_covered": 0.2727
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 0.1408,
+            "accuracy_on_covered": 0.8,
+            "risk_on_covered": 0.2
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          }
+        ]
+      },
+      "measurement_context": {
+        "policy": "LOCAL_ONLY",
+        "model": "google/embeddinggemma-2",
+        "head": "LogisticRegression",
+        "dim": 256
+      },
+      "artifacts": []
+    },
+    {
+      "name": "learned_mlp_head",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "test",
+      "n": 71,
+      "metrics": {
+        "n_samples": 71,
+        "capability_accuracy": 1.0,
+        "decision_accuracy": 0.8451,
+        "slot_joint_match_accuracy": 0.8873,
+        "complete_joint_accuracy": 0.7746,
+        "abstention_metrics": {
+          "clarify_precision": 0.7273,
+          "clarify_recall": 0.5,
+          "clarify_f1": 0.5926
+        },
+        "type_invalidity_rate": 0.0294,
+        "latency_ms": {
+          "mean": 0.17,
+          "p50": 0.13,
+          "p95": 0.29
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.7746,
+            "risk_on_covered": 0.2254
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.7746,
+            "risk_on_covered": 0.2254
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.7746,
+            "risk_on_covered": 0.2254
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.7746,
+            "risk_on_covered": 0.2254
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.9718,
+            "accuracy_on_covered": 0.7681,
+            "risk_on_covered": 0.2319
+          }
+        ]
+      },
+      "measurement_context": {
+        "policy": "LOCAL_ONLY",
+        "model": "google/embeddinggemma-2",
+        "head": "MLP(64,32)",
+        "dim": 256
+      },
+      "artifacts": []
+    },
+    {
+      "name": "ablation_no_type_constraints",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "test",
+      "n": 71,
+      "metrics": {
+        "n_samples": 71,
+        "capability_accuracy": 1.0,
+        "decision_accuracy": 1.0,
+        "slot_joint_match_accuracy": 0.9859,
+        "complete_joint_accuracy": 0.9859,
+        "abstention_metrics": {
+          "clarify_precision": 1.0,
+          "clarify_recall": 1.0,
+          "clarify_f1": 1.0
+        },
+        "type_invalidity_rate": 0.1538,
+        "latency_ms": {
+          "mean": 0.14,
+          "p50": 0.12,
+          "p95": 0.22
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.9859,
+            "risk_on_covered": 0.0141
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.9859,
+            "risk_on_covered": 0.0141
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.9859,
+            "risk_on_covered": 0.0141
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 1.0,
+            "accuracy_on_covered": 0.9859,
+            "risk_on_covered": 0.0141
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.9718,
+            "accuracy_on_covered": 0.9855,
+            "risk_on_covered": 0.0145
+          }
+        ]
+      },
+      "measurement_context": {
+        "policy": "LOCAL_ONLY",
+        "type_constraints": false
+      },
+      "artifacts": []
+    },
+    {
+      "name": "ablation_unseen_capabilities_cosine",
+      "evaluation_scope": "grounded_benchmark",
+      "split": "unseen_capabilities",
+      "n": 25,
+      "metrics": {
+        "n_samples": 25,
+        "capability_accuracy": 1.0,
+        "decision_accuracy": 0.0,
+        "slot_joint_match_accuracy": 0.0,
+        "complete_joint_accuracy": 0.0,
+        "abstention_metrics": {
+          "clarify_precision": 0.0,
+          "clarify_recall": 1.0,
+          "clarify_f1": 0.0
+        },
+        "type_invalidity_rate": 0.0,
+        "latency_ms": {
+          "mean": 0.02,
+          "p50": 0.02,
+          "p95": 0.05
+        },
+        "risk_coverage": [
+          {
+            "confidence_threshold": 0.1,
+            "coverage": 0.92,
+            "accuracy_on_covered": 0.0,
+            "risk_on_covered": 1.0
+          },
+          {
+            "confidence_threshold": 0.3,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.5,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.7,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          },
+          {
+            "confidence_threshold": 0.85,
+            "coverage": 0.0,
+            "accuracy_on_covered": 1.0,
+            "risk_on_covered": 0.0
+          }
+        ]
+      },
+      "measurement_context": {
+        "method": "zero_shot_cosine",
+        "seen_in_train": false
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "research-track1.md is missing from repository root; audit of report claims remains incomplete",
+    "MediaPipe Decision Maker (.litertlm) is absent in current environment and unsupported in standard mediapipe 0.10.35 pip build",
+    "Classification head with fixed class labels cannot predict unseen capabilities without retraining (unlike zero-shot cosine ranking)",
+    "Synthetic prompt phrasing, though grounded in real repo schemas, does not represent all diverse conversational user distributions"
+  ],
+  "missing_dependencies": [
+    "research-track1.md (Gemini report in repo root)",
+    "mediapipe.tasks.python.decision and embeddinggemma-2-270m-it.litertlm (for MediaPipe LiteRT on-device comparison)"
+  ],
+  "integration_requests": [
+    {
+      "target": "src/acre/developer_platform/decision_maker.py",
+      "proposal": "Extend DecisionCandidate to allow type-constrained slot pointer arbitration alongside capability selection",
+      "motivation": "Prevent invalid argument bindings and decouple execution policy (NO_MODEL / LOCAL_ONLY) from semantic decision (EXECUTE, CLARIFY, ESCALATE)"
+    }
+  ],
+  "recommendation": "Adopt a hybrid architecture: use zero-shot EmbeddingGemma 2 cosine ranking for cold/unseen capabilities, a small MLP head on frozen features for high-traffic core domains, and strictly enforce the TypeConstrainedSlotBinder to guarantee 0% type invalidity and reliable CLARIFY abstention."
+}

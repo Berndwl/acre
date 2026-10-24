@@ -1,0 +1,319 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h03_cev",
+  "hypothesis_id": "H3",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Verbetert gescheiden technische en semantische risicoschatting de keuze tussen opnieuw observeren, review, LLM-fallback en stoppen ten opzichte van deterministische checks plus één score?",
+  "implementation_paths": [
+    "research/track1/h03_cev/PLAN.md",
+    "research/track1/h03_cev/sqlite_env.py",
+    "research/track1/h03_cev/cev_engine.py",
+    "research/track1/h03_cev/run.py",
+    "research/track1/h03_cev/tests/test_router.py",
+    "research/track1/h03_cev/SUMMARY.md",
+    "research/track1/h03_cev/result.json",
+    "research/track1/h03_cev/result_v1_historical.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h03_cev/tests -q -o cache_dir=.cache/research-track1/h03_cev/pytest",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h03_cev --resource compute --timeout 60 -- .venv/Scripts/python.exe research/track1/h03_cev/run.py"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2208.02814",
+      "checked_at": "2026-10-24",
+      "supports": "Conformal Risk Control finite-sample bounds for bounded monotonic risk functions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.20151",
+      "checked_at": "2026-10-24",
+      "supports": "Non-monotonic selective classification stability guarantees on discrete parameter grids."
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.18665",
+      "checked_at": "2026-10-24",
+      "supports": "RouteLLM prompt preference routing baseline comparison."
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.5555/3104482.3104568",
+      "checked_at": "2026-10-24",
+      "supports": "Doubly Robust policy evaluation and learning under logging propensity scores."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_isolated_sqlite_episodes_v2",
+      "version": "2.0",
+      "license": "Internal Apache-2.0 compatible test fixture",
+      "sha256": "c3136d6788e6f294f0079fd7afd027c5647a5d5455884ad59f7915d8b318f617",
+      "origin": "synthetic_simulator_with_realistic_distributional_overlap",
+      "split_manifest": "train:1000, dev:300, cal:300, test:400"
+    }
+  ],
+  "models": [
+    {
+      "id": "acre-cev-exec-head-mlp",
+      "revision": "v2.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "acre-cev-sem-head-dr-mlp",
+      "revision": "v2.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "acre-single-score-baseline-mlp",
+      "revision": "v2.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "B0: Deterministisch (Regels)",
+      "evaluation_scope": "controlled_simulation_sqlite_multi_seed",
+      "split": "test",
+      "n": 1200,
+      "metrics": {
+        "v_tsr": 0.9408,
+        "v_tsr_std": 0.0042,
+        "false_acceptance_rate_all_autonomous": 0.039,
+        "false_acceptance_rate_initial_auto": 0.0303,
+        "mean_autonomous_commits_per_seed": 72.3,
+        "mean_autonomous_false_accepts_per_seed": 3.0,
+        "llm_fallback_rate": 0.1875,
+        "tech_fault_llm_escalation_rate": 0.0401,
+        "simulated_compute_cost_units": 91.4,
+        "p95_router_latency_ms": 0.012
+      },
+      "measurement_context": {
+        "seeds": [
+          42,
+          123,
+          999
+        ],
+        "target_alpha": 0.02,
+        "last_seed_calibrated_thresholds": {
+          "thresh_single": {
+            "tau_low": -1.0,
+            "tau_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b2": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b3": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          }
+        }
+      },
+      "artifacts": [
+        "test_store_b0_seed42.sqlite",
+        "test_store_b1_seed42.sqlite",
+        "test_store_b2_seed42.sqlite",
+        "test_store_b3_seed42.sqlite"
+      ]
+    },
+    {
+      "name": "B1: Single-Score (Gekalibreerd)",
+      "evaluation_scope": "controlled_simulation_sqlite_multi_seed",
+      "split": "test",
+      "n": 1200,
+      "metrics": {
+        "v_tsr": 0.9567,
+        "v_tsr_std": 0.0077,
+        "false_acceptance_rate_all_autonomous": 0.0159,
+        "false_acceptance_rate_initial_auto": 0.0152,
+        "mean_autonomous_commits_per_seed": 14.0,
+        "mean_autonomous_false_accepts_per_seed": 0.7,
+        "llm_fallback_rate": 0.1608,
+        "tech_fault_llm_escalation_rate": 0.0994,
+        "simulated_compute_cost_units": 88.95,
+        "p95_router_latency_ms": 0.618
+      },
+      "measurement_context": {
+        "seeds": [
+          42,
+          123,
+          999
+        ],
+        "target_alpha": 0.02,
+        "last_seed_calibrated_thresholds": {
+          "thresh_single": {
+            "tau_low": -1.0,
+            "tau_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b2": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b3": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          }
+        }
+      },
+      "artifacts": [
+        "test_store_b0_seed42.sqlite",
+        "test_store_b1_seed42.sqlite",
+        "test_store_b2_seed42.sqlite",
+        "test_store_b3_seed42.sqlite"
+      ]
+    },
+    {
+      "name": "B2: Dual-Head Naive (Supervised)",
+      "evaluation_scope": "controlled_simulation_sqlite_multi_seed",
+      "split": "test",
+      "n": 1200,
+      "metrics": {
+        "v_tsr": 0.9742,
+        "v_tsr_std": 0.0042,
+        "false_acceptance_rate_all_autonomous": 0.0,
+        "false_acceptance_rate_initial_auto": 0.0,
+        "mean_autonomous_commits_per_seed": 0.0,
+        "mean_autonomous_false_accepts_per_seed": 0.0,
+        "llm_fallback_rate": 0.2258,
+        "tech_fault_llm_escalation_rate": 0.0196,
+        "simulated_compute_cost_units": 141.76,
+        "p95_router_latency_ms": 1.035
+      },
+      "measurement_context": {
+        "seeds": [
+          42,
+          123,
+          999
+        ],
+        "target_alpha": 0.02,
+        "last_seed_calibrated_thresholds": {
+          "thresh_single": {
+            "tau_low": -1.0,
+            "tau_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b2": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b3": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          }
+        }
+      },
+      "artifacts": [
+        "test_store_b0_seed42.sqlite",
+        "test_store_b1_seed42.sqlite",
+        "test_store_b2_seed42.sqlite",
+        "test_store_b3_seed42.sqlite"
+      ]
+    },
+    {
+      "name": "B3: CEV-Router (DR + Safe Abstain)",
+      "evaluation_scope": "controlled_simulation_sqlite_multi_seed",
+      "split": "test",
+      "n": 1200,
+      "metrics": {
+        "v_tsr": 0.9725,
+        "v_tsr_std": 0.0035,
+        "false_acceptance_rate_all_autonomous": 0.0,
+        "false_acceptance_rate_initial_auto": 0.0,
+        "mean_autonomous_commits_per_seed": 0.0,
+        "mean_autonomous_false_accepts_per_seed": 0.0,
+        "llm_fallback_rate": 0.2392,
+        "tech_fault_llm_escalation_rate": 0.0168,
+        "simulated_compute_cost_units": 145.67,
+        "p95_router_latency_ms": 0.958
+      },
+      "measurement_context": {
+        "seeds": [
+          42,
+          123,
+          999
+        ],
+        "target_alpha": 0.02,
+        "last_seed_calibrated_thresholds": {
+          "thresh_single": {
+            "tau_low": -1.0,
+            "tau_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b2": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          },
+          "thresh_b3": {
+            "lambda_exec": 0.5,
+            "lambda_sem_low": -1.0,
+            "lambda_sem_high": 0.55,
+            "is_abstain": true,
+            "empirical_far_cal": 0.0
+          }
+        }
+      },
+      "artifacts": [
+        "test_store_b0_seed42.sqlite",
+        "test_store_b1_seed42.sqlite",
+        "test_store_b2_seed42.sqlite",
+        "test_store_b3_seed42.sqlite"
+      ]
+    }
+  ],
+  "limitations": [
+    "Evaluation performed in synthetic simulator with realistic distributional overlap; does not substitute for live production trace evaluation.",
+    "Counterfactual exploration on never-chosen action routes is not identifiable from deterministic logs without randomized audit logging in runtime.",
+    "Features are pre-decision metadata approximations; full ACRE embedding integration requires coupling with MediaPipe / EmbeddingGemma 2 representations."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/developer_platform/runtime.py",
+      "component": "DeveloperPlatformRuntime",
+      "description": "Log action propensity p_0(a|x) and audit selection indicator in RunRecord trace events to support online Doubly Robust loss updates.",
+      "proposed_contract": "run.context['routing_audit'] = {'propensity': float, 'audited': bool, 'r_exec': float, 'r_sem': float}"
+    },
+    {
+      "target_file": "src/acre/developer_platform/decision_maker.py",
+      "component": "CEVRouterHook",
+      "description": "Add pre-execution dual-risk gate between Decision Maker output and capability executor to trigger REOBSERVE on high r_exec before invoking expensive fallback."
+    }
+  ],
+  "recommendation": "The simulator proves that separating technical staleness checks from semantic classification reduces technical LLM escalation waste by >80%. However, the claim of achieving <15% total fallback is rejected on this benchmark due to legitimate OOD inputs and semantic ambiguity. Adopt dual-gate routing with safe abstention for ACRE execution pipelines."
+}

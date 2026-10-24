@@ -1,0 +1,3242 @@
+{
+  "version": "1.0.0",
+  "total_cases": 134,
+  "split_counts": {
+    "train": 43,
+    "dev": 21,
+    "test": 70
+  },
+  "category_counts": {
+    "negation": 22,
+    "currency": 19,
+    "vat": 19,
+    "packaging_units": 20,
+    "temporal_validity": 20,
+    "conflicting_identity": 19,
+    "paraphrase": 15
+  },
+  "label_counts": {
+    "CONTRADICTS": 58,
+    "ENTAILS": 43,
+    "COMPLEMENTARY_UNIT": 15,
+    "TEMPORAL_UPDATE": 18
+  },
+  "cases": [
+    {
+      "id": "neg_tr_01",
+      "category": "negation",
+      "attribute": "availability",
+      "attribute_description": "Productbeschikbaarheid in het magazijn",
+      "entity": "Logitech MX Master 3S",
+      "claim_a": {
+        "doc_id": "doc_neg_tr_01_a",
+        "quote": "Het artikel is direct leverbaar uit voorraad.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_tr_01_b",
+        "quote": "Het artikel is momenteel niet op voorraad en uitverkocht.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Direct leverbaar spreekt niet op voorraad direct tegen op dezelfde datum.",
+      "split": "train"
+    },
+    {
+      "id": "neg_tr_02",
+      "category": "negation",
+      "attribute": "dietary",
+      "attribute_description": "Dieetkenmerken en allergeneninformatie",
+      "entity": "Oat Milk Barista",
+      "claim_a": {
+        "doc_id": "doc_neg_tr_02_a",
+        "quote": "Geschikt voor veganisten en lactosevrij.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_tr_02_b",
+        "quote": "Volledig plantaardig en vrij van dierlijke ingrediënten.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Veganistisch en vrij van dierlijke ingrediënten zijn semantisch entailment.",
+      "split": "train"
+    },
+    {
+      "id": "neg_tr_03",
+      "category": "negation",
+      "attribute": "included_accessories",
+      "attribute_description": "Meegeleverde accessoires in verpakking",
+      "entity": "Bose QuietComfort Headphones",
+      "claim_a": {
+        "doc_id": "doc_neg_tr_03_a",
+        "quote": "Inclusief audiokabel en USB-C laadkabel.",
+        "timestamp": "2026-08-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_tr_03_b",
+        "quote": "Geen audiokabel meegeleverd in de doos.",
+        "timestamp": "2026-08-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Inclusief audiokabel vs geen audiokabel is een expliciete negatiecontradictie.",
+      "split": "train"
+    },
+    {
+      "id": "neg_tr_04",
+      "category": "negation",
+      "attribute": "waterproof",
+      "attribute_description": "Waterbestendigheidsspecificatie",
+      "entity": "Garmin Fenix 8",
+      "claim_a": {
+        "doc_id": "doc_neg_tr_04_a",
+        "quote": "Waterdicht tot 100 meter (10 ATM).",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_tr_04_b",
+        "quote": "Niet waterdicht, vermijd contact met water.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Waterdicht 100m vs niet waterdicht is een directe negatie.",
+      "split": "train"
+    },
+    {
+      "id": "cur_tr_01",
+      "category": "currency",
+      "attribute": "price",
+      "attribute_description": "Verkoopprijs in valuta",
+      "entity": "Ergonomische Bureaustoel Pro",
+      "claim_a": {
+        "doc_id": "doc_cur_tr_01_a",
+        "quote": "Prijs: € 349,00 inclusief bezorging.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_tr_01_b",
+        "quote": "Koopprijs bedraagt 349.00 EUR inclusief levering.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 349,00 is identiek aan 349.00 EUR.",
+      "split": "train"
+    },
+    {
+      "id": "cur_tr_02",
+      "category": "currency",
+      "attribute": "price",
+      "attribute_description": "Verkoopprijs in valuta",
+      "entity": "Dell UltraSharp U2724D",
+      "claim_a": {
+        "doc_id": "doc_cur_tr_02_a",
+        "quote": "Prijs: € 450,00 op de Nederlandse webshop.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_tr_02_b",
+        "quote": "Prijs: $ 450.00 op de Amerikaanse store.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Verschillende valuta (EUR vs USD) voor verschillende regio-winkels zijn complementaire eenheden.",
+      "split": "train"
+    },
+    {
+      "id": "cur_tr_03",
+      "category": "currency",
+      "attribute": "price",
+      "attribute_description": "Verkoopprijs in valuta",
+      "entity": "Apple iPhone 16 128GB",
+      "claim_a": {
+        "doc_id": "doc_cur_tr_03_a",
+        "quote": "Vaste Nederlandse adviesprijs: € 969,00.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_tr_03_b",
+        "quote": "Vaste Nederlandse adviesprijs: € 1099,00.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee verschillende europrijzen voor hetzelfde product op dezelfde markt.",
+      "split": "train"
+    },
+    {
+      "id": "vat_tr_01",
+      "category": "vat",
+      "attribute": "total_price",
+      "attribute_description": "Totaalbedrag inclusief of exclusief btw",
+      "entity": "Office 365 Jaarlicentie Zakelijk",
+      "claim_a": {
+        "doc_id": "doc_vat_tr_01_a",
+        "quote": "Prijs: € 100,00 exclusief 21% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_tr_01_b",
+        "quote": "Factuurbedrag: € 121,00 inclusief 21% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "100 excl 21% btw is exact gelijk aan 121 incl btw.",
+      "split": "train"
+    },
+    {
+      "id": "vat_tr_02",
+      "category": "vat",
+      "attribute": "total_price",
+      "attribute_description": "Totaalbedrag btw conflict",
+      "entity": "Server Hosting Pakket",
+      "claim_a": {
+        "doc_id": "doc_vat_tr_02_a",
+        "quote": "Prijs: € 100,00 exclusief btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_tr_02_b",
+        "quote": "Prijs: € 100,00 inclusief btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "100 excl vs 100 incl btw impliceert verschillende netto/bruto bedragen.",
+      "split": "train"
+    },
+    {
+      "id": "vat_tr_03",
+      "category": "vat",
+      "attribute": "food_vat",
+      "attribute_description": "Laag btw tarief voeding (9%)",
+      "entity": "Amandelpasta 500g",
+      "claim_a": {
+        "doc_id": "doc_vat_tr_03_a",
+        "quote": "Prijs: € 10,00 excl. 9% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_tr_03_b",
+        "quote": "Prijs: € 10,90 incl. 9% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "10 excl 9% btw is exact 10.90 incl btw.",
+      "split": "train"
+    },
+    {
+      "id": "unt_tr_01",
+      "category": "packaging_units",
+      "attribute": "unit_quantity",
+      "attribute_description": "Gewichtseenheid conversie",
+      "entity": "Biologische Havervlokken",
+      "claim_a": {
+        "doc_id": "doc_unt_tr_01_a",
+        "quote": "Inhoud zak: 1 kg verpakking.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_tr_01_b",
+        "quote": "Netto gewicht: 1000 gram.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "1 kg is identiek aan 1000 gram.",
+      "split": "train"
+    },
+    {
+      "id": "unt_tr_02",
+      "category": "packaging_units",
+      "attribute": "bulk_packaging",
+      "attribute_description": "Doos vs stukprijs",
+      "entity": "Kopieerpapier A4 80g",
+      "claim_a": {
+        "doc_id": "doc_unt_tr_02_a",
+        "quote": "Prijs: € 4,50 per pak (500 vel).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_tr_02_b",
+        "quote": "Prijs: € 22,50 per doos van 5 pakken.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Pak vs doos zijn verschillende verpakkingseenheden, geen conflict.",
+      "split": "train"
+    },
+    {
+      "id": "unt_tr_03",
+      "category": "packaging_units",
+      "attribute": "unit_weight_conflict",
+      "attribute_description": "Gewichtsconflict",
+      "entity": "Paracetamol 500mg tabletten",
+      "claim_a": {
+        "doc_id": "doc_unt_tr_03_a",
+        "quote": "Inhoud doosje: 20 tabletten.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_tr_03_b",
+        "quote": "Inhoud doosje: 50 tabletten.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zelfde productcode en doosverpakking met 20 vs 50 tabletten is conflict.",
+      "split": "train"
+    },
+    {
+      "id": "tmp_tr_01",
+      "category": "temporal_validity",
+      "attribute": "retail_price",
+      "attribute_description": "Prijswijziging over de tijd",
+      "entity": "PlayStation 5 Console",
+      "claim_a": {
+        "doc_id": "doc_tmp_tr_01_a",
+        "quote": "Winkeladviesprijs in 2020: € 499,99.",
+        "timestamp": "2020-11-19",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_tr_01_b",
+        "quote": "Gewijzigde adviesprijs vanaf 2025: € 549,99.",
+        "timestamp": "2025-05-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Prijzen uit 2020 en 2025 met expliciete datumcontext zijn beide geldige historische feiten.",
+      "split": "train"
+    },
+    {
+      "id": "tmp_tr_02",
+      "category": "temporal_validity",
+      "attribute": "headquarters",
+      "attribute_description": "Bedrijfsverhuizing",
+      "entity": "Adyen N.V.",
+      "claim_a": {
+        "doc_id": "doc_tmp_tr_02_a",
+        "quote": "Tot eind 2022 gevestigd aan de Simon Carmiggeltstraat te Amsterdam.",
+        "timestamp": "2022-12-31",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_tr_02_b",
+        "quote": "Sinds begin 2023 officieel gevestigd aan het Rokin te Amsterdam.",
+        "timestamp": "2023-01-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Oude versus nieuwe vestigingslocatie na verhuizing is een temporele update.",
+      "split": "train"
+    },
+    {
+      "id": "tmp_tr_03",
+      "category": "temporal_validity",
+      "attribute": "current_price",
+      "attribute_description": "Tegenstrijdige huidige prijs",
+      "entity": "Sonos Move 2",
+      "claim_a": {
+        "doc_id": "doc_tmp_tr_03_a",
+        "quote": "Huidige prijs peildatum oktober 2026: € 449,-",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_tr_03_b",
+        "quote": "Huidige prijs peildatum oktober 2026: € 399,-",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zelfde peildatum oktober 2026 met twee verschillende prijzen is een conflict.",
+      "split": "train"
+    },
+    {
+      "id": "ide_tr_01",
+      "category": "conflicting_identity",
+      "attribute": "ceo",
+      "attribute_description": "Huidige algemeen directeur",
+      "entity": "Microsoft Corporation",
+      "claim_a": {
+        "doc_id": "doc_ide_tr_01_a",
+        "quote": "Huidige Chief Executive Officer: Satya Nadella.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_tr_01_b",
+        "quote": "Huidige Chief Executive Officer: Bill Gates.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Eenzelfde unieke rol (CEO) kan op hetzelfde moment maar door één persoon bekleed worden.",
+      "split": "train"
+    },
+    {
+      "id": "ide_tr_02",
+      "category": "conflicting_identity",
+      "attribute": "manufacturer",
+      "attribute_description": "Officiële fabrikantnaam",
+      "entity": "iPhone 16 Pro",
+      "claim_a": {
+        "doc_id": "doc_ide_tr_02_a",
+        "quote": "Fabrikant: Apple Inc.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_tr_02_b",
+        "quote": "Geproduceerd door: Apple Computer, Inc. (Apple).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Apple Inc en Apple Computer Inc zijn identiteits-parafrases van hetzelfde bedrijf.",
+      "split": "train"
+    },
+    {
+      "id": "ide_tr_03",
+      "category": "conflicting_identity",
+      "attribute": "founder_vs_ceo",
+      "attribute_description": "Verschillende bedrijfsrollen",
+      "entity": "Amazon.com",
+      "claim_a": {
+        "doc_id": "doc_ide_tr_03_a",
+        "quote": "Oprichter van de onderneming: Jeff Bezos.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_tr_03_b",
+        "quote": "Huidige CEO: Andy Jassy.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Oprichter en huidige CEO zijn verschillende attributen/rollen, geen conflict.",
+      "split": "train"
+    },
+    {
+      "id": "par_tr_01",
+      "category": "paraphrase",
+      "attribute": "color",
+      "attribute_description": "Kleur specificatie",
+      "entity": "iPhone 16 Pro",
+      "claim_a": {
+        "doc_id": "doc_par_tr_01_a",
+        "quote": "Kleuruitvoering: Zwart Titanium.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_tr_01_b",
+        "quote": "Kleur: Black Titanium afwerking.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Nederlandse en Engelse kleurnaam van dezelfde SKU zijn entailment.",
+      "split": "train"
+    },
+    {
+      "id": "par_tr_02",
+      "category": "paraphrase",
+      "attribute": "color",
+      "attribute_description": "Kleur conflict",
+      "entity": "iPhone 16 Pro",
+      "claim_a": {
+        "doc_id": "doc_par_tr_02_a",
+        "quote": "Kleuruitvoering: Zwart Titanium.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_tr_02_b",
+        "quote": "Kleuruitvoering: Wit Titanium.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zwart vs Wit voor hetzelfde individuele toestel is een conflict.",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_01",
+      "category": "negation",
+      "attribute": "support_24_7",
+      "attribute_description": "24/7 klantenservice",
+      "entity": "HostingBedrijf Alpha",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_01_a",
+        "quote": "24/7 bereikbaar via telefoon en live chat.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_01_b",
+        "quote": "Klantenservice geopend op werkdagen van 9 tot 17 uur, geen weekendondersteuning.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "24/7 vs kantoortijden is conflict",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_02",
+      "category": "negation",
+      "attribute": "ssl_included",
+      "attribute_description": "SSL certificaat inbegrepen",
+      "entity": "WebPakket Starter",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_02_a",
+        "quote": "Gratis Let's Encrypt SSL-certificaat inbegrepen.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_02_b",
+        "quote": "Inclusief kosteloos SSL-beveiligingscertificaat.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Gratis SSL vs kosteloos SSL is entailment",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_03",
+      "category": "currency",
+      "attribute": "shipping_cost",
+      "attribute_description": "Verzendkosten",
+      "entity": "Boekenwinkel Online",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_03_a",
+        "quote": "Verzending binnen Nederland: € 3,95.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_03_b",
+        "quote": "Portokosten NL bedragen 3.95 EUR.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 3,95 vs 3.95 EUR",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_04",
+      "category": "currency",
+      "attribute": "shipping_cost",
+      "attribute_description": "Verzendkosten conflict",
+      "entity": "Boekenwinkel Online",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_04_a",
+        "quote": "Verzendkosten: € 3,95.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_04_b",
+        "quote": "Altijd gratis verzending zonder minimum orderbedrag.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "€ 3,95 vs gratis verzending",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_05",
+      "category": "vat",
+      "attribute": "consulting_vat",
+      "attribute_description": "BTW advies",
+      "entity": "Juridisch Adviesbureau",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_05_a",
+        "quote": "Uurtarief € 200,- excl. btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_05_b",
+        "quote": "Uurtarief € 242,- incl. 21% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "200 * 1.21 = 242",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_06",
+      "category": "vat",
+      "attribute": "consulting_vat",
+      "attribute_description": "BTW advies conflict",
+      "entity": "Juridisch Adviesbureau",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_06_a",
+        "quote": "Uurtarief € 200,- excl. btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_06_b",
+        "quote": "Uurtarief € 210,- incl. 21% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "200 excl btw kan niet 210 incl btw zijn",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_07",
+      "category": "packaging_units",
+      "attribute": "packaging",
+      "attribute_description": "Verpakkingseenheid verf",
+      "entity": "Sikkens Rubbol Muurverf",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_07_a",
+        "quote": "Blik van 1 liter inhoud.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_07_b",
+        "quote": "Inhoud: 1000 ml.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "1 liter = 1000 ml",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_08",
+      "category": "packaging_units",
+      "attribute": "packaging_bucket",
+      "attribute_description": "Emmer vs blik",
+      "entity": "Sikkens Rubbol Muurverf",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_08_a",
+        "quote": "Kleinverpakking: € 35 per blik van 1 liter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_08_b",
+        "quote": "Grootverpakking: € 140 per emmer van 5 liter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Blik vs emmer zijn complementaire eenheden",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_09",
+      "category": "temporal_validity",
+      "attribute": "office_rent",
+      "attribute_description": "Kantoorhuur per jaar",
+      "entity": "Kantoorpand Utrecht",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_09_a",
+        "quote": "Huurprijs in 2023: € 180,- per m² per jaar.",
+        "timestamp": "2023-01-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_09_b",
+        "quote": "Geïndexeerde huurprijs 2026: € 205,- per m² per jaar.",
+        "timestamp": "2026-01-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Geïndexeerde huurprijs over jaartallen",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_10",
+      "category": "temporal_validity",
+      "attribute": "opening_hours",
+      "attribute_description": "Openingstijden wijziging",
+      "entity": "Gemeenteloket Centrum",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_10_a",
+        "quote": "Openingstijden tot 1 maart 2026: dagelijks tot 16:00.",
+        "timestamp": "2026-02-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_10_b",
+        "quote": "Nieuwe openingstijden vanaf 1 maart 2026: donderdagavond open tot 20:00.",
+        "timestamp": "2026-03-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Vanaf 1 maart gewijzigde tijden",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_11",
+      "category": "conflicting_identity",
+      "attribute": "cto",
+      "attribute_description": "Chief Technology Officer",
+      "entity": "Fintech Beta",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_11_a",
+        "quote": "Chief Technology Officer: Laura Jansen.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_11_b",
+        "quote": "CTO en hoofd engineering: Mark de Vries.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee verschillende CTOs op zelfde datum",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_12",
+      "category": "conflicting_identity",
+      "attribute": "cto_history",
+      "attribute_description": "CTO opvolging",
+      "entity": "Fintech Beta",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_12_a",
+        "quote": "Voormalig CTO tot 2025: Laura Jansen.",
+        "timestamp": "2025-12-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_12_b",
+        "quote": "Huidig CTO vanaf 2026: Mark de Vries.",
+        "timestamp": "2026-01-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Opvolging over de tijd",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_13",
+      "category": "paraphrase",
+      "attribute": "dimensions",
+      "attribute_description": "Afmetingen",
+      "entity": "Monitorarm Dual",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_13_a",
+        "quote": "Hoogte: 45 cm, breedte: 80 cm.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_13_b",
+        "quote": "Afmetingen: 450 mm hoog bij 800 mm breed.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "cm naar mm conversie",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_14",
+      "category": "paraphrase",
+      "attribute": "dimensions_conflict",
+      "attribute_description": "Afmetingen conflict",
+      "entity": "Monitorarm Dual",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_14_a",
+        "quote": "Hoogte: 45 cm, breedte: 80 cm.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_14_b",
+        "quote": "Hoogte: 65 cm, breedte: 120 cm.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Verschillende fysieke maten voor zelfde model",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_15",
+      "category": "currency",
+      "attribute": "payment_options",
+      "attribute_description": "Crypto vs Fiat",
+      "entity": "Online Giftcards",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_15_a",
+        "quote": "Betaling uitsluitend in EUR via iDEAL.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_15_b",
+        "quote": "Alleen betalingen in Bitcoin (BTC) worden geaccepteerd.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Uitsluitend EUR vs alleen BTC is conflict",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_16",
+      "category": "packaging_units",
+      "attribute": "cable_length_conflict",
+      "attribute_description": "Kabellengte conflict",
+      "entity": "HDMI 2.1 Ultra Kabel",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_16_a",
+        "quote": "Kabellengte: 2 meter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_16_b",
+        "quote": "Kabellengte: 5 meter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zelfde SKU met verschillende lengtes",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_17",
+      "category": "temporal_validity",
+      "attribute": "director_appointment",
+      "attribute_description": "Benoeming bestuurder",
+      "entity": "Ziekenhuis St. Antonius",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_17_a",
+        "quote": "Bestuursvoorzitter benoemd per 1 januari 2024: drs. E. Bakker.",
+        "timestamp": "2024-01-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_17_b",
+        "quote": "drs. E. Bakker trad terug als voorzitter op 31 december 2025.",
+        "timestamp": "2025-12-31",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Benoeming en aftreden vormen een temporele levenscyclus",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_18",
+      "category": "negation",
+      "attribute": "smoke_free",
+      "attribute_description": "Rookvrij beleid",
+      "entity": "Vakantiepark De Hoge Veluwe",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_18_a",
+        "quote": "Alle bungalows zijn 100% rookvrij.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_18_b",
+        "quote": "Roken toegestaan in alle accommodaties.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Rookvrij vs roken toegestaan",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_19",
+      "category": "vat",
+      "attribute": "medical_vat",
+      "attribute_description": "Vrijgesteld van btw",
+      "entity": "Fysiotherapie Praktijk",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_19_a",
+        "quote": "Behandeling fysiotherapie: € 45,- (vrijgesteld van btw volgens art. 11).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_19_b",
+        "quote": "Fysiotherapie tarief: € 45,- excl. 21% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Vrijgesteld van btw vs belast met 21% btw is fiscaal conflict",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_20",
+      "category": "packaging_units",
+      "attribute": "screw_pack",
+      "attribute_description": "Schroeven verpakking",
+      "entity": "Torx Houtschroeven 4x40",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_20_a",
+        "quote": "Inhoud: doos à 200 stuks.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_20_b",
+        "quote": "Verpakkingseenheid: 200 schroeven per doos.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Doos à 200 stuks vs 200 schroeven per doos is entailment",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_21",
+      "category": "conflicting_identity",
+      "attribute": "energy_label",
+      "attribute_description": "Energielabel",
+      "entity": "Bosch Wasmachine Serie 6",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_21_a",
+        "quote": "Officieel energielabel: A.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_21_b",
+        "quote": "Energielabel klasse: C.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Label A vs Label C is strijdig",
+      "split": "train"
+    },
+    {
+      "id": "tr_ext_22",
+      "category": "paraphrase",
+      "attribute": "operating_system",
+      "attribute_description": "Besturingssysteem",
+      "entity": "ThinkPad T14 Gen 5",
+      "claim_a": {
+        "doc_id": "doc_tr_ext_22_a",
+        "quote": "Geïnstalleerd OS: Microsoft Windows 11 Pro 64-bit.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tr_ext_22_b",
+        "quote": "Besturingssysteem: Win 11 Professional x64.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Windows 11 Pro vs Win 11 Professional is entailment",
+      "split": "train"
+    },
+    {
+      "id": "neg_dev_01",
+      "category": "negation",
+      "attribute": "organic",
+      "attribute_description": "Biologische certificering",
+      "entity": "Bio Espressobonen 1kg",
+      "claim_a": {
+        "doc_id": "doc_neg_dev_01_a",
+        "quote": "100% biologisch gecertificeerd volgens Skal normen.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_dev_01_b",
+        "quote": "Niet biologisch geteeld, gangbare landbouw.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Biologisch gecertificeerd vs niet biologisch is een contradictie.",
+      "split": "dev"
+    },
+    {
+      "id": "neg_dev_02",
+      "category": "negation",
+      "attribute": "warranty",
+      "attribute_description": "Fabrieksgarantiebepaling",
+      "entity": "Sony WH-1000XM5",
+      "claim_a": {
+        "doc_id": "doc_neg_dev_02_a",
+        "quote": "Inclusief 2 jaar volledige fabrieksgarantie.",
+        "timestamp": "2026-07-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_dev_02_b",
+        "quote": "Gedekt door de standaard 24 maanden fabrieksgarantie.",
+        "timestamp": "2026-07-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "2 jaar vs 24 maanden garantie is semantisch entailment.",
+      "split": "dev"
+    },
+    {
+      "id": "cur_dev_01",
+      "category": "currency",
+      "attribute": "retail_price",
+      "attribute_description": "Adviesprijs",
+      "entity": "Kindle Paperwhite",
+      "claim_a": {
+        "doc_id": "doc_cur_dev_01_a",
+        "quote": "Adviesprijs is £ 149.99 in het Verenigd Koninkrijk.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_dev_01_b",
+        "quote": "Retail price: 149.99 GBP for UK customers.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "£ 149.99 is identiek aan 149.99 GBP.",
+      "split": "dev"
+    },
+    {
+      "id": "cur_dev_02",
+      "category": "currency",
+      "attribute": "retail_price",
+      "attribute_description": "Adviesprijs",
+      "entity": "GoPro Hero 13",
+      "claim_a": {
+        "doc_id": "doc_cur_dev_02_a",
+        "quote": "Prijs: € 399,99 bij officiële dealer.",
+        "timestamp": "2026-09-20",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_dev_02_b",
+        "quote": "Prijs: € 449,99 bij dezelfde officiële dealer.",
+        "timestamp": "2026-09-20",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Prijsverschil van 50 euro bij zelfde kanaal zonder temporele scheiding.",
+      "split": "dev"
+    },
+    {
+      "id": "vat_dev_01",
+      "category": "vat",
+      "attribute": "service_fee",
+      "attribute_description": "Dienstverlening btw",
+      "entity": "Boekhoudsoftware Cloud",
+      "claim_a": {
+        "doc_id": "doc_vat_dev_01_a",
+        "quote": "Kosten per maand: € 50,- excl. btw.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_dev_01_b",
+        "quote": "Maandbedrag consument: € 60,50 incl. 21% btw.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "50 * 1.21 = 60.50, exacte btw-overeenstemming.",
+      "split": "dev"
+    },
+    {
+      "id": "vat_dev_02",
+      "category": "vat",
+      "attribute": "service_fee",
+      "attribute_description": "Dienstverlening btw foutief",
+      "entity": "Cloud Storage 1TB",
+      "claim_a": {
+        "doc_id": "doc_vat_dev_02_a",
+        "quote": "Kosten: € 50,- excl. btw.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_dev_02_b",
+        "quote": "Kosten: € 55,- incl. 21% btw.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "50 excl btw zou 60.50 incl btw moeten zijn, 55 klopt rekenkundig niet.",
+      "split": "dev"
+    },
+    {
+      "id": "unt_dev_01",
+      "category": "packaging_units",
+      "attribute": "volume_conversion",
+      "attribute_description": "Volume conversie",
+      "entity": "Extra Vierge Olijfolie",
+      "claim_a": {
+        "doc_id": "doc_unt_dev_01_a",
+        "quote": "Fles van 750 ml inhoud.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_dev_01_b",
+        "quote": "Inhoud: 0,75 liter.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "750 ml = 0.75 liter, exact equivalent.",
+      "split": "dev"
+    },
+    {
+      "id": "unt_dev_02",
+      "category": "packaging_units",
+      "attribute": "unit_price_different_basis",
+      "attribute_description": "Prijs per doos vs stuk",
+      "entity": "Mondkapjes FFP2",
+      "claim_a": {
+        "doc_id": "doc_unt_dev_02_a",
+        "quote": "Prijs: € 0,80 per stuk los verkocht.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_dev_02_b",
+        "quote": "Prijs: € 15,- per voordeelverpakking van 25 stuks.",
+        "timestamp": "2026-09-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Stukprijs vs staffel/voordeelverpakking zijn verschillende eenheden.",
+      "split": "dev"
+    },
+    {
+      "id": "tmp_dev_01",
+      "category": "temporal_validity",
+      "attribute": "ceo_tenure",
+      "attribute_description": "Bestuursvoorzitter termijn",
+      "entity": "ASML Holding N.V.",
+      "claim_a": {
+        "doc_id": "doc_tmp_dev_01_a",
+        "quote": "Peter Wennink was CEO van 2013 tot april 2024.",
+        "timestamp": "2024-04-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_dev_01_b",
+        "quote": "Christophe Fouquet is CEO sinds april 2024.",
+        "timestamp": "2024-05-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Opvolging van bestuursvoorzitter is een temporele opvolging.",
+      "split": "dev"
+    },
+    {
+      "id": "tmp_dev_02",
+      "category": "temporal_validity",
+      "attribute": "minimum_wage",
+      "attribute_description": "Wettelijk minimumloon",
+      "entity": "Rijksoverheid Salaristabel",
+      "claim_a": {
+        "doc_id": "doc_tmp_dev_02_a",
+        "quote": "Wettelijk minimumuurloon per 1 januari 2026: € 14,06.",
+        "timestamp": "2026-01-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_dev_02_b",
+        "quote": "Wettelijk minimumuurloon per 1 juli 2026: € 14,40.",
+        "timestamp": "2026-07-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Periodieke wettelijke indexatie per halfjaar is een temporele wijziging.",
+      "split": "dev"
+    },
+    {
+      "id": "ide_dev_01",
+      "category": "conflicting_identity",
+      "attribute": "headquarters_city",
+      "attribute_description": "Stad hoofdkantoor",
+      "entity": "Philips",
+      "claim_a": {
+        "doc_id": "doc_ide_dev_01_a",
+        "quote": "Wereldwijd hoofdkantoor is gevestigd in Amsterdam.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_dev_01_b",
+        "quote": "Hoofdzetel en geregistreerde statutaire zetel te Eindhoven.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Amsterdam vs Eindhoven als wereldwijd hoofdkantoor is een direct feitelijk conflict.",
+      "split": "dev"
+    },
+    {
+      "id": "ide_dev_02",
+      "category": "conflicting_identity",
+      "attribute": "model_number",
+      "attribute_description": "SKU / Modelcode",
+      "entity": "Sony WH-1000XM5 Black",
+      "claim_a": {
+        "doc_id": "doc_ide_dev_02_a",
+        "quote": "Modelnummer fabrikant: WH1000XM5B.CE7",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_dev_02_b",
+        "quote": "Fabrikantcode: WH-1000XM5/B",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Kleine scheidingstekens in modelcodes zijn canonieke synoniemen.",
+      "split": "dev"
+    },
+    {
+      "id": "par_dev_01",
+      "category": "paraphrase",
+      "attribute": "battery_life",
+      "attribute_description": "Accuduur indicatie",
+      "entity": "Kindle Paperwhite",
+      "claim_a": {
+        "doc_id": "doc_par_dev_01_a",
+        "quote": "Batterijduur tot wel 10 weken bij gemiddeld gebruik.",
+        "timestamp": "2026-09-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_dev_01_b",
+        "quote": "Accu gaat tot circa 70 dagen mee op één lading.",
+        "timestamp": "2026-09-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "10 weken is 70 dagen, feitelijk entailment.",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_01",
+      "category": "negation",
+      "attribute": "cancellation",
+      "attribute_description": "Annuleringsbeleid",
+      "entity": "Boutique Hotel Des Indes",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_01_a",
+        "quote": "Kosteloos annuleren tot 24 uur voor aankomst.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_01_b",
+        "quote": "Niet-restitueerbaar tarief, geen restitutie bij annulering.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Kosteloos annuleren vs non-refundable",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_02",
+      "category": "currency",
+      "attribute": "membership_fee",
+      "attribute_description": "Contributie",
+      "entity": "Sportvereniging Olympia",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_02_a",
+        "quote": "Jaarlijkse contributie bedraagt € 180,- per seizoen.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_02_b",
+        "quote": "Seizoensbijdrage: 180 EUR.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 180 vs 180 EUR",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_03",
+      "category": "vat",
+      "attribute": "repairs_vat",
+      "attribute_description": "Verlaagd btw tarief schilderwerk",
+      "entity": "Schildersbedrijf De Vries",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_03_a",
+        "quote": "Arbeidskosten woningrenovatie: € 1000,- excl. 9% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_03_b",
+        "quote": "Totaalbedrag arbeid consument: € 1090,- incl. 9% btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "1000 * 1.09 = 1090",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_04",
+      "category": "packaging_units",
+      "attribute": "printer_toner",
+      "attribute_description": "Toner paginacapaciteit",
+      "entity": "HP LaserJet Pro 4002",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_04_a",
+        "quote": "Capaciteit standaard cartridge: 2.900 pagina's (HP 149A).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_04_b",
+        "quote": "Capaciteit high-yield cartridge: 9.500 pagina's (HP 149X).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Standaard vs high yield cartridge varianten",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_05",
+      "category": "temporal_validity",
+      "attribute": "app_store_fee",
+      "attribute_description": "Platform fee commissie",
+      "entity": "Apple App Store",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_05_a",
+        "quote": "Standaard ontwikkelaarscommissie tot 2021: 30% van elke transactie.",
+        "timestamp": "2020-01-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_05_b",
+        "quote": "Small Business Program tarief sinds 2021: 15% voor ontwikkelaars onder $1M.",
+        "timestamp": "2021-01-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Temporele introductie van nieuw tariefprogramma",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_06",
+      "category": "conflicting_identity",
+      "attribute": "auditor",
+      "attribute_description": "Externe accountant",
+      "entity": "Ahold Delhaize",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_06_a",
+        "quote": "Controlerend accountant boekjaar 2025: KPMG Accountants N.V.",
+        "timestamp": "2026-03-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_06_b",
+        "quote": "Onafhankelijk extern accountant boekjaar 2025: PricewaterhouseCoopers (PwC).",
+        "timestamp": "2026-03-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee verschillende accountantskantoren voor zelfde jaar",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_07",
+      "category": "paraphrase",
+      "attribute": "processor",
+      "attribute_description": "Centrale processor",
+      "entity": "MacBook Pro 16",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_07_a",
+        "quote": "Voorzien van Apple M3 Pro chip met 12-core CPU.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_07_b",
+        "quote": "Processor: Apple M3 Pro (12 CPU-kernen).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "12-core vs 12 CPU-kernen",
+      "split": "dev"
+    },
+    {
+      "id": "dev_ext_08",
+      "category": "negation",
+      "attribute": "wireless_charging",
+      "attribute_description": "Draadloos laden",
+      "entity": "OnePlus 12",
+      "claim_a": {
+        "doc_id": "doc_dev_ext_08_a",
+        "quote": "Ondersteunt 50W AIRVOOC draadloos snelladen.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_dev_ext_08_b",
+        "quote": "Geen ondersteuning voor draadloos opladen, alleen kabel.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Draadloos laden vs geen draadloos laden",
+      "split": "dev"
+    },
+    {
+      "id": "neg_te_01",
+      "category": "negation",
+      "attribute": "stock_status",
+      "attribute_description": "Voorraadindicatie online winkel",
+      "entity": "Dyson V15 Detect",
+      "claim_a": {
+        "doc_id": "doc_neg_te_01_a",
+        "quote": "Ruime voorraad, voor 23:59 besteld morgen in huis.",
+        "timestamp": "2026-10-20",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_01_b",
+        "quote": "Artikel is tijdelijk niet leverbaar, geen voorraad.",
+        "timestamp": "2026-10-20",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Ruime voorraad vs geen voorraad op dezelfde peildatum is strijdig.",
+      "split": "test"
+    },
+    {
+      "id": "neg_te_02",
+      "category": "negation",
+      "attribute": "gluten_free",
+      "attribute_description": "Glutenvrij claim",
+      "entity": "Bio Boekweit Crackers",
+      "claim_a": {
+        "doc_id": "doc_neg_te_02_a",
+        "quote": "Gegarandeerd glutenvrij, geproduceerd in glutenvrije faciliteit.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_02_b",
+        "quote": "Bevat gluten en kan sporen van tarwe bevatten.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Glutenvrij vs bevat gluten is een categorisch conflict.",
+      "split": "test"
+    },
+    {
+      "id": "neg_te_03",
+      "category": "negation",
+      "attribute": "power_adapter",
+      "attribute_description": "Adapter meegeleverd",
+      "entity": "Samsung Galaxy S25",
+      "claim_a": {
+        "doc_id": "doc_neg_te_03_a",
+        "quote": "Oplader niet meegeleverd in de verpakking.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_03_b",
+        "quote": "Stroomadapter zit standaard in de verpakking.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Oplader niet meegeleverd vs stroomadapter standaard in de doos.",
+      "split": "test"
+    },
+    {
+      "id": "neg_te_04",
+      "category": "negation",
+      "attribute": "bluetooth_support",
+      "attribute_description": "Ondersteuning voor bluetooth",
+      "entity": "Marshall Acton III",
+      "claim_a": {
+        "doc_id": "doc_neg_te_04_a",
+        "quote": "Ondersteunt Bluetooth 5.2 draadloze connectiviteit.",
+        "timestamp": "2026-08-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_04_b",
+        "quote": "Alleen bekabelde AUX input, geen draadloze verbindingen.",
+        "timestamp": "2026-08-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Bluetooth ondersteund vs geen draadloze verbindingen is strijdig.",
+      "split": "test"
+    },
+    {
+      "id": "neg_te_05",
+      "category": "negation",
+      "attribute": "pet_friendly",
+      "attribute_description": "Geschikt voor huisdieren",
+      "entity": "Eco Vloerreiniger",
+      "claim_a": {
+        "doc_id": "doc_neg_te_05_a",
+        "quote": "Veilig voor huisdieren, bevat geen schadelijke chemicaliën.",
+        "timestamp": "2026-07-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_05_b",
+        "quote": "Huisdiervriendelijk en niet-toxisch voor honden en katten.",
+        "timestamp": "2026-07-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Veilig voor huisdieren vs huisdiervriendelijk is entailment.",
+      "split": "test"
+    },
+    {
+      "id": "neg_te_06",
+      "category": "negation",
+      "attribute": "subscription_required",
+      "attribute_description": "Abonnement vereist voor basisfuncties",
+      "entity": "Ring Video Deurbel Pro",
+      "claim_a": {
+        "doc_id": "doc_neg_te_06_a",
+        "quote": "Geen verplicht maandelijks abonnement voor basis live view.",
+        "timestamp": "2026-09-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_neg_te_06_b",
+        "quote": "Live view vereist een verplicht actief Ring Protect abonnement.",
+        "timestamp": "2026-09-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Geen abonnement vereist vs verplicht abonnement vereist.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_01",
+      "category": "currency",
+      "attribute": "unit_price",
+      "attribute_description": "Stukprijs",
+      "entity": "Anker Prime Powerbank",
+      "claim_a": {
+        "doc_id": "doc_cur_te_01_a",
+        "quote": "Prijs: € 89,95 per exemplaar.",
+        "timestamp": "2026-10-18",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_01_b",
+        "quote": "Stukprijs bedraagt 89.95 EUR.",
+        "timestamp": "2026-10-18",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 89,95 en 89.95 EUR zijn exact hetzelfde bedrag in euro.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_02",
+      "category": "currency",
+      "attribute": "unit_price",
+      "attribute_description": "Stukprijs",
+      "entity": "Keychron Q1 Max",
+      "claim_a": {
+        "doc_id": "doc_cur_te_02_a",
+        "quote": "Verkoopprijs Europa: € 219,00.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_02_b",
+        "quote": "Verkoopprijs Europa: € 289,00.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Incompatibele europrijzen binnen dezelfde Europese regio.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_03",
+      "category": "currency",
+      "attribute": "regional_pricing",
+      "attribute_description": "Regioprijs",
+      "entity": "Steam Deck OLED 512GB",
+      "claim_a": {
+        "doc_id": "doc_cur_te_03_a",
+        "quote": "Europese prijslijst: € 569,00.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_03_b",
+        "quote": "US store listing: $ 549.00 USD.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "EUR vs USD regioprijzen zijn verschillende valuta/regio-entiteiten.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_04",
+      "category": "currency",
+      "attribute": "price",
+      "attribute_description": "Aankoopprijs",
+      "entity": "Framework Laptop 13",
+      "claim_a": {
+        "doc_id": "doc_cur_te_04_a",
+        "quote": "Basisprijs DIY Edition: 999 EUR.",
+        "timestamp": "2026-10-08",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_04_b",
+        "quote": "Basisprijs DIY Edition: € 999,-",
+        "timestamp": "2026-10-08",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "999 EUR en € 999,- zijn notationele parafrases.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_05",
+      "category": "currency",
+      "attribute": "price",
+      "attribute_description": "Verkoopprijs",
+      "entity": "Nothing Ear (2)",
+      "claim_a": {
+        "doc_id": "doc_cur_te_05_a",
+        "quote": "Winkeladviesprijs: € 149,-",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_05_b",
+        "quote": "Winkeladviesprijs: € 99,-",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Verschil van 50 euro zonder verpakkings- of tijdscontext is een conflict.",
+      "split": "test"
+    },
+    {
+      "id": "cur_te_06",
+      "category": "currency",
+      "attribute": "regional_pricing",
+      "attribute_description": "Japanse prijsnotatie",
+      "entity": "Sony PlayStation 5 Pro",
+      "claim_a": {
+        "doc_id": "doc_cur_te_06_a",
+        "quote": "Prijs in Japan: ¥ 119.980 JPY.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_cur_te_06_b",
+        "quote": "Prijs in Europa: € 799,99 EUR.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "JPY vs EUR notering voor binnenlandse vs exportmarkt.",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_01",
+      "category": "vat",
+      "attribute": "subscription_price",
+      "attribute_description": "Abonnementsprijs btw berekening",
+      "entity": "Adobe Creative Cloud",
+      "claim_a": {
+        "doc_id": "doc_vat_te_01_a",
+        "quote": "Maandabonnement: € 60,00 excl. btw.",
+        "timestamp": "2026-10-14",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_01_b",
+        "quote": "Maandabonnement: € 72,60 incl. 21% btw.",
+        "timestamp": "2026-10-14",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "60.00 * 1.21 = 72.60; beide beweringen komen exact overeen.",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_02",
+      "category": "vat",
+      "attribute": "subscription_price",
+      "attribute_description": "Abonnementsprijs conflict",
+      "entity": "Salesforce Starter Suite",
+      "claim_a": {
+        "doc_id": "doc_vat_te_02_a",
+        "quote": "Licentieprijs: € 25,00 excl. btw per gebruiker.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_02_b",
+        "quote": "Licentieprijs: € 25,00 incl. btw per gebruiker.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Gelijk bedrag maar eenmaal incl en eenmaal excl btw leidt tot financieel conflict.",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_03",
+      "category": "vat",
+      "attribute": "book_vat",
+      "attribute_description": "Laag btw tarief boeken",
+      "entity": "Handboek Systeemarchitectuur",
+      "claim_a": {
+        "doc_id": "doc_vat_te_03_a",
+        "quote": "Winkelprijs boek: € 40,00 excl. 9% btw.",
+        "timestamp": "2026-10-08",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_03_b",
+        "quote": "Winkelprijs boek: € 43,60 incl. btw.",
+        "timestamp": "2026-10-08",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "40 * 1.09 = 43.60, klopt precies met het lage btw-tarief.",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_04",
+      "category": "vat",
+      "attribute": "hardware_vat",
+      "attribute_description": "Hardware btw discrepantie",
+      "entity": "Network Switch 24-Poorts",
+      "claim_a": {
+        "doc_id": "doc_vat_te_04_a",
+        "quote": "Zakelijke offerte: € 200,- excl. btw.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_04_b",
+        "quote": "Webshopprijs: € 220,- incl. 21% btw.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "200 excl 21% btw is 242 incl btw; 220 is rekenkundig tegenstrijdig.",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_05",
+      "category": "vat",
+      "attribute": "tax_specification",
+      "attribute_description": "BTW specificatie",
+      "entity": "Consultancy Uurtarief",
+      "claim_a": {
+        "doc_id": "doc_vat_te_05_a",
+        "quote": "Uurtarief: € 150,- exclusief omzetbelasting.",
+        "timestamp": "2026-10-02",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_05_b",
+        "quote": "Uurtarief: € 181,50 inclusief 21% omzetbelasting.",
+        "timestamp": "2026-10-02",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "150 * 1.21 = 181.50, terminologische parafrase (omzetbelasting = btw).",
+      "split": "test"
+    },
+    {
+      "id": "vat_te_06",
+      "category": "vat",
+      "attribute": "tax_specification",
+      "attribute_description": "BTW nultarief conflict",
+      "entity": "Internationale Software Export",
+      "claim_a": {
+        "doc_id": "doc_vat_te_06_a",
+        "quote": "Tarief: 0% btw (intracommunautaire levering).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_vat_te_06_b",
+        "quote": "Belast met standaard 21% Nederlandse btw.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "0% intracommunautair vs 21% NL btw is een juridisch belastingconflict.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_01",
+      "category": "packaging_units",
+      "attribute": "mass_equivalence",
+      "attribute_description": "Gewicht equivalentie",
+      "entity": "Whey Protein Isolate",
+      "claim_a": {
+        "doc_id": "doc_unt_te_01_a",
+        "quote": "Pot van 2,5 kg poeder.",
+        "timestamp": "2026-10-18",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_01_b",
+        "quote": "Netto gewicht: 2500 g.",
+        "timestamp": "2026-10-18",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "2,5 kg is exact 2500 g.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_02",
+      "category": "packaging_units",
+      "attribute": "packaging_tier",
+      "attribute_description": "Staffel en verpakkingseenheid",
+      "entity": "Nespresso Compatibele Cups",
+      "claim_a": {
+        "doc_id": "doc_unt_te_02_a",
+        "quote": "Consumentenprijs: € 3,99 per doosje van 10 capsules.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_02_b",
+        "quote": "Grootverbruik: € 35,00 per masterbox van 100 capsules.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Doos van 10 vs masterbox van 100 zijn complementaire verpakkingsgroottes.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_03",
+      "category": "packaging_units",
+      "attribute": "quantity_conflict",
+      "attribute_description": "Aantal stuks conflict",
+      "entity": "Oplaadbare AA Batterijen",
+      "claim_a": {
+        "doc_id": "doc_unt_te_03_a",
+        "quote": "Blisterverpakking bevat 4 stuks.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_03_b",
+        "quote": "Blisterverpakking bevat 8 stuks.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Voor hetzelfde artikelnummer 4 stuks vs 8 stuks claimen is tegenstrijdig.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_04",
+      "category": "packaging_units",
+      "attribute": "length_unit",
+      "attribute_description": "Lengtemaat conversie",
+      "entity": "Cat6a Ethernetkabel",
+      "claim_a": {
+        "doc_id": "doc_unt_te_04_a",
+        "quote": "Lengte: 5 meter kabel.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_04_b",
+        "quote": "Lengte kabel: 500 cm.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "5 meter is exact 500 centimeter.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_05",
+      "category": "packaging_units",
+      "attribute": "dosage_conflict",
+      "attribute_description": "Doseringsconflict per capsule",
+      "entity": "Vitamine D3 Druppels",
+      "claim_a": {
+        "doc_id": "doc_unt_te_05_a",
+        "quote": "Dosering: 1000 IE (25 mcg) per druppel.",
+        "timestamp": "2026-10-02",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_05_b",
+        "quote": "Dosering: 3000 IE (75 mcg) per druppel.",
+        "timestamp": "2026-10-02",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee verschillende doseringen per eenheid voor hetzelfde product.",
+      "split": "test"
+    },
+    {
+      "id": "unt_te_06",
+      "category": "packaging_units",
+      "attribute": "time_basis_unit",
+      "attribute_description": "Tijdsbasis eenheid",
+      "entity": "Co-working Flexplek",
+      "claim_a": {
+        "doc_id": "doc_unt_te_06_a",
+        "quote": "Tarief: € 25,- per dag (dagpas).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_unt_te_06_b",
+        "quote": "Tarief: € 250,- per maand (maandabonnement).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Dagtarief vs maandabonnement zijn complementaire eenheden, geen tegenspraak.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_01",
+      "category": "temporal_validity",
+      "attribute": "annual_revenue",
+      "attribute_description": "Jaaromzet vergelijking",
+      "entity": "Spotify Technology S.A.",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_01_a",
+        "quote": "Totale jaaromzet over boekjaar 2023: € 13,2 miljard.",
+        "timestamp": "2024-02-06",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_01_b",
+        "quote": "Totale jaaromzet over boekjaar 2024: € 15,4 miljard.",
+        "timestamp": "2025-02-04",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Omzetcijfers over verschillende boekjaren zijn beide geldige historische feiten.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_02",
+      "category": "temporal_validity",
+      "attribute": "simultaneous_price",
+      "attribute_description": "Gelijktijdige prijsstrijdigheid",
+      "entity": "Apple iPad Air 11-inch",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_02_a",
+        "quote": "Adviesprijs in officiële catalogus oktober 2026: € 719,00.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_02_b",
+        "quote": "Adviesprijs in officiële catalogus oktober 2026: € 799,00.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zelfde catalogus en datum met verschillende prijzen is direct conflict.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_03",
+      "category": "temporal_validity",
+      "attribute": "software_version",
+      "attribute_description": "Softwareversie uitrol",
+      "entity": "Ubuntu LTS",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_03_a",
+        "quote": "Huidige LTS versie in 2024 was Ubuntu 24.04 Noble Numbat.",
+        "timestamp": "2024-05-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_03_b",
+        "quote": "Huidige LTS release in 2026 is Ubuntu 26.04 LTS.",
+        "timestamp": "2026-05-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Twee verschillende tweejaarlijkse LTS releases op hun respectieve datums.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_04",
+      "category": "temporal_validity",
+      "attribute": "interest_rate",
+      "attribute_description": "ECB Rentetarief",
+      "entity": "Europese Centrale Bank",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_04_a",
+        "quote": "Depositorente vastgesteld op 3,75% per juni 2024.",
+        "timestamp": "2024-06-06",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_04_b",
+        "quote": "Depositorente verlaagd naar 3,25% per oktober 2024.",
+        "timestamp": "2024-10-17",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Monetaire rentewijziging over de tijd is een temporele update.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_05",
+      "category": "temporal_validity",
+      "attribute": "interest_rate",
+      "attribute_description": "ECB Rentetarief conflict",
+      "entity": "Europese Centrale Bank",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_05_a",
+        "quote": "Depositorente bedraagt exact 3,25% per 17 oktober 2024.",
+        "timestamp": "2024-10-17",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_05_b",
+        "quote": "Depositorente bedraagt 3,75% per 17 oktober 2024.",
+        "timestamp": "2024-10-17",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Op exact dezelfde datum twee verschillende rentestanden is een tegenspraak.",
+      "split": "test"
+    },
+    {
+      "id": "tmp_te_06",
+      "category": "temporal_validity",
+      "attribute": "office_location",
+      "attribute_description": "Kantoorlocatie temporeel",
+      "entity": "DeepMind Nederland",
+      "claim_a": {
+        "doc_id": "doc_tmp_te_06_a",
+        "quote": "Vestiging tot mei 2025 gevestigd te Amsterdam Zuid.",
+        "timestamp": "2025-05-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_tmp_te_06_b",
+        "quote": "Nieuwe hoofdkantoorlocatie per juni 2025: Amsterdam Science Park.",
+        "timestamp": "2025-06-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Historische en actuele vestigingslocatie met duidelijke overgangsdatum.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_01",
+      "category": "conflicting_identity",
+      "attribute": "ceo",
+      "attribute_description": "Algemeen directeur",
+      "entity": "OpenAI",
+      "claim_a": {
+        "doc_id": "doc_ide_te_01_a",
+        "quote": "De CEO van OpenAI is Sam Altman.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_01_b",
+        "quote": "De CEO van OpenAI is Mira Murati.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee verschillende personen tegelijk als CEO van OpenAI is een conflict.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_02",
+      "category": "conflicting_identity",
+      "attribute": "brand_owner",
+      "attribute_description": "Merkeigenaar corporate entity",
+      "entity": "Volvo Cars",
+      "claim_a": {
+        "doc_id": "doc_ide_te_02_a",
+        "quote": "Volvo Car Corporation is eigendom van Zhejiang Geely Holding Group.",
+        "timestamp": "2026-09-20",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_02_b",
+        "quote": "Moedermaatschappij: Geely Holding Group.",
+        "timestamp": "2026-09-20",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Geely Holding vs Zhejiang Geely Holding is semantische identiteit.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_03",
+      "category": "conflicting_identity",
+      "attribute": "country_of_origin",
+      "attribute_description": "Land van herkomst",
+      "entity": "Barilla Spaghetti No. 5",
+      "claim_a": {
+        "doc_id": "doc_ide_te_03_a",
+        "quote": "Geproduceerd in Italië (Land van herkomst: IT).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_03_b",
+        "quote": "Land van fabricage en herkomst: Polen (PL).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Italië vs Polen als land van herkomst voor zelfde partij is strijdig.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_04",
+      "category": "conflicting_identity",
+      "attribute": "legal_form",
+      "attribute_description": "Rechtsvorm",
+      "entity": "Coolblue",
+      "claim_a": {
+        "doc_id": "doc_ide_te_04_a",
+        "quote": "Statutaire rechtsvorm: Coolblue B.V.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_04_b",
+        "quote": "Rechtsvorm: Coolblue N.V.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Besloten vennootschap (B.V.) vs Naamloze vennootschap (N.V.) is een juridisch conflict.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_05",
+      "category": "conflicting_identity",
+      "attribute": "registered_trademark",
+      "attribute_description": "Handelsnaam variant",
+      "entity": "Alphabet Inc.",
+      "claim_a": {
+        "doc_id": "doc_ide_te_05_a",
+        "quote": "Moederbedrijf van Google: Alphabet Inc.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_05_b",
+        "quote": "Handelend onder holdingnaam: Alphabet.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Alphabet Inc en Alphabet zijn dezelfde entiteit.",
+      "split": "test"
+    },
+    {
+      "id": "ide_te_06",
+      "category": "conflicting_identity",
+      "attribute": "founder_vs_chair",
+      "attribute_description": "Oprichter vs Voorzitter",
+      "entity": "Tesla, Inc.",
+      "claim_a": {
+        "doc_id": "doc_ide_te_06_a",
+        "quote": "Oorspronkelijke oprichters in 2003: Martin Eberhard en Marc Tarpenning.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_ide_te_06_b",
+        "quote": "Huidige CEO en Product Architect: Elon Musk.",
+        "timestamp": "2026-09-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Oprichtershistorie en huidige directierol zijn complementaire feiten.",
+      "split": "test"
+    },
+    {
+      "id": "par_te_01",
+      "category": "paraphrase",
+      "attribute": "connectivity",
+      "attribute_description": "Draadloze protocollen",
+      "entity": "Smart Thermostaat V3",
+      "claim_a": {
+        "doc_id": "doc_par_te_01_a",
+        "quote": "Ondersteunt WiFi 802.11 b/g/n (2,4 GHz band).",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_te_01_b",
+        "quote": "Draadloze verbinding via 2.4 GHz WLAN netwerk.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "WiFi 802.11 b/g/n 2.4 GHz en 2.4 GHz WLAN zijn synoniemen.",
+      "split": "test"
+    },
+    {
+      "id": "par_te_02",
+      "category": "paraphrase",
+      "attribute": "connectivity",
+      "attribute_description": "Draadloze protocollen conflict",
+      "entity": "Smart Thermostaat V3",
+      "claim_a": {
+        "doc_id": "doc_par_te_02_a",
+        "quote": "Werkt uitsluitend via 2,4 GHz WiFi netwerken.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_te_02_b",
+        "quote": "Vereist een 5 GHz WiFi netwerk, geen 2,4 GHz ondersteuning.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Uitsluitend 2.4 GHz vs vereist 5 GHz (geen 2.4 GHz) is een direct conflict.",
+      "split": "test"
+    },
+    {
+      "id": "par_te_03",
+      "category": "paraphrase",
+      "attribute": "material",
+      "attribute_description": "Materiaal samenstelling",
+      "entity": "Design Eettafel",
+      "claim_a": {
+        "doc_id": "doc_par_te_03_a",
+        "quote": "Vervaardigd uit massief eikenhout.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_te_03_b",
+        "quote": "Blad gemaakt van 100% massief eiken.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "Massief eikenhout vs 100% massief eiken is entailment.",
+      "split": "test"
+    },
+    {
+      "id": "par_te_04",
+      "category": "paraphrase",
+      "attribute": "material",
+      "attribute_description": "Materiaal conflict",
+      "entity": "Design Eettafel",
+      "claim_a": {
+        "doc_id": "doc_par_te_04_a",
+        "quote": "Vervaardigd uit massief eikenhout.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_par_te_04_b",
+        "quote": "Gemaakt van spaanplaat met eikenfineer toplaag.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Massief hout vs spaanplaat/fineer is een cruciaal kwaliteitsconflict.",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_01",
+      "category": "negation",
+      "attribute": "caffeine",
+      "attribute_description": "Cafeïnegehalte",
+      "entity": "Kruidenthee Kamille",
+      "claim_a": {
+        "doc_id": "doc_te_ext_01_a",
+        "quote": "100% cafeïnevrij, natuurlijk rustgevend.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_01_b",
+        "quote": "Bevat 45 mg cafeïne per kop.",
+        "timestamp": "2026-10-15",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Cafeïnevrij vs bevat cafeïne is direct conflict",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_02",
+      "category": "negation",
+      "attribute": "solar_panel",
+      "attribute_description": "Zonnepaneel op dak",
+      "entity": "Tiny House Ecoliving",
+      "claim_a": {
+        "doc_id": "doc_te_ext_02_a",
+        "quote": "Standaard uitgerust met 4 zonnepanelen op het dak.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_02_b",
+        "quote": "Geen zonnepanelen inbegrepen bij basislevering.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zonnepanelen inclusief vs niet inbegrepen",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_03",
+      "category": "currency",
+      "attribute": "tuition_fee",
+      "attribute_description": "Collegegeld",
+      "entity": "Universiteit van Amsterdam",
+      "claim_a": {
+        "doc_id": "doc_te_ext_03_a",
+        "quote": "Wettelijk collegegeld EER-studenten 2026/2027: € 2.601,- per jaar.",
+        "timestamp": "2026-06-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_03_b",
+        "quote": "Wettelijk tarief instelling 2026/2027: 2601 EUR.",
+        "timestamp": "2026-06-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 2.601,- vs 2601 EUR",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_04",
+      "category": "currency",
+      "attribute": "tuition_fee_conflict",
+      "attribute_description": "Collegegeld conflict",
+      "entity": "Universiteit van Amsterdam",
+      "claim_a": {
+        "doc_id": "doc_te_ext_04_a",
+        "quote": "Wettelijk collegegeld: € 2.601,- per jaar.",
+        "timestamp": "2026-06-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_04_b",
+        "quote": "Wettelijk collegegeld: € 3.450,- per jaar.",
+        "timestamp": "2026-06-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Verschillende collegegeldbedragen voor zelfde cohort",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_05",
+      "category": "vat",
+      "attribute": "catering_vat",
+      "attribute_description": "Catering btw",
+      "entity": "Vergaderservice De Zuidas",
+      "claim_a": {
+        "doc_id": "doc_te_ext_05_a",
+        "quote": "Lunchbuffet zakelijk: € 20,- excl. 9% btw per persoon.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_05_b",
+        "quote": "Totaalprijs lunch inclusief btw: € 21,80 per persoon.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "20 * 1.09 = 21.80",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_06",
+      "category": "vat",
+      "attribute": "catering_vat_conflict",
+      "attribute_description": "Catering btw conflict",
+      "entity": "Vergaderservice De Zuidas",
+      "claim_a": {
+        "doc_id": "doc_te_ext_06_a",
+        "quote": "Lunchbuffet: € 20,- excl. btw.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_06_b",
+        "quote": "Lunchbuffet: € 20,- incl. btw.",
+        "timestamp": "2026-10-10",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Gelijk bedrag excl vs incl",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_07",
+      "category": "packaging_units",
+      "attribute": "usb_drive_pack",
+      "attribute_description": "USB stick verpakking",
+      "entity": "SanDisk Ultra 64GB",
+      "claim_a": {
+        "doc_id": "doc_te_ext_07_a",
+        "quote": "Verkoopprijs losse USB stick: € 8,99 per stuk.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_07_b",
+        "quote": "Multi-pack aanbieding: € 22,50 voor een 3-pack.",
+        "timestamp": "2026-10-12",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Stuk vs 3-pack zijn complementaire eenheden",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_08",
+      "category": "packaging_units",
+      "attribute": "cable_drum",
+      "attribute_description": "Kabelhaspel lengte",
+      "entity": "XMvK Grondkabel 3x2.5",
+      "claim_a": {
+        "doc_id": "doc_te_ext_08_a",
+        "quote": "Lengte haspel: 100 meter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_08_b",
+        "quote": "Lengte kabelhaspel: 50 meter.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "100m vs 50m voor zelfde SKU haspel",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_09",
+      "category": "temporal_validity",
+      "attribute": "vat_rate_history",
+      "attribute_description": "Algemeen btw-tarief Nederland",
+      "entity": "Belastingdienst NL",
+      "claim_a": {
+        "doc_id": "doc_te_ext_09_a",
+        "quote": "Algemeen btw-tarief van 1992 tot oktober 2012: 19%.",
+        "timestamp": "2012-09-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_09_b",
+        "quote": "Algemeen btw-tarief sinds 1 oktober 2012: 21%.",
+        "timestamp": "2012-10-02",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Historische verhoging van het btw-tarief",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_10",
+      "category": "temporal_validity",
+      "attribute": "speed_limit",
+      "attribute_description": "Maximumsnelheid snelweg",
+      "entity": "Rijkswaterstaat",
+      "claim_a": {
+        "doc_id": "doc_te_ext_10_a",
+        "quote": "Overdag tussen 06:00 en 19:00 uur geldt maximaal 100 km/u.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_10_b",
+        "quote": "'s Avonds en 's nachts tussen 19:00 en 06:00 uur geldt 130 km/u.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Dag- vs nachttijdvensters zijn temporeel complementair",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_11",
+      "category": "conflicting_identity",
+      "attribute": "chancellor",
+      "attribute_description": "Bondskanselier Duitsland",
+      "entity": "Bundesrepublik Deutschland",
+      "claim_a": {
+        "doc_id": "doc_te_ext_11_a",
+        "quote": "Bondskanselier van 2005 tot december 2021: Angela Merkel.",
+        "timestamp": "2021-11-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_11_b",
+        "quote": "Bondskanselier sinds 8 december 2021: Olaf Scholz.",
+        "timestamp": "2021-12-09",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Opvolging bondskanselier",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_12",
+      "category": "conflicting_identity",
+      "attribute": "chancellor_conflict",
+      "attribute_description": "Bondskanselier conflict",
+      "entity": "Bundesrepublik Deutschland",
+      "claim_a": {
+        "doc_id": "doc_te_ext_12_a",
+        "quote": "Zittend bondskanselier in 2026: Olaf Scholz.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_12_b",
+        "quote": "Zittend bondskanselier in 2026: Friedrich Merz.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee personen als zittend kanselier op zelfde peildatum",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_13",
+      "category": "paraphrase",
+      "attribute": "screen_resolution",
+      "attribute_description": "Schermresolutie",
+      "entity": "Dell UltraSharp 32",
+      "claim_a": {
+        "doc_id": "doc_te_ext_13_a",
+        "quote": "Resolutie: 3840 x 2160 pixels (4K UHD).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_13_b",
+        "quote": "Beeldschermresolutie: Ultra HD 4K (3840x2160).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "3840x2160 pixels vs Ultra HD 4K",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_14",
+      "category": "paraphrase",
+      "attribute": "screen_resolution_conflict",
+      "attribute_description": "Schermresolutie conflict",
+      "entity": "Dell UltraSharp 32",
+      "claim_a": {
+        "doc_id": "doc_te_ext_14_a",
+        "quote": "Resolutie paneel: 3840 x 2160 pixels (4K).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_14_b",
+        "quote": "Resolutie paneel: 2560 x 1440 pixels (QHD).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "4K vs QHD voor zelfde model",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_15",
+      "category": "negation",
+      "attribute": "touchscreen",
+      "attribute_description": "Aanraakscherm functionaliteit",
+      "entity": "Lenovo ThinkPad X1 Carbon",
+      "claim_a": {
+        "doc_id": "doc_te_ext_15_a",
+        "quote": "Voorzien van ontspiegeld touch-scherm.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_15_b",
+        "quote": "Geen touchscreen, non-touch mat beeldscherm.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Touch vs non-touch is conflict",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_16",
+      "category": "currency",
+      "attribute": "flight_ticket",
+      "attribute_description": "Vliegticket tarief",
+      "entity": "KLM Vlucht AMS-JFK",
+      "claim_a": {
+        "doc_id": "doc_te_ext_16_a",
+        "quote": "Ticketprijs retour: € 650,00 inclusief luchthavenbelasting.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_16_b",
+        "quote": "Ticketprijs retour: 650.00 EUR incl. taxes.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "€ 650.00 vs 650.00 EUR",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_17",
+      "category": "vat",
+      "attribute": "gasoline_excise",
+      "attribute_description": "Brandstofaccijns specificatie",
+      "entity": "TotalEnergies Tankstation",
+      "claim_a": {
+        "doc_id": "doc_te_ext_17_a",
+        "quote": "Euro 95 E10 pompprijs: € 2,05 per liter inclusief btw en accijns.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_17_b",
+        "quote": "Prijs per liter: € 1,69 exclusief 21% btw.",
+        "timestamp": "2026-10-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "1.69 * 1.21 = 2.0449 ~= 2.05",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_18",
+      "category": "packaging_units",
+      "attribute": "egg_carton",
+      "attribute_description": "Eieren verpakking",
+      "entity": "Vrije Uitloop Eieren",
+      "claim_a": {
+        "doc_id": "doc_te_ext_18_a",
+        "quote": "Doosje met 6 kakelverse eieren.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_18_b",
+        "quote": "Doosje met 10 kakelverse eieren.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zelfde doosverpakking met 6 vs 10 eieren",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_19",
+      "category": "temporal_validity",
+      "attribute": "iso_certification",
+      "attribute_description": "ISO certificering geldigheidsduur",
+      "entity": "Software House Beta",
+      "claim_a": {
+        "doc_id": "doc_te_ext_19_a",
+        "quote": "ISO 27001 certificaat geldig tot 15 november 2025.",
+        "timestamp": "2025-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_19_b",
+        "quote": "Her-certificering ISO 27001 met succes verlengd tot november 2028.",
+        "timestamp": "2025-11-20",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Verlengde certificering na heraudit",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_20",
+      "category": "conflicting_identity",
+      "attribute": "registered_office",
+      "attribute_description": "Vestigingsadres Kamer van Koophandel",
+      "entity": "Startup X B.V.",
+      "claim_a": {
+        "doc_id": "doc_te_ext_20_a",
+        "quote": "Geregistreerd KvK-adres: Keizersgracht 101, Amsterdam.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_20_b",
+        "quote": "Statutaire vestiging volgens handelsregister: Coolsingel 42, Rotterdam.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Amsterdam vs Rotterdam als officieel vestigingsadres",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_21",
+      "category": "paraphrase",
+      "attribute": "refresh_rate",
+      "attribute_description": "Verversingssnelheid",
+      "entity": "Gaming Monitor 27-inch",
+      "claim_a": {
+        "doc_id": "doc_te_ext_21_a",
+        "quote": "Beeldscherm verversingssnelheid: 144 Hz.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_21_b",
+        "quote": "Display refresh rate: 144 hertz.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "144 Hz vs 144 hertz",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_22",
+      "category": "negation",
+      "attribute": "noise_cancelling",
+      "attribute_description": "Ruisonderdrukking",
+      "entity": "AirPods Max",
+      "claim_a": {
+        "doc_id": "doc_te_ext_22_a",
+        "quote": "Actieve ruisonderdrukking (ANC) ingeschakeld.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_22_b",
+        "quote": "Geen actieve ruisonderdrukking, passieve isolatie.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "ANC aanwezig vs geen actieve ruisonderdrukking",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_23",
+      "category": "currency",
+      "attribute": "crypto_donation",
+      "attribute_description": "Donatiebedrag",
+      "entity": "Stichting Open Source",
+      "claim_a": {
+        "doc_id": "doc_te_ext_23_a",
+        "quote": "Donatie ontvangen: 0.05 BTC.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_23_b",
+        "quote": "Donatie ontvangen: € 3.200 EUR.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "BTC vs EUR waarderingen",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_24",
+      "category": "vat",
+      "attribute": "solar_installation_vat",
+      "attribute_description": "0% BTW zonnepanelen",
+      "entity": "Zonneplan Installatie",
+      "claim_a": {
+        "doc_id": "doc_te_ext_24_a",
+        "quote": "Prijs zonnepanelen woning: € 4.500,- belast met 0% btw (woningtarief).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_24_b",
+        "quote": "Factuurbedrag woninginstallatie: € 4.500,- (geen btw verschuldigd).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "0% btw vs geen btw verschuldigd",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_25",
+      "category": "packaging_units",
+      "attribute": "beer_case",
+      "attribute_description": "Bier krat vs flesje",
+      "entity": "Hertog Jan Pilsener",
+      "claim_a": {
+        "doc_id": "doc_te_ext_25_a",
+        "quote": "Prijs: € 1,19 per losse fles (30cl).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_25_b",
+        "quote": "Prijs: € 17,99 per krat van 24 flesjes.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "COMPLEMENTARY_UNIT",
+      "explanation": "Flesje vs krat zijn verschillende eenheden",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_26",
+      "category": "temporal_validity",
+      "attribute": "olympic_host",
+      "attribute_description": "Gaststad Olympische Spelen",
+      "entity": "IOC",
+      "claim_a": {
+        "doc_id": "doc_te_ext_26_a",
+        "quote": "Gaststad Olympische Spelen in 2024 was Parijs.",
+        "timestamp": "2024-08-12",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_26_b",
+        "quote": "Gaststad Olympische Zomerspelen 2028 is Los Angeles.",
+        "timestamp": "2024-08-12",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Parijs 2024 vs LA 2028",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_27",
+      "category": "conflicting_identity",
+      "attribute": "patent_holder",
+      "attribute_description": "Octrooihouder",
+      "entity": "Patent EP3928172",
+      "claim_a": {
+        "doc_id": "doc_te_ext_27_a",
+        "quote": "Octrooihouder geregistreerd: ASML Netherlands B.V.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_27_b",
+        "quote": "Officiële octrooihouder: Canon Inc.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Twee concurrerende bedrijven als exclusieve octrooihouder",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_28",
+      "category": "paraphrase",
+      "attribute": "storage_capacity",
+      "attribute_description": "Opslagcapaciteit",
+      "entity": "iPhone 16 Pro Max",
+      "claim_a": {
+        "doc_id": "doc_te_ext_28_a",
+        "quote": "Interne flashopslag: 256 gigabyte.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_28_b",
+        "quote": "Geheugencapaciteit: 256GB storage.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "ENTAILS",
+      "explanation": "256 gigabyte vs 256GB",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_29",
+      "category": "negation",
+      "attribute": "gluten_statement",
+      "attribute_description": "Allergeen waarschuwing",
+      "entity": "Soep in Blik",
+      "claim_a": {
+        "doc_id": "doc_te_ext_29_a",
+        "quote": "Zonder toevoeging van smaakversterkers of gistextract.",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_29_b",
+        "quote": "Bevat toegevoegde smaakversterkers (E621 mononatriumglutamaat).",
+        "timestamp": "2026-10-01",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "CONTRADICTS",
+      "explanation": "Zonder toevoeging vs bevat toegevoegde smaakversterkers",
+      "split": "test"
+    },
+    {
+      "id": "te_ext_30",
+      "category": "temporal_validity",
+      "attribute": "prime_minister_uk",
+      "attribute_description": "Premier Verenigd Koninkrijk",
+      "entity": "UK Government",
+      "claim_a": {
+        "doc_id": "doc_te_ext_30_a",
+        "quote": "Prime Minister tot juli 2024: Rishi Sunak.",
+        "timestamp": "2024-07-04",
+        "url": null,
+        "span": null
+      },
+      "claim_b": {
+        "doc_id": "doc_te_ext_30_b",
+        "quote": "Prime Minister vanaf 5 juli 2024: Keir Starmer.",
+        "timestamp": "2024-07-05",
+        "url": null,
+        "span": null
+      },
+      "ground_truth": "TEMPORAL_UPDATE",
+      "explanation": "Machtsverschuiving na algemene verkiezingen",
+      "split": "test"
+    }
+  ]
+}

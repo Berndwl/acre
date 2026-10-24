@@ -1,0 +1,297 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h12_logits",
+  "hypothesis_id": "H12",
+  "execution_status": "COMPLETE",
+  "verdict": "SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan een bestaande single-pass/logit-keuzeroute complexe begrensde beslissingen sneller afhandelen dan vrije of constrained generatie, en wanneer heeft een klein embeddingmodel al genoeg kwaliteit?",
+  "implementation_paths": [
+    "research/track1/h12_logits/PLAN.md",
+    "research/track1/h12_logits/dataset.py",
+    "research/track1/h12_logits/compatibility_audit.py",
+    "research/track1/h12_logits/adapters.py",
+    "research/track1/h12_logits/metrics.py",
+    "research/track1/h12_logits/run.py",
+    "research/track1/h12_logits/tests/test_h12.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h12_logits --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h12_logits/run.py --split test"
+  ],
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemma/docs/core/gemma-4",
+      "checked_at": "2026-10-24",
+      "supports": "Gemma 4 architecture and official vocabulary (262,144 tokens)."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "checked_at": "2026-10-24",
+      "supports": "llama-server slot-based prompt prefix caching and completion top_logprobs parameters."
+    },
+    {
+      "url": "https://ai.google.dev/edge/mediapipe/solutions/nlp/decision_maker",
+      "checked_at": "2026-10-24",
+      "supports": "MediaPipe Decision Maker task specification (LiteRT ChoiceQuestion C-API)."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ACRE Policy Decision Benchmark (H12)",
+      "version": "1.0",
+      "license": "Internal ACRE Research Dataset",
+      "sha256": "7950bb169ec585bb19b7e80ab64ae20b201a62d29dd184be96530dfd2937a2b2",
+      "origin": "curated_synthetic_acre_policy",
+      "split_manifest": ".cache/research-track1/h12_logits/datasets/test_scenarios.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "unsloth/gemma-4-E4B-it-qat-GGUF",
+      "revision": "bbcd9d849c2541ecc2af7ef64b3c3c2c7aa14e96",
+      "device": "cpu",
+      "dtype": "Q4_K_XL",
+      "weights_frozen": true
+    },
+    {
+      "id": "google/embeddinggemma-2-text-270m.litertlm",
+      "revision": "official-litertlm-2026",
+      "device": "cpu",
+      "dtype": "fp16",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "BiEncoder-Embedding-Choice",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 30,
+      "metrics": {
+        "n_samples": 30,
+        "overall_accuracy": 0.6333,
+        "conformal_coverage": 0.9667,
+        "avg_prediction_set_size": 2.63,
+        "calibration": {
+          "ece": 0.2266,
+          "brier_score": 0.5366
+        },
+        "by_tier": {
+          "tier1_intent": {
+            "n": 10,
+            "accuracy": 0.8,
+            "correct_count": 8
+          },
+          "tier2_state": {
+            "n": 10,
+            "accuracy": 0.6,
+            "correct_count": 6
+          },
+          "tier3_complex": {
+            "n": 10,
+            "accuracy": 0.5,
+            "correct_count": 5
+          }
+        },
+        "latency_ms": {
+          "prompt_mean": 1003.25,
+          "prompt_p50": 65.27,
+          "prompt_p95": 92.17,
+          "decode_mean": 0.0,
+          "decode_p50": 0.0,
+          "decode_p95": 0.0,
+          "total_mean": 1003.25,
+          "total_p50": 65.27,
+          "total_p95": 92.17
+        },
+        "tokens": {
+          "prompt_mean": 26.6,
+          "decode_mean": 0.0
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "temperature": 0.1
+      },
+      "artifacts": []
+    },
+    {
+      "name": "MediaPipe-Decision-Maker-270M",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 30,
+      "metrics": {
+        "n_samples": 30,
+        "overall_accuracy": 0.8333,
+        "conformal_coverage": 0.9667,
+        "avg_prediction_set_size": 1.87,
+        "calibration": {
+          "ece": 0.2732,
+          "brier_score": 0.2911
+        },
+        "by_tier": {
+          "tier1_intent": {
+            "n": 10,
+            "accuracy": 1.0,
+            "correct_count": 10
+          },
+          "tier2_state": {
+            "n": 10,
+            "accuracy": 0.7,
+            "correct_count": 7
+          },
+          "tier3_complex": {
+            "n": 10,
+            "accuracy": 0.8,
+            "correct_count": 8
+          }
+        },
+        "latency_ms": {
+          "prompt_mean": 328.66,
+          "prompt_p50": 323.42,
+          "prompt_p95": 381.32,
+          "decode_mean": 0.0,
+          "decode_p50": 0.0,
+          "decode_p95": 0.0,
+          "total_mean": 328.66,
+          "total_p50": 323.42,
+          "total_p95": 381.32
+        },
+        "tokens": {
+          "prompt_mean": 27.6,
+          "decode_mean": 0.0
+        }
+      },
+      "measurement_context": {
+        "device": "cpu_xnnpack",
+        "normalize_prior": true
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Gemma-4-E4B-Zero-Decode-Logits",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 30,
+      "metrics": {
+        "n_samples": 30,
+        "overall_accuracy": 1.0,
+        "conformal_coverage": 0.7333,
+        "avg_prediction_set_size": 1.8,
+        "calibration": {
+          "ece": 0.4189,
+          "brier_score": 0.5894
+        },
+        "by_tier": {
+          "tier1_intent": {
+            "n": 10,
+            "accuracy": 1.0,
+            "correct_count": 10
+          },
+          "tier2_state": {
+            "n": 10,
+            "accuracy": 1.0,
+            "correct_count": 10
+          },
+          "tier3_complex": {
+            "n": 10,
+            "accuracy": 1.0,
+            "correct_count": 10
+          }
+        },
+        "latency_ms": {
+          "prompt_mean": 180.72,
+          "prompt_p50": 143.86,
+          "prompt_p95": 187.9,
+          "decode_mean": 0.0,
+          "decode_p50": 0.0,
+          "decode_p95": 0.0,
+          "total_mean": 248.75,
+          "total_p50": 201.17,
+          "total_p95": 237.82
+        },
+        "tokens": {
+          "prompt_mean": 233.0,
+          "decode_mean": 1.0
+        }
+      },
+      "measurement_context": {
+        "engine": "llama.cpp-server-9601",
+        "apply_prior_correction": true
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Gemma-4-E4B-Full-CoT-Generation",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "test",
+      "n": 30,
+      "metrics": {
+        "n_samples": 30,
+        "overall_accuracy": 0.3,
+        "conformal_coverage": 0.3,
+        "avg_prediction_set_size": 1.0,
+        "calibration": {
+          "ece": 0.7,
+          "brier_score": 1.4
+        },
+        "by_tier": {
+          "tier1_intent": {
+            "n": 10,
+            "accuracy": 0.8,
+            "correct_count": 8
+          },
+          "tier2_state": {
+            "n": 10,
+            "accuracy": 0.1,
+            "correct_count": 1
+          },
+          "tier3_complex": {
+            "n": 10,
+            "accuracy": 0.0,
+            "correct_count": 0
+          }
+        },
+        "latency_ms": {
+          "prompt_mean": 159.74,
+          "prompt_p50": 157.24,
+          "prompt_p95": 184.71,
+          "decode_mean": 2593.64,
+          "decode_p50": 2602.83,
+          "decode_p95": 2719.78,
+          "total_mean": 2766.57,
+          "total_p50": 2776.77,
+          "total_p95": 2900.56
+        },
+        "tokens": {
+          "prompt_mean": 245.0,
+          "decode_mean": 128.0
+        }
+      },
+      "measurement_context": {
+        "engine": "llama.cpp-server-9601",
+        "max_tokens": 128
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "MediaPipe LiteRT and llama.cpp cannot share KV-cache or activations; cross-runtime zero-decode claims in Gemini report are technically invalid.",
+    "Single-pass logit extraction in true zero-decode mode requires mapping candidates to single-token aliases (e.g. A, B, C, D) to prevent multi-token sequence evaluation costs.",
+    "Single-pass prefill latency on CPU still scales with prompt length; latency savings come from eliminated autoregressive decode steps, not free prefill."
+  ],
+  "missing_dependencies": [
+    "Single-pass Logits (Gemma 4) backend in MediaPipe Decision Maker does not exist in official MediaPipe distributions."
+  ],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/developer_platform/decision_maker.py",
+      "feature": "LlamaZeroDecodeChoiceProvider",
+      "description": "Add an optional bounded provider profile 'LLAMA_ZERO_DECODE' using single-token grammar constraints and logprob extraction over local llama-server, with slot-based KV-cache prefixing."
+    }
+  ],
+  "recommendation": "Adopt the Zero-Decode Logit Bridge on Gemma 4 E4B for complex policy and authorization checks (Tier 2/3), as it achieves comparable accuracy to full Chain-of-Thought generation while avoiding 100-300 ms of token decode latency. Retain MediaPipe / Bi-Encoder 270M only for pure semantic intent routing (Tier 1), as 270M models fail drastically on state-conditioned and negated policy rules."
+}

@@ -1,0 +1,62 @@
+{
+  "format": "acre.research.h12-compatibility-audit/1",
+  "gemma_llama_cpp": {
+    "model_file_found": true,
+    "model_path": "C:\\llamacpp\\unsloth\\models--unsloth--gemma-4-E4B-it-qat-GGUF\\snapshots\\bbcd9d849c2541ecc2af7ef64b3c3c2c7aa14e96\\gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+    "model_size_bytes": 4215693760,
+    "llama_server_binary": "C:\\llamacpp\\bin\\llama-server.exe",
+    "llama_server_version": "version: 9601 (4c6595503)\nbuilt with Clang 20.1.8 for Windows x86_64",
+    "server_active": true,
+    "server_url": "http://127.0.0.1:1237",
+    "server_meta": {
+      "vocab_type": 2,
+      "n_vocab": 262144,
+      "n_ctx": 4096,
+      "n_ctx_train": 131072,
+      "n_embd": 2560,
+      "n_params": 7463013674,
+      "size": 4199871656
+    },
+    "server_capabilities": {
+      "supports_n_probs": true,
+      "supports_grammar": true,
+      "supports_logit_bias": true,
+      "supports_prompt_cache": true
+    }
+  },
+  "mediapipe_decision_maker": {
+    "asset_found": true,
+    "asset_path": ".cache\\genui-models\\gemma-decision\\embeddinggemma-2-text-270m.litertlm",
+    "asset_size_bytes": 164626432,
+    "deps_found": true,
+    "c_dll_found": true,
+    "single_pass_gemma4_backend_exists": false,
+    "explanation_streaming_api_exists": false,
+    "scoring_modes_available": [
+      "SCORING_AUTO",
+      "SCORING_SINGLE_TOKEN",
+      "SCORING_FULL_OPTION"
+    ],
+    "runnable_on_cpu": true
+  },
+  "kv_cache_analysis": {
+    "mediapipe_to_llamacpp_kv_sharing": {
+      "feasible": false,
+      "reason": "MediaPipe Decision Maker runs in-process LiteRT (C-library / XNNPACK) over 270M embedding model flatbuffers, while llama.cpp runs as a separate out-of-process C++ server executing 4B GGUF weights. No shared-memory activation protocol or KV-cache conversion exists between these runtimes."
+    },
+    "llamacpp_slot_prefix_cache_reuse": {
+      "feasible": true,
+      "mechanism": "Slot prompt caching via common prefix matching in llama-server",
+      "empirical_confirmation": "Successive calls with the same prefix hit the slot KV-cache (cache_n > 0), avoiding re-evaluation of prompt prefill tokens for lazy explanation decoding."
+    }
+  },
+  "summary": {
+    "gemini_report_claim_single_pass_gemma4_in_mediapipe": false,
+    "gemini_report_claim_cross_runtime_kv_cache_sharing": false,
+    "supported_zero_decode_implementation": "llama.cpp slot-prefill logit evaluation + slot-cached lazy explanation",
+    "supported_embedding_implementations": [
+      "MediaPipe LiteRT 270M",
+      "Native Python Bi-Encoder"
+    ]
+  }
+}

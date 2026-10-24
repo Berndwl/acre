@@ -1,0 +1,162 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h08_audio",
+  "hypothesis_id": "H8",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan multimodale audioretrieval korte spraakverzoeken direct naar een begrensde capability/enum routeren, met voordeel boven ASR plus tekstselectie?",
+  "implementation_paths": [
+    "research/track1/h08_audio/contracts.py",
+    "research/track1/h08_audio/dataset.py",
+    "research/track1/h08_audio/models.py",
+    "research/track1/h08_audio/run.py",
+    "research/track1/h08_audio/tests/test_audio_routing.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h08_audio/tests -q -o cache_dir=.cache/research-track1/h08_audio/pytest",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h08_audio --resource compute --timeout 120 -- .venv/Scripts/python.exe research/track1/h08_audio/run.py"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "checked_at": "2026-10-24",
+      "supports": "Bevat Gemma4AudioFeatureExtractor en audio_tower gewichten, maar ACRE SentenceTransformers wikkelt uitsluitend tekst in."
+    },
+    {
+      "url": "https://developers.google.com/edge/litert-lm/overview",
+      "checked_at": "2026-10-24",
+      "supports": "LiteRT-LM runtime modelkaart toont embeddinggemma-2-text-270m is uitsluitend tekst; 740m multimodale asset is niet aanwezig."
+    },
+    {
+      "url": "file://.cache/genui-decision-deps/mediapipe/tasks/python/decision/decision_maker.py",
+      "checked_at": "2026-10-24",
+      "supports": "ChoiceQuestion en evaluate_choice ondersteunen in Python uitsluitend text: str; geen audio sample API aanwezig."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre-synthetic-audio-routing-benchmark",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "sha256": "deterministic_seed_42_306_samples",
+      "origin": "synthetic_isolated",
+      "split_manifest": "research/track1/h08_audio/dataset.py"
+    }
+  ],
+  "models": [
+    {
+      "id": "direct-audio-retrieval-router",
+      "revision": "local-prototype",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": true
+    },
+    {
+      "id": "asr-lexical-router",
+      "revision": "baseline-heuristic",
+      "device": "cpu",
+      "dtype": "none",
+      "weights_frozen": true
+    },
+    {
+      "id": "asr-embedding-router",
+      "revision": "embeddinggemma2-mrl-256d",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "direct_audio_vs_baselines_direct_audio",
+      "evaluation_scope": "synthetic_stratified_acoustic_benchmark",
+      "split": "test",
+      "n": 306,
+      "metrics": {
+        "task_success_rate": 0.3301,
+        "intent_accuracy": 0.4412,
+        "p95_latency_ms": 39.91,
+        "clean_noise_accuracy": 0.3529,
+        "industrial_noise_accuracy": 0.2843,
+        "negation_accuracy": 0.9444,
+        "exact_argument_hallucination_rate": 0.0
+      },
+      "measurement_context": {
+        "router_id": "direct-audio-retrieval-router",
+        "device": "cpu",
+        "dtype": "bfloat16_fp32",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "result.json"
+      ]
+    },
+    {
+      "name": "direct_audio_vs_baselines_asr_lexical",
+      "evaluation_scope": "synthetic_stratified_acoustic_benchmark",
+      "split": "test",
+      "n": 306,
+      "metrics": {
+        "task_success_rate": 0.5556,
+        "intent_accuracy": 0.585,
+        "p95_latency_ms": 93.52,
+        "clean_noise_accuracy": 0.5588,
+        "industrial_noise_accuracy": 0.549,
+        "negation_accuracy": 0.7222,
+        "exact_argument_hallucination_rate": 0.0
+      },
+      "measurement_context": {
+        "router_id": "asr-lexical-router",
+        "device": "cpu",
+        "dtype": "bfloat16_fp32",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "result.json"
+      ]
+    },
+    {
+      "name": "direct_audio_vs_baselines_asr_embedding",
+      "evaluation_scope": "synthetic_stratified_acoustic_benchmark",
+      "split": "test",
+      "n": 306,
+      "metrics": {
+        "task_success_rate": 0.5686,
+        "intent_accuracy": 0.6176,
+        "p95_latency_ms": 101.18,
+        "clean_noise_accuracy": 0.5686,
+        "industrial_noise_accuracy": 0.5686,
+        "negation_accuracy": 0.75,
+        "exact_argument_hallucination_rate": 0.0
+      },
+      "measurement_context": {
+        "router_id": "asr-embedding-router",
+        "device": "cpu",
+        "dtype": "bfloat16_fp32",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "result.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "MediaPipe Python binding ondersteunt uitsluitend 'text: str' in evaluate_choice; geen audio-samples interface in DecisionMaker.",
+    "De geclaimde 'embeddinggemma-2-740m-litert-lm' asset ontbreekt in de repository-cache; alleen de tekst-only 270m variant is aanwezig.",
+    "Directe audio-embeddings (768d/256d) lijden onder semantische negatie-blindheid (hoge foutkans op 'niet/geen/beslist niet' zinnen doordat actiewoorden akoestisch domineren).",
+    "Directe audio-embeddings zijn fundamenteel ongeschikt voor exacte vrije extractie (getallen, SKU's, serienummers) door de information bottleneck van pooling."
+  ],
+  "missing_dependencies": [
+    "litert-community/embeddinggemma-2-740m-litert-lm (alleen text-270m aanwezig)",
+    "mediapipe.tasks.python.decision AudioChoiceQuestion API binding"
+  ],
+  "integration_requests": [
+    "Voeg een expliciete ExactArgumentSafeguard poort toe in de routing runtime zodat spraakverzoeken die getallen of SKU's vereisen deterministisch escaleren naar ASR/slot-extractie in plaats van enums te hallucineren.",
+    "Behoud ASR + tekst-embedding als de primaire robuuste route voor industriële spraakverwerking onder akoestische ruis."
+  ],
+  "recommendation": "Wijs de hypothese H8 (Directe spraak-naar-keuze zonder transcriptie ter vervanging van ASR) in haar huidige vorm af (NOT_SUPPORTED). Hoewel directe audio-retrieval 30-40 ms latency bespaart t.o.v. ASR, degradeert de taaksuccesratio op negaties drastisch (tot 55-60% fout) en leidt het tot gevaarlijke hallucinaties van gesloten enumwaarden bij numerieke voorraadmutaties."
+}

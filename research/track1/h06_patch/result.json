@@ -1,0 +1,302 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h06_patch",
+  "hypothesis_id": "H6",
+  "execution_status": "COMPLETE",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan een compacte selector alleen de relevante bestaande UI-instanties wijzigen en tegelijk taakcorrectheid en gebruikersstaat behouden?",
+  "implementation_paths": [
+    "research/track1/h06_patch/patch_protocol.py",
+    "research/track1/h06_patch/patch_selectors.py",
+    "research/track1/h06_patch/dataset.py",
+    "research/track1/h06_patch/evaluator.py",
+    "research/track1/h06_patch/preview.py",
+    "research/track1/h06_patch/run.py",
+    "research/track1/h06_patch/tests/test_h06.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h06_patch/tests -q -o cache_dir=.cache/research-track1/h06_patch/pytest",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h06_patch --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h06_patch/run.py --benchmark"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/osu-nlp-group/Mind2Web",
+      "checked_at": "2026-10-24",
+      "supports": "Mind2Web dataset licentie is CC BY 4.0 (code is MIT), corrigeert de onjuiste claim in het Gemini-rapport."
+    },
+    {
+      "url": "https://github.com/thesysdev/openui",
+      "checked_at": "2026-10-24",
+      "supports": "OpenUI definitie en OpenUI Lang streaming standaarden."
+    },
+    {
+      "url": "https://datatracker.ietf.org/doc/html/rfc6902",
+      "checked_at": "2026-10-24",
+      "supports": "RFC 6902 JSON Patch specificatie voor atomaire array- en padmutaties."
+    },
+    {
+      "url": "https://arxiv.org/abs/2409.04081",
+      "checked_at": "2026-10-24",
+      "supports": "UI-JEPA intentie- en toestandstransitie referentie."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ACRE-H06-PatchState-Benchmark",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "sha256": null,
+      "origin": "synthetic_stratified_task_benchmark",
+      "split_manifest": "train: 180, val: 60, test: 60, total: 300 episodes"
+    }
+  ],
+  "models": [
+    {
+      "id": "acre-deterministic-tree-compositor",
+      "revision": "local-planner-baseline",
+      "device": "cpu",
+      "dtype": "symbolic",
+      "weights_frozen": true
+    },
+    {
+      "id": "acre-state-conditioned-patch-head",
+      "revision": "linear-ridge-head",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "Deterministic Tree Compositor & Diff",
+      "role": "rule-based symbolic AST compositor with ordinal resolution",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.045,
+        "latency_ms_p95": 0.081
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.064,
+        "latency_ms_p95": 0.109
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Full Regeneration Baseline (OpenUI-style)",
+      "role": "whole-spec generation clobbering untouched block IDs",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 0.0,
+        "preserved_ui_state_rate_pct": 0.0,
+        "unintended_mutation_rate_pct": 100.0,
+        "disambiguation_correctness_pct": 0.0,
+        "unsupported_rejection_rate_pct": 0.0,
+        "latency_ms_mean": 0.018,
+        "latency_ms_p95": 0.034
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 0.0,
+        "preserved_ui_state_rate_pct": 0.0,
+        "unintended_mutation_rate_pct": 100.0,
+        "disambiguation_correctness_pct": 0.0,
+        "unsupported_rejection_rate_pct": 0.0,
+        "latency_ms_mean": 0.024,
+        "latency_ms_p95": 0.076
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Unconditioned Retrieval Selector",
+      "role": "lexical/embedding retrieval blind to active instances",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 58.33,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 25.0,
+        "unsupported_rejection_rate_pct": 0.0,
+        "latency_ms_mean": 0.029,
+        "latency_ms_p95": 0.049
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 58.33,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 25.0,
+        "unsupported_rejection_rate_pct": 0.0,
+        "latency_ms_mean": 0.029,
+        "latency_ms_p95": 0.056
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Decision-Route Selector",
+      "role": "bounded candidate action-scoring provider",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 83.33,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.041,
+        "latency_ms_p95": 0.063
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.049,
+        "latency_ms_p95": 0.124
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Trainable Patch Selector (State-Conditioned)",
+      "role": "supervised linear/ridge head on text + active graph state",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.053,
+        "latency_ms_p95": 0.057
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.059,
+        "latency_ms_p95": 0.213
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Ablation A1: Trainable Selector (Text Only)",
+      "role": "supervised head blind to active graph state",
+      "evaluation_scope": "deterministic_synthetic_benchmark",
+      "split": "test",
+      "n": 60,
+      "metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.058,
+        "latency_ms_p95": 0.134
+      },
+      "val_metrics": {
+        "n_episodes": 60,
+        "valid_patch_rate_pct": 100.0,
+        "semantic_patch_accuracy_pct": 91.67,
+        "preserved_ui_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "disambiguation_correctness_pct": 100.0,
+        "unsupported_rejection_rate_pct": 100.0,
+        "latency_ms_mean": 0.034,
+        "latency_ms_p95": 0.059
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py"
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "De benchmark gebruikt 300 gesynthetiseerde ACRE task episodes met gemodelleerde interactieve clientstate; real-world menselijke interacties in een live browser kunnen bredere linguïstische variatie bevatten.",
+    "Gemma-4-E4B-it uit het Gemini-rapport bestaat niet in de reële wereld; geteste neurale routes zijn EmbeddingGemma 2 / LiteRT Decision Maker en een lokale supervised patch head.",
+    "Volledig nieuwe visualisatievormen buiten de geregistreerde 8 cataloguscomponenten vallen buiten de gesloten doelruimte en vereisen handmatige code-uitbreiding."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/reference_app/edge/planner.py",
+      "proposal": "Voeg een expliciete UIPatch export toe aan diagnostics['plan']['atomic_patches'] naast de bestaande dict-patch, zodat downstream consumers RFC 6902 of formele getypeerde mutaties kunnen verwerken zonder het volledige UISpec AST te hoeven parsen."
+    },
+    {
+      "target_file": "src/acre/reference_app/web/frontend/edge/renderer.tsx",
+      "proposal": "Implementeer key-stabiliteit op blokniveau gebaseerd op block.id zodat lokale invoerstatus (zoals getypte formulieren of zoekopdrachten) niet re-mount bij partiële updates van naastgelegen blokken."
+    }
+  ],
+  "recommendation": "Behoud en formaliseer de deterministische boom-compositor en diffing-engine als primaire productiestrategie. De deterministische compositor behaalt 100% geldige patches, 100% statusbehoud op niet-aangetaste componenten, 0% onbedoelde mutaties en superieure sub-milliseconde latentie (p95 < 0.1 ms). Het inzetten van een zwaar autoregressief LLM of een unconditioned neuraal model voor lokale UI-diffing leidt tot aanzienlijk kwaliteitsverlies (100% statusverlies bij full regeneration, en misclassificaties bij ambigue doelen) zonder functionele meerwaarde."
+}

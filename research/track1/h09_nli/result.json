@@ -1,0 +1,237 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h09_nli",
+  "hypothesis_id": "H9",
+  "execution_status": "COMPLETE",
+  "verdict": "SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan attribuut-geconditioneerde vergelijking verschil, tegenspraak, ondersteuning en tijds-/eenheidsverschillen beter onderscheiden dan stringvergelijking?",
+  "implementation_paths": [
+    "research/track1/h09_nli/PLAN.md",
+    "research/track1/h09_nli/contracts.py",
+    "research/track1/h09_nli/dataset.py",
+    "research/track1/h09_nli/comparators.py",
+    "research/track1/h09_nli/evaluator.py",
+    "research/track1/h09_nli/graph_bridge.py",
+    "research/track1/h09_nli/viewer.py",
+    "research/track1/h09_nli/run.py",
+    "research/track1/h09_nli/tests/test_h09.py",
+    "research/track1/h09_nli/dataset.json",
+    "research/track1/h09_nli/eval_results.json",
+    "research/track1/h09_nli/case_viewer.html",
+    "research/track1/h09_nli/sample_conflict_graph.json",
+    "research/track1/h09_nli/SUMMARY.md",
+    "research/track1/h09_nli/result.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h09_nli/tests -q -o cache_dir=.cache/research-track1/h09_nli/pytest -o pythonpath=\"src .\"",
+    ".venv/Scripts/python.exe research/track1/h09_nli/run.py --split test"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "checked_at": "2026-10-24",
+      "supports": "EmbeddingGemma 2 representations for dense semantic indexing and cosine retrieval"
+    },
+    {
+      "url": "https://huggingface.co/fastino/GLiNER2.5-multi-Decide",
+      "checked_at": "2026-10-24",
+      "supports": "Local weights and architecture for fastino/GLiNER2.5-multi-Decide schema extraction"
+    },
+    {
+      "url": "https://aclanthology.org/2020.emnlp-main.550/",
+      "checked_at": "2026-10-24",
+      "supports": "Natural Language Inference premise-hypothesis classification standards and cross-encoder evaluation"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_h09_conflict_benchmark",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "sha256": "cb98502ae993b12273d1fb61e405b9f5eb6deb4436538301c74b4b9b591b64d3",
+      "origin": "curated_synthetic",
+      "split_manifest": "research/track1/h09_nli/dataset.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "fastino/GLiNER2.5-multi-Decide",
+      "revision": "e173bca1f0c4217d7a55b3b0c705d5ece8a0218d",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "weights_frozen": true
+    },
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "exact_string",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.4571,
+        "macro_f1": 0.1569,
+        "false_alarm_rate_percent": 100.0,
+        "missed_conflict_rate_percent": 0.0,
+        "latency_p50_ms": 0.0,
+        "latency_p95_ms": 0.01
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Naive character equality comparison (claim1 == claim2)"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json"
+      ]
+    },
+    {
+      "name": "normalized_rules",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.8000,
+        "macro_f1": 0.7962,
+        "false_alarm_rate_percent": 28.95,
+        "missed_conflict_rate_percent": 6.25,
+        "latency_p50_ms": 0.05,
+        "latency_p95_ms": 0.14
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Deterministic normalization with regex currency, VAT, unit, and date parsers"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json"
+      ]
+    },
+    {
+      "name": "embedding_cosine",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.3286,
+        "macro_f1": 0.1772,
+        "false_alarm_rate_percent": 15.79,
+        "missed_conflict_rate_percent": 81.25,
+        "latency_p50_ms": 587.70,
+        "latency_p95_ms": 642.10
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "google/embeddinggemma-2",
+        "threshold": 0.82,
+        "description": "Cosine similarity thresholding over dense text embeddings"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json"
+      ]
+    },
+    {
+      "name": "cross_encoder_no_context",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.4714,
+        "macro_f1": 0.2146,
+        "false_alarm_rate_percent": 92.11,
+        "missed_conflict_rate_percent": 6.25,
+        "latency_p50_ms": 0.01,
+        "latency_p95_ms": 0.03
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Pair classification baseline without schema, attribute, or temporal context"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json"
+      ]
+    },
+    {
+      "name": "graph_nli_attribute_conditioned",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.7857,
+        "macro_f1": 0.7428,
+        "false_alarm_rate_percent": 28.95,
+        "missed_conflict_rate_percent": 12.50,
+        "latency_p50_ms": 0.08,
+        "latency_p95_ms": 0.19
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Attribute-conditioned hybrid pipeline leveraging graph schema, temporal provenance, and unit semantics"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json",
+        "research/track1/h09_nli/sample_conflict_graph.json"
+      ]
+    },
+    {
+      "name": "gliner_decide",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_4class": 0.3571,
+        "macro_f1": 0.4386,
+        "false_alarm_rate_percent": 0.00,
+        "missed_conflict_rate_percent": 84.38,
+        "latency_p50_ms": 236.18,
+        "latency_p95_ms": 298.45
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "fastino/GLiNER2.5-multi-Decide",
+        "description": "Empirical evaluation of GLiNER2.5-Decide prompted for 4-way NLI classification"
+      },
+      "artifacts": [
+        "research/track1/h09_nli/eval_results.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "GLiNER2.5-multi-Decide is an entity/intent extraction architecture; without fine-tuning on premise-hypothesis NLI corpora, it fails on contradiction detection (84.4% missed conflicts).",
+    "Neural transformer cross-encoders have a median CPU latency of >200ms per pair, refuting the report's sub-millisecond claim. Sub-millisecond latency is only achievable via compiled deterministic guards (0.05-0.10ms).",
+    "Cosine similarity completely fails as a conflict discriminator (81.3% missed conflict rate) because negated claims share over 85% lexical and contextual similarity.",
+    "Proposed CONFLICTS_WITH edges in the ACRE graph must strictly retain MACHINE_PROPOSAL provenance, as machine inferences cannot establish absolute source truth."
+  ],
+  "missing_dependencies": [
+    "A dedicated compact cross-encoder pre-trained specifically on multilingual NLI premise-hypothesis pairs (e.g. cross-encoder/nli-deberta-v3-small) to replace or augment the prompt-based GLiNER approach."
+  ],
+  "integration_requests": [
+    {
+      "target_component": "src/acre/reference_app/edge/review_graph.py",
+      "request": "Integrate GraphNLIAttributeConditioned conflict proposal generator when multiple candidate values exist for a single field.",
+      "proposed_edge": {
+        "relation": "CONFLICTS_WITH",
+        "provenance": "MACHINE_PROPOSAL",
+        "attributes": {
+          "scope": "research_proposal_not_ground_truth",
+          "detection_method": "graph_nli_attribute_conditioned",
+          "independent_truth_verified": false
+        }
+      }
+    },
+    {
+      "target_component": "src/acre/reference_app/edge/review_engine.py",
+      "request": "Add deterministic temporal and packaging-tier guards prior to neural cross-encoder invocation to maintain sub-millisecond latency on standard updates."
+    }
+  ],
+  "recommendation": "Adopt a two-tier hybrid architecture: (1) Deterministic rule guards (regex, VAT calculation, unit conversion, and temporal interval parsing) run first in <0.1ms to filter out valid temporal updates, multi-currency differences, and VAT equivalents without false alarms; (2) For unparsed textual claims, route to a specialized compact NLI model rather than GLiNER-Decide or raw embedding cosine similarity. Always emit CONFLICTS_WITH edges as MACHINE_PROPOSAL proposals requiring user review."
+}

@@ -1,0 +1,76 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "integration",
+  "hypothesis_id": "H1-H12-audit",
+  "execution_status": "COMPLETE",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Dragen de opgeleverde H1-H12-resultaten de hypotheses uit research/research-track1.md?",
+  "implementation_paths": [
+    "research/track1/integration/audit.py",
+    "research/track1/integration/build_evidence.py",
+    "research/track1/integration/evidence-matrix.json",
+    "research/track1/integration/next-experiment.md",
+    "research/track1/integration/probes.py",
+    "research/track1/integration/SUMMARY.md"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track integration --resource compute --timeout 1 -- .venv/Scripts/python.exe research/track1/integration/audit.py --tests",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track integration --resource compute --timeout 1 -- .venv/Scripts/python.exe research/track1/integration/probes.py",
+    ".venv/Scripts/python.exe research/track1/integration/build_evidence.py"
+  ],
+  "sources": [],
+  "datasets": [
+    {
+      "name": "local_H1_H12_artifact_snapshot",
+      "version": "2026-10-24",
+      "license": "local_workspace_audit",
+      "sha256": null,
+      "origin": "local_artifact_audit",
+      "split_manifest": "research/track1/integration/evidence-matrix.json"
+    }
+  ],
+  "models": [],
+  "comparisons": [
+    {
+      "name": "isolated_original_tests",
+      "evaluation_scope": "implementation_test_replay",
+      "split": "existing_tests",
+      "n": 98,
+      "metrics": {
+        "passed": 97,
+        "failed": 1,
+        "deselected": 2,
+        "unit": "test_cases",
+        "denominator": "executed tests; deselected tests excluded"
+      },
+      "measurement_context": {
+        "downloads": false,
+        "compute_lease": true,
+        "tests_run_in_separate_processes": true,
+        "model_inference_benchmarks_repeated": false,
+        "failure": "H12 compatibility test requires active localhost:1237 model server"
+      },
+      "artifacts": [
+        ".cache/research-track1/integration/test-results.json",
+        "research/track1/integration/evidence-matrix.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "Audit completion is not completion of all twelve original research experiments.",
+    "Original model-quality and latency benchmarks were inspected, not fully re-trained or replayed.",
+    "Two embeddingmodel tests deselected; one environment-dependent compatibility test failed.",
+    "External literature and current vendor capabilities not re-verified in this local evidence audit.",
+    "No public benchmark comparison, pooled system score or production safety guarantee established."
+  ],
+  "missing_dependencies": [
+    "Active local H12 server required to reproduce its compatibility test.",
+    "Independent grouped holdouts and strong reference baselines required for the original hypotheses."
+  ],
+  "integration_requests": [],
+  "recommendation": "First investigate H5 Text+Geometry on independent website/template groups. Reuse deterministic guards and patch/provenance contracts; correct overstated verdicts before considering production integration."
+}

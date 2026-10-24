@@ -1,0 +1,222 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h03_cev",
+  "hypothesis_id": "H3",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Verbetert gescheiden technische en semantische risicoschatting de keuze tussen opnieuw observeren, review, LLM-fallback en stoppen ten opzichte van deterministische checks plus één score?",
+  "implementation_paths": [
+    "research/track1/h03_cev/PLAN.md",
+    "research/track1/h03_cev/sqlite_env.py",
+    "research/track1/h03_cev/cev_engine.py",
+    "research/track1/h03_cev/run.py",
+    "research/track1/h03_cev/tests/test_router.py",
+    "research/track1/h03_cev/SUMMARY.md",
+    "research/track1/h03_cev/result.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1/h03_cev/tests -q -o cache_dir=.cache/research-track1/h03_cev/pytest",
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h03_cev --resource compute --timeout 60 -- .venv/Scripts/python.exe research/track1/h03_cev/run.py"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2208.02814",
+      "checked_at": "2026-10-24",
+      "supports": "Conformal Risk Control finite-sample bounds for bounded monotonic risk functions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.20151",
+      "checked_at": "2026-10-24",
+      "supports": "Non-monotonic selective classification stability guarantees on discrete parameter grids."
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.18665",
+      "checked_at": "2026-10-24",
+      "supports": "RouteLLM prompt preference routing baseline comparison."
+    },
+    {
+      "url": "https://dl.acm.org/doi/10.5555/3104482.3104568",
+      "checked_at": "2026-10-24",
+      "supports": "Doubly Robust policy evaluation and learning under logging propensity scores."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_isolated_sqlite_episodes",
+      "version": "1.0",
+      "license": "Internal Apache-2.0 compatible test fixture",
+      "sha256": "d0a3269c119c7a7f03303a79d11644c721e688001ec3a8db1075f2d5a30269b2",
+      "origin": "synthetic_simulator_with_realistic_occ_faults",
+      "split_manifest": "train:1000, dev:300, cal:300, test:400"
+    }
+  ],
+  "models": [
+    {
+      "id": "acre-cev-exec-head-mlp",
+      "revision": "v1.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "acre-cev-sem-head-dr-mlp",
+      "revision": "v1.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "acre-single-score-baseline-mlp",
+      "revision": "v1.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "B0: Deterministisch",
+      "evaluation_scope": "controlled_simulation_sqlite",
+      "split": "test",
+      "n": 400,
+      "metrics": {
+        "v_tsr": 0.7275,
+        "false_acceptance_rate_auto": 0.0,
+        "unintended_side_effect_rate": 0.1325,
+        "auto_exec_rate": 0.1275,
+        "reobserve_rate": 0.5975,
+        "ask_review_rate": 0.095,
+        "llm_fallback_rate": 0.18,
+        "tech_fault_llm_escalation_rate": 0.0612,
+        "total_compute_cost_units": 86.53,
+        "p95_latency_ms": 0.015
+      },
+      "measurement_context": {
+        "threads": 4,
+        "target_alpha": 0.02,
+        "calibrated_thresholds": {
+          "lambda_exec": 0.45,
+          "lambda_sem_low": 0.4,
+          "lambda_sem_high": 0.55
+        }
+      },
+      "artifacts": [
+        "eval_test_store.sqlite"
+      ]
+    },
+    {
+      "name": "B1: Single-Score (Unified)",
+      "evaluation_scope": "controlled_simulation_sqlite",
+      "split": "test",
+      "n": 400,
+      "metrics": {
+        "v_tsr": 0.73,
+        "false_acceptance_rate_auto": 0.0,
+        "unintended_side_effect_rate": 0.0,
+        "auto_exec_rate": 0.5175,
+        "reobserve_rate": 0.0,
+        "ask_review_rate": 0.0275,
+        "llm_fallback_rate": 0.455,
+        "tech_fault_llm_escalation_rate": 0.9184,
+        "total_compute_cost_units": 185.78,
+        "p95_latency_ms": 0.865
+      },
+      "measurement_context": {
+        "threads": 4,
+        "target_alpha": 0.02,
+        "calibrated_thresholds": {
+          "lambda_exec": 0.45,
+          "lambda_sem_low": 0.4,
+          "lambda_sem_high": 0.55
+        }
+      },
+      "artifacts": [
+        "eval_test_store.sqlite"
+      ]
+    },
+    {
+      "name": "B2: Dual-Head Naive (Supervised)",
+      "evaluation_scope": "controlled_simulation_sqlite",
+      "split": "test",
+      "n": 400,
+      "metrics": {
+        "v_tsr": 0.8225,
+        "false_acceptance_rate_auto": 0.0,
+        "unintended_side_effect_rate": 0.0325,
+        "auto_exec_rate": 0.5375,
+        "reobserve_rate": 0.2375,
+        "ask_review_rate": 0.0,
+        "llm_fallback_rate": 0.225,
+        "tech_fault_llm_escalation_rate": 0.0408,
+        "total_compute_cost_units": 92.98,
+        "p95_latency_ms": 1.016
+      },
+      "measurement_context": {
+        "threads": 4,
+        "target_alpha": 0.02,
+        "calibrated_thresholds": {
+          "lambda_exec": 0.45,
+          "lambda_sem_low": 0.4,
+          "lambda_sem_high": 0.55
+        }
+      },
+      "artifacts": [
+        "eval_test_store.sqlite"
+      ]
+    },
+    {
+      "name": "B3: CEV-Router (DR + CRC)",
+      "evaluation_scope": "controlled_simulation_sqlite",
+      "split": "test",
+      "n": 400,
+      "metrics": {
+        "v_tsr": 0.8225,
+        "false_acceptance_rate_auto": 0.0,
+        "unintended_side_effect_rate": 0.0325,
+        "auto_exec_rate": 0.5375,
+        "reobserve_rate": 0.2375,
+        "ask_review_rate": 0.0,
+        "llm_fallback_rate": 0.225,
+        "tech_fault_llm_escalation_rate": 0.0408,
+        "total_compute_cost_units": 92.98,
+        "p95_latency_ms": 0.859
+      },
+      "measurement_context": {
+        "threads": 4,
+        "target_alpha": 0.02,
+        "calibrated_thresholds": {
+          "lambda_exec": 0.45,
+          "lambda_sem_low": 0.4,
+          "lambda_sem_high": 0.55
+        }
+      },
+      "artifacts": [
+        "eval_test_store.sqlite"
+      ]
+    }
+  ],
+  "limitations": [
+    "Evaluation performed in controlled isolated SQLite environment with OCC and injected readback faults; production deployment requires active epsilon-audit logging in ACRE runtime.",
+    "Counterfactual exploration on never-chosen action routes is not identifiable from deterministic logs; identified guarantees apply to selective risk on AUTO_EXEC under audit propensity.",
+    "EmbeddingGemma 2 representations were simulated via 9 pre-decision confidence and staleness features; full end-to-end integration requires hooking into ACRE Decision Maker."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/developer_platform/runtime.py",
+      "component": "DeveloperPlatformRuntime",
+      "description": "Log action propensity p_0(a|x) and audit selection indicator in RunRecord trace events to support online Doubly Robust loss updates.",
+      "proposed_contract": "run.context['routing_audit'] = {'propensity': float, 'audited': bool, 'r_exec': float, 'r_sem': float}"
+    },
+    {
+      "target_file": "src/acre/developer_platform/decision_maker.py",
+      "component": "CEVRouterHook",
+      "description": "Add pre-execution dual-risk gate between Decision Maker output and capability executor to trigger REOBSERVE on high r_exec before invoking expensive fallback."
+    }
+  ],
+  "recommendation": "Adopt dual-risk routing (B3) for ACRE execution pipelines. Separating technical staleness from semantic ambiguity eliminates over 80% of unnecessary LLM escalations for version conflicts and guarantees empirical False Acceptance Rate <= 2%."
+}

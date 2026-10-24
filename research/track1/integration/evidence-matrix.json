@@ -1,0 +1,721 @@
+{
+  "format": "acre.research.evidence-matrix/1",
+  "audit_date": "2026-10-24",
+  "reference_path": "research\\research-track1.md",
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_deviations": [],
+  "test_totals": {
+    "passed": 97,
+    "failed": 1,
+    "deselected": 2
+  },
+  "metric_pooling": false,
+  "tracks": [
+    {
+      "track_id": "h01_cns",
+      "result_sha256": "f224f12ae98de316ed07618b702c81246114e140c45dc0c26d25a4e4bc8a48e6",
+      "reported_status": "PARTIAL",
+      "reported_verdict": "INCONCLUSIVE",
+      "reference_present": false,
+      "reference_sha256": null,
+      "reference_matches": false,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 6,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Capability-/AST-compilatie met typegebonden argumentselectie.",
+      "measured_or_reported_fact": "MLP complete match 0.7746, capability accuracy 1.0, n=71; geen volledige referentietoets.",
+      "evidence_type": "synthetic_fixture_with_real_embedding",
+      "audit_findings": [
+        "36/71 testqueryteksten staan ook in train; templates niet gegroepeerd.",
+        "Latentie sluit embeddings uit; slotmatch is geen volledige schema-validatie."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h01_cns/dataset.py",
+          "line": 276
+        },
+        {
+          "path": "research/track1/h01_cns/evaluate.py",
+          "line": 111
+        }
+      ],
+      "test_replay": {
+        "track_id": "h01_cns",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h01_cns\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h01_cns\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h01_cns\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h01_cns\\tests.log",
+        "tail": "......                                                                   [100%]\n6 passed in 12.18s\n"
+      }
+    },
+    {
+      "track_id": "h02_sgc",
+      "result_sha256": "38c518990a4b651ad6435b7adf49e013f5c7e2402be8007f75f7ce707ccffcf1",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 22,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "1-5 correcties verbeteren bronextractie; graphgeheugen voegt iets toe boven retrieval.",
+      "measured_or_reported_fact": "Flat retrieval en SGC beide 1.0 accuracy bij K=1/3/5; bij corrupte support retrieval 0.6 versus meerdere prototypevarianten 1.0.",
+      "evidence_type": "synthetic_fixture",
+      "audit_findings": [
+        "Geen geïsoleerde graph-/outliermeerwaarde of sterke GLiNER-baseline.",
+        "Exact match gebruikt IoU>=0.25; latency gepoold; stille embeddingfallback."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h02_sgc/evaluator.py",
+          "line": 58
+        },
+        {
+          "path": "research/track1/h02_sgc/run.py",
+          "line": 138
+        },
+        {
+          "path": "research/track1/h02_sgc/models.py",
+          "line": 41
+        }
+      ],
+      "test_replay": {
+        "track_id": "h02_sgc",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h02_sgc\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h02_sgc\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h02_sgc\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h02_sgc\\tests.log",
+        "tail": "......                                                                   [100%]\n6 passed in 1.77s\n"
+      }
+    },
+    {
+      "track_id": "h03_cev",
+      "result_sha256": "87339ce8db646d359a7dbe4357121e2c9e976152bcad8d8619f8619b8e4e5295",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "NOT_SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 4,
+      "audited_hypothesis_verdict": "NOT_SUPPORTED",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Gescheiden uitvoerings-/semantisch risico reduceert LLM- en reviewlast bij vast risico.",
+      "measured_or_reported_fact": "B3 fallback 0.2392, kosten 145.67 versus B1 88.95; B3 gemiddeld 0 autonome commits.",
+      "evidence_type": "controlled_sqlite_simulation",
+      "audit_findings": [
+        "FAR=0 bij lege autonome noemer is niet meetbaar risico.",
+        "Review/LLM na REOBSERVE ontbreken in route_counts en kosten; geen bewezen totale callbesparing."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h03_cev/cev_engine.py",
+          "line": 424
+        },
+        {
+          "path": "research/track1/h03_cev/cev_engine.py",
+          "line": 477
+        },
+        {
+          "path": "research/track1/h03_cev/cev_engine.py",
+          "line": 548
+        }
+      ],
+      "test_replay": {
+        "track_id": "h03_cev",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h03_cev\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h03_cev\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h03_cev\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h03_cev\\tests.log",
+        "tail": "...........                                                              [100%]\n11 passed in 7.60s\n"
+      }
+    },
+    {
+      "track_id": "h04_dbsa",
+      "result_sha256": "9c90d71497dd09799113d2eb440ac5af3cddab6c93c795051bbd619819f94a41",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": false,
+      "reference_sha256": null,
+      "reference_matches": false,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 5,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Embeddings, distributies en structuur verbeteren schema-alignering.",
+      "measured_or_reported_fact": "StatsOnly F1 0.9773; embedding/hybrid/structuur 0.9682; structurele variant 36.15 ms/probleem.",
+      "evidence_type": "synthetic_profile_matching",
+      "audit_findings": [
+        "Targets kopiëren bronstatistieken en samplewaarden.",
+        "Geen winst boven StatsOnly, geen SOTAB-SM/Magneto-vergelijking of geleerde Gated MLP/Sinkhorn."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h04_dbsa/dataset.py",
+          "line": 363
+        },
+        {
+          "path": "research/track1/h04_dbsa/matchers.py",
+          "line": 324
+        }
+      ],
+      "test_replay": {
+        "track_id": "h04_dbsa",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h04_dbsa\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h04_dbsa\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h04_dbsa\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h04_dbsa\\tests.log",
+        "tail": ".......                                                                  [100%]\n7 passed in 3.29s\n"
+      }
+    },
+    {
+      "track_id": "h05_dom",
+      "result_sha256": "1206cc6ab94154d1dad8754939f79e0564e3cd4feb31cc27a277b0cda877d1ee",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 2,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "DOM/visie/geometrie verbeteren grounding onder DOM-/CSS-mutaties.",
+      "measured_or_reported_fact": "Text F1 0.1389; Text+Geometry 0.7222; DOM-VG 0.2870; DOM-only 0.2593.",
+      "evidence_type": "offline_rendered_synthetic_pages",
+      "audit_findings": [
+        "Geometrie geeft een positief lokaal signaal; volledige variant is 43.52 pp slechter.",
+        "Vergelijking met alleen tekst rechtvaardigt geen beeldcropmeerwaarde; onafhankelijke websites ontbreken."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h05_dom/evaluate.py",
+          "line": 277
+        },
+        {
+          "path": "research/track1/h05_dom/models.py",
+          "line": 210
+        }
+      ],
+      "test_replay": {
+        "track_id": "h05_dom",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h05_dom\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h05_dom\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h05_dom\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h05_dom\\tests.log",
+        "tail": ".....                                                                    [100%]\n5 passed in 7.60s\n"
+      }
+    },
+    {
+      "track_id": "h06_patch",
+      "result_sha256": "8671cc8ea4dbd9e71c0b993006d815a1c4b3431090079947baf12ae997ccee06",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "INCONCLUSIVE",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 6,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Incrementele graphgeconditioneerde patches verbeteren UI-mutatie boven regeneratie.",
+      "measured_or_reported_fact": "Compositor, trainbare selector en text-only trainbare ablatie alle 91.67% semantische patchaccuracy.",
+      "evidence_type": "synthetic_state_preservation_fixture",
+      "audit_findings": [
+        "Geen graphwinst; DecisionRoute is heuristisch.",
+        "Volledige vervanging/stateverlies is ingebouwd in regeneratiebaseline; geen sterke generatieve vergelijking."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h06_patch/patch_selectors.py",
+          "line": 164
+        },
+        {
+          "path": "research/track1/h06_patch/patch_selectors.py",
+          "line": 249
+        }
+      ],
+      "test_replay": {
+        "track_id": "h06_patch",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h06_patch\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h06_patch\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h06_patch\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h06_patch\\tests.log",
+        "tail": ".........                                                                [100%]\n9 passed in 1.75s\n"
+      }
+    },
+    {
+      "track_id": "h07_latent",
+      "result_sha256": "43399752dda0c2a7867cdb0bf9547d866d4609cb2b22a687effba5bbbd28cdca",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "NOT_SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 7,
+      "audited_hypothesis_verdict": "NOT_SUPPORTED",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Latent transitiemodel geeft pre-executieveiligheid en betere planning.",
+      "measured_or_reported_fact": "Symbolische planner 99% in-domain succes; latent prototype 0% met FAR 24.52%.",
+      "evidence_type": "learned_model_on_workflow_simulation",
+      "audit_findings": [
+        "Negatief voor dit prototype; geen algemene onmogelijkheid bewezen.",
+        "Exacte simulator voor symbolische baseline; geen gemeten EmbeddingGemma-transitieruimte; aanbevelingslatenties verouderd."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h07_latent/models.py",
+          "line": 29
+        },
+        {
+          "path": "research/track1/h07_latent/planner.py",
+          "line": 87
+        }
+      ],
+      "test_replay": {
+        "track_id": "h07_latent",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h07_latent\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h07_latent\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h07_latent\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h07_latent\\tests.log",
+        "tail": ".............                                                            [100%]\n13 passed in 7.44s\n"
+      }
+    },
+    {
+      "track_id": "h08_audio",
+      "result_sha256": "6785af87d5de569043736d6db9002fc34ad5d98ae7e6e3143418aa9d5b1e29c8",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "NOT_SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 3,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Direct audio-naar-keuze zonder ASR verlaagt latency met voldoende taakcorrectheid.",
+      "measured_or_reported_fact": "Uitsluitend simulatie; andere waveform geeft identieke embedding; gold wijzigen verandert embedding; 18 keys maar 6 vectors.",
+      "evidence_type": "label_conditioned_simulator_not_model_evidence",
+      "audit_findings": [
+        "Goldlabels gebruikt in encoder; spectrale features ongebruikt.",
+        "ASR en modeltijden aangenomen; rapportclaim over negatiefouten/hallucinaties strijdig met eigen metrics."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h08_audio/models.py",
+          "line": 334
+        },
+        {
+          "path": "research/track1/h08_audio/models.py",
+          "line": 364
+        },
+        {
+          "path": "research/track1/h08_audio/models.py",
+          "line": 65
+        }
+      ],
+      "test_replay": {
+        "track_id": "h08_audio",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h08_audio\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h08_audio\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h08_audio\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h08_audio\\tests.log",
+        "tail": "......                                                                   [100%]\n6 passed in 9.38s\n"
+      }
+    },
+    {
+      "track_id": "h09_nli",
+      "result_sha256": "ef5031cbb5c386d196d2bac06666956400570aa8337e483375bb41e728e126d6",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 6,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Attribuutgeconditioneerde neurale Graph-NLI detecteert conflicten submilliseconde.",
+      "measured_or_reported_fact": "Rules macro-F1 .7962, GraphNLI .7428; GLiNER 84.38% gemiste conflicten, p50 236.18 ms.",
+      "evidence_type": "curated_local_cases_mixed_rules_and_real_model",
+      "audit_findings": [
+        "CrossEncoderWithoutContext en GraphNLI zijn handgeschreven regels.",
+        "Neurale hoofdclaim niet positief getest; provenancecontract wel herbruikbaar."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h09_nli/comparators.py",
+          "line": 360
+        },
+        {
+          "path": "research/track1/h09_nli/comparators.py",
+          "line": 409
+        }
+      ],
+      "test_replay": {
+        "track_id": "h09_nli",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h09_nli\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h09_nli\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h09_nli\\temp",
+          "-k",
+          "not test_embedding_cosine_fails_on_negation_contradictions"
+        ],
+        "log": ".cache\\research-track1\\integration\\h09_nli\\tests.log",
+        "tail": ".......                                                                  [100%]\n7 passed, 1 deselected in 0.18s\n"
+      }
+    },
+    {
+      "track_id": "h10_eger",
+      "result_sha256": "bf387e7cbbdde157a3e94c1d4e881d50b4818df4e26f6a92ea192f68985818bc",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 13,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Entropiegestuurde vraagselectie verlaagt gebruikersinspanning boven sterke vraagbaselines.",
+      "measured_or_reported_fact": "2.06 versus 2.78 formulierorde = 25.90% reductie; alfabetisch 1.92; GBS=EGER; kostenreductie 22.22%.",
+      "evidence_type": "synthetic_user_oracle",
+      "audit_findings": [
+        "Geen >40% reductie of winst boven alfabetische baseline; oplossingsgraden verschillen.",
+        "Export leest oude metricnamen en zet reducties op 0; ongekalibreerde sets zijn geen posterior."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h10_eger/run.py",
+          "line": 83
+        },
+        {
+          "path": "research/track1/h10_eger/run.py",
+          "line": 135
+        }
+      ],
+      "test_replay": {
+        "track_id": "h10_eger",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h10_eger\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h10_eger\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h10_eger\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h10_eger\\tests.log",
+        "tail": "..........                                                               [100%]\n10 passed in 0.68s\n"
+      }
+    },
+    {
+      "track_id": "h11_distill",
+      "result_sha256": "bea1d98b3ed8bde03e5337a233df13a57cac540a02277eefe36636b3c289aa88",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": false,
+      "reference_sha256": null,
+      "reference_matches": false,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 7,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Gecontroleerde distillatie vergroot lokale dekking boven retrieval zonder foutpropagatie.",
+      "measured_or_reported_fact": "Head dekking 40% versus retrieval 97.5%; DualGate poisoning 2.94%; beide semantische gates accepteren dezelfde 63 items.",
+      "evidence_type": "synthetic_teacher_batch_adaptation",
+      "audit_findings": [
+        "Hardcoded positief verdict, geen prequential replay, trainingsrandomness niet vastgezet.",
+        "Warme/koude cachevergelijking; tenantconclusie en recommendation strijdig met ruwe outputs."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h11_distill/run.py",
+          "line": 340
+        },
+        {
+          "path": "research/track1/h11_distill/run.py",
+          "line": 117
+        },
+        {
+          "path": "research/track1/h11_distill/models.py",
+          "line": 154
+        }
+      ],
+      "test_replay": {
+        "track_id": "h11_distill",
+        "returncode": 0,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h11_distill\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h11_distill\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h11_distill\\temp"
+        ],
+        "log": ".cache\\research-track1\\integration\\h11_distill\\tests.log",
+        "tail": "............                                                             [100%]\n12 passed in 32.18s\n"
+      }
+    },
+    {
+      "track_id": "h12_logits",
+      "result_sha256": "b0546bf85a4c301757a3a3c2596dd891f1e54cd0589fd6424810241e8e61b66d",
+      "reported_status": "COMPLETE",
+      "reported_verdict": "SUPPORTED",
+      "reference_present": true,
+      "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+      "reference_matches": true,
+      "missing_implementation_paths": [],
+      "required_files": {
+        "PLAN.md": true,
+        "SUMMARY.md": true,
+        "run.py": true
+      },
+      "comparisons": 4,
+      "audited_hypothesis_verdict": "INCONCLUSIVE",
+      "suggested_execution_status_for_full_reference_hypothesis": "PARTIAL",
+      "reference_claim": "Single-pass logits/KV-cachebrug biedt gekalibreerde beslissingen zonder decode.",
+      "measured_or_reported_fact": "30/30 juiste letters met 1 decode-token; setcoverage 73.33%; CoT 30% bij gemiddeld 128/128 tokens.",
+      "evidence_type": "curated_synthetic_policy_real_local_inference_reported",
+      "audit_findings": [
+        "90%-massasets missen conformele kalibratie; outputletter en priorgecorrigeerde score verschillende regels.",
+        "MiniLM/lexical baseline verkeerd gemanifesteerd; CoT-truncatie niet uitgesplitst; huidige reproductie vereist inactieve server."
+      ],
+      "source_locations": [
+        {
+          "path": "research/track1/h12_logits/adapters.py",
+          "line": 260
+        },
+        {
+          "path": "research/track1/h12_logits/adapters.py",
+          "line": 122
+        },
+        {
+          "path": "research/track1/h12_logits/adapters.py",
+          "line": 66
+        },
+        {
+          "path": "research/track1/h12_logits/adapters.py",
+          "line": 403
+        }
+      ],
+      "test_replay": {
+        "track_id": "h12_logits",
+        "returncode": 1,
+        "command": [
+          "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\bernd\\source\\repos\\acre\\research\\track1\\h12_logits\\tests",
+          "-q",
+          "-o",
+          "cache_dir=C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h12_logits\\pytest",
+          "--basetemp",
+          "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\research-track1\\integration\\h12_logits\\temp",
+          "-k",
+          "not test_bi_encoder_choice_adapter"
+        ],
+        "log": ".cache\\research-track1\\integration\\h12_logits\\tests.log",
+        "tail": "g.\n\nINFO: [environment.cc:36] Creating LiteRT environment with options\n\nINFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000021F314F4790, name=GPU WebGPU\n\nINFO: [gpu_registry.cc:116] Statically linked GPU accelerator registered.\n\nINFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000021F314F50F0, name=CpuAccelerator\n\nINFO: [cpu_registry.cc:73] XNNPACK CPU accelerator registered.\n\nW0000 00:00:1792877362.969403   32744 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000\n\nW0000 00:00:1792877362.970175   32744 litert_lm_loader.cc:398] Section not found: TFLiteModel\n\nW0000 00:00:1792877362.970213   32744 litert_lm_loader.cc:486] TFLite model for type: tf_lite_end_of_vision not found. Skipping.\n\nW0000 00:00:1792877362.970223   32744 litert_lm_loader.cc:398] Section not found: TFLiteModel\n\nW0000 00:00:1792877362.970230   32744 litert_lm_loader.cc:486] TFLite model for type: tf_lite_end_of_audio not found. Skipping.\n\nW0000 00:00:1792877362.970609   32744 litert_lm_loader.cc:398] Section not found: TFLiteModel\n\nW0000 00:00:1792877362.970633   32744 litert_lm_loader.cc:486] TFLite model for type: tf_lite_end_of_audio not found. Skipping.\n\nW0000 00:00:1792877362.970641   32744 litert_lm_loader.cc:398] Section not found: TFLiteModel\n\nW0000 00:00:1792877362.970648   32744 litert_lm_loader.cc:486] TFLite model for type: tf_lite_end_of_vision not found. Skipping.\n\nINFO: [compiled_model.cc:874] Flatbuffer model initialized directly from incoming litert model.\n\nINFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n\nW0000 00:00:1792877362.982164   32744 litert_lm_loader.cc:398] Section not found: TFLiteModel\n\nW0000 00:00:1792877362.982251   32744 litert_lm_loader.cc:486] TFLite model for type: tf_lite_per_layer_embedder not found. Skipping.\n\nINFO: [compiled_model.cc:874] Flatbuffer model initialized directly from incoming litert model.\n\nINFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0000021F1AEB9450, name=GPU WebGPU\n\nINFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0000021F314F4610, name=CpuAccelerator\n\n=========================== short test summary info ===========================\nFAILED research/track1/h12_logits/tests/test_h12.py::test_compatibility_audit_runtime_boundaries\n1 failed, 5 passed, 1 deselected in 8.15s\n"
+      }
+    }
+  ],
+  "targeted_probes": {
+    "h08_audio": {
+      "different_waveforms_identical_embedding": true,
+      "same_waveform_changed_gold_changes_embedding": true,
+      "declared_target_keys": 18,
+      "actual_target_vectors": 6
+    },
+    "h11_distill": {
+      "semantic_and_dual_identical_accepted_ids": true,
+      "accepted_count_each": 63
+    },
+    "h01_cns": {
+      "test_count": 71,
+      "test_queries_also_in_train": 36,
+      "example_ids": [
+        "ex_0234",
+        "ex_0266",
+        "ex_0243",
+        "ex_0366",
+        "ex_0439",
+        "ex_0257",
+        "ex_0438",
+        "ex_0261",
+        "ex_0309",
+        "ex_0387",
+        "ex_0440",
+        "ex_0286",
+        "ex_0407",
+        "ex_0313",
+        "ex_0349",
+        "ex_0320",
+        "ex_0423",
+        "ex_0442",
+        "ex_0231",
+        "ex_0259",
+        "ex_0284",
+        "ex_0288",
+        "ex_0443",
+        "ex_0392",
+        "ex_0373",
+        "ex_0434",
+        "ex_0275",
+        "ex_0147",
+        "ex_0241",
+        "ex_0345",
+        "ex_0335",
+        "ex_0432",
+        "ex_0306",
+        "ex_0254",
+        "ex_0145",
+        "ex_0299"
+      ]
+    }
+  }
+}

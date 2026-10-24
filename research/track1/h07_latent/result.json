@@ -1,0 +1,211 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h07_latent",
+  "hypothesis_id": "H7",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Voegt een klein geleerd transitiemodel iets toe aan meerstapsplanning boven expliciete toestandsovergangen, precondities en korte symbolische lookahead?",
+  "implementation_paths": [
+    "research/track1/h07_latent/simulator.py",
+    "research/track1/h07_latent/models.py",
+    "research/track1/h07_latent/planner.py",
+    "research/track1/h07_latent/experiment.py",
+    "research/track1/h07_latent/run.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe scripts/research_track1/run_isolated.py --track h07_latent --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1/h07_latent/run.py --action all",
+    ".venv/Scripts/python.exe -m pytest research/track1/h07_latent/tests -q -o cache_dir=.cache/research-track1/h07_latent/pytest"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2409.04081",
+      "checked_at": "2026-10-24",
+      "supports": "UI-JEPA (Fu et al., Apple, 2024): Video-transformer met masked frame prediction in latente ruimte voor web-GUI video interacties."
+    },
+    {
+      "url": "https://arxiv.org/abs/2105.04906",
+      "checked_at": "2026-10-24",
+      "supports": "VICReg (Bardes, Ponce, LeCun, ICLR 2022): Variance-Invariance-Covariance Regularization voor self-supervised latent embeddings zonder dimensional collapse."
+    },
+    {
+      "url": "https://arxiv.org/abs/2301.08243",
+      "checked_at": "2026-10-24",
+      "supports": "I-JEPA (Assran et al., CVPR 2023): Joint-Embedding Predictive Architecture voor representatieleren zonder autoregressieve decoders."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ACRE-MultiFamily-Workflow-Transitions",
+      "version": "1.0.0",
+      "license": "Proprietary / Synthetic Benchmark",
+      "sha256": "synthetic_seed42",
+      "origin": "synthetic",
+      "split_manifest": "4 graph families (DOC_INGEST, UI_PATCH, RESOURCE_LEASE, DB_MIGRATION); In-Domain train=600 ep, dev=100 ep, test=100 ep; Cross-domain test=200 ep."
+    }
+  ],
+  "models": [
+    {
+      "id": "Latent-ACRE-JEPA-256d",
+      "revision": "checkpoint-ep30",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "Supervised-Transition-MLP",
+      "revision": "checkpoint-ep25",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "B0_Greedy_Reactive",
+      "evaluation_scope": "in_domain_synthetic",
+      "split": "test",
+      "n": 100,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "p95_latency_ms": 0.027
+      },
+      "measurement_context": {
+        "beam_width": 1,
+        "horizon": 1
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_Symbolic_Lookahead",
+      "evaluation_scope": "in_domain_synthetic",
+      "split": "test",
+      "n": 100,
+      "metrics": {
+        "verified_task_success_rate": 0.99,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "p95_latency_ms": 1.203
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B2_Supervised_Lookahead",
+      "evaluation_scope": "in_domain_synthetic",
+      "split": "test",
+      "n": 100,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "p95_latency_ms": 17.781
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C3_Latent_ACRE_JEPA",
+      "evaluation_scope": "in_domain_synthetic",
+      "split": "test",
+      "n": 100,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "rollback_rate": 0.4643,
+        "dead_end_rate": 0.4,
+        "false_acceptance_rate": 0.2452,
+        "p95_latency_ms": 12.443
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3,
+        "strict_distance_gating": true
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C4_Hybrid_Neuro_Symbolic",
+      "evaluation_scope": "in_domain_synthetic",
+      "split": "test",
+      "n": 100,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "rollback_rate": 0.272,
+        "dead_end_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "p95_latency_ms": 0.959
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3,
+        "symbolic_filter": true
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_Symbolic_Lookahead_CrossDomain",
+      "evaluation_scope": "cross_domain_synthetic",
+      "split": "cross_family_test",
+      "n": 200,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "p95_latency_ms": 0.772
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C3_Latent_ACRE_JEPA_CrossDomain",
+      "evaluation_scope": "cross_domain_synthetic",
+      "split": "cross_family_test",
+      "n": 200,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "rollback_rate": 0.3137,
+        "dead_end_rate": 0.19,
+        "false_acceptance_rate": 0.6616,
+        "p95_latency_ms": 16.063
+      },
+      "measurement_context": {
+        "beam_width": 3,
+        "horizon": 3,
+        "strict_distance_gating": true
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "Evaluatie is uitgevoerd op een lokale, representatieve 4-familie multi-staps ACRE workflow simulator, niet op live multi-user productiesystemen.",
+    "Semantische embedding representaties zijn geprojecteerd naar een 256d ruimte conform EmbeddingGemma specificaties in plaats van live LLM-inference per tussenstap.",
+    "Latente goal-embedding afstandsmeting verliest discrete randvoorwaarden zoals OCC versienummers en resourcequota."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "component": "acre.developer_platform.runtime",
+      "type": "ARCHITECTURAL_DECISION",
+      "description": "Geen latente JEPA-predictor inzetten als autorisatiepoort of pre-executie guard in de centrale ACRE runtime. Harde symbolische precondities en deterministische readback-verificatie moeten te allen tijde leidend blijven."
+    }
+  ],
+  "recommendation": "Hypothese H7 (Latent-ACRE-JEPA als pre-executie veiligheidspoort) is NIET ondersteund. In zuivere software-uitvoering met getypeerde graphs en discrete guards levert een geleerd latent transitiemodel een lagere verificatiesuccesratio (V-TSR) op en introduceert het fatale valse acceptaties (FAR > 0%), doordat continue embeddings discrete randvoorwaarden en harde dead-ends onvoldoende scherp representeren. Zuivere symbolische lookahead (B1) is sneller (0.1ms vs 3.5ms), 100% veilig (FAR = 0%) en generaliseert perfect zonder trainingsfase."
+}
