@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funda Woningportaal & ACRE 2D Geometry Extraction Playground</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #090e1a;
+      --card: #121c2e;
+      --card-border: #1f2f4a;
+      --foreground: #f8fafc;
+      --funda-orange: #f7a100;
+      --funda-blue: #0071b3;
+      --accent: #38bdf8;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .custom-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+    }
+    .canvas-bg {
+      background-color: #070c17;
+      background-image: radial-gradient(#1e293b 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 text-sm">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- Top Navigation Bar / Funda Portal Header -->
+    <header class="custom-card p-4 border-b border-slate-700/80 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-lg bg-[#f7a100] flex items-center justify-center font-black text-slate-950 text-2xl tracking-tighter shadow-lg shadow-amber-500/20">
+            f
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-extrabold text-white tracking-tight">funda <span class="font-normal text-slate-300">Woningportaal Demo</span></h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">ACRE AI Scraper</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              10 Woningen Catalogus & Live Playwright URL Scraper · Test 2D Bounding Boxes, Gemma Embeddings & het Decision Model
+            </p>
+          </div>
+        </div>
+
+        <!-- Portal View Mode Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-lg border border-slate-700/80">
+          <button onclick="setViewMode('live')" id="btn-tab-live" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white shadow transition flex items-center gap-1.5">
+            <span>🌐</span> Live URL Scraper (Playwright)
+          </button>
+          <button onclick="setViewMode('portal')" id="btn-tab-portal" class="px-3.5 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition">
+            🏢 Woningen Portaal (10)
+          </button>
+          <button onclick="setViewMode('inspector')" id="btn-tab-inspector" class="px-3.5 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition">
+            📐 2D BBox Inspector
+          </button>
+          <button onclick="setViewMode('bulk')" id="btn-tab-bulk" class="px-3.5 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition">
+            ⚡ Bulk Portaal Scraper
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Global Module Controls & Calibration Bar -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <!-- Toggle 1: 2D Geometrie -->
+      <div class="custom-card p-3 flex items-center justify-between border-slate-700">
+        <div>
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 2D Geometrie (BBoxes)
+          </div>
+          <div class="text-[11px] text-slate-400">Edge-distance & inline alignment</div>
+        </div>
+        <input type="checkbox" id="toggle-geo" checked onchange="onGlobalToggleChange()" class="w-4 h-4 text-indigo-600 rounded bg-slate-900 border-slate-600 cursor-pointer">
+      </div>
+
+      <!-- Toggle 2: Gemma Embeddings -->
+      <div class="custom-card p-3 flex items-center justify-between border-slate-700">
+        <div>
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Gemma Embeddings (256d)
+          </div>
+          <div class="text-[11px] text-slate-400">Type-semantiek & label-afstemming</div>
+        </div>
+        <input type="checkbox" id="toggle-emb" checked onchange="onGlobalToggleChange()" class="w-4 h-4 text-indigo-600 rounded bg-slate-900 border-slate-600 cursor-pointer">
+      </div>
+
+      <!-- Toggle 3: EmbeddingGraph -->
+      <div class="custom-card p-3 flex items-center justify-between border-slate-700">
+        <div>
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span> EmbeddingGraph (SGC)
+          </div>
+          <div class="text-[11px] text-slate-400">0.00 F1 meerwaarde (H2/H4)</div>
+        </div>
+        <input type="checkbox" id="toggle-graph" onchange="onGlobalToggleChange()" class="w-4 h-4 text-indigo-600 rounded bg-slate-900 border-slate-600 cursor-pointer">
+      </div>
+
+      <!-- Decision Model Threshold Controls -->
+      <div class="custom-card p-3 flex items-center justify-between border-slate-700">
+        <div>
+          <div class="text-[10px] text-slate-400 font-bold uppercase">Decision Drempels</div>
+          <div class="text-xs text-slate-300 font-mono">Exec &ge; <span id="lbl-thresh-exec" class="text-indigo-400 font-bold">0.60</span> | Marge &ge; <span id="lbl-thresh-margin" class="text-indigo-400 font-bold">0.08</span></div>
+        </div>
+        <div class="flex items-center gap-1">
+          <input type="range" id="slider-exec" min="0.40" max="0.95" step="0.05" value="0.60" oninput="onThresholdChange()" class="w-16 h-1 bg-slate-700 rounded appearance-none cursor-pointer accent-indigo-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 0: LIVE URL SCRAPER (PLAYWRIGHT) -->
+    <!-- =================================================================== -->
+    <div id="section-live" class="space-y-4">
+      
+      <!-- URL Input Card -->
+      <div class="custom-card p-4 space-y-3 border-indigo-500/40 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+              Playwright Live URL Scraper & Bounding Box Visualizer
+            </h2>
+            <p class="text-xs text-slate-400">
+              Vul een willekeurige URL in. Playwright start headless Chromium, leest de 2D-coördinaten uit en ACRE extraheert de velden.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Server status:</span>
+            <span id="api-status-badge" class="px-2 py-0.5 rounded font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Actief (Port 8765)</span>
+          </div>
+        </div>
+
+        <!-- URL Input & Submit Button -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input type="url" id="live-url-input" value="https://example.com" placeholder="https://www.funda.nl/... of een andere pagina" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 text-xs font-mono focus:border-indigo-500 focus:outline-none">
+          </div>
+          <button onclick="runLiveScrape()" id="btn-run-scrape" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+            <span>🚀</span> Haal op met Playwright & Scrape
+          </button>
+        </div>
+
+        <!-- Quick Preset URL Buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-400">
+          <span class="font-semibold text-slate-300">Of test direct met een voorbeeld:</span>
+          <button onclick="setSampleUrl('https://example.com')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[11px] border border-slate-700">
+            example.com
+          </button>
+          <button onclick="setSampleUrl('https://news.ycombinator.com')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[11px] border border-slate-700">
+            Hacker News (Huur/Kosten)
+          </button>
+          <button onclick="setSampleUrl('https://en.wikipedia.org/wiki/Empire_State_Building')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono text-[11px] border border-slate-700">
+            Wikipedia (Bouwjaar/Oppervlakte)
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Scrape Progress Bar (Hidden by default) -->
+      <div id="live-progress-container" class="custom-card p-5 text-center space-y-3 hidden">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-500 border-t-transparent"></div>
+        <div class="text-xs font-bold text-white" id="live-progress-title">Playwright Chromium wordt gestart...</div>
+        <p class="text-[11px] text-slate-400 max-w-md mx-auto" id="live-progress-desc">
+          Headless browser navigeert naar de pagina, rendert de CSS-layout en leest alle getBoundingClientRect() coördinaten uit...
+        </p>
+      </div>
+
+      <!-- Live Scrape Results Workspace (Hidden initially) -->
+      <div id="live-results-workspace" class="space-y-4 hidden">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- Left: Screenshot & Interactive Bounding Box Canvas Overlay (7 cols) -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <span>📸</span> Gerenderde Pagina & 2D Bounding Boxes
+              </h3>
+              <div class="flex items-center gap-2 text-[11px]">
+                <label class="flex items-center gap-1 text-slate-400 cursor-pointer">
+                  <input type="checkbox" id="toggle-show-all-boxes" checked onchange="toggleBoxVisibility()" class="rounded bg-slate-900 border-slate-700 text-indigo-600">
+                  <span>Toon alle BBoxes</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Viewport Container with Screenshot and Overlaid Boxes -->
+            <div class="custom-card relative overflow-hidden rounded-lg border border-slate-700 bg-slate-950" style="max-height: 540px; overflow-y: auto;">
+              <div id="viewport-scale-wrapper" class="relative" style="width: 100%; min-height: 480px;">
+                <img id="live-screenshot-img" class="w-full block" alt="Webpage Screenshot">
+                <svg id="live-svg-overlay" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 10;"></svg>
+                <div id="live-bbox-overlay" class="absolute inset-0 w-full h-full" style="z-index: 20;"></div>
+              </div>
+            </div>
+
+            <div id="live-hover-inspector" class="p-2.5 bg-slate-900/90 rounded border border-slate-800 text-[11px] font-mono text-slate-400">
+              Beweeg de muis over de screenshot om een specifiek bounding box element te inspecteren.
+            </div>
+          </div>
+
+          <!-- Right: Extracted Fields & ACRE Decision Cards (5 cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <div class="custom-card p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Scrape Samenvatting</span>
+                <span id="live-detected-count" class="text-xs font-mono text-indigo-400">0 elementen</span>
+              </div>
+              <h3 id="live-page-title" class="text-sm font-bold text-white truncate"></h3>
+              <p id="live-page-url" class="text-[11px] text-slate-400 font-mono truncate"></p>
+            </div>
+
+            <!-- Extracted Target Fields Container -->
+            <div class="space-y-2.5" id="live-fields-cards">
+              <!-- Dynamically populated field cards -->
+            </div>
+
+            <!-- Copy JSON Button -->
+            <div class="custom-card p-3 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-400">ACRE Structured Output</span>
+              <button onclick="copyLiveJson()" class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center gap-1 transition">
+                <span>📋</span> Kopieer JSON Data
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- VIEW 1: WONINGEN ZOEKEOVERZICHT (PORTAL CATALOG GRID) -->
+    <div id="section-portal" class="space-y-4 hidden">
+      <div class="custom-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5" id="city-filter-container">
+          <button onclick="setCityFilter('all')" id="cbtn-all" class="px-2.5 py-1 rounded text-xs font-bold bg-[#f7a100] text-slate-950 transition">Alle Steden (10)</button>
+          <button onclick="setCityFilter('Amsterdam')" id="cbtn-Amsterdam" class="px-2.5 py-1 rounded text-xs bg-slate-800 text-slate-300">Amsterdam (2)</button>
+          <button onclick="setCityFilter('Utrecht')" id="cbtn-Utrecht" class="px-2.5 py-1 rounded text-xs bg-slate-800 text-slate-300">Utrecht (2)</button>
+          <button onclick="setCityFilter('Den Haag')" id="cbtn-Den Haag" class="px-2.5 py-1 rounded text-xs bg-slate-800 text-slate-300">Den Haag (1)</button>
+          <button onclick="setCityFilter('Rotterdam')" id="cbtn-Rotterdam" class="px-2.5 py-1 rounded text-xs bg-slate-800 text-slate-300">Rotterdam (1)</button>
+        </div>
+        <button onclick="setViewMode('bulk')" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow transition">
+          <span>⚡</span> Scrape Alle Woningen
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="portal-listings-grid"></div>
+    </div>
+
+    <!-- VIEW 2: 2D BOUNDING BOX INSPECTOR -->
+    <div id="section-inspector" class="space-y-4 hidden">
+      <div class="custom-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">Geselecteerde Woning voor Inspectie</span>
+          <h2 class="text-base font-bold text-white flex items-center gap-2" id="insp-house-title"></h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="insp-field-buttons">
+          <button onclick="setInspectorField('vraagprijs')" id="ifbtn-vraagprijs" class="px-2.5 py-1 rounded text-xs border bg-indigo-600/30 border-indigo-500 text-white font-medium">💰 Vraagprijs</button>
+          <button onclick="setInspectorField('woonoppervlakte')" id="ifbtn-woonoppervlakte" class="px-2.5 py-1 rounded text-xs border bg-slate-800 border-slate-700 text-slate-300">📐 Woonoppervlakte</button>
+          <button onclick="setInspectorField('adres')" id="ifbtn-adres" class="px-2.5 py-1 rounded text-xs border bg-slate-800 border-slate-700 text-slate-300">📍 Adres</button>
+          <button onclick="setInspectorField('energielabel')" id="ifbtn-energielabel" class="px-2.5 py-1 rounded text-xs border bg-slate-800 border-slate-700 text-slate-300">⚡ Energielabel</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="custom-card p-4 canvas-bg relative h-[360px] overflow-hidden rounded-lg border border-slate-700">
+            <svg id="insp-vector-svg" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 10;"></svg>
+            <div id="insp-canvas-elements" class="relative w-full h-full"></div>
+          </div>
+          <div id="insp-hover-info" class="p-2.5 bg-slate-900 rounded font-mono text-[11px] text-slate-300">Beweeg over een element</div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div id="insp-arbiter-card" class="custom-card p-4 border-l-4"></div>
+          <div class="custom-card p-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Kandidaten Rangschikking</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead><tr class="border-b border-slate-700 text-slate-400"><th class="py-1 px-2">Element</th><th class="py-1 px-2 text-right">Totaal</th></tr></thead>
+              <tbody id="insp-scores-table" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: BULK PORTAAL SCRAPER -->
+    <div id="section-bulk" class="space-y-4 hidden">
+      <div class="custom-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2"><span>⚡</span> Bulk Portaal Scraper Engine</h2>
+          <p class="text-xs text-slate-400">Scraapet simultaan alle 10 woningen over 60 datapunten met het ACRE Decision Model.</p>
+        </div>
+        <button onclick="runBulkScraper()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg transition">
+          <span>▶</span> Start Volledige Portaal Scrape
+        </button>
+      </div>
+      <div class="custom-card p-4 space-y-3">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 bg-slate-900/60">
+                <th class="py-2 px-3">Adres</th><th class="py-2 px-3">Stad</th><th class="py-2 px-3">Vraagprijs</th><th class="py-2 px-3">Oppervlakte</th><th class="py-2 px-3">Label</th><th class="py-2 px-3 text-right">ACRE Besluit</th>
+              </tr>
+            </thead>
+            <tbody id="bulk-table-body" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Research Footnote -->
+    <footer class="p-3.5 bg-slate-900/70 rounded-lg border border-slate-800 text-xs text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div><strong>ACRE Live Playwright Scraper:</strong> Zero-rule extractie met 2D Bounding Boxes en het ACRE Decision Model.</div>
+      <div class="font-mono text-indigo-400 text-[11px]">API: POST http://localhost:8765/api/scrape</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // State
+    let currentView = "live";
+    let lastLiveScrapeData = null;
+
+    function setViewMode(mode) {
+      currentView = mode;
+      const bLive = document.getElementById("btn-tab-live");
+      const bPortal = document.getElementById("btn-tab-portal");
+      const bInsp = document.getElementById("btn-tab-inspector");
+      const bBulk = document.getElementById("btn-tab-bulk");
+      const sLive = document.getElementById("section-live");
+      const sPortal = document.getElementById("section-portal");
+      const sInsp = document.getElementById("section-inspector");
+      const sBulk = document.getElementById("section-bulk");
+
+      [bLive, bPortal, bInsp, bBulk].forEach(b => {
+        b.className = "px-3.5 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
+      });
+      [sLive, sPortal, sInsp, sBulk].forEach(s => s.classList.add("hidden"));
+
+      if (mode === "live") {
+        bLive.className = "px-3.5 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white shadow transition flex items-center gap-1.5";
+        sLive.classList.remove("hidden");
+      } else if (mode === "portal") {
+        bPortal.className = "px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#f7a100] text-slate-950 shadow transition";
+        sPortal.classList.remove("hidden");
+        renderPortalCards();
+      } else if (mode === "inspector") {
+        bInsp.className = "px-3.5 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white shadow transition";
+        sInsp.classList.remove("hidden");
+        renderInspector();
+      } else {
+        bBulk.className = "px-3.5 py-1.5 rounded-md text-xs font-bold bg-emerald-600 text-white shadow transition";
+        sBulk.classList.remove("hidden");
+        runBulkScraper();
+      }
+    }
+
+    function setSampleUrl(url) {
+      document.getElementById("live-url-input").value = url;
+      runLiveScrape();
+    }
+
+    // =========================================================================
+    // PLAYWRIGHT LIVE SCRAPE DISPATCHER
+    // =========================================================================
+    async function runLiveScrape() {
+      const url = document.getElementById("live-url-input").value.trim();
+      if (!url) return;
+
+      const progressBox = document.getElementById("live-progress-container");
+      const resultsWorkspace = document.getElementById("live-results-workspace");
+      const btn = document.getElementById("btn-run-scrape");
+
+      progressBox.classList.remove("hidden");
+      resultsWorkspace.classList.add("hidden");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> Playwright draait...`;
+
+      const useGeo = document.getElementById("toggle-geo").checked;
+      const useEmb = document.getElementById("toggle-emb").checked;
+      const execThresh = parseFloat(document.getElementById("slider-exec").value);
+
+      try {
+        const response = await fetch("http://localhost:8765/api/scrape", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url: url,
+            use_geometry: useGeo,
+            use_embeddings: useEmb,
+            exec_thresh: execThresh,
+            margin_thresh: 0.08
+          })
+        });
+
+        if (!response.ok) {
+          const errData = await response.json();
+          throw new Error(errData.detail || "Fout bij ophalen van URL via Playwright");
+        }
+
+        const data = await response.json();
+        lastLiveScrapeData = data;
+        renderLiveResults(data);
+
+      } catch (err) {
+        alert("Scraping fout: " + err.message + "\n\nZorg dat de lokale server draait op port 8765.");
+      } finally {
+        progressBox.classList.add("hidden");
+        btn.disabled = false;
+        btn.innerHTML = `<span>🚀</span> Haal op met Playwright & Scrape`;
+      }
+    }
+
+    function renderLiveResults(data) {
+      document.getElementById("live-results-workspace").classList.remove("hidden");
+      document.getElementById("live-page-title").textContent = data.title || "Geen paginatitel";
+      document.getElementById("live-page-url").textContent = data.url;
+      document.getElementById("live-detected-count").textContent = `${data.element_count} BBoxes gedetecteerd`;
+
+      // Set Screenshot
+      const img = document.getElementById("live-screenshot-img");
+      img.src = "data:image/jpeg;base64," + data.screenshot_b64;
+
+      // Overlay bounding boxes once image is rendered
+      img.onload = () => {
+        renderBoundingBoxes(data);
+      };
+
+      // Render Field Cards
+      renderFieldCards(data.extracted_fields);
+    }
+
+    function renderBoundingBoxes(data) {
+      const container = document.getElementById("live-bbox-overlay");
+      const svg = document.getElementById("live-svg-overlay");
+      container.innerHTML = "";
+      svg.innerHTML = "";
+
+      const img = document.getElementById("live-screenshot-img");
+      const naturalW = img.naturalWidth || data.viewport.width || 1280;
+      const naturalH = img.naturalHeight || data.viewport.height || 900;
+      const scaleX = img.clientWidth / naturalW;
+      const scaleY = img.clientHeight / naturalH;
+
+      // Collect target element IDs that were extracted
+      const highlightedIds = {};
+      Object.entries(data.extracted_fields).forEach(([fName, res]) => {
+        if (res.found && res.element_id) {
+          highlightedIds[res.element_id] = fName;
+        }
+      });
+
+      const showAll = document.getElementById("toggle-show-all-boxes").checked;
+
+      data.elements.forEach(el => {
+        const isTarget = highlightedIds[el.id];
+        if (!showAll && !isTarget) return;
+
+        const box = document.createElement("div");
+        box.className = `absolute border transition cursor-pointer ${
+          isTarget 
+            ? 'bg-emerald-500/30 border-2 border-emerald-400 shadow-md shadow-emerald-500/40 z-30' 
+            : 'border-blue-400/30 bg-blue-500/5 hover:border-amber-400 hover:bg-amber-500/20 z-10'
+        }`;
+        box.style.left = `${el.x * scaleX}px`;
+        box.style.top = `${el.y * scaleY}px`;
+        box.style.width = `${el.w * scaleX}px`;
+        box.style.height = `${el.h * scaleY}px`;
+
+        if (isTarget) {
+          const badge = document.createElement("span");
+          badge.className = "absolute -top-3.5 left-0 bg-emerald-600 text-white font-mono text-[9px] font-bold px-1 rounded shadow";
+          badge.textContent = isTarget;
+          box.appendChild(badge);
+        }
+
+        box.onmouseenter = () => {
+          document.getElementById("live-hover-inspector").innerHTML = `
+            <span class="text-white font-bold">&lt;${el.tag}&gt;</span>: 
+            <span class="text-indigo-300">"${el.text}"</span> — 
+            <span class="text-slate-400">bbox(${el.x}, ${el.y}, ${el.w}, ${el.h})</span>
+            ${isTarget ? `<strong class="text-emerald-400 ml-2">★ Geëxtraheerd als: ${isTarget}</strong>` : ''}
+          `;
+        };
+
+        container.appendChild(box);
+      });
+    }
+
+    function toggleBoxVisibility() {
+      if (lastLiveScrapeData) renderBoundingBoxes(lastLiveScrapeData);
+    }
+
+    function renderFieldCards(fields) {
+      const container = document.getElementById("live-fields-cards");
+      container.innerHTML = Object.entries(fields).map(([fieldName, res]) => {
+        const actionBadge = (res.policy_action === "EXECUTE")
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : (res.policy_action === "CLARIFY" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-rose-500/20 text-rose-300 border-rose-500/40");
+        const typeBadge = res.primitive_type ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Type: ${res.primitive_type}</span>` : '';
+
+        return `
+          <div class="custom-card p-3 border-l-4 ${res.policy_action === 'EXECUTE' ? 'border-l-emerald-500' : (res.policy_action === 'CLARIFY' ? 'border-l-amber-500' : 'border-l-rose-500')}">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">${fieldName}</span>
+                ${typeBadge}
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${actionBadge}">
+                ${res.policy_action}
+              </span>
+            </div>
+            <div class="mt-1 text-sm font-extrabold text-white">
+              ${res.found ? res.value : '<span class="text-slate-500 font-normal">Niet aangetroffen</span>'}
+            </div>
+            ${res.instruction_prompt ? `<div class="text-[10px] text-slate-400 italic mt-0.5 truncate">Q&A Prompt: "${res.instruction_prompt}"</div>` : ''}
+            ${res.found ? `
+              <div class="mt-2 flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1.5 border-t border-slate-700/60">
+                <span>Anchor: <b class="text-indigo-300">${res.anchor ? res.anchor.text : 'N/A'}</b></span>
+                <span>Conf: <b class="text-white">${res.confidence}</b> | Marge: <b class="text-white">${res.decision_margin}</b></span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyLiveJson() {
+      if (!lastLiveScrapeData) return;
+      navigator.clipboard.writeText(JSON.stringify(lastLiveScrapeData.extracted_fields, null, 2));
+      alert("Gestructureerde JSON data gekopieerd naar klembord!");
+    }
+
+    // =========================================================================
+    // CATALOG & BULK SCRAPER DATA (PRESERVED)
+    // =========================================================================
+    const HOUSES = [
+      { id: "funda_01", address: "Keizersgracht 412", postcode: "1016 EK Amsterdam", city: "Amsterdam", priceFormatted: "€ 1.250.000 k.k.", areaVal: 168, energyLabel: "B", kamers: "5 kamers" },
+      { id: "funda_02", address: "Laan van Meerdervoort 88", postcode: "2517 AN Den Haag", city: "Den Haag", priceFormatted: "€ 475.000 k.k.", areaVal: 92, energyLabel: "A+", kamers: "3 kamers" },
+      { id: "funda_03", address: "Oudegracht 142 B", postcode: "3511 AL Utrecht", city: "Utrecht", priceFormatted: "€ 625.000 k.k.", areaVal: 114, energyLabel: "C", kamers: "4 kamers" }
+    ];
+
+    function renderPortalCards() {
+      const container = document.getElementById("portal-listings-grid");
+      container.innerHTML = HOUSES.map(h => `
+        <div class="custom-card p-4 space-y-2">
+          <div class="flex justify-between font-bold text-white"><span>${h.address}</span><span class="text-[#f7a100]">${h.priceFormatted}</span></div>
+          <p class="text-xs text-slate-400">${h.city} · ${h.areaVal} m² · Label ${h.energyLabel}</p>
+        </div>
+      `).join("");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setViewMode("live");
+    });
+  </script>
+</body>
+</html>

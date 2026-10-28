@@ -1,0 +1,72 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h02_sgc_v2",
+  "prepared_at": "2026-10-25T00:55:00+00:00",
+  "interpreter": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.19.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "gliner2": "local snapshot in .cache/genui-gliner-deps/gliner2"
+  },
+  "models": [
+    {
+      "role": "candidate_extractor",
+      "model_id": ".cache/genui-models/gliner2.5-multi-v1",
+      "architecture": "boundary",
+      "weights_file": ".cache/genui-models/gliner2.5-multi-v1/model.safetensors",
+      "weights_size_bytes": 1149461028,
+      "weights_sha256": "c1ff4ec0bc00031c15530b8f3c33d3677f27949e6a0cb52e1247a6224b6c5395",
+      "device": "cuda:0",
+      "dtype": "float32",
+      "api_signature": "extract_entities(text: str, entity_types: dict, include_confidence: bool, include_spans: bool) -> dict",
+      "boundary_logits_exposed": false
+    },
+    {
+      "role": "embedding_backbone",
+      "model_id": "google/embeddinggemma-2",
+      "local_cache_dir": "~/.cache/huggingface/hub/models--google--embeddinggemma-2",
+      "dimensions": 256,
+      "device": "cuda:0",
+      "dtype": "bfloat16",
+      "api_signature": "embed(texts: Sequence[str], role: str) -> List[List[float]]",
+      "weights_frozen": true
+    }
+  ],
+  "datasets": [
+    {
+      "name": "procurement_multi_vendor_pricing_v2",
+      "origin": "disjoint_vendor_and_template_families",
+      "num_documents": 140,
+      "domains": [
+        "industrial_hardware_tools",
+        "enterprise_tech_hardware",
+        "logistics_packaging_freight",
+        "facilities_cleaning_consumables",
+        "medical_lab_diagnostics"
+      ],
+      "split_strategy": "stratified_vendor_and_template_temporal_leak_free"
+    }
+  ],
+  "write_paths": {
+    "track_dir": "research/track1_v2/h02_sgc_v2",
+    "cache_dir": ".cache/research-track1/h02_sgc_v2"
+  },
+  "baseline_audit": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "all_matched": true,
+    "deviations": []
+  },
+  "microtest": {
+    "verified": true,
+    "extractor_functional": true,
+    "embedding_functional": true,
+    "gold_labels_isolated_from_input": true,
+    "silent_fallback_prohibited": true
+  }
+}

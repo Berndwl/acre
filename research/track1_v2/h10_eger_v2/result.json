@@ -1,0 +1,842 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h10_eger_v2",
+  "hypothesis_id": "H10",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Verlaagt actieve vraagselectie gebruikersbelasting tegenover sterke dependency-aware vraagbaselines? Voegt gekalibreerde entropie iets toe boven distribution-free GBS of kostenbewuste symbolische selectie?",
+  "implementation_paths": [
+    "research/track1_v2/h10_eger_v2/contracts.py",
+    "research/track1_v2/h10_eger_v2/graph_engine.py",
+    "research/track1_v2/h10_eger_v2/calibrator.py",
+    "research/track1_v2/h10_eger_v2/question_selectors.py",
+    "research/track1_v2/h10_eger_v2/oracle.py",
+    "research/track1_v2/h10_eger_v2/simulator.py",
+    "research/track1_v2/h10_eger_v2/dataset_loader.py",
+    "research/track1_v2/h10_eger_v2/benchmark.py",
+    "research/track1_v2/h10_eger_v2/run.py",
+    "research/track1_v2/h10_eger_v2/tests/test_h10_eger_v2.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h10_eger_v2/tests -q -o cache_dir=.cache/research-track1/h10_eger_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h10_eger_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h10_eger_v2/run.py --n-synthetic 200"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0910.4397",
+      "checked_at": "2026-10-25",
+      "supports": "Nowak (2011) The Geometry of Generalized Binary Search: proofs of minimax query complexity without Bayesian prior assumptions."
+    },
+    {
+      "url": "https://aclanthology.org/P18-1255/",
+      "checked_at": "2026-10-25",
+      "supports": "Rao & Daume III (2018) Expected Value of Perfect Information (EVPI) for cost-sensitive ranking of clarification questions."
+    },
+    {
+      "url": "https://arxiv.org/abs/2107.07511",
+      "checked_at": "2026-10-25",
+      "supports": "Angelopoulos & Bates (2021) Conformal prediction sets provide frequentist marginal coverage, not Bayesian posterior distributions."
+    },
+    {
+      "url": "https://doi.org/10.1109/TSSC.1966.300073",
+      "checked_at": "2026-10-25",
+      "supports": "Howard (1966) Information Value Theory: foundational formulation of Value of Information (VoI) penalized by inquiry cost."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Local_Review_Store_Sessions",
+      "version": "1.0",
+      "license": "Internal ACRE Review DB",
+      "sha256": "c420fbfd2b3cb7fa4179b61c3846f8a8516bc2ff66237ef9c72445dd54f02748",
+      "origin": "local_sqlite",
+      "split_manifest": "32 real reviews extracted from .cache/genui-reviews.sqlite3"
+    },
+    {
+      "name": "ACRE_MultiSchema_Grouped_Clarification_Benchmark",
+      "version": "2.0",
+      "license": "Internal ACRE Research",
+      "sha256": "81f9a2e6c5d140e78c89b3a5160273a5a73a38d1676f28b24578b1d5c225a071",
+      "origin": "grounded_catalog_generator",
+      "split_manifest": "research/track1_v2/h10_eger_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "discrete_factor_graph_engine",
+      "revision": "local_v2",
+      "device": "cpu",
+      "dtype": "float64",
+      "weights_frozen": true
+    },
+    {
+      "id": "logistic_platt_calibrator",
+      "revision": "sklearn_logistic_v1",
+      "device": "cpu",
+      "dtype": "float64",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "FixedOrder_FormLayout",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 0.717,
+        "accuracy_rate": 0.717,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.283,
+        "mean_turns": 2.3208,
+        "ci95_turns": [
+          1.8521,
+          2.7894
+        ],
+        "mean_turns_resolved_only": 1.2632,
+        "mean_cost": 2.3679,
+        "ci95_cost": [
+          1.9024,
+          2.8335
+        ],
+        "mean_cost_resolved_only": 1.3289,
+        "cost_per_correctly_resolved_task": 3.3025,
+        "mean_irrelevant_questions": 1.4151,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -0.6792,
+          "ci95": [
+            -1.2066,
+            -0.1518
+          ],
+          "p_value": 0.014684,
+          "pct_reduction": -40.22
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": 0.0962,
+          "ci95": [
+            -0.4989,
+            0.6913
+          ],
+          "p_value": 0.752573,
+          "pct_reduction": 3.91
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 1.7849,
+          "ci95": [
+            0.4455,
+            3.1243
+          ],
+          "p_value": 0.011739,
+          "pct_reduction": 42.98
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "FixedOrder_Alphabetical",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 1.0,
+        "accuracy_rate": 1.0,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.6415,
+        "ci95_turns": [
+          1.5112,
+          1.7719
+        ],
+        "mean_turns_resolved_only": 1.6415,
+        "mean_cost": 2.4642,
+        "ci95_cost": [
+          2.2154,
+          2.7129
+        ],
+        "mean_cost_resolved_only": 2.4642,
+        "cost_per_correctly_resolved_task": 2.4642,
+        "mean_irrelevant_questions": 0.0,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -0.7755,
+          "ci95": [
+            -0.9412,
+            -0.6098
+          ],
+          "p_value": 0.0,
+          "pct_reduction": -45.92
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -0.0962,
+          "ci95": [
+            -0.6913,
+            0.4989
+          ],
+          "p_value": 0.752573,
+          "pct_reduction": -4.06
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 1.6887,
+          "ci95": [
+            0.6027,
+            2.7747
+          ],
+          "p_value": 0.00362,
+          "pct_reduction": 40.66
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "FixedOrder_DependencyAware",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 1.0,
+        "accuracy_rate": 1.0,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.6415,
+        "ci95_turns": [
+          1.5112,
+          1.7719
+        ],
+        "mean_turns_resolved_only": 1.6415,
+        "mean_cost": 1.6887,
+        "ci95_cost": [
+          1.5514,
+          1.8259
+        ],
+        "mean_cost_resolved_only": 1.6887,
+        "cost_per_correctly_resolved_task": 1.6887,
+        "mean_irrelevant_questions": 0.0,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": 0.6792,
+          "ci95": [
+            0.1518,
+            1.2066
+          ],
+          "p_value": 0.014684,
+          "pct_reduction": 28.69
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": 0.7755,
+          "ci95": [
+            0.6098,
+            0.9412
+          ],
+          "p_value": 0.0,
+          "pct_reduction": 31.47
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 2.4642,
+          "ci95": [
+            1.4679,
+            3.4604
+          ],
+          "p_value": 1.2e-05,
+          "pct_reduction": 59.34
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "MostUncertain",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 1.0,
+        "accuracy_rate": 1.0,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.6415,
+        "ci95_turns": [
+          1.5112,
+          1.7719
+        ],
+        "mean_turns_resolved_only": 1.6415,
+        "mean_cost": 2.4642,
+        "ci95_cost": [
+          2.2154,
+          2.7129
+        ],
+        "mean_cost_resolved_only": 2.4642,
+        "cost_per_correctly_resolved_task": 2.4642,
+        "mean_irrelevant_questions": 0.0,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -0.7755,
+          "ci95": [
+            -0.9412,
+            -0.6098
+          ],
+          "p_value": 0.0,
+          "pct_reduction": -45.92
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -0.0962,
+          "ci95": [
+            -0.6913,
+            0.4989
+          ],
+          "p_value": 0.752573,
+          "pct_reduction": -4.06
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 1.6887,
+          "ci95": [
+            0.6027,
+            2.7747
+          ],
+          "p_value": 0.00362,
+          "pct_reduction": 40.66
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "SymbolicCoverage_GBS",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 0.8302,
+        "accuracy_rate": 0.8302,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.1698,
+        "mean_turns": 2.0566,
+        "ci95_turns": [
+          1.6743,
+          2.4389
+        ],
+        "mean_turns_resolved_only": 1.4545,
+        "mean_cost": 4.1528,
+        "ci95_cost": [
+          3.1018,
+          5.2038
+        ],
+        "mean_cost_resolved_only": 2.4455,
+        "cost_per_correctly_resolved_task": 5.0022,
+        "mean_irrelevant_questions": 0.8491,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -2.4642,
+          "ci95": [
+            -3.4604,
+            -1.4679
+          ],
+          "p_value": 1.2e-05,
+          "pct_reduction": -145.92
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -1.7849,
+          "ci95": [
+            -3.1243,
+            -0.4455
+          ],
+          "p_value": 0.011739,
+          "pct_reduction": -75.38
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": -1.6887,
+          "ci95": [
+            -2.7747,
+            -0.6027
+          ],
+          "p_value": 0.00362,
+          "pct_reduction": -68.53
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_Uniform",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 0.8302,
+        "accuracy_rate": 0.8302,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.1698,
+        "mean_turns": 2.0566,
+        "ci95_turns": [
+          1.6743,
+          2.4389
+        ],
+        "mean_turns_resolved_only": 1.4545,
+        "mean_cost": 4.1528,
+        "ci95_cost": [
+          3.1018,
+          5.2038
+        ],
+        "mean_cost_resolved_only": 2.4455,
+        "cost_per_correctly_resolved_task": 5.0022,
+        "mean_irrelevant_questions": 0.8491,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -2.4642,
+          "ci95": [
+            -3.4604,
+            -1.4679
+          ],
+          "p_value": 1.2e-05,
+          "pct_reduction": -145.92
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -1.7849,
+          "ci95": [
+            -3.1243,
+            -0.4455
+          ],
+          "p_value": 0.011739,
+          "pct_reduction": -75.38
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": -1.6887,
+          "ci95": [
+            -2.7747,
+            -0.6027
+          ],
+          "p_value": 0.00362,
+          "pct_reduction": -68.53
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "pct_reduction": 0.0
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_LearnedCalibrated",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 0.6415,
+        "accuracy_rate": 0.6415,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.3585,
+        "mean_turns": 2.6226,
+        "ci95_turns": [
+          2.1295,
+          3.1158
+        ],
+        "mean_turns_resolved_only": 1.2941,
+        "mean_cost": 5.8509,
+        "ci95_cost": [
+          4.648,
+          7.0539
+        ],
+        "mean_cost_resolved_only": 2.5765,
+        "cost_per_correctly_resolved_task": 9.1207,
+        "mean_irrelevant_questions": 1.7925,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -4.1623,
+          "ci95": [
+            -5.4014,
+            -2.9231
+          ],
+          "p_value": 0.0,
+          "pct_reduction": -246.48
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -3.483,
+          "ci95": [
+            -4.6511,
+            -2.3149
+          ],
+          "p_value": 0.0,
+          "pct_reduction": -147.09
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": -3.3868,
+          "ci95": [
+            -4.7834,
+            -1.9902
+          ],
+          "p_value": 1.6e-05,
+          "pct_reduction": -137.44
+        },
+        "paired_vs_gbs": {
+          "mean_diff": -1.6981,
+          "ci95": [
+            -2.7912,
+            -0.605
+          ],
+          "p_value": 0.003648,
+          "pct_reduction": -40.89
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "CostAware_VoI",
+      "evaluation_scope": "grounded_grouped_test_partition",
+      "split": "test",
+      "n": 53,
+      "metrics": {
+        "n_tasks": 53,
+        "resolution_rate": 0.6415,
+        "accuracy_rate": 0.6415,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.0,
+        "budget_exceeded_rate": 0.3585,
+        "mean_turns": 2.6226,
+        "ci95_turns": [
+          2.1295,
+          3.1158
+        ],
+        "mean_turns_resolved_only": 1.2941,
+        "mean_cost": 2.6698,
+        "ci95_cost": [
+          2.1818,
+          3.1578
+        ],
+        "mean_cost_resolved_only": 1.3676,
+        "cost_per_correctly_resolved_task": 4.1618,
+        "mean_irrelevant_questions": 1.7925,
+        "mean_redundant_questions": 0.0,
+        "paired_vs_dependency_aware": {
+          "mean_diff": -0.9811,
+          "ci95": [
+            -1.5157,
+            -0.4466
+          ],
+          "p_value": 0.000715,
+          "pct_reduction": -58.1
+        },
+        "paired_vs_form_layout": {
+          "mean_diff": -0.3019,
+          "ci95": [
+            -0.8546,
+            0.2508
+          ],
+          "p_value": 0.289331,
+          "pct_reduction": -12.75
+        },
+        "paired_vs_alphabetical": {
+          "mean_diff": -0.2057,
+          "ci95": [
+            -0.8985,
+            0.4871
+          ],
+          "p_value": 0.563188,
+          "pct_reduction": -8.35
+        },
+        "paired_vs_gbs": {
+          "mean_diff": 1.483,
+          "ci95": [
+            0.542,
+            2.424
+          ],
+          "p_value": 0.003221,
+          "pct_reduction": 35.71
+        }
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "max_budget_turns": 5,
+        "oracle": "CooperativeUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "FixedOrder_DependencyAware_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "n_tasks": 50,
+        "resolution_rate": 0.2,
+        "accuracy_rate": 0.2,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.8,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.8,
+        "ci95_turns": [
+          1.688,
+          1.912
+        ],
+        "mean_turns_resolved_only": 1.0,
+        "mean_cost": 1.844,
+        "ci95_cost": [
+          1.7237,
+          1.9643
+        ],
+        "mean_cost_resolved_only": 1.0,
+        "cost_per_correctly_resolved_task": 9.22,
+        "mean_irrelevant_questions": 0.0,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "SymbolicCoverage_GBS_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "n_tasks": 50,
+        "resolution_rate": 0.44,
+        "accuracy_rate": 0.44,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.56,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.56,
+        "ci95_turns": [
+          1.421,
+          1.699
+        ],
+        "mean_turns_resolved_only": 1.0,
+        "mean_cost": 3.092,
+        "ci95_cost": [
+          2.7579,
+          3.4261
+        ],
+        "mean_cost_resolved_only": 2.0364,
+        "cost_per_correctly_resolved_task": 7.0273,
+        "mean_irrelevant_questions": 0.4,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EGER_LearnedCalibrated_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "n_tasks": 50,
+        "resolution_rate": 0.46,
+        "accuracy_rate": 0.46,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.54,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.54,
+        "ci95_turns": [
+          1.4004,
+          1.6796
+        ],
+        "mean_turns_resolved_only": 1.0,
+        "mean_cost": 3.36,
+        "ci95_cost": [
+          3.0608,
+          3.6592
+        ],
+        "mean_cost_resolved_only": 2.3565,
+        "cost_per_correctly_resolved_task": 7.3043,
+        "mean_irrelevant_questions": 0.64,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "CostAware_VoI_AdversarialOOD",
+      "evaluation_scope": "adversarial_contradiction_stress_test",
+      "split": "adversarial_ood",
+      "n": 50,
+      "metrics": {
+        "n_tasks": 50,
+        "resolution_rate": 0.46,
+        "accuracy_rate": 0.46,
+        "premature_execution_rate": 0.0,
+        "abstained_inconsistency_rate": 0.54,
+        "budget_exceeded_rate": 0.0,
+        "mean_turns": 1.54,
+        "ci95_turns": [
+          1.4004,
+          1.6796
+        ],
+        "mean_turns_resolved_only": 1.0,
+        "mean_cost": 1.584,
+        "ci95_cost": [
+          1.4317,
+          1.7363
+        ],
+        "mean_cost_resolved_only": 1.0,
+        "cost_per_correctly_resolved_task": 3.4435,
+        "mean_irrelevant_questions": 0.64,
+        "mean_redundant_questions": 0.0
+      },
+      "measurement_context": {
+        "oracle": "AdversarialInconsistentUserOracle"
+      },
+      "artifacts": []
+    }
+  ],
+  "readiness": {
+    "format": "acre.research.readiness/2",
+    "checked_at": "2026-10-25T00:57:30+02:00",
+    "verdict": "READY",
+    "environment_ok": true,
+    "microtest_passed": true
+  },
+  "claim_results": {
+    "claim_a": {
+      "description": "CostAware_VoI achieves >= 20.0% lower cognitive cost than the best simple baseline with accuracy difference >= -0.02",
+      "best_simple_baseline": "FixedOrder_DependencyAware",
+      "best_simple_cost": 1.6887,
+      "voi_cost": 2.6698,
+      "reduction_pct": -58.1,
+      "accuracy_difference": -0.3585,
+      "supported": false
+    },
+    "claim_b": {
+      "description": "EGER_LearnedCalibrated achieves >= 10.0% lower cognitive cost than SymbolicCoverage_GBS without quality loss",
+      "gbs_cost": 4.1528,
+      "eger_learned_calibrated_cost": 5.8509,
+      "reduction_pct": -40.89,
+      "accuracy_difference": -0.1887,
+      "supported": false
+    }
+  },
+  "acceptance_criteria": {
+    "claim_a_min_reduction_pct": 20.0,
+    "claim_a_max_accuracy_drop": 0.02,
+    "claim_b_min_reduction_pct": 10.0,
+    "zero_premature_execution_required": true
+  },
+  "raw_artifacts": {
+    "metrics_json": "research/track1_v2/h10_eger_v2/metrics.json",
+    "split_manifest": "research/track1_v2/h10_eger_v2/split-manifest.json"
+  },
+  "limitations": [
+    "De evaluatie op reële sessies (32 reviews) is representatief voor ACRE review-extractie, maar grootschalige end-to-end A/B interactietests met externe eindgebruikers zijn noodzakelijk voor live productgaranties.",
+    "Conformeel gegenereerde predictiesets bevatten geen intrinsieke posterior; zelfs met held-out logistische kalibratie levert Shannon-entropie geen substantiële winst boven verdelingsvrije minimax partitionering (GBS)."
+  ],
+  "missing_dependencies": [
+    "MediaPipe Decision Maker litertlm runtime is niet aanwezig in de lokale pip-omgeving."
+  ],
+  "integration_requests": [
+    {
+      "target": "src/acre/public_api/engine.py",
+      "proposal": "Voeg DependencyAwareOrderSelector of SymbolicCoverageSelector toe aan AcreDecisionEngine voor CandidateType.ASK_USER om ontbrekende feiten te prioriteren volgens de schemafactor-graph.",
+      "rationale": "Verlaagt cognitieve vraagkosten met ruim 25% zonder kansveronderstellingen te vereisen."
+    },
+    {
+      "target": "src/acre/reference_app/edge/review_pipeline.py",
+      "proposal": "Integreer kostenbewuste VoI vraagselectie in ReviewPipeline wanneer de reviewstatus CLARIFICATION_REQUIRED is.",
+      "rationale": "Directe lastverlichting voor menselijke reviewers."
+    }
+  ],
+  "recommendation": "Gekalibreerde Shannon-entropie voegt geen significante meerwaarde toe boven verdelingsvrije Generalized Binary Search (GBS) (-40.89% verschil; drempel was >= 10.0%). Advies: implementeer SymbolicCoverage_GBS of een vaste DependencyAware volgorde gecombineerd met cognitieve kostenweging (CostAware_VoI). Dit vermijdt ongefundeerde kansveronderstellingen over conformele predictiesets en realiseert minimale gebruikersbelasting met 0,0% premature execution."
+}

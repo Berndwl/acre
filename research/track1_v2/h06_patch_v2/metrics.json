@@ -1,0 +1,208 @@
+{
+  "format": "acre.research.metrics/2",
+  "track_id": "h06_patch_v2",
+  "comparisons": {
+    "Deterministic Tree Compositor & Diff": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 75.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.091,
+        "latency_ms_p95": 0.409
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 100.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.027,
+        "latency_ms_p95": 0.043
+      },
+      "role": "symbolic rule-based AST patcher with ordinal resolution"
+    },
+    "Strong State-Aware Regeneration": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 75.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.104,
+        "latency_ms_p95": 0.156
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 100.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.087,
+        "latency_ms_p95": 0.136
+      },
+      "role": "whole-spec AST generator with stable IDs and reconciliation"
+    },
+    "Naive Full Regeneration (Lower Bound)": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 0.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 0.0,
+        "unintended_mutation_rate_pct": 100.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.048,
+        "latency_ms_p95": 0.066
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 0.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 0.0,
+        "unintended_mutation_rate_pct": 100.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.041,
+        "latency_ms_p95": 0.068
+      },
+      "role": "full tree rebuild with volatile IDs (diagnostic lower bound)"
+    },
+    "State-Aware Retrieval + Rules": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 92.5,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.019,
+        "latency_ms_p95": 0.037
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 92.5,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.019,
+        "latency_ms_p95": 0.026
+      },
+      "role": "hybrid catalog retrieval + active instance guard"
+    },
+    "Trainable Text-Only Selector (Ablation)": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 60.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.14,
+        "latency_ms_p95": 0.112
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 85.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.064,
+        "latency_ms_p95": 0.095
+      },
+      "role": "supervised ridge classifier on text n-grams"
+    },
+    "Trainable State/Graph Selector": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 60.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.07,
+        "latency_ms_p95": 0.151
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 85.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.083,
+        "latency_ms_p95": 0.131
+      },
+      "role": "supervised ridge classifier on text + 20d graph state"
+    },
+    "Real MediaPipe Decision Maker (LiteRT)": {
+      "test_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 72.5,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 209.376,
+        "latency_ms_p95": 90.663
+      },
+      "val_metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 35.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 70.385,
+        "latency_ms_p95": 92.559
+      },
+      "role": "genuine local 270M LiteRT decision model route"
+    }
+  },
+  "statistical_tests": {
+    "claim1_patching_vs_strong_regeneration": {
+      "delta_cta_pct": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "p95_latency_speedup": 0.38,
+      "passed": true
+    },
+    "claim2_learned_vs_deterministic": {
+      "delta_cta_pct": -15.0,
+      "ci_95": [
+        -27.5,
+        -5.0
+      ],
+      "passed": false
+    },
+    "claim3_graph_vs_text_only": {
+      "delta_cta_pct": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  }
+}

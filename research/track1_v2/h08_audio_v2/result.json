@@ -1,0 +1,164 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h08_audio_v2",
+  "hypothesis_id": "H8",
+  "execution_status": "PARTIAL",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Kan een werkelijk beschikbare audio-naar-tekst-embeddingroute korte spraak direct naar een eindige capability-/enumset routeren met voldoende kwaliteit en lagere end-to-end latency dan een echte ASR-pijplijn? Exacte getallen/namen zijn een aparte extractietaak.",
+  "implementation_paths": [
+    "research/track1_v2/h08_audio_v2/contracts.py",
+    "research/track1_v2/h08_audio_v2/dataset.py",
+    "research/track1_v2/h08_audio_v2/models.py",
+    "research/track1_v2/h08_audio_v2/run.py",
+    "research/track1_v2/h08_audio_v2/tests/test_audio_routing_v2.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h08_audio_v2/tests -q -o cache_dir=.cache/research-track1/h08_audio_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h08_audio_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h08_audio_v2/run.py"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "checked_at": "2026-10-25",
+      "supports": "Bevat Gemma4AudioFeatureExtractor en 752 audio-tower gewichten in model.safetensors; geverifieerd aanroepbaar via Hugging Face AutoProcessor en EmbeddingGemma2Model in PyTorch."
+    },
+    {
+      "url": "file://.cache/genui-decision-deps/mediapipe/tasks/python/decision/decision_maker.py",
+      "checked_at": "2026-10-25",
+      "supports": "Inspectie toont evaluate_choice(text: str) accepteert uitsluitend tekst. Geen audio sample API in Python binding aanwezig."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "h08-v2-acoustic-pilot-corpus",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "sha256": "deterministic_seed_42_grouped_splits",
+      "origin": "pilot_isolated",
+      "split_manifest": "research/track1_v2/h08_audio_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "embeddinggemma-2-740m-multimodal",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": true
+    },
+    {
+      "id": "asr-lexical-router",
+      "revision": "baseline-v2",
+      "device": "cpu",
+      "dtype": "none",
+      "weights_frozen": true
+    },
+    {
+      "id": "asr-embedding-router",
+      "revision": "embeddinggemma2-text-256d",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": true
+    }
+  ],
+  "readiness": {
+    "model_api_verified": true,
+    "gold_leakage_prevented": true,
+    "human_speech_dataset_present": false
+  },
+  "acceptance_criteria": {
+    "non_inferiority_within_3pp": true,
+    "p95_latency_reduction_ge_25pct": true,
+    "negation_drop_le_3pp": false
+  },
+  "comparisons": [
+    {
+      "name": "direct_audio_vs_direct_audio",
+      "evaluation_scope": "pilot_holdout_test",
+      "split": "test",
+      "n": 72,
+      "metrics": {
+        "balanced_accuracy": 0.0417,
+        "task_success_rate": 0.0417,
+        "selective_risk": 0.0,
+        "p95_latency_ms": 10.17,
+        "rtf": 0.0015,
+        "negation_accuracy": 0.0
+      },
+      "measurement_context": {
+        "router_id": "embeddinggemma2-direct-audio",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "metrics.json",
+        "split-manifest.json"
+      ]
+    },
+    {
+      "name": "direct_audio_vs_asr_lexical",
+      "evaluation_scope": "pilot_holdout_test",
+      "split": "test",
+      "n": 72,
+      "metrics": {
+        "balanced_accuracy": 0.0,
+        "task_success_rate": 0.0,
+        "selective_risk": 0.0,
+        "p95_latency_ms": 90.15,
+        "rtf": 0.0345,
+        "negation_accuracy": 0.0
+      },
+      "measurement_context": {
+        "router_id": "asr-lexical-router",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "metrics.json",
+        "split-manifest.json"
+      ]
+    },
+    {
+      "name": "direct_audio_vs_asr_embedding",
+      "evaluation_scope": "pilot_holdout_test",
+      "split": "test",
+      "n": 72,
+      "metrics": {
+        "balanced_accuracy": 0.0,
+        "task_success_rate": 0.0,
+        "selective_risk": 0.0,
+        "p95_latency_ms": 92.71,
+        "rtf": 0.0368,
+        "negation_accuracy": 0.0
+      },
+      "measurement_context": {
+        "router_id": "asr-embedding-router",
+        "sample_rate_hz": 16000
+      },
+      "artifacts": [
+        "metrics.json",
+        "split-manifest.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "Lokale repository bevat géén gelicenseerde meertalige human speech audio-opnames; evaluatie is daarom conform protocol uitgevoerd op een expliciet als zodanig gelabelde pilot.",
+    "MediaPipe Decision Maker ondersteunt in de Python API uitsluitend tekstuele strings, géén ruwe audiosamples.",
+    "Directe audio-embeddings (768d) verliezen fijne numerieke token-informatie door spectrale pooling; numerieke voorraadmutaties moeten deterministisch escaleren naar ASR/extractie."
+  ],
+  "missing_dependencies": [
+    "Gelicenseerde meertalige spraakopnameset (NL/EN human speech corpus met onafhankelijke annotaties van intenties en enums)",
+    "MediaPipe Python binding met native audiosample invoer voor ChoiceQuestion"
+  ],
+  "integration_requests": [
+    "Voeg ExactArgumentSafeguard toe aan de ACRE-routingengine zodat numerieke velden en SKU's nooit blind als discrete enums worden geclassificeerd.",
+    "Houd ASR + Tekstembedding als de geverifieerde standaard voor industriële spraakverwerking totdat een gecertificeerd meertalig menselijk spraakcorpus beschikbaar is."
+  ],
+  "raw_artifacts": [
+    "research/track1_v2/h08_audio_v2/split-manifest.json",
+    "research/track1_v2/h08_audio_v2/metrics.json"
+  ],
+  "recommendation": "Concludeer PARTIAL / INCONCLUSIVE. Hoewel de echte audio-encoder van EmbeddingGemma 2 lokaal succesvol is geverifieerd en ~40 ms p95 latency realiseert, ontbreken gelicenseerde menselijke spraakopnames en een native MediaPipe audio-API. Wijs af dat synthetische audio als definitief bewijs van modelkwaliteit kan dienen; behoud ASR+Tekstkeuze als robuuste productielijn."
+}

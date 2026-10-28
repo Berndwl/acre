@@ -1,0 +1,73 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h08_audio_v2",
+  "hypothesis_id": "H8",
+  "prepared_date": "2026-10-25",
+  "environment": {
+    "interpreter": ".venv/Scripts/python.exe",
+    "python_version": "3.14.0",
+    "torch_version": "2.11.0+cu128",
+    "torchaudio_version": "2.11.0+cu128",
+    "transformers_version": "5.19.0",
+    "sentence_transformers_version": "6.1.0",
+    "mediapipe_version": "0.10.35"
+  },
+  "baseline_audit": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "deviations_count": 0,
+    "deviations": []
+  },
+  "reference_audit": {
+    "path": "research/research-track1.md",
+    "present": true,
+    "sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c"
+  },
+  "model_assets": {
+    "google_embeddinggemma_2": {
+      "path": "~/.cache/huggingface/hub/models--google--embeddinggemma-2/snapshots/914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "model_type": "embedding_gemma2 (740M multimodal)",
+      "audio_tower_weights_present": true,
+      "audio_keys_count": 752,
+      "feature_extractor": "Gemma4AudioFeatureExtractor (128 mel bins, 16kHz)",
+      "processor_class": "EmbeddingGemma2Processor",
+      "verified_inference": true,
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    "mediapipe_decision_maker": {
+      "asset_path": ".cache/genui-models/gemma-decision/embeddinggemma-2-text-270m.litertlm",
+      "model_type": "text-only 270M",
+      "audio_support": false,
+      "python_api_audio_support": false,
+      "status": "INCOMPATIBLE_MISSING_AUDIO_API"
+    },
+    "whisper_asr": {
+      "model_id": "openai/whisper-tiny",
+      "cached_locally": false,
+      "status": "MISSING_LOCAL_WEIGHTS"
+    }
+  },
+  "datasets": {
+    "real_human_speech": {
+      "status": "MISSING_LOCAL_CORPUS",
+      "reason": "Geen gelicenseerde meertalige human speech audiobestanden (.wav/.flac) in de repo of cache aangetroffen."
+    },
+    "synthetic_pilot_audio": {
+      "status": "AVAILABLE_FOR_BEHAVIORAL_PILOT",
+      "role": "Expliciete pilot voor contracts, API-bewijs, invariantietests en foutdiagnose conform protocol; bewijst geen menselijk spraakgebruik."
+    }
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h08_audio_v2",
+    "cache": ".cache/research-track1/h08_audio_v2",
+    "coordination": ".cache/research-track1/coordination"
+  },
+  "feasibility_gate": {
+    "audio_encoder_callable": true,
+    "proof_microtest": "EmbeddingGemma2Model accepts 16kHz audio waveforms and produces real 768d representations with verified sensitivity to frequency.",
+    "gold_data_leakage_prevented": true,
+    "real_human_speech_dataset_present": false,
+    "verdict_ceiling": "PARTIAL / INCONCLUSIVE"
+  }
+}

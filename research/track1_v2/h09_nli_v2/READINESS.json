@@ -1,0 +1,81 @@
+{
+  "format": "acre.research.track-readiness/2",
+  "track_id": "h09_nli_v2",
+  "prepared_at": "2026-10-25T00:56:45+02:00",
+  "python_interpreter": "c:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+  "python_version": "3.14.5",
+  "platform": "Windows-11-AMD64",
+  "cuda_available": true,
+  "cuda_device_name": "NVIDIA GeForce RTX 5070 Ti",
+  "exclusive_write_directory": "research/track1_v2/h09_nli_v2/",
+  "exclusive_cache_directory": ".cache/research-track1/h09_nli_v2/",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_audit": {
+    "verified_all_selected_sources": true,
+    "deviations": []
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.19.0",
+    "sentence_transformers": "6.1.0",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "datasets": "3.2.0"
+  },
+  "models": [
+    {
+      "model_id": "cross-encoder/nli-deberta-v3-small",
+      "architecture": "DebertaV2ForSequenceClassification",
+      "task": "sequence-classification (Natural Language Inference)",
+      "num_labels": 3,
+      "id2label": {
+        "0": "contradiction",
+        "1": "entailment",
+        "2": "neutral"
+      },
+      "api_signature": "CrossEncoder.predict(sentences: Sequence[Tuple[str, str]]) -> np.ndarray",
+      "device": "cpu / cuda:0",
+      "dtype": "torch.float32",
+      "weights_source": "huggingface_hub_cache",
+      "is_real_nli_model": true,
+      "notes": "Verified genuine premise-hypothesis NLI classifier with pre-trained contradiction/entailment/neutral heads."
+    },
+    {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "architecture": "BertModel",
+      "task": "dense sentence embedding retrieval",
+      "dimension": 384,
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "weights_source": "huggingface_hub_cache",
+      "is_real_nli_model": false,
+      "notes": "Bi-encoder used for candidate retrieval and cosine baseline; cannot perform pair sequence cross-encoding directly without separate head."
+    },
+    {
+      "model_id": "fastino/GLiNER2.5-multi-Decide",
+      "architecture": "Gliner2ForSchemaExtraction / BoundaryExtractor",
+      "task": "token span extraction & schema/label classification",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "is_real_nli_model": false,
+      "notes": "Not an NLI pair cross-encoder. Empirically tested in v1 and confirmed to have an 84.4% missed conflict rate on NLI."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_h09_v2_conflict_ground_truth",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "storage_path": "research/track1_v2/h09_nli_v2/dataset.json",
+      "manifest_path": "research/track1_v2/h09_nli_v2/split-manifest.json",
+      "split_counts": {
+        "train": 40,
+        "dev": 20,
+        "test": 70
+      },
+      "adjudication_rules_defined": true,
+      "labels": ["ENTAILS", "CONTRADICTS", "TEMPORAL_UPDATE", "COMPLEMENTARY_UNIT", "UNKNOWN"]
+    }
+  ],
+  "readiness_status": "READY_FOR_EXPERIMENTATION"
+}

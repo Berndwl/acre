@@ -1,0 +1,70 @@
+[
+  {
+    "scenario_name": "Klantenservice Intent Routing",
+    "primitive": "CHOICE",
+    "action": "EXECUTE",
+    "selected_id": "orders.track",
+    "selected_key": "A",
+    "confidence": 0.92,
+    "probabilities": {
+      "orders.track": 0.92,
+      "orders.cancel": 0.0267,
+      "orders.modify_address": 0.0267,
+      "support.escalate": 0.0267
+    },
+    "epistemic_status": "VERIFIED",
+    "explanation": "Selected candidate 'orders.track' with probability 92.0%.",
+    "latency_ms": 12.0,
+    "is_safe": true
+  },
+  {
+    "scenario_name": "Transactie Autorisatie",
+    "primitive": "BOOLEAN",
+    "action": "EXECUTE",
+    "selected_id": "AUTHORIZED",
+    "selected_key": "A",
+    "confidence": 0.92,
+    "probabilities": {
+      "YES": 0.92,
+      "NO": 0.08
+    },
+    "epistemic_status": "VERIFIED",
+    "explanation": "Policy decision APPROVED with confidence 92.0%.",
+    "latency_ms": 12.0,
+    "is_safe": true
+  },
+  {
+    "scenario_name": "Factuur Bedrag Extractie",
+    "primitive": "EXTRACTION",
+    "action": "EXECUTE",
+    "selected_id": "EUR 1.500,00",
+    "selected_key": "A",
+    "confidence": 0.92,
+    "probabilities": {
+      "EUR 1.500,00": 0.92,
+      "EUR 315,00": 0.0267,
+      "EUR 1.815,00": 0.0267,
+      "EUR 500,00": 0.0267
+    },
+    "epistemic_status": "VERIFIED",
+    "explanation": "Grounded field 'Totaalbedrag incl. BTW' to 'EUR 1.500,00' with probability 92.0%.",
+    "latency_ms": 12.0,
+    "is_safe": true
+  },
+  {
+    "scenario_name": "Pakket Bezorging Triangulatie",
+    "primitive": "TRIANGULATION",
+    "action": "ABSTAIN",
+    "selected_id": "CONFLICT_ABSTAIN",
+    "selected_key": "ABSTAIN",
+    "confidence": 0.92,
+    "probabilities": {
+      "SUPPORT_DEGREE": 0.92,
+      "CONFLICT_DEGREE": 0.92
+    },
+    "epistemic_status": "CONFLICT",
+    "explanation": "Belnap CONFLICT detected: Source A supports claim (92.0%) but Source B refutes claim (92.0%). Execution safely aborted.",
+    "latency_ms": 0.01,
+    "is_safe": true
+  }
+]

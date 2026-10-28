@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>Sortable HTML Tables - Order Rows with Header Click</title>
+<link rel="canonical" href="https://htmltable.com/sortable/">
+<link rel="stylesheet" href="/codehighlight/doc/docs.css">
+<link rel="stylesheet" href="/codehighlight/lib/codemirror.css">
+<script src="https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202610200101/show_ads_impl.js" fetchpriority="high"></script><script src="/js/jscolor.min.js"></script>
+<script src="/visualeditor/tinymce.gzip.js"></script>
+<script src="/codehighlight/lib/codemirror.js"></script>
+<script src="/codehighlight/addon/fold/xml-fold.js"></script>
+<script src="/codehighlight/addon/edit/matchtags.js"></script>
+<script src="/codehighlight/addon/selection/active-line.js"></script>
+<script src="/codehighlight/mode/xml/xml.js"></script>
+<script src="/codehighlight/mode/css/css.js"></script>
+<meta name="description" content="Order HTML table rows alphabetical or numerial order, increasing or decreasing order. Click the table header to select a column to sort">
+<meta property="og:title" content="Sortable HTML Tables">
+<meta property="og:description" content="Order HTML table rows alphabetical or numerial order, increasing or decreasing order. Click the table header to select a column to sort">
+<meta property="og:url" content="https://htmltable.com/sortable/">
+<meta property="og:image" content="https://htmltable.com/images/screenshot-htmltable.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/favicon.ico">
+<link href="/js/ui/jquery-ui.min.css" rel="stylesheet">
+<script src="/js/jquery.js"></script>
+<script src="/js/ui/jquery-ui.min.js"></script>
+<script src="/htmltable.js"></script>
+<link rel="stylesheet" href="/htmltable.css">
+<meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><link rel="stylesheet" type="text/css" id="u0" href="https://htmltable.com/visualeditor/skins/lightgray/skin.min.css"><script async="" fetchpriority="high" src="https://fundingchoicesmessages.google.com/i/ca-pub-9728962508602593?href=https%3A%2F%2Fhtmltable.com%2Fsortable&amp;ers=2"></script></head>
+<body>
+<div id="header" data-acre-node="site0_n0"><div id="menuToggle" data-acre-node="site1_n1">≡</div><nav data-acre-node="site2_n2"><ul data-acre-node="site3_n3"><li data-acre-node="site4_n4"><a href="https://htmliframe.com/" target="_blank" rel="external nofollow" data-acre-node="site5_n5">Iframe Generator</a></li><li data-acre-node="site6_n6"><a href="https://html-css-js.com/html/generator/form/" target="_blank" rel="external nofollow" data-acre-node="site7_n7">Form Generator</a></li><li data-acre-node="site8_n8"><a href="https://html6.com/editor/" target="_blank" rel="external nofollow" data-acre-node="site9_n9">HTML Editor</a></li><li data-acre-node="site10_n10"><a href="https://htmlcheatsheet.com/" target="_blank" rel="external nofollow" data-acre-node="site11_n11">CheatSheet</a></li><li data-acre-node="site12_n12"><a href="https://csseditor.com/" target="_blank" rel="external nofollow" data-acre-node="site13_n13">CSS Editor</a></li><li data-acre-node="site14_n14"><a href="https://html-css-js.com/html/tags/" target="_blank" rel="external nofollow" data-acre-node="site15_n15">HTML Tags</a></li></ul></nav></div>
+<div id="content" class="alignleft" data-acre-node="site16_n16">
+	<article data-acre-node="site17_n17">
+<h1 data-acre-node="site18_n18">Sortable HTML Tables - Order Rows with Header Click</h1>
+<p class="headline" data-acre-node="site19_n19"><strong data-acre-node="site20_n20">Order <a href="/tr/" data-acre-node="site21_n21">HTML table rows</a> alphabetical or numerial order, increasing or decreasing&nbsp;order. Click&nbsp;the <a href="/thead/" data-acre-node="site22_n22">table header</a> to select a column to sort by. Click a header twice for reverse&nbsp;order. </strong></p>
+<h2 id="subHead1" data-acre-node="site23_n23">JavaScript and CSS</h2>
+<p data-acre-node="site24_n24">Include the CSS and JavaScript in your project and add the <strong data-acre-node="site25_n25">class="sortable"</strong> to any <a href="/table-tag/" data-acre-node="site26_n26">table tag</a> in the HTML.</p>
+<div class="aligncenter" data-acre-node="site27_n27">
+	<div class="inline alignleft" data-acre-node="site28_n28">
+<div class="wrapDemo" data-acre-node="site29_n29"><table class="sortable demo" data-acre-node="site30_n30">
+	<thead data-acre-node="site31_n31">
+		<tr data-acre-node="site32_n32">
+			<th data-acre-node="site33_n33">No.</th>
+			<th data-acre-node="site34_n34">Model</th>
+			<th data-acre-node="site35_n35">Price</th>
+			<th data-acre-node="site36_n36">Range</th>
+			<th data-acre-node="site37_n37">0-100</th>
+		</tr>
+	</thead>
+	<tbody data-acre-node="site38_n38">
+		<tr data-acre-node="site39_n39">
+			<td data-acre-node="site40_n40">1</td>
+			<td data-acre-node="site41_n41">Model S</td>
+			<td data-acre-node="site42_n42">$83,900</td>
+			<td data-acre-node="site43_n43">651 km</td>
+			<td data-acre-node="site44_n44">1.99 s</td>
+		</tr>
+		<tr data-acre-node="site45_n45">
+			<td data-acre-node="site46_n46">2</td>
+			<td data-acre-node="site47_n47">Model 3</td>
+			<td data-acre-node="site48_n48">$42,900</td>
+			<td data-acre-node="site49_n49">437 km</td>
+			<td data-acre-node="site50_n50">3.1 s</td>
+		</tr>
+		<tr data-acre-node="site51_n51">
+			<td data-acre-node="site52_n52">3</td>
+			<td data-acre-node="site53_n53">Model X</td>
+			<td data-acre-node="site54_n54">$99,990</td>
+			<td data-acre-node="site55_n55">564 km</td>
+			<td data-acre-node="site56_n56">2.5 s</td>
+		</tr>
+		<tr data-acre-node="site57_n57">
+			<td data-acre-node="site58_n58">4</td>
+			<td data-acre-node="site59_n59">Model Y</td>
+			<td data-acre-node="site60_n60">$54,990</td>
+			<td data-acre-node="site61_n61">531 km</td>
+			<td data-acre-node="site62_n62">3.7 s</td>
+		</tr>
+	</tbody>
+</table><div class="editDemo" title="Send to the editor" data-acre-node="site63_n63"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 528 528" xml:space="preserve" data-acre-node="site64_n64"><g data-acre-node="site65_n65"><path d="M328.883,89.125l107.59,107.589l-272.34,272.34L56.604,361.465L328.883,89.125z M518.113,63.177l-47.981-47.981 c-18.543-18.543-48.653-18.543-67.259,0l-45.961,45.961l107.59,107.59l53.611-53.611 C532.495,100.753,532.495,77.559,518.113,63.177z M0.3,512.69c-1.958,8.812,5.998,16.708,14.811,14.565l119.891-29.069 L27.473,390.597L0.3,512.69z" data-acre-node="site66_n66"></path></g></svg></div></div>
+	</div><br data-acre-node="site67_n67">
+	<em data-acre-node="site68_n68">Tap the headers to reorder.</em>
+</div>
+<p data-acre-node="site69_n69"><a href="https://html-css-js.com/?html=%3C!DOCTYPE%20html%3E%0A%3Chtml%3E%0A%3Chead%3E%0A%3Ctitle%3ESortable%20table%20demo%3C/title%3E%0A%3C/head%3E%0A%3Cbody%3E%0A%0A%3Ctable%20class=%22sortable%20demo%22%3E%0A%09%3Cthead%3E%0A%09%09%3Ctr%3E%0A%09%09%09%3Cth%3ENo.%3C/th%3E%0A%09%09%09%3Cth%3EModel%3C/th%3E%0A%09%09%09%3Cth%3EPrice%3C/th%3E%0A%09%09%09%3Cth%3ERange%3C/th%3E%0A%09%09%09%3Cth%3E0-100%3C/th%3E%0A%09%09%3C/tr%3E%0A%09%3C/thead%3E%0A%09%3Ctbody%3E%0A%09%09%3Ctr%3E%0A%09%09%09%3Ctd%3E1%3C/td%3E%0A%09%09%09%3Ctd%3EModel%20S%3C/td%3E%0A%09%09%09%3Ctd%3E$83,900%3C/td%3E%0A%09%09%09%3Ctd%3E651%20km%3C/td%3E%0A%09%09%09%3Ctd%3E1.99%20s%3C/td%3E%0A%09%09%3C/tr%3E%0A%09%09%3Ctr%3E%0A%09%09%09%3Ctd%3E2%3C/td%3E%0A%09%09%09%3Ctd%3EModel%203%3C/td%3E%0A%09%09%09%3Ctd%3E$42,900%3C/td%3E%0A%09%09%09%3Ctd%3E437%20km%3C/td%3E%0A%09%09%09%3Ctd%3E3.1%20s%3C/td%3E%0A%09%09%3C/tr%3E%0A%09%09%3Ctr%3E%0A%09%09%09%3Ctd%3E3%3C/td%3E%0A%09%09%09%3Ctd%3EModel%20X%3C/td%3E%0A%09%09%09%3Ctd%3E$99,990%3C/td%3E%0A%09%09%09%3Ctd%3E564%20km%3C/td%3E%0A%09%09%09%3Ctd%3E2.5%20s%3C/td%3E%0A%09%09%3C/tr%3E%0A%09%09%3Ctr%3E%0A%09%09%09%3Ctd%3E4%3C/td%3E%0A%09%09%09%3Ctd%3EModel%20Y%3C/td%3E%0A%09%09%09%3Ctd%3E$54,990%3C/td%3E%0A%09%09%09%3Ctd%3E531%20km%3C/td%3E%0A%09%09%09%3Ctd%3E3.7%20s%3C/td%3E%0A%09%09%3C/tr%3E%0A%09%3C/tbody%3E%0A%3C/table%3E%0A%20%20%0A%3C/body%3E%0A%3C/html%3E&amp;css=.sortable%20th%20%7B%0A%20%20%20cursor:%20pointer;%0A%7D%0A.sortable%20th.no-sort%20%7B%0A%20%20%20pointer-events:%20none;%0A%7D%0A.sortable%20th::after,%20%0A.sortable%20th::before%20%7B%0A%20transition:%20color%200.2s%20ease-in-out;%0A%20font-size:%201.2em;%0A%20color:%20transparent;%0A%7D%0A.sortable%20th::after%20%7B%0A%20%20%20margin-left:%203px;%0A%20%20%20content:%20'%5C025B8';%0A%7D%0A.sortable%20th:hover::after%20%7B%0A%20%20%20color:%20inherit;%0A%7D%0A.sortable%20th.dir-d::after%20%7B%0A%20%20%20color:%20inherit;%0A%20%20%20content:%20'%5C025BE';%0A%7D%0A.sortable%20th.dir-u::after%20%7B%0A%20%20%20color:%20inherit;%0A%20%20%20content:%20'%5C025B4';%0A%7D%0Atable,%20table%20td%7Bborder:%201px%20soli$*$d%20#333;border-collapse:%20collapse%7D%0Ath%7Bbackground:%20coral;border:%201px%20soli$*$d%20#333%7D&amp;js=document.addEventListener('click',%20function%20(e)%20%7B%0A%20%20try%20%7B%0A%20%20%20%20function%20findElementRecursive(element,%20tag)%20%7B%0A%20%20%20%20%20%20return%20element.nodeName%20===%20tag%20?%20element%20:%20%0A%20%20%20%20%20%20%20findElementRecursive(element.parentNode,%20tag)%0A%20%20%20%20%7D%0A%20%20%20%20var%20descending_th_class%20=%20'%20dir-d%20'%0A%20%20%20%20var%20ascending_th_class%20=%20'%20dir-u%20'%0A%20%20%20%20var%20ascending_table_sort_class%20=%20'asc'%0A%20%20%20%20var%20regex_dir%20=%20/%20dir-(u%7Cd)%20/%0A%20%20%20%20var%20regex_table%20=%20/%5Cbsortable%5Cb/%0A%20%20%20%20var%20alt_sort%20=%20e.shiftKey%20%7C%7C%20e.altKey%0A%20%20%20%20var%20element%20=%20findElementRecursive(e.target,%20'TH')%0A%20%20%20%20var%20tr%20=%20findElementRecursive(element,%20'TR')%0A%20%20%20%20var%20table%20=%20findElementRecursive(tr,%20'TABLE')%0A%20%20%20%20function%20reClassify(element,%20dir)%20%7B%0A%20%20%20%20%20%20element.className%20=%20element.className.replace(regex_dir,%20'')%20+%20dir%0A%20%20%20%20%7D%0A%20%20%20%20function%20getValue(element)%20%7B%0A%20%20%20%20%20%20return%20(%0A%20%20%20%20%20%20%20%20(alt_sort%20$**$$**$%20element.getAttribute('data-sort-alt'))%20%7C%7C%20%0A%20%20%20%20%20%20element.getAttribute('data-sort')%20%7C%7C%20element.innerText%0A%20%20%20%20%20%20)%0A%20%20%20%20%7D%0A%20%20%20%20if%20(regex_table.test(table.className))%20%7B%0A%20%20%20%20%20%20var%20column_index%0A%20%20%20%20%20%20var%20nodes%20=%20tr.cells%0A%20%20%20%20%20%20for%20(var%20i%20=%200;%20i%20%3C%20nodes.length;%20i++)%20%7B%0A%20%20%20%20%20%20%20%20if%20(nodes%5Bi%5D%20===%20element)%20%7B%0A%20%20%20%20%20%20%20%20%20%20column_index%20=%20element.getAttribute('data-sort-col')%20%7C%7C%20i%0A%20%20%20%20%20%20%20%20%7D%20else%20%7B%0A%20%20%20%20%20%20%20%20%20%20reClassify(nodes%5Bi%5D,%20'')%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20var%20dir%20=%20descending_th_class%0A%20%20%20%20%20%20if%20(%0A%20%20%20%20%20%20%20%20element.className.indexOf(descending_th_class)%20!==%20-1%20%7C%7C%0A%20%20%20%20%20%20%20%20(table.className.indexOf(ascending_table_sort_class)%20!==%20-1%20$**$$**$%0A%20%20%20%20%20%20%20%20%20%20element.className.indexOf(ascending_th_class)%20==%20-1)%0A%20%20%20%20%20%20)%20%7B%0A%20%20%20%20%20%20%20%20dir%20=%20ascending_th_class%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20reClassify(element,%20dir)%0A%20%20%20%20%20%20var%20org_tbody%20=%20table.tBodies%5B0%5D%0A%20%20%20%20%20%20var%20rows%20=%20%5B%5D.slice.call(org_tbody.rows,%200)%0A%20%20%20%20%20%20var%20reverse%20=%20dir%20===%20ascending_th_class%0A%20%20%20%20%20%20rows.sort(function%20(a,%20b)%20%7B%0A%20%20%20%20%20%20%20%20var%20x%20=%20getValue((reverse%20?%20a%20:%20b).cells%5Bcolumn_index%5D)%0A%20%20%20%20%20%20%20%20var%20y%20=%20getValue((reverse%20?%20b%20:%20a).cells%5Bcolumn_index%5D)%0A%20%20%20%20%20%20%20%20return%20isNaN(x%20-%20y)%20?%20x.localeCompare(y)%20:%20x%20-%20y%0A%20%20%20%20%20%20%7D)%0A%20%20%20%20%20%20var%20clone_tbody%20=%20org_tbody.cloneNode()%0A%20%20%20%20%20%20while%20(rows.length)%20%7B%0A%20%20%20%20%20%20%20%20clone_tbody.appendChild(rows.splice(0,%201)%5B0%5D)%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20table.replaceChild(clone_tbody,%20org_tbody)%0A%20%20%20%20%7D%0A%20%20%7D%20catch%20(error)%20%7B%0A%20%20%7D%0A%7D);" target="_blank" rel="nofollow" data-acre-node="site70_n70">Open&nbsp;the table in the interactive HTML-CSS-JS&nbsp;editor&nbsp;»</a></p>
+<div class="aligncenter" data-acre-node="site71_n71">
+	<div class="inline alignleft" data-acre-node="site72_n72">
+	<h3 data-acre-node="site73_n73">JavaScript</h3>
+<div style="background: #ffffff; overflow: auto; width: auto; border: solid gray; border-width: .1em .1em .1em .8em; padding: .2em .6em;" data-acre-node="site74_n74">
+<pre style="margin: 0; line-height: 125%;" data-acre-node="site75_n75"><span style="color: #00aaaa;" data-acre-node="site76_n76">document</span>.addEventListener(<span style="color: #aa5500;" data-acre-node="site77_n77">'click'</span>, <span style="color: #0000aa;" data-acre-node="site78_n78">function</span> (e) {
+  <span style="color: #0000aa;" data-acre-node="site79_n79">try</span> {
+    <span style="color: #0000aa;" data-acre-node="site80_n80">function</span> findElementRecursive(element, tag) {
+      <span style="color: #0000aa;" data-acre-node="site81_n81">return</span> element.nodeName === tag ? element : 
+       findElementRecursive(element.parentNode, tag)
+    }
+    <span style="color: #0000aa;" data-acre-node="site82_n82">var</span> descending_th_class = <span style="color: #aa5500;" data-acre-node="site83_n83">' dir-d '</span>
+    <span style="color: #0000aa;" data-acre-node="site84_n84">var</span> ascending_th_class = <span style="color: #aa5500;" data-acre-node="site85_n85">' dir-u '</span>
+    <span style="color: #0000aa;" data-acre-node="site86_n86">var</span> ascending_table_sort_class = <span style="color: #aa5500;" data-acre-node="site87_n87">'asc'</span>
+    <span style="color: #0000aa;" data-acre-node="site88_n88">var</span> regex_dir = <span style="color: #009999;" data-acre-node="site89_n89">/ dir-(u|d) /</span>
+    <span style="color: #0000aa;" data-acre-node="site90_n90">var</span> regex_table = <span style="color: #009999;" data-acre-node="site91_n91">/\bsortable\b/</span>
+    <span style="color: #0000aa;" data-acre-node="site92_n92">var</span> alt_sort = e.shiftKey || e.altKey
+    <span style="color: #0000aa;" data-acre-node="site93_n93">var</span> element = findElementRecursive(e.target, <span style="color: #aa5500;" data-acre-node="site94_n94">'TH'</span>)
+    <span style="color: #0000aa;" data-acre-node="site95_n95">var</span> tr = findElementRecursive(element, <span style="color: #aa5500;" data-acre-node="site96_n96">'TR'</span>)
+    <span style="color: #0000aa;" data-acre-node="site97_n97">var</span> table = findElementRecursive(tr, <span style="color: #aa5500;" data-acre-node="site98_n98">'TABLE'</span>)
+    <span style="color: #0000aa;" data-acre-node="site99_n99">function</span> reClassify(element, dir) {
+      element.className = element.className.replace(regex_dir, <span style="color: #aa5500;" data-acre-node="site100_n100">''</span>) + dir
+    }
+    <span style="color: #0000aa;" data-acre-node="site101_n101">function</span> getValue(element) {
+      <span style="color: #0000aa;" data-acre-node="site102_n102">return</span> (
+        (alt_sort &amp;&amp; element.getAttribute(<span style="color: #aa5500;" data-acre-node="site103_n103">'data-sort-alt'</span>)) || 
+      element.getAttribute(<span style="color: #aa5500;" data-acre-node="site104_n104">'data-sort'</span>) || element.innerText
+      )
+    }
+    <span style="color: #0000aa;" data-acre-node="site105_n105">if</span> (regex_table.test(table.className)) {
+      <span style="color: #0000aa;" data-acre-node="site106_n106">var</span> column_index
+      <span style="color: #0000aa;" data-acre-node="site107_n107">var</span> nodes = tr.cells
+      <span style="color: #0000aa;" data-acre-node="site108_n108">for</span> (<span style="color: #0000aa;" data-acre-node="site109_n109">var</span> i = <span style="color: #009999;" data-acre-node="site110_n110">0</span>; i &lt; nodes.length; i++) {
+        <span style="color: #0000aa;" data-acre-node="site111_n111">if</span> (nodes[i] === element) {
+          column_index = element.getAttribute(<span style="color: #aa5500;" data-acre-node="site112_n112">'data-sort-col'</span>) || i
+        } <span style="color: #0000aa;" data-acre-node="site113_n113">else</span> {
+          reClassify(nodes[i], <span style="color: #aa5500;" data-acre-node="site114_n114">''</span>)
+        }
+      }
+      <span style="color: #0000aa;" data-acre-node="site115_n115">var</span> dir = descending_th_class
+      <span style="color: #0000aa;" data-acre-node="site116_n116">if</span> (
+        element.className.indexOf(descending_th_class) !== -<span style="color: #009999;" data-acre-node="site117_n117">1</span> ||
+        (table.className.indexOf(ascending_table_sort_class) !== -<span style="color: #009999;" data-acre-node="site118_n118">1</span> &amp;&amp;
+          element.className.indexOf(ascending_th_class) == -<span style="color: #009999;" data-acre-node="site119_n119">1</span>)
+      ) {
+        dir = ascending_th_class
+      }
+      reClassify(element, dir)
+      <span style="color: #0000aa;" data-acre-node="site120_n120">var</span> org_tbody = table.tBodies[<span style="color: #009999;" data-acre-node="site121_n121">0</span>]
+      <span style="color: #0000aa;" data-acre-node="site122_n122">var</span> rows = [].slice.call(org_tbody.rows, <span style="color: #009999;" data-acre-node="site123_n123">0</span>)
+      <span style="color: #0000aa;" data-acre-node="site124_n124">var</span> reverse = dir === ascending_th_class
+      rows.sort(<span style="color: #0000aa;" data-acre-node="site125_n125">function</span> (a, b) {
+        <span style="color: #0000aa;" data-acre-node="site126_n126">var</span> x = getValue((reverse ? a : b).cells[column_index])
+        <span style="color: #0000aa;" data-acre-node="site127_n127">var</span> y = getValue((reverse ? b : a).cells[column_index])
+        <span style="color: #0000aa;" data-acre-node="site128_n128">return</span> <span style="color: #00aaaa;" data-acre-node="site129_n129">isNaN</span>(x - y) ? x.localeCompare(y) : x - y
+      })
+      <span style="color: #0000aa;" data-acre-node="site130_n130">var</span> clone_tbody = org_tbody.cloneNode()
+      <span style="color: #0000aa;" data-acre-node="site131_n131">while</span> (rows.length) {
+        clone_tbody.appendChild(rows.splice(<span style="color: #009999;" data-acre-node="site132_n132">0</span>, <span style="color: #009999;" data-acre-node="site133_n133">1</span>)[<span style="color: #009999;" data-acre-node="site134_n134">0</span>])
+      }
+      table.replaceChild(clone_tbody, org_tbody)
+    }
+  } <span style="color: #0000aa;" data-acre-node="site135_n135">catch</span> (error) {
+  }
+});
+</pre>
+</div>
+<p data-acre-node="site136_n136">Code by <a href="https://github.com/tofsjonas" target="_blank" rel="nofollow" data-acre-node="site137_n137">Jonas Earendel</a></p>
+	</div>
+	<div class="inline alignleft" data-acre-node="site138_n138">
+		<h3 data-acre-node="site139_n139">HTML</h3>
+<div style="background: #ffffff; overflow: auto; width: auto; border: solid gray; border-width: .1em .1em .1em .8em; padding: .2em .6em;" data-acre-node="site140_n140">
+<pre style="margin: 0; line-height: 125%;" data-acre-node="site141_n141"><span style="color: #1e90ff; font-weight: bold;" data-acre-node="site142_n142">&lt;table</span> <span style="color: #1e90ff;" data-acre-node="site143_n143">class=</span><span style="color: #aa5500;" data-acre-node="site144_n144">"sortable"</span><span style="color: #1e90ff; font-weight: bold;" data-acre-node="site145_n145">&gt;</span>
+  <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site146_n146">&lt;thead&gt;</span>
+    <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site147_n147">&lt;tr&gt;</span>
+      <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site148_n148">&lt;th&gt;</span>Head 1<span style="color: #1e90ff; font-weight: bold;" data-acre-node="site149_n149">&lt;/th&gt;</span>
+      <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site150_n150">&lt;th&gt;</span>Head 2<span style="color: #1e90ff; font-weight: bold;" data-acre-node="site151_n151">&lt;/th&gt;</span>
+    <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site152_n152">&lt;/tr&gt;</span>
+  <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site153_n153">&lt;/thead&gt;</span>
+  <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site154_n154">&lt;tbody&gt;</span>
+    <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site155_n155">&lt;tr&gt;</span>
+      <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site156_n156">&lt;td&gt;</span>Cell 1<span style="color: #1e90ff; font-weight: bold;" data-acre-node="site157_n157">&lt;/td&gt;</span>
+      <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site158_n158">&lt;td&gt;</span>Cell 2<span style="color: #1e90ff; font-weight: bold;" data-acre-node="site159_n159">&lt;/td&gt;</span>
+    <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site160_n160">&lt;/tr&gt;</span>
+        ...
+  <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site161_n161">&lt;/tbody&gt;</span>
+<span style="color: #1e90ff; font-weight: bold;" data-acre-node="site162_n162">&lt;/table&gt;</span>
+</pre>
+</div>
+	<h3 data-acre-node="site163_n163">CSS</h3>
+<div style="background: #ffffff; overflow: auto; width: auto; border: solid gray; border-width: .1em.1em.1em.8em; padding: .2em.6em;" data-acre-node="site164_n164">
+<pre style="margin: 0; line-height: 125%;" data-acre-node="site165_n165"><span style="color: #00aa00; text-decoration: underline;" data-acre-node="site166_n166">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site167_n167">th</span> {
+   <span style="color: #0000aa;" data-acre-node="site168_n168">cursor</span>: <span style="color: #0000aa;" data-acre-node="site169_n169">pointer</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site170_n170">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site171_n171">th</span><span style="color: #00aa00; text-decoration: underline;" data-acre-node="site172_n172">.no-sort</span> {
+   <span style="color: #0000aa;" data-acre-node="site173_n173">pointer</span>-events: <span style="color: #0000aa;" data-acre-node="site174_n174">none</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site175_n175">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site176_n176">th</span>:<span style="color: #888888;" data-acre-node="site177_n177">:after</span>, <br data-acre-node="site178_n178"><span style="color: #00aa00; text-decoration: underline;" data-acre-node="site179_n179">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site180_n180">th</span>:<span style="color: #888888;" data-acre-node="site181_n181">:before</span> {
+ transition: <span style="color: #0000aa;" data-acre-node="site182_n182">color</span> <span style="color: #009999;" data-acre-node="site183_n183">0.2s</span> ease-in-out;
+ <span style="color: #0000aa;" data-acre-node="site184_n184">font-size</span>: <span style="color: #009999;" data-acre-node="site185_n185">1.2em</span>;
+ <span style="color: #0000aa;" data-acre-node="site186_n186">color</span>: <span style="color: #0000aa;" data-acre-node="site187_n187">transparent</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site188_n188">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site189_n189">th</span>:<span style="color: #888888;" data-acre-node="site190_n190">:after</span> {
+   <span style="color: #0000aa;" data-acre-node="site191_n191">margin-left</span>: <span style="color: #009999;" data-acre-node="site192_n192">3px</span>;
+   <span style="color: #0000aa;" data-acre-node="site193_n193">content</span>: <span style="color: #aa5500;" data-acre-node="site194_n194">'\025B8'</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site195_n195">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site196_n196">th</span><span style="color: #888888;" data-acre-node="site197_n197">:hover</span>:<span style="color: #888888;" data-acre-node="site198_n198">:after</span> {
+   <span style="color: #0000aa;" data-acre-node="site199_n199">color</span>: <span style="color: #0000aa;" data-acre-node="site200_n200">inherit</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site201_n201">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site202_n202">th</span><span style="color: #00aa00; text-decoration: underline;" data-acre-node="site203_n203">.dir-d</span>:<span style="color: #888888;" data-acre-node="site204_n204">:after</span> {
+   <span style="color: #0000aa;" data-acre-node="site205_n205">color</span>: <span style="color: #0000aa;" data-acre-node="site206_n206">inherit</span>;
+   <span style="color: #0000aa;" data-acre-node="site207_n207">content</span>: <span style="color: #aa5500;" data-acre-node="site208_n208">'\025BE'</span>;
+}
+<span style="color: #00aa00; text-decoration: underline;" data-acre-node="site209_n209">.sortable</span> <span style="color: #1e90ff; font-weight: bold;" data-acre-node="site210_n210">th</span><span style="color: #00aa00; text-decoration: underline;" data-acre-node="site211_n211">.dir-u</span>:<span style="color: #888888;" data-acre-node="site212_n212">:after</span> {
+   <span style="color: #0000aa;" data-acre-node="site213_n213">color</span>: <span style="color: #0000aa;" data-acre-node="site214_n214">inherit</span>;
+   <span style="color: #0000aa;" data-acre-node="site215_n215">content</span>: <span style="color: #aa5500;" data-acre-node="site216_n216">'\025B4'</span>;
+}
+</pre>
+</div>
+	</div>
+</div>
+<h2 id="subHead2" data-acre-node="site217_n217">HTML Table Sorting Methods</h2>
+<p data-acre-node="site218_n218">A sortable HTML table allows the user to sort the rows by clicking on the <a href="/thead/th/" data-acre-node="site219_n219">column headers</a>. There are different ways to create a sortable HTML table, such as using JavaScript, <a href="https://jquery.com/" target="_blank" data-acre-node="site220_n220">jQuery</a> plugins or CSS classes. Here are some examples of how to create a sortable HTML table:</p>
+<ul data-acre-node="site221_n221">
+<li data-acre-node="site222_n222"><a href="#subHead1" data-acre-node="site223_n223">Using JavaScript</a>: You can use a function that compares the values of two cells and swaps them if needed. In our example we added an event listener to the table headers that calls the function when clicked. For example, you can use our code&nbsp; to sort a table by name or country.</li>
+<li data-acre-node="site224_n224">Using <a href="https://www.jqueryscript.net/tags.php?/table%20sort/" target="_blank" rel="nofollow" data-acre-node="site225_n225">jQuery plugins</a>: You can use a plugin that provides sorting functionality for HTML tables. You need to include the plugin script and apply it to your table element.</li>
+<li data-acre-node="site226_n226">Using CSS classes: You can use a class that adds sorting functionality to your table element, such as <strong data-acre-node="site227_n227">sortable</strong>, in our example. You need to include the class script and add the class name to your table element.&nbsp;</li>
+</ul>
+<h2 id="subHead3" data-acre-node="site228_n228">Sorting Algorithms</h2>
+<p data-acre-node="site229_n229">You can build the code for your sortable table using a <strong data-acre-node="site230_n230">sorting algorithm</strong> that puts elements of a list into order. The order can be numerical, alphabetical, or based on some other criteria. The purpose of sorting is to make the data easier to search, analyze, or display. For example, you can sort a list of names alphabetically or a list of numbers in ascending order.</p>
+<p data-acre-node="site231_n231">There are many different sorting algorithms, with different advantages and disadvantages. Some common factors that are used to compare sorting algorithms are:</p>
+<ul data-acre-node="site232_n232">
+<li data-acre-node="site233_n233"><strong data-acre-node="site234_n234">Computational complexity</strong>: How fast the algorithm runs in terms of the size of the list. For example, some algorithms run faster when the list is already sorted or nearly sorted, while others run slower when the list is in reverse order.</li>
+<li data-acre-node="site235_n235"><strong data-acre-node="site236_n236">Memory usage</strong>: How much extra space the algorithm needs to store temporary data. For example, some algorithms sort the list in place, meaning they do not need any extra space, while others create a new sorted list and copy the data over.</li>
+<li data-acre-node="site237_n237"><strong data-acre-node="site238_n238">Stability</strong>: Whether the algorithm preserves the relative order of elements that have the same value. For example, if you sort a list of students by their grades, a stable algorithm will keep the original order of students who have the same grade, while an unstable algorithm may change it.</li>
+</ul>
+<h3 data-acre-node="site239_n239">Some examples of sorting algorithms are:</h3>
+<ul data-acre-node="site240_n240">
+<li data-acre-node="site241_n241"><strong class="brick" data-acre-node="site242_n242">Selection sort</strong>: This algorithm finds the smallest element in the list and swaps it with the first element, then finds the second smallest element and swaps it with the second element, and so on until the list is sorted. This algorithm is simple but slow, as it always takes n^2 steps to sort a list of n elements.</li>
+<li data-acre-node="site243_n243"><strong class="brick" data-acre-node="site244_n244">Bubble sort</strong>: This algorithm compares adjacent elements in the list and swaps them if they are out of order, then repeats this process until no more swaps are needed. This algorithm is also simple but slow, as it can take up to n^2 steps to sort a list of n elements. However, it can be faster if the list is already sorted or nearly sorted.<br data-acre-node="site245_n245">
+<img src="sorting-algorithm.jpg" alt="sorting algorithms" data-acre-node="site246_n246"></li>
+<li data-acre-node="site247_n247"><strong class="brick" data-acre-node="site248_n248">Insertion sort</strong>: This algorithm builds a sorted list one element at a time by inserting each element into its correct position in the sorted list. <a href="https://en.wikipedia.org/wiki/Insertion_sort" target="_blank" rel="nofollow" data-acre-node="site249_n249">This algorithm</a> is efficient for small lists or lists that are already sorted or nearly sorted, as it can take only n steps to sort a list of n elements in the best case. However, it can be slow for large or unsorted lists, as it can take up to n^2 steps in the worst case.</li>
+<li data-acre-node="site250_n250"><strong class="brick" data-acre-node="site251_n251">Merge sort</strong>: <a href="https://en.wikipedia.org/wiki/Merge_sort" target="_blank" rel="nofollow" data-acre-node="site252_n252">This algorithm</a> divides the list into two halves, recursively sorts each half using merge sort, then merges the two sorted halves into one sorted list. This algorithm is fast and stable, as it always takes n log n steps to sort a list of n elements. However, it requires extra space to store the temporary lists during merging.</li>
+<li data-acre-node="site253_n253"><strong class="brick" data-acre-node="site254_n254">Quick sort</strong>: <a href="https://en.wikipedia.org/wiki/Quicksort" target="_blank" rel="nofollow" data-acre-node="site255_n255">Quick sort algorithm</a> chooses a pivot element from the list, partitions the list into two sublists such that all elements less than or equal to the pivot are in one sublist and all elements greater than the pivot are in another sublist, then recursively sorts each sublist using quick sort. This algorithm is fast and does not require extra space, as it sorts the list in place. However, it is unstable and its performance depends on how well the pivot is chosen. In the best case, it takes n log n steps to sort a list of n elements. In the worst case, it takes n^2 steps.</li>
+</ul>
+<h2 id="subHead4" data-acre-node="site256_n256">Sortable Table Generator</h2>
+<p data-acre-node="site257_n257">The <a href="/" class="active" data-acre-node="site258_n258">HTML table creator</a> allows you to generator the HTML code for a table. To make a sortable table make sure to activate the header. You'll need to add <strong data-acre-node="site259_n259">class="sortable"</strong> to the markup, include the attached script and style and you're all&nbsp;set.</p>
+	</article>
+	<div id="mainSettings" data-acre-node="site260_n260">
+		<div id="hoverTableCont" data-acre-node="site261_n261">
+			<div id="nxnSelector" data-acre-node="site262_n262"><div class="fancyCheck headFoot" data-acre-node="site263_n263"><label data-acre-node="site264_n264"><span class="wrapCheck" data-acre-node="site265_n265"><input name="activateHeader" id="activateHeader" type="checkbox" data-acre-node="site266_n266"></span> Header</label></div><div class="tableRow" data-acre-node="site267_n267"><div class="tableCell selectedCell" data-x="1" data-y="1" data-acre-node="site268_n268"><div data-acre-node="site269_n269"> </div></div><div class="tableCell selectedCell" data-x="2" data-y="1" data-acre-node="site270_n270"><div data-acre-node="site271_n271"> </div></div><div class="tableCell selectedCell" data-x="3" data-y="1" data-acre-node="site272_n272"><div data-acre-node="site273_n273"> </div></div><div class="tableCell" data-x="4" data-y="1" data-acre-node="site274_n274"><div data-acre-node="site275_n275"> </div></div><div class="tableCell" data-x="5" data-y="1" data-acre-node="site276_n276"><div data-acre-node="site277_n277"> </div></div><div class="tableCell" data-x="6" data-y="1" data-acre-node="site278_n278"><div data-acre-node="site279_n279"> </div></div><div class="tableCell" data-x="7" data-y="1" data-acre-node="site280_n280"><div data-acre-node="site281_n281"> </div></div><div class="tableCell" data-x="8" data-y="1" data-acre-node="site282_n282"><div data-acre-node="site283_n283"> </div></div><div class="tableCell" data-x="9" data-y="1" data-acre-node="site284_n284"><div data-acre-node="site285_n285"> </div></div><div class="tableCell" data-x="10" data-y="1" data-acre-node="site286_n286"><div data-acre-node="site287_n287"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="1" data-acre-node="site288_n288"><div data-acre-node="site289_n289"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="1" data-acre-node="site290_n290"><div data-acre-node="site291_n291"> </div></div></div><div class="tableRow" data-acre-node="site292_n292"><div class="tableCell selectedCell" data-x="1" data-y="2" data-acre-node="site293_n293"><div data-acre-node="site294_n294"> </div></div><div class="tableCell selectedCell" data-x="2" data-y="2" data-acre-node="site295_n295"><div data-acre-node="site296_n296"> </div></div><div class="tableCell selectedCell" data-x="3" data-y="2" data-acre-node="site297_n297"><div data-acre-node="site298_n298"> </div></div><div class="tableCell" data-x="4" data-y="2" data-acre-node="site299_n299"><div data-acre-node="site300_n300"> </div></div><div class="tableCell" data-x="5" data-y="2" data-acre-node="site301_n301"><div data-acre-node="site302_n302"> </div></div><div class="tableCell" data-x="6" data-y="2" data-acre-node="site303_n303"><div data-acre-node="site304_n304"> </div></div><div class="tableCell" data-x="7" data-y="2" data-acre-node="site305_n305"><div data-acre-node="site306_n306"> </div></div><div class="tableCell" data-x="8" data-y="2" data-acre-node="site307_n307"><div data-acre-node="site308_n308"> </div></div><div class="tableCell" data-x="9" data-y="2" data-acre-node="site309_n309"><div data-acre-node="site310_n310"> </div></div><div class="tableCell" data-x="10" data-y="2" data-acre-node="site311_n311"><div data-acre-node="site312_n312"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="2" data-acre-node="site313_n313"><div data-acre-node="site314_n314"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="2" data-acre-node="site315_n315"><div data-acre-node="site316_n316"> </div></div></div><div class="tableRow" data-acre-node="site317_n317"><div class="tableCell selectedCell" data-x="1" data-y="3" data-acre-node="site318_n318"><div data-acre-node="site319_n319"> </div></div><div class="tableCell selectedCell" data-x="2" data-y="3" data-acre-node="site320_n320"><div data-acre-node="site321_n321"> </div></div><div class="tableCell selectedCell" data-x="3" data-y="3" data-acre-node="site322_n322"><div data-acre-node="site323_n323"> </div></div><div class="tableCell" data-x="4" data-y="3" data-acre-node="site324_n324"><div data-acre-node="site325_n325"> </div></div><div class="tableCell" data-x="5" data-y="3" data-acre-node="site326_n326"><div data-acre-node="site327_n327"> </div></div><div class="tableCell" data-x="6" data-y="3" data-acre-node="site328_n328"><div data-acre-node="site329_n329"> </div></div><div class="tableCell" data-x="7" data-y="3" data-acre-node="site330_n330"><div data-acre-node="site331_n331"> </div></div><div class="tableCell" data-x="8" data-y="3" data-acre-node="site332_n332"><div data-acre-node="site333_n333"> </div></div><div class="tableCell" data-x="9" data-y="3" data-acre-node="site334_n334"><div data-acre-node="site335_n335"> </div></div><div class="tableCell" data-x="10" data-y="3" data-acre-node="site336_n336"><div data-acre-node="site337_n337"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="3" data-acre-node="site338_n338"><div data-acre-node="site339_n339"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="3" data-acre-node="site340_n340"><div data-acre-node="site341_n341"> </div></div></div><div class="tableRow" data-acre-node="site342_n342"><div class="tableCell" data-x="1" data-y="4" data-acre-node="site343_n343"><div data-acre-node="site344_n344"> </div></div><div class="tableCell" data-x="2" data-y="4" data-acre-node="site345_n345"><div data-acre-node="site346_n346"> </div></div><div class="tableCell" data-x="3" data-y="4" data-acre-node="site347_n347"><div data-acre-node="site348_n348"> </div></div><div class="tableCell" data-x="4" data-y="4" data-acre-node="site349_n349"><div data-acre-node="site350_n350"> </div></div><div class="tableCell" data-x="5" data-y="4" data-acre-node="site351_n351"><div data-acre-node="site352_n352"> </div></div><div class="tableCell" data-x="6" data-y="4" data-acre-node="site353_n353"><div data-acre-node="site354_n354"> </div></div><div class="tableCell" data-x="7" data-y="4" data-acre-node="site355_n355"><div data-acre-node="site356_n356"> </div></div><div class="tableCell" data-x="8" data-y="4" data-acre-node="site357_n357"><div data-acre-node="site358_n358"> </div></div><div class="tableCell" data-x="9" data-y="4" data-acre-node="site359_n359"><div data-acre-node="site360_n360"> </div></div><div class="tableCell" data-x="10" data-y="4" data-acre-node="site361_n361"><div data-acre-node="site362_n362"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="4" data-acre-node="site363_n363"><div data-acre-node="site364_n364"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="4" data-acre-node="site365_n365"><div data-acre-node="site366_n366"> </div></div></div><div class="tableRow" data-acre-node="site367_n367"><div class="tableCell" data-x="1" data-y="5" data-acre-node="site368_n368"><div data-acre-node="site369_n369"> </div></div><div class="tableCell" data-x="2" data-y="5" data-acre-node="site370_n370"><div data-acre-node="site371_n371"> </div></div><div class="tableCell" data-x="3" data-y="5" data-acre-node="site372_n372"><div data-acre-node="site373_n373"> </div></div><div class="tableCell" data-x="4" data-y="5" data-acre-node="site374_n374"><div data-acre-node="site375_n375"> </div></div><div class="tableCell" data-x="5" data-y="5" data-acre-node="site376_n376"><div data-acre-node="site377_n377"> </div></div><div class="tableCell" data-x="6" data-y="5" data-acre-node="site378_n378"><div data-acre-node="site379_n379"> </div></div><div class="tableCell" data-x="7" data-y="5" data-acre-node="site380_n380"><div data-acre-node="site381_n381"> </div></div><div class="tableCell" data-x="8" data-y="5" data-acre-node="site382_n382"><div data-acre-node="site383_n383"> </div></div><div class="tableCell" data-x="9" data-y="5" data-acre-node="site384_n384"><div data-acre-node="site385_n385"> </div></div><div class="tableCell" data-x="10" data-y="5" data-acre-node="site386_n386"><div data-acre-node="site387_n387"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="5" data-acre-node="site388_n388"><div data-acre-node="site389_n389"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="5" data-acre-node="site390_n390"><div data-acre-node="site391_n391"> </div></div></div><div class="tableRow" data-acre-node="site392_n392"><div class="tableCell" data-x="1" data-y="6" data-acre-node="site393_n393"><div data-acre-node="site394_n394"> </div></div><div class="tableCell" data-x="2" data-y="6" data-acre-node="site395_n395"><div data-acre-node="site396_n396"> </div></div><div class="tableCell" data-x="3" data-y="6" data-acre-node="site397_n397"><div data-acre-node="site398_n398"> </div></div><div class="tableCell" data-x="4" data-y="6" data-acre-node="site399_n399"><div data-acre-node="site400_n400"> </div></div><div class="tableCell" data-x="5" data-y="6" data-acre-node="site401_n401"><div data-acre-node="site402_n402"> </div></div><div class="tableCell" data-x="6" data-y="6" data-acre-node="site403_n403"><div data-acre-node="site404_n404"> </div></div><div class="tableCell" data-x="7" data-y="6" data-acre-node="site405_n405"><div data-acre-node="site406_n406"> </div></div><div class="tableCell" data-x="8" data-y="6" data-acre-node="site407_n407"><div data-acre-node="site408_n408"> </div></div><div class="tableCell" data-x="9" data-y="6" data-acre-node="site409_n409"><div data-acre-node="site410_n410"> </div></div><div class="tableCell" data-x="10" data-y="6" data-acre-node="site411_n411"><div data-acre-node="site412_n412"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="6" data-acre-node="site413_n413"><div data-acre-node="site414_n414"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="6" data-acre-node="site415_n415"><div data-acre-node="site416_n416"> </div></div></div><div class="tableRow" data-acre-node="site417_n417"><div class="tableCell" data-x="1" data-y="7" data-acre-node="site418_n418"><div data-acre-node="site419_n419"> </div></div><div class="tableCell" data-x="2" data-y="7" data-acre-node="site420_n420"><div data-acre-node="site421_n421"> </div></div><div class="tableCell" data-x="3" data-y="7" data-acre-node="site422_n422"><div data-acre-node="site423_n423"> </div></div><div class="tableCell" data-x="4" data-y="7" data-acre-node="site424_n424"><div data-acre-node="site425_n425"> </div></div><div class="tableCell" data-x="5" data-y="7" data-acre-node="site426_n426"><div data-acre-node="site427_n427"> </div></div><div class="tableCell" data-x="6" data-y="7" data-acre-node="site428_n428"><div data-acre-node="site429_n429"> </div></div><div class="tableCell" data-x="7" data-y="7" data-acre-node="site430_n430"><div data-acre-node="site431_n431"> </div></div><div class="tableCell" data-x="8" data-y="7" data-acre-node="site432_n432"><div data-acre-node="site433_n433"> </div></div><div class="tableCell" data-x="9" data-y="7" data-acre-node="site434_n434"><div data-acre-node="site435_n435"> </div></div><div class="tableCell" data-x="10" data-y="7" data-acre-node="site436_n436"><div data-acre-node="site437_n437"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="7" data-acre-node="site438_n438"><div data-acre-node="site439_n439"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="7" data-acre-node="site440_n440"><div data-acre-node="site441_n441"> </div></div></div><div class="tableRow" data-acre-node="site442_n442"><div class="tableCell" data-x="1" data-y="8" data-acre-node="site443_n443"><div data-acre-node="site444_n444"> </div></div><div class="tableCell" data-x="2" data-y="8" data-acre-node="site445_n445"><div data-acre-node="site446_n446"> </div></div><div class="tableCell" data-x="3" data-y="8" data-acre-node="site447_n447"><div data-acre-node="site448_n448"> </div></div><div class="tableCell" data-x="4" data-y="8" data-acre-node="site449_n449"><div data-acre-node="site450_n450"> </div></div><div class="tableCell" data-x="5" data-y="8" data-acre-node="site451_n451"><div data-acre-node="site452_n452"> </div></div><div class="tableCell" data-x="6" data-y="8" data-acre-node="site453_n453"><div data-acre-node="site454_n454"> </div></div><div class="tableCell" data-x="7" data-y="8" data-acre-node="site455_n455"><div data-acre-node="site456_n456"> </div></div><div class="tableCell" data-x="8" data-y="8" data-acre-node="site457_n457"><div data-acre-node="site458_n458"> </div></div><div class="tableCell" data-x="9" data-y="8" data-acre-node="site459_n459"><div data-acre-node="site460_n460"> </div></div><div class="tableCell" data-x="10" data-y="8" data-acre-node="site461_n461"><div data-acre-node="site462_n462"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="8" data-acre-node="site463_n463"><div data-acre-node="site464_n464"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="8" data-acre-node="site465_n465"><div data-acre-node="site466_n466"> </div></div></div><div class="tableRow" data-acre-node="site467_n467"><div class="tableCell" data-x="1" data-y="9" data-acre-node="site468_n468"><div data-acre-node="site469_n469"> </div></div><div class="tableCell" data-x="2" data-y="9" data-acre-node="site470_n470"><div data-acre-node="site471_n471"> </div></div><div class="tableCell" data-x="3" data-y="9" data-acre-node="site472_n472"><div data-acre-node="site473_n473"> </div></div><div class="tableCell" data-x="4" data-y="9" data-acre-node="site474_n474"><div data-acre-node="site475_n475"> </div></div><div class="tableCell" data-x="5" data-y="9" data-acre-node="site476_n476"><div data-acre-node="site477_n477"> </div></div><div class="tableCell" data-x="6" data-y="9" data-acre-node="site478_n478"><div data-acre-node="site479_n479"> </div></div><div class="tableCell" data-x="7" data-y="9" data-acre-node="site480_n480"><div data-acre-node="site481_n481"> </div></div><div class="tableCell" data-x="8" data-y="9" data-acre-node="site482_n482"><div data-acre-node="site483_n483"> </div></div><div class="tableCell" data-x="9" data-y="9" data-acre-node="site484_n484"><div data-acre-node="site485_n485"> </div></div><div class="tableCell" data-x="10" data-y="9" data-acre-node="site486_n486"><div data-acre-node="site487_n487"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="9" data-acre-node="site488_n488"><div data-acre-node="site489_n489"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="9" data-acre-node="site490_n490"><div data-acre-node="site491_n491"> </div></div></div><div class="tableRow" data-acre-node="site492_n492"><div class="tableCell" data-x="1" data-y="10" data-acre-node="site493_n493"><div data-acre-node="site494_n494"> </div></div><div class="tableCell" data-x="2" data-y="10" data-acre-node="site495_n495"><div data-acre-node="site496_n496"> </div></div><div class="tableCell" data-x="3" data-y="10" data-acre-node="site497_n497"><div data-acre-node="site498_n498"> </div></div><div class="tableCell" data-x="4" data-y="10" data-acre-node="site499_n499"><div data-acre-node="site500_n500"> </div></div><div class="tableCell" data-x="5" data-y="10" data-acre-node="site501_n501"><div data-acre-node="site502_n502"> </div></div><div class="tableCell" data-x="6" data-y="10" data-acre-node="site503_n503"><div data-acre-node="site504_n504"> </div></div><div class="tableCell" data-x="7" data-y="10" data-acre-node="site505_n505"><div data-acre-node="site506_n506"> </div></div><div class="tableCell" data-x="8" data-y="10" data-acre-node="site507_n507"><div data-acre-node="site508_n508"> </div></div><div class="tableCell" data-x="9" data-y="10" data-acre-node="site509_n509"><div data-acre-node="site510_n510"> </div></div><div class="tableCell" data-x="10" data-y="10" data-acre-node="site511_n511"><div data-acre-node="site512_n512"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="10" data-acre-node="site513_n513"><div data-acre-node="site514_n514"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="10" data-acre-node="site515_n515"><div data-acre-node="site516_n516"> </div></div></div><div class="tableRow" data-acre-node="site517_n517"><div class="tableCell hideMobile" data-x="1" data-y="11" data-acre-node="site518_n518"><div data-acre-node="site519_n519"> </div></div><div class="tableCell hideMobile" data-x="2" data-y="11" data-acre-node="site520_n520"><div data-acre-node="site521_n521"> </div></div><div class="tableCell hideMobile" data-x="3" data-y="11" data-acre-node="site522_n522"><div data-acre-node="site523_n523"> </div></div><div class="tableCell hideMobile" data-x="4" data-y="11" data-acre-node="site524_n524"><div data-acre-node="site525_n525"> </div></div><div class="tableCell hideMobile" data-x="5" data-y="11" data-acre-node="site526_n526"><div data-acre-node="site527_n527"> </div></div><div class="tableCell hideMobile" data-x="6" data-y="11" data-acre-node="site528_n528"><div data-acre-node="site529_n529"> </div></div><div class="tableCell hideMobile" data-x="7" data-y="11" data-acre-node="site530_n530"><div data-acre-node="site531_n531"> </div></div><div class="tableCell hideMobile" data-x="8" data-y="11" data-acre-node="site532_n532"><div data-acre-node="site533_n533"> </div></div><div class="tableCell hideMobile" data-x="9" data-y="11" data-acre-node="site534_n534"><div data-acre-node="site535_n535"> </div></div><div class="tableCell hideMobile" data-x="10" data-y="11" data-acre-node="site536_n536"><div data-acre-node="site537_n537"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="11" data-acre-node="site538_n538"><div data-acre-node="site539_n539"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="11" data-acre-node="site540_n540"><div data-acre-node="site541_n541"> </div></div></div><div class="tableRow" data-acre-node="site542_n542"><div class="tableCell hideMobile" data-x="1" data-y="12" data-acre-node="site543_n543"><div data-acre-node="site544_n544"> </div></div><div class="tableCell hideMobile" data-x="2" data-y="12" data-acre-node="site545_n545"><div data-acre-node="site546_n546"> </div></div><div class="tableCell hideMobile" data-x="3" data-y="12" data-acre-node="site547_n547"><div data-acre-node="site548_n548"> </div></div><div class="tableCell hideMobile" data-x="4" data-y="12" data-acre-node="site549_n549"><div data-acre-node="site550_n550"> </div></div><div class="tableCell hideMobile" data-x="5" data-y="12" data-acre-node="site551_n551"><div data-acre-node="site552_n552"> </div></div><div class="tableCell hideMobile" data-x="6" data-y="12" data-acre-node="site553_n553"><div data-acre-node="site554_n554"> </div></div><div class="tableCell hideMobile" data-x="7" data-y="12" data-acre-node="site555_n555"><div data-acre-node="site556_n556"> </div></div><div class="tableCell hideMobile" data-x="8" data-y="12" data-acre-node="site557_n557"><div data-acre-node="site558_n558"> </div></div><div class="tableCell hideMobile" data-x="9" data-y="12" data-acre-node="site559_n559"><div data-acre-node="site560_n560"> </div></div><div class="tableCell hideMobile" data-x="10" data-y="12" data-acre-node="site561_n561"><div data-acre-node="site562_n562"> </div></div><div class="tableCell hideMobile" data-x="11" data-y="12" data-acre-node="site563_n563"><div data-acre-node="site564_n564"> </div></div><div class="tableCell hideMobile" data-x="12" data-y="12" data-acre-node="site565_n565"><div data-acre-node="site566_n566"> </div></div></div><div class="fancyCheck headFoot" data-acre-node="site567_n567"><label data-acre-node="site568_n568"><span class="wrapCheck" data-acre-node="site569_n569"><input name="activateFooter" id="activateFooter" type="checkbox" data-acre-node="site570_n570"></span> Footer</label></div></div>
+			<div id="sizeNxN" data-acre-node="site571_n571" style="left: -52px; top: -244.4px;">3 × 3</div>
+		</div>
+		<div id="sideSettings" data-acre-node="site572_n572">
+			<div id="divOrTable" data-acre-node="site573_n573">
+				<div class="radio" data-acre-node="site574_n574">
+					<input id="divTableTable" name="divTable" type="radio" value="table" checked="" data-acre-node="site575_n575">
+					<label for="divTableTable" class="radio-label" data-acre-node="site576_n576">&lt;table&gt;</label>
+				</div>
+				<div class="radio" data-acre-node="site577_n577">
+					<input id="divTableDiv" name="divTable" type="radio" value="div" data-acre-node="site578_n578">
+					<label for="divTableDiv" class="radio-label" data-acre-node="site579_n579">&lt;div&gt;</label>
+				</div>
+			</div>
+			<div class="fancyCheck" data-acre-node="site580_n580">
+				<label data-acre-node="site581_n581">
+					<span class="wrapCheck" data-acre-node="site582_n582"><input name="demoText" id="demoText" type="checkbox" data-acre-node="site583_n583"></span> Demo&nbsp;Text
+				</label>
+			</div>
+			<div class="fancyCheck" data-acre-node="site584_n584">
+				<label data-acre-node="site585_n585">
+					<span class="wrapCheck" data-acre-node="site586_n586"><input name="htmlIndent" id="htmlIndent" type="checkbox" data-acre-node="site587_n587"></span> Indent&nbsp;HTML
+				</label>
+			</div>
+			<div class="fancyCheck" data-acre-node="site588_n588">
+				<label data-acre-node="site589_n589">
+					<span class="wrapCheck" data-acre-node="site590_n590"><input name="styler" id="styler" type="checkbox" data-acre-node="site591_n591"></span> Style&nbsp;CSS
+				</label>
+			</div>
+		</div>
+	</div>
+	<div id="predefinedStyles" data-acre-node="site592_n592">
+		<div data-style="0" class="active" title="Unstyled" data-acre-node="site593_n593"></div>
+		<div data-style="1" title="Basic Blue" data-acre-node="site594_n594"></div>
+		<div data-style="6" title="Alternating Columns" data-acre-node="site595_n595"></div>
+		<div data-style="4" title="Green" data-acre-node="site596_n596"></div>
+		<div data-style="2" title="Grey" data-acre-node="site597_n597"></div>
+		<div data-style="3" title="Red" data-acre-node="site598_n598"></div>
+		<div data-style="5" title="Topaz" data-acre-node="site599_n599"></div>
+		<div data-style="7" title="Comic Green" data-acre-node="site600_n600"></div>
+		<div data-style="8" title="Pale Blue Rows" data-acre-node="site601_n601"></div>
+		<div data-style="9" title="Rosy Brown" data-acre-node="site602_n602"></div>
+		<div data-style="10" title="Minimalist Black" data-acre-node="site603_n603"></div>
+		<div data-style="11" title="Purple Horizon" data-acre-node="site604_n604"></div>
+		<div data-style="12" title="Cinereous" data-acre-node="site605_n605"></div>
+		<div data-style="13" title="Dark" data-acre-node="site606_n606"></div>
+	</div>
+	<div class="wrapTableStyler" data-acre-node="site607_n607">
+		<div class="settings clearfix" data-acre-node="site608_n608">
+			<h3 data-acre-node="site609_n609">
+				Table
+			</h3>
+			<div class="settRow clearfix" data-acre-node="site610_n610">
+				<div class="settRowLabel" data-acre-node="site611_n611">
+					Style Name
+				</div>
+				<div class="settRowInput" data-acre-node="site612_n612">
+					<input type="text" name="styleName" id="styleName" maxlength="50" value="divTable_com" data-acre-node="site613_n613">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site614_n614">
+				<div class="settRowLabel" data-acre-node="site615_n615">
+					<label data-acre-node="site616_n616">
+						<input class="activatesettRow" name="tableFont" id="tableFont" type="checkbox" data-acre-node="site617_n617">Font
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site618_n618">
+					<div id="wrapfontSelectr" data-acre-node="site619_n619">
+						<div id="selectedFontFamily" style="font-family: Arial, Helvetica, sans-serif;" data-acre-node="site620_n620">Arial</div>
+						<div id="fontSelectr" data-acre-node="site621_n621">
+							 <div style="font-family: Georgia, serif" data-acre-node="site622_n622">Georgia</div>
+							 <div style="font-family: &quot;Palatino Linotype&quot;, &quot;Book Antiqua&quot;, Palatino, serif" data-acre-node="site623_n623">Palatino</div>
+							 <div style="font-family: &quot;Times New Roman&quot;, Times, serif" data-acre-node="site624_n624">Times New Roman</div>
+							 <div style="font-family: Arial, Helvetica, sans-serif" data-acre-node="site625_n625">Arial</div>
+							 <div style="font-family: &quot;Arial Black&quot;, Gadget, sans-serif" data-acre-node="site626_n626">Arial Black</div>
+							 <div style="font-family: &quot;Comic Sans MS&quot;, cursive, sans-serif" data-acre-node="site627_n627">Comic Sans</div>
+							 <div style="font-family: Impact, Charcoal, sans-serif" data-acre-node="site628_n628">Impact</div>
+							 <div style="font-family: &quot;Lucida Sans Unicode&quot;, &quot;Lucida Grande&quot;, sans-serif" data-acre-node="site629_n629">Lucida Sans</div>
+							 <div style="font-family: Tahoma, Geneva, sans-serif" data-acre-node="site630_n630">Tahoma</div>
+							 <div style="font-family: &quot;Trebuchet MS&quot;, Helvetica, sans-serif" data-acre-node="site631_n631">Trebuchet</div>
+							 <div style="font-family: Verdana, Geneva, sans-serif" data-acre-node="site632_n632">Verdana</div>
+							 <div style="font-family: &quot;Courier New&quot;, Courier, monospace" data-acre-node="site633_n633">Courier</div>
+							 <div style="font-family: &quot;Lucida Console&quot;, Monaco, monospace" data-acre-node="site634_n634">Lucida Console</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site635_n635">
+				<div class="settRowLabel" data-acre-node="site636_n636">
+					<label data-acre-node="site637_n637">
+						<input class="activatesettRow" name="borderNone" id="borderNone" type="checkbox" data-acre-node="site638_n638">Border
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site639_n639">
+					<div class="settRowInputLeft" data-acre-node="site640_n640">
+						<input class="jscolor" value="1C6EA4" id="borderColor" autocomplete="off" data-acre-node="site641_n641" style="background-image: none; background-color: rgb(0, 0, 0); color: rgb(255, 255, 255);">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site642_n642">
+						<div id="tableBorderSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site643_n643">
+							<div id="tableBorderSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site644_n644" style="left: 10%;">1</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site645_n645" style="width: 90%;"></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix hidden" data-acre-node="site646_n646">
+				<div class="settRowLabel" data-acre-node="site647_n647">
+					<label data-acre-node="site648_n648">
+						<input class="activatesettRow" name="tableRadius" id="tableRadius" type="checkbox" data-acre-node="site649_n649">Radius
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site650_n650">
+					<div id="tableBorderRadius" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site651_n651">
+					  <div id="tableBorderRadius-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site652_n652" style="left: 30%;">3</div>
+					<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site653_n653" style="width: 70%;"></div></div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site654_n654">
+				<div class="settRowLabel" data-acre-node="site655_n655">
+					<label data-acre-node="site656_n656">
+						<input class="activatesettRow" name="transparentBack" id="transparentBack" type="checkbox" data-acre-node="site657_n657">Backg.
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site658_n658">
+					<input class="jscolor" value="EEEEEE" id="backgroundColor" autocomplete="off" data-acre-node="site659_n659" style="background-image: none; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site660_n660">
+				<div class="settRowLabel" data-acre-node="site661_n661">
+					<label data-acre-node="site662_n662">
+						<input class="activatesettRow" name="tableCellPadding" id="tableCellPadding" type="checkbox" data-acre-node="site663_n663">Cell Padd.
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site664_n664">
+					<div class="settRowInputLeft" data-acre-node="site665_n665">
+						<div id="tableCellPaddingH" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site666_n666">
+						  <div id="tableCellPaddingH-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site667_n667" style="left: 20%;">2</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site668_n668" style="width: 80%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site669_n669">
+						<strong data-acre-node="site670_n670">↔</strong>
+					</div>
+					<div class="settRowInputLeft clearboth" data-acre-node="site671_n671">
+						<div id="tableCellPaddingV" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site672_n672">
+						  <div id="tableCellPaddingV-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site673_n673" style="left: 30%;">3</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site674_n674" style="width: 70%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site675_n675">
+						<strong data-acre-node="site676_n676">↕</strong>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site677_n677">
+				<div class="settRowLabel" data-acre-node="site678_n678">
+					<label data-acre-node="site679_n679">
+						<input class="activatesettRow" name="tableAlignOn" id="tableAlignOn" type="checkbox" data-acre-node="site680_n680">Text
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site681_n681">
+					<input type="radio" name="alignTableText" value="left" data-acre-node="site682_n682">Left
+					<input type="radio" name="alignTableText" value="center" checked="" data-acre-node="site683_n683">Center
+					<input type="radio" name="alignTableText" value="right" data-acre-node="site684_n684">Right
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site685_n685">
+				<div class="settRowLabel" data-acre-node="site686_n686">
+					<label data-acre-node="site687_n687">
+						<input class="activatesettRow" name="tableWidthActive" id="tableWidthActive" type="checkbox" data-acre-node="site688_n688">Width
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site689_n689">
+					<div class="settRowInputLeft" data-acre-node="site690_n690">
+						<input type="number" name="tableWidth" id="tableWidth" min="0" max="2000" step="1" value="100" data-acre-node="site691_n691">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site692_n692">
+						<input type="radio" name="tableWidthMeasure" value="percent" checked="" data-acre-node="site693_n693">%&nbsp; 
+						<input type="radio" name="tableWidthMeasure" value="pixel" data-acre-node="site694_n694">px
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site695_n695">
+				<div class="settRowLabel" data-acre-node="site696_n696">
+					<label data-acre-node="site697_n697">
+						<input class="activatesettRow" name="tableHeightActive" id="tableHeightActive" type="checkbox" data-acre-node="site698_n698">Height
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site699_n699">
+					<div class="settRowInputLeft" data-acre-node="site700_n700">
+						<input type="number" name="tableHeight" id="tableHeight" min="0" max="2000" step="1" value="100" data-acre-node="site701_n701">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site702_n702">
+						<input type="radio" name="tableHeightMeasure" value="percent" data-acre-node="site703_n703">%&nbsp; 
+						<input type="radio" name="tableHeightMeasure" value="pixel" checked="" data-acre-node="site704_n704">px
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site705_n705">
+				<div class="settRowInputLeft px12" data-acre-node="site706_n706">
+					<label data-acre-node="site707_n707">
+						<input class="activatesettRow" name="tableBorderCollapse" id="tableBorderCollapse" type="checkbox" data-acre-node="site708_n708">Border Collapse
+					</label>
+				</div>
+			</div>
+		</div>
+		<div class="settings clearfix" data-acre-node="site709_n709">
+			<h3 data-acre-node="site710_n710">Body</h3>
+			<div class="settRow clearfix" data-acre-node="site711_n711">
+				<div class="settRowLabel" data-acre-node="site712_n712">
+					<label data-acre-node="site713_n713">
+						<input class="activatesettRow" name="bodyFontSizeUnset" id="bodyFontSizeUnset" type="checkbox" data-acre-node="site714_n714">Font
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site715_n715">
+					<div class="settRowInputLeft" data-acre-node="site716_n716">
+						<div id="bodyFontSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site717_n717">
+						  <div id="bodyFontSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site718_n718" style="left: 20%;">13</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site719_n719" style="width: 80%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site720_n720">
+						<label data-acre-node="site721_n721">
+							<input name="boldBody" id="boldBody" type="checkbox" data-acre-node="site722_n722">Bold
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site723_n723">
+				<div class="settRowLabel" data-acre-node="site724_n724">
+					<label data-acre-node="site725_n725">
+						<input class="activatesettRow" name="unsetBodyColor" id="unsetBodyColor" type="checkbox" data-acre-node="site726_n726">Color
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site727_n727">
+					<input class="jscolor" value="FFFFFF" id="bodyColor" autocomplete="off" data-acre-node="site728_n728" style="background-image: none; background-color: rgb(51, 51, 51); color: rgb(255, 255, 255);">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site729_n729">
+				<div class="settRowLabel" data-acre-node="site730_n730">
+					<label data-acre-node="site731_n731">
+						<input class="activatesettRow" name="tableCellBorders" id="tableCellBorders" type="checkbox" data-acre-node="site732_n732">Borders
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site733_n733">
+					<div class="settRowInputLeft" data-acre-node="site734_n734">
+						<div id="tableCellBordersWidth" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site735_n735">
+						  <div id="tableCellBordersWidth-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site736_n736" style="left: 10%;">1</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site737_n737" style="width: 90%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site738_n738">
+						<input class="jscolor" value="999999" id="cellBorderColor" autocomplete="off" data-acre-node="site739_n739" style="background-image: none; background-color: rgb(170, 170, 170); color: rgb(0, 0, 0);">
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site740_n740">
+				<div class="settRowLabel" data-acre-node="site741_n741">
+					<label data-acre-node="site742_n742">
+						<input class="activatesettRow" name="stripedBody" id="stripedBody" type="checkbox" data-acre-node="site743_n743">H Stripes
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site744_n744">
+					<input class="jscolor" value="D0E4F5" id="stripeBackground" autocomplete="off" data-acre-node="site745_n745" style="background-image: none; background-color: rgb(208, 228, 245); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site746_n746">
+				<div class="settRowLabel" data-acre-node="site747_n747">
+					<label data-acre-node="site748_n748">
+						<input class="activatesettRow" name="vStripedBody" id="vStripedBody" type="checkbox" data-acre-node="site749_n749">V Stripes
+					</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site750_n750">
+					<input class="jscolor" value="D0E4F5" id="vStripeBackground" autocomplete="off" data-acre-node="site751_n751" style="background-image: none; background-color: rgb(208, 228, 245); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+		</div>
+		<div class="headerSettings settings clearfix" data-acre-node="site752_n752">
+			<h3 data-acre-node="site753_n753"><label data-acre-node="site754_n754"><input name="hasHeader" id="hasHeader" type="checkbox" data-acre-node="site755_n755">Header</label></h3>
+			<div class="settRow clearfix" data-acre-node="site756_n756">
+				<div class="settRowLabel" data-acre-node="site757_n757">
+<label data-acre-node="site758_n758"><input class="activatesettRow" name="headerFontSizeUnset" id="headerFontSizeUnset" type="checkbox" data-acre-node="site759_n759">Font</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site760_n760">
+					<div class="settRowInputLeft" data-acre-node="site761_n761">
+						<div id="headerFontSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site762_n762">
+						  <div id="headerFontSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site763_n763" style="left: 16.6667%;">15</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site764_n764" style="width: 83.3333%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site765_n765">
+<label data-acre-node="site766_n766"><input name="boldHeader" id="boldHeader" type="checkbox" data-acre-node="site767_n767">Bold</label>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site768_n768">
+				<div class="settRowLabel" data-acre-node="site769_n769">
+<label data-acre-node="site770_n770"><input class="activatesettRow" name="unsetHeaderColor" id="unsetHeaderColor" type="checkbox" data-acre-node="site771_n771">Color</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site772_n772">
+					<input class="jscolor" value="FFFFFF" id="headerColor" autocomplete="off" data-acre-node="site773_n773" style="background-image: none; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site774_n774">
+				<div class="settRowLabel" data-acre-node="site775_n775">
+<label data-acre-node="site776_n776"><input class="activatesettRow" name="headerBackgroundOn" id="headerBackgroundOn" type="checkbox" data-acre-node="site777_n777">Backg.</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site778_n778">
+					<input class="jscolor" value="1C6EA4" id="headerBackground" autocomplete="off" data-acre-node="site779_n779" style="background-image: none; background-color: rgb(221, 221, 221); color: rgb(0, 0, 0);">
+<label data-acre-node="site780_n780"><input name="gradientHeaderBackground" id="gradientHeaderBackground" type="checkbox" data-acre-node="site781_n781">Gradient</label>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site782_n782">
+				<div class="settRowLabel" data-acre-node="site783_n783">
+<label data-acre-node="site784_n784"><input class="activatesettRow" name="headerDividers" id="headerDividers" type="checkbox" data-acre-node="site785_n785">Dividers</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site786_n786">
+					<div class="settRowInputLeft" data-acre-node="site787_n787">
+						<input class="jscolor" value="D0E4F5" id="headerDividerColor" autocomplete="off" data-acre-node="site788_n788" style="background-image: none; background-color: rgb(208, 228, 245); color: rgb(0, 0, 0);">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site789_n789">
+						<div id="headerDividerSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site790_n790">
+						  <div id="headerDividerSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site791_n791" style="left: 20%;">2</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site792_n792" style="width: 80%;"></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site793_n793">
+				<div class="settRowLabel" data-acre-node="site794_n794">
+<label data-acre-node="site795_n795"><input class="activatesettRow" name="headerLineOk" id="headerLineOk" type="checkbox" data-acre-node="site796_n796">Line</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site797_n797">
+					<div class="settRowInputLeft" data-acre-node="site798_n798">
+						<input class="jscolor" value="333333" id="headerLineColor" autocomplete="off" data-acre-node="site799_n799" style="background-image: none; background-color: rgb(68, 68, 68); color: rgb(255, 255, 255);">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site800_n800">
+						<div id="headerLineSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site801_n801">
+						  <div id="headerLineSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site802_n802" style="left: 20%;">2</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site803_n803" style="width: 80%;"></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site804_n804">
+				<div class="settRowLabel" data-acre-node="site805_n805">
+<label data-acre-node="site806_n806"><input class="activatesettRow" name="headerAlignOn" id="headerAlignOn" type="checkbox" data-acre-node="site807_n807">Text</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site808_n808">
+					<input type="radio" name="alignHeaderText" value="left" data-acre-node="site809_n809">Left
+					<input type="radio" name="alignHeaderText" value="center" checked="" data-acre-node="site810_n810">Center
+					<input type="radio" name="alignHeaderText" value="right" data-acre-node="site811_n811">Right
+				</div>
+			</div>
+		</div>
+		<div class="footerSettings settings clearfix" data-acre-node="site812_n812">
+<h3 data-acre-node="site813_n813"><label data-acre-node="site814_n814"><input name="hasFooter" id="hasFooter" type="checkbox" data-acre-node="site815_n815">Footer</label></h3>
+			<div class="settRow clearfix" data-acre-node="site816_n816">
+				<div class="settRowLabel" data-acre-node="site817_n817">
+<label data-acre-node="site818_n818"><input class="activatesettRow" name="footerFontSizeUnset" id="footerFontSizeUnset" type="checkbox" data-acre-node="site819_n819">Font</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site820_n820">
+					<div class="settRowInputLeft" data-acre-node="site821_n821">
+						<div id="footerFontSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site822_n822">
+						  <div id="footerFontSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site823_n823" style="left: 27.2727%;">14</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site824_n824" style="width: 72.7273%;"></div></div>
+					</div>
+					<div class="settRowInputRight" data-acre-node="site825_n825">
+<label data-acre-node="site826_n826"><input name="boldFooter" id="boldFooter" type="checkbox" data-acre-node="site827_n827">Bold</label>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site828_n828">
+				<div class="settRowLabel" data-acre-node="site829_n829">
+<label data-acre-node="site830_n830"><input class="activatesettRow" name="unsetfooterColor" id="unsetfooterColor" type="checkbox" data-acre-node="site831_n831">Color</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site832_n832">
+					<input class="jscolor" value="FFFFFF" id="footerColor" autocomplete="off" data-acre-node="site833_n833" style="background-image: none; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site834_n834">
+				<div class="settRowLabel" data-acre-node="site835_n835">
+<label data-acre-node="site836_n836"><input class="activatesettRow" name="footerBackgroundOn" id="footerBackgroundOn" type="checkbox" data-acre-node="site837_n837">Backg.</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site838_n838">
+					<input class="jscolor" value="D0E4F5" id="footerBackground" autocomplete="off" data-acre-node="site839_n839" style="background-image: none; background-color: rgb(208, 228, 245); color: rgb(0, 0, 0);">
+<label data-acre-node="site840_n840"><input name="gradientfooterBackground" id="gradientfooterBackground" type="checkbox" data-acre-node="site841_n841">Gradient</label>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site842_n842">
+				<div class="settRowLabel" data-acre-node="site843_n843">
+<label data-acre-node="site844_n844"><input class="activatesettRow" name="footerLineOk" id="footerLineOk" type="checkbox" data-acre-node="site845_n845">Line</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site846_n846">
+					<div class="settRowInputLeft" data-acre-node="site847_n847">
+						<input class="jscolor" value="333333" id="footerLineColor" autocomplete="off" data-acre-node="site848_n848" style="background-image: none; background-color: rgb(68, 68, 68); color: rgb(255, 255, 255);">
+					</div>
+					<div class="settRowInputRight" data-acre-node="site849_n849">
+						<div id="footerLineSize" class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content" data-acre-node="site850_n850">
+						  <div id="footerLineSize-handle" class="ui-slider-handle ui-corner-all ui-state-default" tabindex="0" data-acre-node="site851_n851" style="left: 20%;">2</div>
+						<div class="ui-slider-range ui-corner-all ui-widget-header ui-slider-range-max" data-acre-node="site852_n852" style="width: 80%;"></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="settRow clearfix" data-acre-node="site853_n853">
+				<div class="settRowLabel" data-acre-node="site854_n854">
+<label data-acre-node="site855_n855"><input class="activatesettRow" name="footerPagination" id="footerPagination" type="checkbox" data-acre-node="site856_n856">Links</label>
+				</div>
+				<div class="settRowInput" data-acre-node="site857_n857">
+					<input class="jscolor" value="1C6EA4" id="footerPaginationBackground" autocomplete="off" data-acre-node="site858_n858" style="background-image: none; background-color: rgb(28, 110, 164); color: rgb(255, 255, 255);">
+					<input class="jscolor" value="FFFFFF" id="footerPaginationColor" autocomplete="off" data-acre-node="site859_n859" style="background-image: none; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+				</div>
+			</div>
+		</div>
+		<div id="wrapPreviewTable" data-acre-node="site860_n860">
+			<div id="previewTable" data-acre-node="site861_n861">
+			</div>
+		</div>
+	</div>
+	<a id="editors" data-acre-node="site862_n862"></a>
+	<div id="editorWraps" class="htmlViewOnly" data-acre-node="site863_n863">
+		<div id="viewSelectors" data-acre-node="site864_n864">
+			<div id="htmlViewOnly" class="active" title="HTML only" data-acre-node="site865_n865">HTML</div>
+			<div id="sideBySideView" title="Side by side view" data-acre-node="site866_n866"><div data-acre-node="site867_n867"></div><div data-acre-node="site868_n868"></div><div data-acre-node="site869_n869"></div></div>
+			<div id="stackView" title="Pile the editors" data-acre-node="site870_n870"><div data-acre-node="site871_n871"></div><div data-acre-node="site872_n872"></div><div data-acre-node="site873_n873"></div></div>
+			<div id="dockEditors" title="Dock to the bottom" data-acre-node="site874_n874"><div data-acre-node="site875_n875"><div data-acre-node="site876_n876"></div></div></div>
+		</div>
+		<div class="visualWrap" data-acre-node="site877_n877">
+			<div class="editorHeader" data-acre-node="site878_n878">
+				<abbr title="WYSIWYG Editor" data-acre-node="site879_n879">Preview</abbr>
+				<span id="updateSource" class="button" title="Update the HTML source" data-acre-node="site880_n880">Apply&nbsp;»</span>
+			</div>
+			<form method="post" data-acre-node="site881_n881">
+				<div id="mceu_13" class="mce-tinymce mce-container mce-panel" hidefocus="1" tabindex="-1" role="application" style="visibility: hidden; border-width: 1px;" data-acre-node="site882_n882"><div id="mceu_13-body" class="mce-container-body mce-stack-layout" data-acre-node="site883_n883"><div id="mceu_14" class="mce-container mce-menubar mce-toolbar mce-stack-layout-item mce-first" role="menubar" data-acre-node="site884_n884" style="border-width: 0px 0px 1px;"><div id="mceu_14-body" class="mce-container-body mce-flow-layout" data-acre-node="site885_n885"><div id="mceu_15" class="mce-widget mce-btn mce-menubtn mce-flow-layout-item mce-first mce-btn-has-text" tabindex="-1" aria-labelledby="mceu_15" role="menuitem" aria-haspopup="true" data-acre-node="site886_n886"><button id="mceu_15-open" role="presentation" type="button" tabindex="-1" data-acre-node="site887_n887"><span class="mce-txt" data-acre-node="site888_n888">File</span> <i class="mce-caret" data-acre-node="site889_n889"></i></button></div><div id="mceu_16" class="mce-widget mce-btn mce-menubtn mce-flow-layout-item mce-btn-has-text" tabindex="-1" aria-labelledby="mceu_16" role="menuitem" aria-haspopup="true" data-acre-node="site890_n890"><button id="mceu_16-open" role="presentation" type="button" tabindex="-1" data-acre-node="site891_n891"><span class="mce-txt" data-acre-node="site892_n892">Edit</span> <i class="mce-caret" data-acre-node="site893_n893"></i></button></div><div id="mceu_17" class="mce-widget mce-btn mce-menubtn mce-flow-layout-item mce-btn-has-text" tabindex="-1" aria-labelledby="mceu_17" role="menuitem" aria-haspopup="true" data-acre-node="site894_n894"><button id="mceu_17-open" role="presentation" type="button" tabindex="-1" data-acre-node="site895_n895"><span class="mce-txt" data-acre-node="site896_n896">View</span> <i class="mce-caret" data-acre-node="site897_n897"></i></button></div><div id="mceu_18" class="mce-widget mce-btn mce-menubtn mce-flow-layout-item mce-last mce-btn-has-text" tabindex="-1" aria-labelledby="mceu_18" role="menuitem" aria-haspopup="true" data-acre-node="site898_n898"><button id="mceu_18-open" role="presentation" type="button" tabindex="-1" data-acre-node="site899_n899"><span class="mce-txt" data-acre-node="site900_n900">Format</span> <i class="mce-caret" data-acre-node="site901_n901"></i></button></div></div></div><div id="mceu_19" class="mce-toolbar-grp mce-container mce-panel mce-stack-layout-item" hidefocus="1" tabindex="-1" role="group" data-acre-node="site902_n902"><div id="mceu_19-body" class="mce-container-body mce-stack-layout" data-acre-node="site903_n903"><div id="mceu_20" class="mce-container mce-toolbar mce-stack-layout-item mce-first mce-last" role="toolbar" data-acre-node="site904_n904"><div id="mceu_20-body" class="mce-container-body mce-flow-layout" data-acre-node="site905_n905"><div id="mceu_21" class="mce-container mce-flow-layout-item mce-first mce-btn-group" role="group" data-acre-node="site906_n906"><div id="mceu_21-body" data-acre-node="site907_n907"><div id="mceu_0" class="mce-widget mce-btn mce-first mce-disabled" tabindex="-1" aria-labelledby="mceu_0" role="button" aria-label="Undo" aria-disabled="true" data-acre-node="site908_n908"><button role="presentation" type="button" tabindex="-1" data-acre-node="site909_n909"><i class="mce-ico mce-i-undo" data-acre-node="site910_n910"></i></button></div><div id="mceu_1" class="mce-widget mce-btn mce-last mce-disabled" tabindex="-1" aria-labelledby="mceu_1" role="button" aria-label="Redo" aria-disabled="true" data-acre-node="site911_n911"><button role="presentation" type="button" tabindex="-1" data-acre-node="site912_n912"><i class="mce-ico mce-i-redo" data-acre-node="site913_n913"></i></button></div></div></div><div id="mceu_22" class="mce-container mce-flow-layout-item mce-btn-group" role="group" data-acre-node="site914_n914"><div id="mceu_22-body" data-acre-node="site915_n915"><div id="mceu_2" class="mce-widget mce-btn mce-menubtn mce-first mce-last mce-btn-has-text" tabindex="-1" aria-labelledby="mceu_2" role="button" aria-haspopup="true" data-acre-node="site916_n916"><button id="mceu_2-open" role="presentation" type="button" tabindex="-1" data-acre-node="site917_n917"><span class="mce-txt" data-acre-node="site918_n918">Formats</span> <i class="mce-caret" data-acre-node="site919_n919"></i></button></div></div></div><div id="mceu_23" class="mce-container mce-flow-layout-item mce-btn-group" role="group" data-acre-node="site920_n920"><div id="mceu_23-body" data-acre-node="site921_n921"><div id="mceu_3" class="mce-widget mce-btn mce-first" tabindex="-1" aria-labelledby="mceu_3" role="button" aria-label="Bold" data-acre-node="site922_n922"><button role="presentation" type="button" tabindex="-1" data-acre-node="site923_n923"><i class="mce-ico mce-i-bold" data-acre-node="site924_n924"></i></button></div><div id="mceu_4" class="mce-widget mce-btn mce-last" tabindex="-1" aria-labelledby="mceu_4" role="button" aria-label="Italic" data-acre-node="site925_n925"><button role="presentation" type="button" tabindex="-1" data-acre-node="site926_n926"><i class="mce-ico mce-i-italic" data-acre-node="site927_n927"></i></button></div></div></div><div id="mceu_24" class="mce-container mce-flow-layout-item mce-btn-group" role="group" data-acre-node="site928_n928"><div id="mceu_24-body" data-acre-node="site929_n929"><div id="mceu_5" class="mce-widget mce-btn mce-first" tabindex="-1" aria-labelledby="mceu_5" role="button" aria-label="Align left" data-acre-node="site930_n930"><button role="presentation" type="button" tabindex="-1" data-acre-node="site931_n931"><i class="mce-ico mce-i-alignleft" data-acre-node="site932_n932"></i></button></div><div id="mceu_6" class="mce-widget mce-btn" tabindex="-1" aria-labelledby="mceu_6" role="button" aria-label="Align center" data-acre-node="site933_n933"><button role="presentation" type="button" tabindex="-1" data-acre-node="site934_n934"><i class="mce-ico mce-i-aligncenter" data-acre-node="site935_n935"></i></button></div><div id="mceu_7" class="mce-widget mce-btn" tabindex="-1" aria-labelledby="mceu_7" role="button" aria-label="Align right" data-acre-node="site936_n936"><button role="presentation" type="button" tabindex="-1" data-acre-node="site937_n937"><i class="mce-ico mce-i-alignright" data-acre-node="site938_n938"></i></button></div><div id="mceu_8" class="mce-widget mce-btn mce-last" tabindex="-1" aria-labelledby="mceu_8" role="button" aria-label="Justify" data-acre-node="site939_n939"><button role="presentation" type="button" tabindex="-1" data-acre-node="site940_n940"><i class="mce-ico mce-i-alignjustify" data-acre-node="site941_n941"></i></button></div></div></div><div id="mceu_25" class="mce-container mce-flow-layout-item mce-btn-group" role="group" data-acre-node="site942_n942"><div id="mceu_25-body" data-acre-node="site943_n943"><div id="mceu_9" class="mce-widget mce-btn mce-first" tabindex="-1" aria-labelledby="mceu_9" role="button" aria-label="Bullet list" data-acre-node="site944_n944"><button role="presentation" type="button" tabindex="-1" data-acre-node="site945_n945"><i class="mce-ico mce-i-bullist" data-acre-node="site946_n946"></i></button></div><div id="mceu_10" class="mce-widget mce-btn" tabindex="-1" aria-labelledby="mceu_10" role="button" aria-label="Numbered list" data-acre-node="site947_n947"><button role="presentation" type="button" tabindex="-1" data-acre-node="site948_n948"><i class="mce-ico mce-i-numlist" data-acre-node="site949_n949"></i></button></div><div id="mceu_11" class="mce-widget mce-btn" tabindex="-1" aria-labelledby="mceu_11" role="button" aria-label="Decrease indent" data-acre-node="site950_n950"><button role="presentation" type="button" tabindex="-1" data-acre-node="site951_n951"><i class="mce-ico mce-i-outdent" data-acre-node="site952_n952"></i></button></div><div id="mceu_12" class="mce-widget mce-btn mce-last" tabindex="-1" aria-labelledby="mceu_12" role="button" aria-label="Increase indent" data-acre-node="site953_n953"><button role="presentation" type="button" tabindex="-1" data-acre-node="site954_n954"><i class="mce-ico mce-i-indent" data-acre-node="site955_n955"></i></button></div></div></div><div id="mceu_26" class="mce-container mce-flow-layout-item mce-last mce-btn-group" role="group" data-acre-node="site956_n956"><div id="mceu_26-body" data-acre-node="site957_n957"></div></div></div></div></div></div><div id="mceu_27" class="mce-edit-area mce-container mce-panel mce-stack-layout-item" hidefocus="1" tabindex="-1" role="group" data-acre-node="site958_n958" style="border-width: 1px 0px 0px;"><iframe id="visualocska_ifr" frameborder="0" allowtransparency="true" title="Rich Text Area. Press ALT-F9 for menu. Press ALT-F10 for toolbar. Press ALT-0 for help" src="javascript:&quot;&quot;" data-acre-node="site959_n959" style="width: 100%; height: 365px; display: block;"></iframe></div><div id="mceu_28" class="mce-statusbar mce-container mce-panel mce-stack-layout-item mce-last" hidefocus="1" tabindex="-1" role="group" data-acre-node="site960_n960" style="border-width: 1px 0px 0px;"><div id="mceu_28-body" class="mce-container-body mce-flow-layout" data-acre-node="site961_n961"><div id="mceu_29" class="mce-path mce-flow-layout-item mce-first" data-acre-node="site962_n962"><div role="button" class="mce-path-item mce-last" data-index="0" tabindex="-1" id="mceu_29-0" aria-level="0" data-acre-node="site963_n963">p</div></div><div id="mceu_30" class="mce-flow-layout-item mce-last mce-resizehandle" data-acre-node="site964_n964"><i class="mce-ico mce-i-resize" data-acre-node="site965_n965"></i></div></div></div></div></div><textarea id="visualocska" name="visualocska" aria-hidden="true" data-acre-node="site966_n966" style="display: none;"></textarea>
+			</form>
+		</div>
+		<div class="sourceEditorWrap" data-acre-node="site967_n967">
+			<div class="editorHeader" data-acre-node="site968_n968">
+				<abbr title="Real-Time Source Code Editor" data-acre-node="site969_n969">HTML</abbr>
+				<span id="copyHTML" class="button" data-acre-node="site970_n970">Copy</span>
+				<textarea cols="20" id="copyHelper" rows="5" data-acre-node="site971_n971"></textarea><br data-acre-node="site972_n972">
+			</div>
+			<div id="sourceFieldecske" data-acre-node="site973_n973"><div class="CodeMirror cm-s-default CodeMirror-wrap ui-resizable" data-acre-node="site974_n974" style="width: 100%; height: 403px;"><div style="overflow: hidden; position: relative; width: 3px; height: 0px; top: 4px; left: 34px;" data-acre-node="site975_n975"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" style="position: absolute; padding: 0px; width: 1000px; height: 1em; outline: none;" tabindex="0" data-acre-node="site976_n976"></textarea></div><div class="CodeMirror-vscrollbar" cm-not-content="true" data-acre-node="site977_n977" style="width: 18px; pointer-events: none;"><div data-acre-node="site978_n978" style="min-width: 1px; height: 0px;"></div></div><div class="CodeMirror-hscrollbar" cm-not-content="true" data-acre-node="site979_n979" style="height: 18px; pointer-events: none;"><div data-acre-node="site980_n980" style="height: 100%; min-height: 1px; width: 0px;"></div></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true" data-acre-node="site981_n981"></div><div class="CodeMirror-gutter-filler" cm-not-content="true" data-acre-node="site982_n982"></div><div class="CodeMirror-scroll" tabindex="-1" data-acre-node="site983_n983"><div class="CodeMirror-sizer" style="margin-left: 30px; margin-bottom: 0px; border-right-width: 30px; min-height: 23px; padding-right: 0px; padding-bottom: 0px;" data-acre-node="site984_n984"><div style="position: relative; top: 0px;" data-acre-node="site985_n985"><div class="CodeMirror-lines" data-acre-node="site986_n986"><div style="position: relative; outline: none;" data-acre-node="site987_n987"><div class="CodeMirror-measure" data-acre-node="site988_n988"><span data-acre-node="site989_n989"><span data-acre-node="site990_n990">​</span>x</span></div><div class="CodeMirror-measure" data-acre-node="site991_n991"></div><div style="position: relative; z-index: 1;" data-acre-node="site992_n992"></div><div class="CodeMirror-cursors" data-acre-node="site993_n993"><div class="CodeMirror-cursor" data-acre-node="site994_n994" style="left: 4px; top: 0px; height: 15px;">&nbsp;</div></div><div class="CodeMirror-code" data-acre-node="site995_n995"><div class="CodeMirror-activeline" data-acre-node="site996_n996" style="position: relative;"><div class="CodeMirror-activeline-background CodeMirror-linebackground" data-acre-node="site997_n997"></div><div class="CodeMirror-gutter-background CodeMirror-activeline-gutter" data-acre-node="site998_n998" style="left: -30px; width: 30px;"></div><div class="CodeMirror-gutter-wrapper CodeMirror-activeline-gutter" data-acre-node="site999_n999" style="left: -30px;"><div class="CodeMirror-linenumber CodeMirror-gutter-elt" data-acre-node="site1000_n1000" style="left: 0px; width: 21px;">1</div></div><pre class=" CodeMirror-line " data-acre-node="site1001_n1001"><span data-acre-node="site1002_n1002" style="padding-right: 0.1px;"><span cm-text="" data-acre-node="site1003_n1003">​</span></span></pre></div></div></div></div></div></div><div style="position: absolute; height: 30px; width: 1px; border-bottom: 0px solid transparent; top: 23px;" data-acre-node="site1004_n1004"></div><div class="CodeMirror-gutters" data-acre-node="site1005_n1005" style="height: 53px;"><div class="CodeMirror-gutter CodeMirror-linenumbers" style="width: 29px;" data-acre-node="site1006_n1006"></div></div></div><div class="ui-resizable-handle ui-resizable-e" data-acre-node="site1007_n1007" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-s" data-acre-node="site1008_n1008" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-se ui-icon ui-icon-gripsmall-diagonal-se" data-acre-node="site1009_n1009" style="z-index: 90;"></div></div></div>
+			<script data-acre-node="site1010_n1010">
+				var tinyEditorka = CodeMirror(document.getElementById("sourceFieldecske"), {
+					value: "",
+					lineNumbers: true,
+					styleActiveLine: true,
+					mode: "text/html",
+					lineWrapping: true,
+					matchTags: {bothTags: true},
+				  });
+				tinyEditorka.on("change", function() {
+					inputChanged();
+				  });
+			</script>
+		</div>
+		<div class="cssEditorWrap" data-acre-node="site1011_n1011">
+			<div class="editorHeader" data-acre-node="site1012_n1012">
+				<abbr title="Style Sheets" data-acre-node="site1013_n1013">CSS</abbr>
+				<a id="applyCss" title="Apply CSS styles" class="button" data-acre-node="site1014_n1014">«&nbsp;Apply</a>
+			</div>
+			<div id="cssEditorocska" data-acre-node="site1015_n1015"><div class="CodeMirror cm-s-default CodeMirror-wrap ui-resizable" data-acre-node="site1016_n1016" style="width: 100%; height: 403px;"><div data-acre-node="site1017_n1017" style="overflow: hidden; position: relative; width: 3px; height: 0px;"><textarea autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0" data-acre-node="site1018_n1018" style="position: absolute; padding: 0px; width: 1000px; height: 1em; outline: none;"></textarea></div><div class="CodeMirror-vscrollbar" cm-not-content="true" data-acre-node="site1019_n1019"><div data-acre-node="site1020_n1020" style="min-width: 1px;"></div></div><div class="CodeMirror-hscrollbar" cm-not-content="true" data-acre-node="site1021_n1021"><div data-acre-node="site1022_n1022" style="height: 100%; min-height: 1px;"></div></div><div class="CodeMirror-scrollbar-filler" cm-not-content="true" data-acre-node="site1023_n1023"></div><div class="CodeMirror-gutter-filler" cm-not-content="true" data-acre-node="site1024_n1024"></div><div class="CodeMirror-scroll" tabindex="-1" data-acre-node="site1025_n1025"><div class="CodeMirror-sizer" data-acre-node="site1026_n1026" style="margin-left: 0px;"><div data-acre-node="site1027_n1027" style="position: relative;"><div class="CodeMirror-lines" data-acre-node="site1028_n1028"><div data-acre-node="site1029_n1029" style="position: relative; outline: none;"><div class="CodeMirror-measure" data-acre-node="site1030_n1030"><pre data-acre-node="site1031_n1031"><span data-acre-node="site1032_n1032">xxxxxxxxxx</span></pre><div class="CodeMirror-linenumber CodeMirror-gutter-elt" data-acre-node="site1033_n1033"><div data-acre-node="site1034_n1034">1</div></div></div><div class="CodeMirror-measure" data-acre-node="site1035_n1035"></div><div data-acre-node="site1036_n1036" style="position: relative; z-index: 1;"></div><div class="CodeMirror-cursors" data-acre-node="site1037_n1037"></div><div class="CodeMirror-code" data-acre-node="site1038_n1038"></div></div></div></div></div><div data-acre-node="site1039_n1039" style="position: absolute; height: 30px; width: 1px;"></div><div class="CodeMirror-gutters" data-acre-node="site1040_n1040"><div class="CodeMirror-gutter CodeMirror-linenumbers" style="width: 1px;"></div></div></div><div class="ui-resizable-handle ui-resizable-e" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-s" style="z-index: 90;"></div><div class="ui-resizable-handle ui-resizable-se ui-icon ui-icon-gripsmall-diagonal-se" style="z-index: 90;"></div></div></div>
+			<script>
+				var cssEditorocskam = CodeMirror(document.getElementById("cssEditorocska"), {
+					value: "",
+					lineNumbers: true,
+					styleActiveLine: true,
+					lineWrapping: true,
+					mode: "text/css",
+					matchTags: {bothTags: true},
+				  });
+			</script>
+		</div>
+		 <div class="clearfix"></div>
+	</div>
+</div>
+<div class="sidebar">
+	<a href="/" id="logo" class="active"><img src="/images/htmltable.png" alt="logo"></a><div id="pageExcerpt"><a href="#content">Sortable HTML Tables - Order Rows with Header Click</a><div class="dotBorderLeft"><a href="#subHead1" id="scrollOnPageLink1"><span class="c1"></span>JavaScript and CSS</a><a href="#subHead2" id="scrollOnPageLink2"><span class="c1"></span>HTML Table Sorting Methods</a><a href="#subHead3" id="scrollOnPageLink3"><span class="c1"></span>Sorting Algorithms</a><a href="#subHead4" id="scrollOnPageLink4"><span class="c1"></span>Sortable Table Generator</a><div class="closeLastChild"></div></div></div>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9728962508602593" crossorigin="anonymous" data-checked-head="true"></script><ins class="adsbygoogle" style="display: block; height: 250px;" data-ad-client="ca-pub-9728962508602593" data-ad-slot="5321467665" data-ad-format="auto" data-full-width-responsive="true" data-adsbygoogle-status="done"><div id="aswift_1_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 250px; width: 331px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+	<div id="tagNavi"><a href="/" class="homePageNotActive active">home</a><a id="scroll2Styler" href="#nxnSelector">styler<svg width="20px" height="20px" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg"><path d="M392.26 1042.5c137.747-57.67 292.85-15.269 425.873 116.217l4.394 4.833c116.656 146.425 149.5 279.119 97.873 394.237-128.85 287.138-740.692 328.77-810.005 332.504L0 1896.442l61.953-91.83c.989-1.539 105.013-158.728 105.013-427.192 0-141.811 92.6-279.558 225.294-334.92ZM1728.701 23.052c54.923-1.099 99.96 15.268 135.111 49.43 40.643 40.644 58.109 87.877 56.021 140.603C1908.85 474.52 1423.33 953.447 1053.15 1280.79c-24.276-64.81-63.711-136.21-125.335-213.102l-8.787-9.886c-80.078-80.187-169.163-135.11-262.423-161.473C955.276 558.002 1460.677 33.927 1728.701 23.052Z" fill-rule="evenodd"></path></svg></a><a href="/table-tag/">table tag</a><div class="dotBorderLeft"><a href="/caption/"><span class="c1"></span>caption</a><a href="/tbody/"><span class="c1"></span>tbody</a><a href="/tr/"><span class="c2"></span>tr<em>&nbsp;(row)</em></a><a href="/td/"><span class="c3"></span>td<em>&nbsp;(cell)</em></a><a href="/colspan/"><span class="c4"></span>colspan</a><a href="/rowspan/"><span class="c4"></span>rowspan</a><a href="/thead/"><span class="c1"></span>thead</a><a href="/thead/th/"><span class="c2"></span>th<em>&nbsp;(cell)</em></a><a href="/colgroup/"><span class="c1"></span>colgroup</a><a href="/colgroup/col/"><span class="c2"></span>col</a><a href="/tfoot/"><span class="c1"></span>tfoot</a><div class="closeLastChild"></div></div><a href="/css-style/">styles</a><div class="dotBorderLeft"><a href="/css-style/#border-style"><span class="c1"></span>border</a><a href="/css-style/#border-collapse"><span class="c1"></span>border-collapse</a><a href="/css-style/#border-spacing"><span class="c1"></span>border-spacing</a><a href="/css-style/#vertical-align"><span class="c1"></span>vertical-align</a><a href="/css-style/#table-layout"><span class="c1"></span>table-layout</a><div class="closeLastChild"></div></div><br><a href="/div-table/">div tables</a><a href="/responsive/">responsive</a><a href="/sticky-header/">sticky header</a><a href="/sortable/" class="active">sort script</a><a href="/flexbox/">flexbox</a><a href="/nested-tables/">nested&nbsp;tables</a></div>
+</div>
+<div class="footer">
+HTMLTable is using cookies to improve the user experience and to collect anonymous visitor&nbsp;analytics. <br>
+<a href="/terms-privacy-policy/">Terms&nbsp;&amp; Conditions, Privacy&nbsp;Policy</a> | <a href="/sitemap/">SiteMap</a> ©&nbsp;HTML6.com
+</div>
+	<a id="topScroll" title="Back to top" href="#">➤</a>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-RDCWXKTC8P"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-RDCWXKTC8P');</script>
+
+<ins class="adsbygoogle adsbygoogle-noablate" data-ad-hi="true" data-adsbygoogle-status="done" style="display: none !important;"><div id="aswift_0_host" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: none; height: 0px; width: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; background-color: transparent; display: inline-block;"></div></ins><iframe name="googlefcPresent" style="display: none; width: 0px; height: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; z-index: -1000; left: -1000px; top: -1000px;"></iframe></body></html>

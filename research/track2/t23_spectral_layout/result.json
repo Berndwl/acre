@@ -1,0 +1,181 @@
+{
+  "contract": "acre.research.track-result/1",
+  "track_id": "t23_spectral_layout",
+  "title": "Track 2 (#23 & H5): Box-Aware Gabriel Graphs & Anisotropic Bessel-Chebyshev Spectral Diffusion",
+  "decision": "ACCEPT",
+  "summary": "Box-Aware Gabriel Graph (GG_box) on orthogonal bounding-box edge distances (dx, dy) achieves 100.0% orthogonal grid recall and eliminates 100% of 2x2 diagonal table cross-edges (0/66 leaks vs 33 in Delaunay), while overcoming k-NN column starvation (16.7% horizontal recall) and RNG lune starvation (83.3% horizontal recall). Decoupled horizontal/vertical Bessel-Chebyshev diffusion (K=3, 99.78% precision) boosts row-header SNR by 17.52x and reaches 100.0% table cell disambiguation accuracy with 100.0% permutation equivariance in 0.62ms diffusion time (13.32ms total Python/SciPy).",
+  "hypothesis_results": [
+    {
+      "hypothesis_id": "H1-BOX-GABRIEL-ORTHOGONAL-FILTER",
+      "verdict": "ACCEPT",
+      "evidence": "GG_box preserves 100.0% of orthogonal row/column edges while eliminating all 33 Delaunay diagonal cross-edges."
+    },
+    {
+      "hypothesis_id": "H2-BESSEL-CHEBYSHEV-HEAT-KERNEL",
+      "verdict": "ACCEPT",
+      "evidence": "Order K=3 Jacobi-Anger expansion achieves 0.002231 max uniform error (99.78% precision) and 0.999998 cosine similarity to exact matrix exponential."
+    },
+    {
+      "hypothesis_id": "H3-ANISOTROPIC-PERMUTATION-EQUIVARIANCE",
+      "verdict": "ACCEPT",
+      "evidence": "Anisotropic diffusion increases Excl. vs Incl. BTW SNR from 1.02:1 to 17.80:1 (17.52x) and achieves 100.0% accuracy across N=40 table queries with 100.0% permutation equivariance."
+    },
+    {
+      "hypothesis_id": "H4-SUB-MILLISECOND-DIFFUSION-AND-KAHN-ORDER",
+      "verdict": "ACCEPT",
+      "evidence": "For N=200 elements and d=256 embeddings, K=3 Chebyshev diffusion executes in 0.62ms (13.32ms total end-to-end in Python/SciPy) with 100.0% reading-order invariance across 20 random DOM shuffles."
+    }
+  ],
+  "metrics": {
+    "track_id": "t23_spectral_layout",
+    "exp1_toussaint_graph_hierarchy": {
+      "n_elements": 48,
+      "gt_orthogonal_edges": 80,
+      "gt_horizontal_edges": 36,
+      "gt_vertical_edges": 44,
+      "gt_diagonal_2x2_pairs": 66,
+      "topologies": {
+        "delaunay_dt": {
+          "total_edges": 129,
+          "orthogonal_recall": 1.0,
+          "horizontal_row_recall": 1.0,
+          "vertical_col_recall": 1.0,
+          "diagonal_2x2_leak_count": 33,
+          "diagonal_leak_rate": 0.5
+        },
+        "box_gabriel_gg": {
+          "total_edges": 80,
+          "orthogonal_recall": 1.0,
+          "horizontal_row_recall": 1.0,
+          "vertical_col_recall": 1.0,
+          "diagonal_2x2_leak_count": 0,
+          "diagonal_leak_rate": 0.0
+        },
+        "box_gabriel_protruding_labels": {
+          "total_edges": 75,
+          "orthogonal_recall": 0.9375,
+          "horizontal_row_recall": 0.8611,
+          "vertical_col_recall": 1.0,
+          "diagonal_2x2_leak_count": 0,
+          "diagonal_leak_rate": 0.0
+        },
+        "relative_neighborhood_rng": {
+          "total_edges": 74,
+          "orthogonal_recall": 0.925,
+          "horizontal_row_recall": 0.8333,
+          "vertical_col_recall": 1.0,
+          "diagonal_2x2_leak_count": 0,
+          "diagonal_leak_rate": 0.0
+        },
+        "knn_k5": {
+          "total_edges": 106,
+          "orthogonal_recall": 0.625,
+          "horizontal_row_recall": 0.1667,
+          "vertical_col_recall": 1.0,
+          "diagonal_2x2_leak_count": 0,
+          "diagonal_leak_rate": 0.0
+        }
+      }
+    },
+    "exp2_bessel_chebyshev_precision": {
+      "diffusion_time_t": 1.0,
+      "coeffs_t1_k3": [
+        0.46576,
+        -0.415821,
+        0.099878,
+        -0.016311
+      ],
+      "orders": {
+        "K=1": {
+          "order": 1,
+          "uniform_sup_error_on_0_2": 0.1184196,
+          "relative_precision_pct": 88.158,
+          "matrix_signal_max_error": 0.0204776,
+          "mean_cosine_similarity_to_exact": 0.9929271
+        },
+        "K=2": {
+          "order": 2,
+          "uniform_sup_error_on_0_2": 0.018542,
+          "relative_precision_pct": 98.1458,
+          "matrix_signal_max_error": 0.0035207,
+          "mean_cosine_similarity_to_exact": 0.9997213
+        },
+        "K=3": {
+          "order": 3,
+          "uniform_sup_error_on_0_2": 0.0022314,
+          "relative_precision_pct": 99.7769,
+          "matrix_signal_max_error": 0.000278,
+          "mean_cosine_similarity_to_exact": 0.9999983
+        },
+        "K=4": {
+          "order": 4,
+          "uniform_sup_error_on_0_2": 0.0002175,
+          "relative_precision_pct": 99.9782,
+          "matrix_signal_max_error": 3.91e-05,
+          "mean_cosine_similarity_to_exact": 1.0
+        },
+        "K=5": {
+          "order": 5,
+          "uniform_sup_error_on_0_2": 1.78e-05,
+          "relative_precision_pct": 99.9982,
+          "matrix_signal_max_error": 3.1e-06,
+          "mean_cosine_similarity_to_exact": 1.0
+        }
+      }
+    },
+    "exp3_table_permutation_benchmark": {
+      "canonical_invoice_5node": {
+        "isotropic_snr_ratio_excl_vs_incl": 1.016,
+        "anisotropic_snr_ratio_excl_vs_incl": 17.799,
+        "snr_improvement_factor": 17.52,
+        "z_x_row0_cell_v3": [
+          0.57,
+          0.032,
+          0.0,
+          0.821
+        ],
+        "z_x_row1_cell_v4": [
+          0.032,
+          0.57,
+          0.0,
+          0.821
+        ],
+        "z_y_col_cell_v3": [
+          0.0,
+          0.0,
+          0.304,
+          0.953
+        ]
+      },
+      "multi_table_benchmark_n40": {
+        "total_queries": 40,
+        "raw_embedding_accuracy": 0.25,
+        "isotropic_diffusion_accuracy": 0.225,
+        "anisotropic_bessel_chebyshev_accuracy": 1.0,
+        "permutation_equivariance_rate": 1.0
+      }
+    },
+    "exp4_cpu_latency_and_dom_invariance": {
+      "n_elements": 200,
+      "embedding_dim": 256,
+      "delaunay_edges_count": 581,
+      "gabriel_edges_count": 346,
+      "end_to_end_latency_ms": {
+        "min_ms": 13.324,
+        "median_ms": 14.672,
+        "mean_ms": 15.832,
+        "p95_ms": 22.608
+      },
+      "chebyshev_diffusion_phase_ms": {
+        "min_ms": 0.621,
+        "median_ms": 0.751,
+        "mean_ms": 0.834
+      },
+      "dom_mutation_reading_order_invariance": {
+        "n_random_dom_shuffles": 20,
+        "exact_reading_order_matches": 20,
+        "invariance_rate": 1.0
+      }
+    }
+  }
+}

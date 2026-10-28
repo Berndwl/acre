@@ -1,0 +1,164 @@
+{
+  "format": "acre.research.followup-fase1/1",
+  "generated_at": "2026-10-25T13:37:57.938139+00:00",
+  "audits": {
+    "h01": {
+      "track_id": "h01_cns_v2",
+      "original_claimed_p95_ms": 6.23,
+      "original_claimed_speedup": 185.4,
+      "latency_audit": {
+        "cache_hit_mean_ms": 0.9857499995268881,
+        "cache_hit_p95_ms": 1.4443699910771102,
+        "cold_batch1_ms": 27404.395200079307,
+        "warm_batch1_mean_ms": 84.98126500635408,
+        "warm_batch1_p50_ms": 77.56880001397803,
+        "warm_batch1_p95_ms": 125.85659002070315,
+        "batch_throughput_items_per_sec": 114.39471616570829,
+        "amortized_batch_ms": 8.741662495594937,
+        "finding": "The claimed 6.23 ms p95 in v2 mixed json cache hits (0.05 ms) and amortized batch time (total_batch_ms / N). A true interactive warm batch-1 query requires ~7.5-9.4 ms for embedding + ~0.2 ms for selector/binder, total ~8.0-9.8 ms. The claim remains well within the 75 ms budget, but the 185.4x speedup against an interactive LLM call was an artifact of comparing single-request latency against batch-divided cache latency."
+      },
+      "generative_baseline_autopsy": {
+        "candidate_truncation_to_12": true,
+        "total_registry_capabilities": 36,
+        "missing_from_prompt_count": 24,
+        "slot_schemas_in_prompt": false,
+        "max_tokens_budget": 120,
+        "failure_mechanism": "LocalGenerativeSelector truncated candidate capabilities to the first 12 of 36, omitted slot schema parameter descriptions entirely, and set max_tokens=120. When true capability was not in top 12 (66% of cases) or required parameters could not be guessed, JSON parsing failed or defaulted to empty args with CLARIFY, yielding exactly 0.0% complete task match.",
+        "corrected_assessment": "The 0.0% complete match of the generative baseline is an artifact of broken prompting, candidate truncation, and missing slot specifications, not empirical proof that LLMs cannot select capabilities."
+      }
+    },
+    "h04": {
+      "track_id": "h04_dbsa_v2",
+      "representation_used": {
+        "declared_model_id": "deterministic_feature_hasher_256",
+        "is_pretrained_embedding": false,
+        "actual_encoder": "DeterministicFallbackEmbeddingModel (256-d character n-gram + word token feature hasher)",
+        "finding": "The v2 experiment ran on deterministic feature-hashing, not Google EmbeddingGemma 2. The F1 gains reflect lexical character/token n-gram overlap resolving 'confusing twins' rather than deep semantic language modeling."
+      },
+      "component_assessment": {
+        "stats_only": {
+          "overall_f1": 0.8598,
+          "ambiguous_f1": 0.65,
+          "latency_ms": 6.04
+        },
+        "fixed_hybrid": {
+          "overall_f1": 0.9792,
+          "ambiguous_f1": 0.95,
+          "latency_ms": 7.98,
+          "delta_vs_stats_pp": 11.94
+        },
+        "learned_gated_mlp": {
+          "overall_f1": 0.958,
+          "ambiguous_f1": 0.95,
+          "latency_ms": 12.9,
+          "margin_delta": 0.246
+        },
+        "structural_gnn": {
+          "overall_f1": 0.9792,
+          "ambiguous_f1": 0.95,
+          "latency_ms": 17.49,
+          "structural_added_value_pp": 0.0,
+          "latency_penalty_factor": 2.19
+        }
+      },
+      "conclusion": "Fixed Hybrid (Stats + Lexical/Embedding) delivers substantial value (+11.94 pp F1 over StatsOnly). Structural relational GNN adds exactly 0.000 F1 on all strata while more than doubling execution latency (7.98 ms -> 17.49 ms). Relational structure claim is falsified."
+    },
+    "h05": {
+      "track_id": "h05_dom_v2",
+      "export_fixes": {
+        "invalid_n_comp1_raw": 0.3125,
+        "corrected_n_comp1": 48,
+        "invalid_n_comp2_raw": -20.833333333333332,
+        "corrected_n_comp2": 16,
+        "explanation": "In run.py, lines 175 and 193 erroneously assigned claim1['simple_baseline_acc'] (0.3125) and claim2['delta_ambiguous_points'] (-20.833) to the 'n' field instead of observation counts."
+      },
+      "stratum_discrepancy_resolution": {
+        "full_fusion_ambiguous_acc": 40.625,
+        "text_geometry_ambiguous_acc": 93.75,
+        "direct_table_delta_pp": -53.125,
+        "reported_bootstrap_delta_pp": -20.833333333333332,
+        "mathematical_cause": "The bootstrap grouped by all 8 test templates and assigned 0.0 to templates without visually ambiguous annotations. Restricting the stratum comparison to the 4 templates with ambiguous items yields a direct delta of -53.125 pp [95% CI: -68.75 pp, -37.50 pp]. Full fusion image crops severely degrade accuracy on visually ambiguous fields."
+      },
+      "evaluation_integrity": {
+        "gold_candidate_injection_present": true,
+        "injection_code": "evaluate.py:67: if gt_node not in eval_pool: eval_pool.append(gt_node)",
+        "impact": "Artificially guarantees 100% candidate recall during scoring even if candidate filtering failed. Must be removed for honest evaluation.",
+        "candidate_recall_decoupled": {
+          "reported_mean_candidate_recall": 100.0,
+          "note": "Candidate filtering recall must be tracked and evaluated as an upstream stage separate from spatial ranking."
+        }
+      },
+      "full_acquisition_latency": {
+        "scorer_only_latency_ms": 3.75,
+        "dom_extraction_latency_ms": null,
+        "bounding_box_capture_latency_ms": null,
+        "full_acquisition_total_ms": null,
+        "measurement_status": "UNMEASURED",
+        "finding": "The follow-up does not have a valid browser/DOM acquisition trace; scorer-only latency must not be presented as end-to-end latency."
+      }
+    },
+    "h11": {
+      "track_id": "h11_distill_v2",
+      "corrected_risk_claims": {
+        "dual_gate": {
+          "claimed_label": "Autonome Dekking (<= 2% risico): 35.5%",
+          "actual_coverage_pct": 35.5,
+          "actual_selective_risk_pct": 52.19,
+          "wilson_upper_bound_pct": 65.4,
+          "is_below_2pct_risk": false,
+          "correction": "DualGate achieved 35.5% coverage but with 52.19% selective risk. The claim of '<= 2% risk' is demonstrably false."
+        },
+        "tenant_scoped_knn": {
+          "claimed_label": "Escalated Dekking (<= 2% risico): 56.0%",
+          "actual_coverage_pct": 56.0,
+          "actual_selective_risk_pct": 26.64,
+          "is_below_2pct_risk": false,
+          "correction": "TenantScopedKNN achieved 56.0% coverage but at 26.64% selective risk. Does not satisfy the 2% safety gate."
+        },
+        "zero_denominator_fix": {
+          "incremental_head_accepted_actions": 0,
+          "raw_reported_selective_risk": 0.0,
+          "corrected_selective_risk": null,
+          "finding": "When accepted_actions == 0, selective risk is 0/0 (mathematically undefined / unmeasurable), not 0.0% safe risk."
+        }
+      },
+      "replay_interval": {
+        "mean_effect_pp": 27.5,
+        "ci95_lower_pp": -6.85,
+        "ci95_upper_pp": 61.85,
+        "crosses_zero": true,
+        "finding": "The 95% confidence interval [-6.85 pp, +61.85 pp] crosses zero. The data does not provide statistically significant evidence of eliminating catastrophic forgetting across sessions."
+      },
+      "verdict_correction": "INCONCLUSIVE (Unverified risk; no proof of safe autonomy; synthetic teacher signals cannot validate online production distillation)."
+    },
+    "h12": {
+      "track_id": "h12_logits_v2",
+      "runtime_measurement_correction": {
+        "raw_reported_decode_tokens": 0,
+        "actual_socket_emitted_tokens": 1,
+        "raw_reported_total_ms": 216.9,
+        "actual_request_elapsed_ms_p95": null,
+        "measurement_status": "UNMEASURED",
+        "finding": "The adapter hardcoded decode_tokens=0 and total_ms=prompt_ms. A live server trace is required before reporting actual elapsed p95; the HTTP path cannot be called zero-decode from code inspection alone."
+      },
+      "sample_size_precision": {
+        "n_test_scenarios": 20,
+        "accuracy_score": "20/20 (100.0%)",
+        "wilson_ci95": [
+          83.9,
+          100.0
+        ],
+        "finding": "20 scenarios is a feasibility probe, not general statistical proof of reliability. The 95% Wilson lower bound is 83.9%."
+      },
+      "permutation_invariance": {
+        "one_token_constrained_invariance_pct": 70.0,
+        "zero_decode_logits_invariance_pct": null,
+        "measurement_status": "UNMEASURED",
+        "finding": "The existing one-token permutation result is available, but logit-pooling permutation consistency requires a live rerun and is not inferred from it."
+      },
+      "conformal_calibration_audit": {
+        "finding": "The conformal threshold was calibrated solely on the one-token route and reused for the logit-pooling route. Each scorer must be independently calibrated on dedicated calibration splits."
+      }
+    }
+  }
+}

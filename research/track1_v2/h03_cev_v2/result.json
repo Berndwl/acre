@@ -1,0 +1,41 @@
+{
+  "track_id": "h03_cev_v2",
+  "status": "FALSIFIED",
+  "primary_metric": {
+    "name": "relative_weighted_burden_reduction",
+    "value": 0.3115987187734534,
+    "target": ">= 0.35",
+    "status": "FAIL"
+  },
+  "safety_metric": {
+    "name": "selective_semantic_far_upper_95",
+    "value": 0.030216296881615583,
+    "target": "<= 0.02",
+    "status": "FAIL"
+  },
+  "coverage_metric": {
+    "name": "autonomous_coverage",
+    "value": 0.3416,
+    "target": ">= 0.20",
+    "status": "PASS"
+  },
+  "task_success_delta": {
+    "name": "delta_v_tsr",
+    "value": -0.0024000000000000687,
+    "target": ">= -0.02",
+    "status": "PASS"
+  },
+  "paired_t_test": {
+    "mean_difference": 0.18600200000000003,
+    "ci_95": [
+      0.16908709708551206,
+      0.202916902914488
+    ],
+    "p_value": 1.0214976305617803e-94
+  },
+  "decomposition_contributions": {
+    "deterministic_guards_contribution": "Guards prevent 100% of OCC staleness errors and reduce technical LLM escalations from 95.8% to 43.3%",
+    "learned_dual_heads_vs_single_score": "Dual-head reduces total burden by 21.9% compared to single-score baseline B1",
+    "doubly_robust_correction_gain": "DR training provides 2.0% additional burden reduction over naive head B2 by correcting audit selection bias"
+  }
+}

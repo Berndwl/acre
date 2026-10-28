@@ -1,0 +1,101 @@
+{
+  "format": "acre.research.split-manifest/1",
+  "track_id": "h04_dbsa_v2",
+  "total_problems": 36,
+  "splits": {
+    "train": [
+      "ecommerce_retail__orders__clean_synonyms",
+      "ecommerce_retail__orders__opaque_stripped",
+      "ecommerce_retail__orders__distribution_shift",
+      "ecommerce_retail__orders__confusing_twins",
+      "ecommerce_retail__orders__structural_unmatched",
+      "ecommerce_retail__orders__many_to_one",
+      "ecommerce_retail__customers__clean_synonyms",
+      "ecommerce_retail__customers__opaque_stripped",
+      "ecommerce_retail__customers__distribution_shift",
+      "ecommerce_retail__customers__confusing_twins",
+      "ecommerce_retail__customers__structural_unmatched",
+      "ecommerce_retail__customers__many_to_one",
+      "hr_enterprise__employees__clean_synonyms",
+      "hr_enterprise__employees__opaque_stripped",
+      "hr_enterprise__employees__distribution_shift",
+      "hr_enterprise__employees__confusing_twins",
+      "hr_enterprise__employees__structural_unmatched",
+      "hr_enterprise__employees__many_to_one"
+    ],
+    "dev": [
+      "financial_banking__bank_accounts__clean_synonyms",
+      "financial_banking__bank_accounts__opaque_stripped",
+      "financial_banking__bank_accounts__distribution_shift",
+      "financial_banking__bank_accounts__confusing_twins",
+      "financial_banking__bank_accounts__structural_unmatched",
+      "financial_banking__bank_accounts__many_to_one"
+    ],
+    "test_in_domain": [
+      "healthcare_clinical__clinical_visits__clean_synonyms",
+      "healthcare_clinical__clinical_visits__opaque_stripped",
+      "healthcare_clinical__clinical_visits__distribution_shift",
+      "healthcare_clinical__clinical_visits__confusing_twins",
+      "healthcare_clinical__clinical_visits__structural_unmatched",
+      "healthcare_clinical__clinical_visits__many_to_one"
+    ],
+    "test_out_of_domain": [
+      "logistics_fleet__fleet_vehicles__clean_synonyms",
+      "logistics_fleet__fleet_vehicles__opaque_stripped",
+      "logistics_fleet__fleet_vehicles__distribution_shift",
+      "logistics_fleet__fleet_vehicles__confusing_twins",
+      "logistics_fleet__fleet_vehicles__structural_unmatched",
+      "logistics_fleet__fleet_vehicles__many_to_one"
+    ]
+  },
+  "perturbations": {
+    "CLEAN_SYNONYMS": [
+      "ecommerce_retail__orders__clean_synonyms",
+      "ecommerce_retail__customers__clean_synonyms",
+      "hr_enterprise__employees__clean_synonyms",
+      "financial_banking__bank_accounts__clean_synonyms",
+      "healthcare_clinical__clinical_visits__clean_synonyms",
+      "logistics_fleet__fleet_vehicles__clean_synonyms"
+    ],
+    "OPAQUE_STRIPPED": [
+      "ecommerce_retail__orders__opaque_stripped",
+      "ecommerce_retail__customers__opaque_stripped",
+      "hr_enterprise__employees__opaque_stripped",
+      "financial_banking__bank_accounts__opaque_stripped",
+      "healthcare_clinical__clinical_visits__opaque_stripped",
+      "logistics_fleet__fleet_vehicles__opaque_stripped"
+    ],
+    "DISTRIBUTION_SHIFT": [
+      "ecommerce_retail__orders__distribution_shift",
+      "ecommerce_retail__customers__distribution_shift",
+      "hr_enterprise__employees__distribution_shift",
+      "financial_banking__bank_accounts__distribution_shift",
+      "healthcare_clinical__clinical_visits__distribution_shift",
+      "logistics_fleet__fleet_vehicles__distribution_shift"
+    ],
+    "CONFUSING_TWINS": [
+      "ecommerce_retail__orders__confusing_twins",
+      "ecommerce_retail__customers__confusing_twins",
+      "hr_enterprise__employees__confusing_twins",
+      "financial_banking__bank_accounts__confusing_twins",
+      "healthcare_clinical__clinical_visits__confusing_twins",
+      "logistics_fleet__fleet_vehicles__confusing_twins"
+    ],
+    "STRUCTURAL_UNMATCHED": [
+      "ecommerce_retail__orders__structural_unmatched",
+      "ecommerce_retail__customers__structural_unmatched",
+      "hr_enterprise__employees__structural_unmatched",
+      "financial_banking__bank_accounts__structural_unmatched",
+      "healthcare_clinical__clinical_visits__structural_unmatched",
+      "logistics_fleet__fleet_vehicles__structural_unmatched"
+    ],
+    "MANY_TO_ONE": [
+      "ecommerce_retail__orders__many_to_one",
+      "ecommerce_retail__customers__many_to_one",
+      "hr_enterprise__employees__many_to_one",
+      "financial_banking__bank_accounts__many_to_one",
+      "healthcare_clinical__clinical_visits__many_to_one",
+      "logistics_fleet__fleet_vehicles__many_to_one"
+    ]
+  }
+}

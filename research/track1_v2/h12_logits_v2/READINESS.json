@@ -1,0 +1,82 @@
+{
+  "format": "acre.research.v2.readiness/1",
+  "track_id": "h12_logits_v2",
+  "checked_at": "2026-10-25T00:55:00+02:00",
+  "reference_path": "research/research-track1.md",
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "environment": {
+    "python_executable": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "python_version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "cpu_cores_logical": 22,
+    "ram_total_gb": 31.68,
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true
+  },
+  "write_paths": {
+    "output_dir": "research/track1_v2/h12_logits_v2",
+    "cache_dir": ".cache/research-track1/h12_logits_v2"
+  },
+  "models": [
+    {
+      "role": "generative_and_logits_llm",
+      "model_id": "unsloth/gemma-4-E4B-it-qat-GGUF",
+      "file_path": "C:\\llamacpp\\unsloth\\models--unsloth--gemma-4-E4B-it-qat-GGUF\\snapshots\\bbcd9d849c2541ecc2af7ef64b3c3c2c7aa14e96\\gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+      "file_size_bytes": 4215693760,
+      "device": "cpu",
+      "dtype": "Q4_K_XL",
+      "weights_frozen": true,
+      "server_endpoint": "http://127.0.0.1:1237",
+      "server_active": true,
+      "server_binary": "C:\\llamacpp\\bin\\llama-server.exe",
+      "server_version": "version: 9601 (4c6595503)",
+      "supported_apis": {
+        "v1_models": true,
+        "completion": true,
+        "tokenize": true,
+        "detokenize": true,
+        "embeddings": false,
+        "slot_prompt_cache": true,
+        "grammar_constraints": true,
+        "top_logprobs": true
+      },
+      "zero_decode_support": {
+        "pure_prefill_logits_api_available": false,
+        "reason": "llama-server /completion forces minimum tokens_predicted >= 1 even when n_predict=0 is requested; /embeddings is 501 Not Implemented.",
+        "one_token_constrained_available": true,
+        "one_token_mechanism": "/completion with grammar='root ::= [A-D]' and n_predict=1 reads top_logprobs in 1 token step."
+      }
+    },
+    {
+      "role": "bi_encoder",
+      "model_id": "google/embeddinggemma-2",
+      "snapshot_path": "C:\\Users\\bernd\\.cache\\huggingface\\hub\\models--google--embeddinggemma-2\\snapshots\\914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cpu",
+      "dtype": "float32",
+      "dimensions": 768,
+      "framework": "sentence_transformers",
+      "weights_frozen": true,
+      "status": "AVAILABLE_LOCAL"
+    },
+    {
+      "role": "decision_maker_litert",
+      "model_id": "google/embeddinggemma-2-text-270m.litertlm",
+      "file_path": ".cache/genui-models/gemma-decision/embeddinggemma-2-text-270m.litertlm",
+      "file_size_bytes": 164626432,
+      "device": "cpu_xnnpack",
+      "dtype": "fp16",
+      "framework": "mediapipe.tasks.python.decision",
+      "weights_frozen": true,
+      "status": "AVAILABLE_LOCAL",
+      "explanation_api_available": false
+    }
+  ],
+  "readiness_verdict": {
+    "server_ready": true,
+    "models_ready": true,
+    "coordination_ready": true,
+    "pure_zero_decode_claim_viable": false,
+    "one_token_constrained_claim_viable": true
+  }
+}

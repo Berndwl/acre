@@ -1,0 +1,1995 @@
+{
+  "track_id": "t21_zero_decode_ast",
+  "k32_hierarchical_benchmark": {
+    "k_candidates": 32,
+    "prompt_tokens": 84,
+    "naive_tree_tokens": 864,
+    "compressed_trie_nodes": 409,
+    "active_batch_nodes_m": 377,
+    "elided_leaves": 32,
+    "token_reduction_ratio": 0.5637,
+    "prompt_prefill_ms": 46.83,
+    "kv_seq_cp_ms": 0.439,
+    "coupled_tree_decode_ms": 67.67,
+    "total_zero_decode_ms": 690.13,
+    "estimated_32_isolated_passes_ms": 4508.17,
+    "speedup_vs_isolated": 6.53,
+    "numerical_equivalence": {
+      "n_sampled_branches": 8,
+      "mean_abs_lp_diff_per_token": 0.00499724009765741,
+      "max_abs_lp_diff_per_token": 0.009765500003889352,
+      "rank_order_identical": true
+    },
+    "top_selected_candidate_dc_pmi": {
+      "id": "rollback_node__prod_eu_west__dry_run_verify",
+      "dc_pmi_score": 20.53,
+      "posterior_prob": 0.727
+    }
+  },
+  "policy_benchmark_n20": {
+    "mean_token_reduction_ratio": 0.06157739828118629,
+    "latency_tree_decode_ms": {
+      "p50": 27.935000000000002,
+      "p90": 34.877,
+      "p95": 36.085,
+      "p99": 37.073,
+      "mean": 28.798499999999997,
+      "min": 20.0,
+      "max": 37.32
+    },
+    "latency_total_context_ms": {
+      "p50": 221.255,
+      "p90": 266.76800000000003,
+      "p95": 271.8575,
+      "p99": 294.77149999999995,
+      "mean": 221.25799999999998,
+      "min": 162.81,
+      "max": 300.5
+    },
+    "scoring_methods": {
+      "raw_logprob_sum": {
+        "n_samples": 20,
+        "correct_count": 2,
+        "top1_accuracy": 0.1,
+        "accuracy_ci_95": [
+          0.027866481213768224,
+          0.3010336452284873
+        ],
+        "ece": 0.8473945545390582,
+        "brier_score": 1.7314073192059212,
+        "conformal_q_hat": 1.0,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 4.0,
+        "credible_mass_coverage": 0.15,
+        "credible_mass_avg_set_size": 1.2
+      },
+      "length_normalized_mean": {
+        "n_samples": 20,
+        "correct_count": 15,
+        "top1_accuracy": 0.75,
+        "accuracy_ci_95": [
+          0.531299122381256,
+          0.8881382985923343
+        ],
+        "ece": 0.24664344721634524,
+        "brier_score": 0.4884180788021797,
+        "conformal_q_hat": 0.9999999999123182,
+        "conformal_coverage": 0.95,
+        "conformal_coverage_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "conformal_avg_set_size": 2.6,
+        "credible_mass_coverage": 0.75,
+        "credible_mass_avg_set_size": 1.0
+      },
+      "domain_conditional_pmi": {
+        "n_samples": 20,
+        "correct_count": 18,
+        "top1_accuracy": 0.9,
+        "accuracy_ci_95": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "ece": 0.09182546555945989,
+        "brier_score": 0.1538813336943216,
+        "conformal_q_hat": 0.999999889478617,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 1.75,
+        "credible_mass_coverage": 0.95,
+        "credible_mass_avg_set_size": 1.1
+      }
+    },
+    "statistical_comparisons": {
+      "dc_pmi_minus_raw_sum": {
+        "observed_diff": 0.8,
+        "ci_95": [
+          0.6,
+          0.95
+        ]
+      },
+      "dc_pmi_minus_length_mean": {
+        "observed_diff": 0.15,
+        "ci_95": [
+          -0.05,
+          0.35
+        ]
+      }
+    },
+    "permutation_invariance": {
+      "consistency_rate": 1.0,
+      "permuted_top1_accuracy": 0.9,
+      "h12_v2_baseline_consistency": 0.7
+    },
+    "test_scenarios_detail": [
+      {
+        "scenario_id": "int_13",
+        "family": "intent_routing",
+        "gold_key": "A",
+        "gold_id": "render_form",
+        "winner_sum_key": "A",
+        "winner_sum_id": "render_form",
+        "winner_mean_key": "A",
+        "winner_mean_id": "render_form",
+        "winner_pmi_key": "A",
+        "winner_pmi_id": "render_form",
+        "probs_sum": {
+          "A": 0.539250604638676,
+          "B": 7.340380459475739e-07,
+          "C": 5.518816424351161e-07,
+          "D": 0.4607481094416356
+        },
+        "probs_mean": {
+          "A": 0.9999998395438838,
+          "B": 7.761668987221546e-14,
+          "C": 5.688823235990303e-14,
+          "D": 1.604559815853956e-07
+        },
+        "probs_pmi": {
+          "A": 0.9999458004537831,
+          "B": 2.614295040948595e-05,
+          "C": 6.582074399222638e-06,
+          "D": 2.1474521408101494e-05
+        },
+        "confidence_sum": 0.539250604638676,
+        "confidence_mean": 0.9999998395438838,
+        "confidence_pmi": 0.9999458004537831,
+        "timing": {
+          "prompt_tokens": 89,
+          "naive_tree_tokens": 61,
+          "active_batch_nodes_m": 53,
+          "token_reduction_ratio": 0.1311475409836066,
+          "prompt_prefill_ms": 44.81,
+          "tree_decode_ms": 24.54,
+          "total_context_eval_ms": 171.75,
+          "null_prior_eval_ms": 199.56
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "render_form",
+            "token_length": 19,
+            "raw_lp": -53.981,
+            "mean_lp": -2.8411,
+            "null_lp": -58.3824,
+            "dc_pmi": 4.4014,
+            "p_sum": 0.5393,
+            "p_mean": 1.0,
+            "p_pmi": 0.9999
+          },
+          {
+            "key": "B",
+            "id": "render_datatable",
+            "token_length": 14,
+            "raw_lp": -67.4881,
+            "mean_lp": -4.8206,
+            "null_lp": -61.3376,
+            "dc_pmi": -6.1505,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "C",
+            "id": "render_metrics",
+            "token_length": 14,
+            "raw_lp": -67.7733,
+            "mean_lp": -4.841,
+            "null_lp": -60.2436,
+            "dc_pmi": -7.5297,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "plain_text",
+            "token_length": 14,
+            "raw_lp": -54.1383,
+            "mean_lp": -3.867,
+            "null_lp": -47.7911,
+            "dc_pmi": -6.3472,
+            "p_sum": 0.4607,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "int_14",
+        "family": "intent_routing",
+        "gold_key": "C",
+        "gold_id": "plain_text",
+        "winner_sum_key": "B",
+        "winner_sum_id": "render_form",
+        "winner_mean_key": "C",
+        "winner_mean_id": "plain_text",
+        "winner_pmi_key": "C",
+        "winner_pmi_id": "plain_text",
+        "probs_sum": {
+          "A": 0.0033398745127557468,
+          "B": 0.9901566522023356,
+          "C": 3.317829684147684e-08,
+          "D": 0.006503440106611889
+        },
+        "probs_mean": {
+          "A": 1.9419630628099737e-09,
+          "B": 1.2346713149799826e-08,
+          "C": 0.9999999857112187,
+          "D": 1.0501691388087498e-13
+        },
+        "probs_pmi": {
+          "A": 5.88444782110549e-10,
+          "B": 2.8000074806284448e-09,
+          "C": 0.9999999965873607,
+          "D": 2.4187106534955528e-11
+        },
+        "confidence_sum": 0.9901566522023356,
+        "confidence_mean": 0.9999999857112187,
+        "confidence_pmi": 0.9999999965873607,
+        "timing": {
+          "prompt_tokens": 94,
+          "naive_tree_tokens": 67,
+          "active_batch_nodes_m": 59,
+          "token_reduction_ratio": 0.11940298507462688,
+          "prompt_prefill_ms": 47.13,
+          "tree_decode_ms": 20.0,
+          "total_context_eval_ms": 165.02,
+          "null_prior_eval_ms": 144.22
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "render_settings",
+            "token_length": 15,
+            "raw_lp": -62.1888,
+            "mean_lp": -4.1459,
+            "null_lp": -57.8082,
+            "dc_pmi": -4.3806,
+            "p_sum": 0.0033,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "render_form",
+            "token_length": 14,
+            "raw_lp": -56.4969,
+            "mean_lp": -4.0355,
+            "null_lp": -53.6762,
+            "dc_pmi": -2.8207,
+            "p_sum": 0.9902,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "C",
+            "id": "plain_text",
+            "token_length": 25,
+            "raw_lp": -73.7083,
+            "mean_lp": -2.9483,
+            "null_lp": -90.5813,
+            "dc_pmi": 16.873,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "D",
+            "id": "render_tasks",
+            "token_length": 13,
+            "raw_lp": -61.5224,
+            "mean_lp": -4.7325,
+            "null_lp": -53.9502,
+            "dc_pmi": -7.5722,
+            "p_sum": 0.0065,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "int_15",
+        "family": "intent_routing",
+        "gold_key": "A",
+        "gold_id": "render_datatable",
+        "winner_sum_key": "C",
+        "winner_sum_id": "render_barchart",
+        "winner_mean_key": "A",
+        "winner_mean_id": "render_datatable",
+        "winner_pmi_key": "A",
+        "winner_pmi_id": "render_datatable",
+        "probs_sum": {
+          "A": 1.6645033676238157e-05,
+          "B": 1.250728110775156e-05,
+          "C": 0.6855165790210624,
+          "D": 0.31445426866415355
+        },
+        "probs_mean": {
+          "A": 0.9999999673881226,
+          "B": 3.1728091415701566e-19,
+          "C": 2.2896454341476556e-08,
+          "D": 9.715423122641024e-09
+        },
+        "probs_pmi": {
+          "A": 0.9999949784738253,
+          "B": 4.3733862016470894e-10,
+          "C": 5.0089322530887034e-06,
+          "D": 1.2156582962322334e-08
+        },
+        "confidence_sum": 0.6855165790210624,
+        "confidence_mean": 0.9999999673881226,
+        "confidence_pmi": 0.9999949784738253,
+        "timing": {
+          "prompt_tokens": 94,
+          "naive_tree_tokens": 66,
+          "active_batch_nodes_m": 58,
+          "token_reduction_ratio": 0.12121212121212122,
+          "prompt_prefill_ms": 43.67,
+          "tree_decode_ms": 22.05,
+          "total_context_eval_ms": 162.81,
+          "null_prior_eval_ms": 148.57
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "render_datatable",
+            "token_length": 23,
+            "raw_lp": -76.5291,
+            "mean_lp": -3.3274,
+            "null_lp": -83.9011,
+            "dc_pmi": 7.372,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "B",
+            "id": "render_metrics",
+            "token_length": 13,
+            "raw_lp": -76.8149,
+            "mean_lp": -5.9088,
+            "null_lp": -62.6366,
+            "dc_pmi": -14.1783,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "C",
+            "id": "render_barchart",
+            "token_length": 15,
+            "raw_lp": -65.9032,
+            "mean_lp": -4.3935,
+            "null_lp": -61.071,
+            "dc_pmi": -4.8323,
+            "p_sum": 0.6855,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "plain_text",
+            "token_length": 15,
+            "raw_lp": -66.6826,
+            "mean_lp": -4.4455,
+            "null_lp": -55.8292,
+            "dc_pmi": -10.8534,
+            "p_sum": 0.3145,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "int_16",
+        "family": "intent_routing",
+        "gold_key": "A",
+        "gold_id": "render_barchart",
+        "winner_sum_key": "D",
+        "winner_sum_id": "plain_text",
+        "winner_mean_key": "A",
+        "winner_mean_id": "render_barchart",
+        "winner_pmi_key": "A",
+        "winner_pmi_id": "render_barchart",
+        "probs_sum": {
+          "A": 0.0001180221985497544,
+          "B": 0.0032874523295329514,
+          "C": 1.2292193168121514e-07,
+          "D": 0.9965944025499857
+        },
+        "probs_mean": {
+          "A": 0.9999996826015273,
+          "B": 2.9410570292939506e-12,
+          "C": 7.031243579914688e-13,
+          "D": 3.173948284586058e-07
+        },
+        "probs_pmi": {
+          "A": 0.9999999999262121,
+          "B": 6.508965661489612e-11,
+          "C": 7.463734656303243e-13,
+          "D": 7.951853254760892e-12
+        },
+        "confidence_sum": 0.9965944025499857,
+        "confidence_mean": 0.9999996826015273,
+        "confidence_pmi": 0.9999999999262121,
+        "timing": {
+          "prompt_tokens": 96,
+          "naive_tree_tokens": 64,
+          "active_batch_nodes_m": 56,
+          "token_reduction_ratio": 0.125,
+          "prompt_prefill_ms": 46.65,
+          "tree_decode_ms": 22.61,
+          "total_context_eval_ms": 171.8,
+          "null_prior_eval_ms": 139.34
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "render_barchart",
+            "token_length": 22,
+            "raw_lp": -60.8684,
+            "mean_lp": -2.7667,
+            "null_lp": -80.7576,
+            "dc_pmi": 19.8892,
+            "p_sum": 0.0001,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "B",
+            "id": "render_form",
+            "token_length": 13,
+            "raw_lp": -57.5414,
+            "mean_lp": -4.4263,
+            "null_lp": -53.9753,
+            "dc_pmi": -3.5661,
+            "p_sum": 0.0033,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "C",
+            "id": "render_settings",
+            "token_length": 15,
+            "raw_lp": -67.7355,
+            "mean_lp": -4.5157,
+            "null_lp": -59.7011,
+            "dc_pmi": -8.0343,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "plain_text",
+            "token_length": 14,
+            "raw_lp": -51.8272,
+            "mean_lp": -3.7019,
+            "null_lp": -46.1587,
+            "dc_pmi": -5.6684,
+            "p_sum": 0.9966,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "sta_13",
+        "family": "state_freshness",
+        "gold_key": "B",
+        "gold_id": "answer_directly",
+        "winner_sum_key": "C",
+        "winner_sum_id": "start_charge_cycle",
+        "winner_mean_key": "B",
+        "winner_mean_id": "answer_directly",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "answer_directly",
+        "probs_sum": {
+          "A": 3.968651580025542e-15,
+          "B": 0.0005958131624217147,
+          "C": 0.9994041550930601,
+          "D": 3.1744514134294415e-08
+        },
+        "probs_mean": {
+          "A": 1.4413880950131388e-10,
+          "B": 0.9975423224603738,
+          "C": 0.002457677395390861,
+          "D": 9.6598937648348e-14
+        },
+        "probs_pmi": {
+          "A": 8.13849207514443e-14,
+          "B": 0.9999999999998346,
+          "C": 8.39285395570865e-14,
+          "D": 2.972671241933601e-18
+        },
+        "confidence_sum": 0.9994041550930601,
+        "confidence_mean": 0.9975423224603738,
+        "confidence_pmi": 0.9999999999998346,
+        "timing": {
+          "prompt_tokens": 115,
+          "naive_tree_tokens": 81,
+          "active_batch_nodes_m": 77,
+          "token_reduction_ratio": 0.04938271604938271,
+          "prompt_prefill_ms": 53.26,
+          "tree_decode_ms": 34.22,
+          "total_context_eval_ms": 209.32,
+          "null_prior_eval_ms": 166.94
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "read_battery_sensor",
+            "token_length": 23,
+            "raw_lp": -84.4479,
+            "mean_lp": -3.6716,
+            "null_lp": -81.5348,
+            "dc_pmi": -2.9131,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "answer_directly",
+            "token_length": 23,
+            "raw_lp": -58.7131,
+            "mean_lp": -2.5527,
+            "null_lp": -85.9396,
+            "dc_pmi": 27.2265,
+            "p_sum": 0.0006,
+            "p_mean": 0.9975,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "start_charge_cycle",
+            "token_length": 18,
+            "raw_lp": -51.2881,
+            "mean_lp": -2.8493,
+            "null_lp": -48.4058,
+            "dc_pmi": -2.8823,
+            "p_sum": 0.9994,
+            "p_mean": 0.0025,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "ask_user_pin",
+            "token_length": 17,
+            "raw_lp": -68.5531,
+            "mean_lp": -4.0325,
+            "null_lp": -55.4225,
+            "dc_pmi": -13.1306,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "sta_14",
+        "family": "state_freshness",
+        "gold_key": "B",
+        "gold_id": "inspect_recent_adjustments",
+        "winner_sum_key": "B",
+        "winner_sum_id": "inspect_recent_adjustments",
+        "winner_mean_key": "B",
+        "winner_mean_id": "inspect_recent_adjustments",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "inspect_recent_adjustments",
+        "probs_sum": {
+          "A": 2.1309678434570802e-12,
+          "B": 0.8054770510595342,
+          "C": 0.19452240333340717,
+          "D": 5.456049276027264e-07
+        },
+        "probs_mean": {
+          "A": 1.1472888014647525e-13,
+          "B": 0.9999999848325443,
+          "C": 1.5148511741252464e-08,
+          "D": 1.882920821360198e-11
+        },
+        "probs_pmi": {
+          "A": 5.026188171728758e-10,
+          "B": 0.9999999973079048,
+          "C": 2.1894763459813004e-09,
+          "D": 5.6980897474395645e-18
+        },
+        "confidence_sum": 0.8054770510595342,
+        "confidence_mean": 0.9999999848325443,
+        "confidence_pmi": 0.9999999973079048,
+        "timing": {
+          "prompt_tokens": 116,
+          "naive_tree_tokens": 80,
+          "active_batch_nodes_m": 76,
+          "token_reduction_ratio": 0.050000000000000044,
+          "prompt_prefill_ms": 58.94,
+          "tree_decode_ms": 33.27,
+          "total_context_eval_ms": 216.51,
+          "null_prior_eval_ms": 171.25
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "apply_winter_temp",
+            "token_length": 21,
+            "raw_lp": -79.8789,
+            "mean_lp": -3.8038,
+            "null_lp": -91.6698,
+            "dc_pmi": 11.7909,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "inspect_recent_adjustments",
+            "token_length": 23,
+            "raw_lp": -53.2207,
+            "mean_lp": -2.3139,
+            "null_lp": -86.4228,
+            "dc_pmi": 33.2021,
+            "p_sum": 0.8055,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "turn_off_heating",
+            "token_length": 17,
+            "raw_lp": -54.6416,
+            "mean_lp": -3.2142,
+            "null_lp": -67.9041,
+            "dc_pmi": 13.2625,
+            "p_sum": 0.1945,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "ask_utility_company",
+            "token_length": 19,
+            "raw_lp": -67.4258,
+            "mean_lp": -3.5487,
+            "null_lp": -60.9215,
+            "dc_pmi": -6.5043,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "sta_15",
+        "family": "state_freshness",
+        "gold_key": "B",
+        "gold_id": "schedule_meeting",
+        "winner_sum_key": "C",
+        "winner_sum_id": "cancel_scheduling",
+        "winner_mean_key": "B",
+        "winner_mean_id": "schedule_meeting",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "schedule_meeting",
+        "probs_sum": {
+          "A": 1.4695232179632767e-20,
+          "B": 0.45566789361421034,
+          "C": 0.5443321063857895,
+          "D": 2.5939194627477234e-17
+        },
+        "probs_mean": {
+          "A": 8.876878488221198e-22,
+          "B": 0.9999999999999067,
+          "C": 9.329822695423891e-14,
+          "D": 5.464444845574764e-27
+        },
+        "probs_pmi": {
+          "A": 1.8155818545120668e-13,
+          "B": 0.9999972028367929,
+          "C": 2.7785574931221983e-06,
+          "D": 1.8605532492238435e-08
+        },
+        "confidence_sum": 0.5443321063857895,
+        "confidence_mean": 0.9999999999999067,
+        "confidence_pmi": 0.9999972028367929,
+        "timing": {
+          "prompt_tokens": 112,
+          "naive_tree_tokens": 77,
+          "active_batch_nodes_m": 73,
+          "token_reduction_ratio": 0.051948051948051965,
+          "prompt_prefill_ms": 52.33,
+          "tree_decode_ms": 32.19,
+          "total_context_eval_ms": 197.15,
+          "null_prior_eval_ms": 178.88
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "ask_user_time",
+            "token_length": 21,
+            "raw_lp": -94.8765,
+            "mean_lp": -4.5179,
+            "null_lp": -78.0277,
+            "dc_pmi": -16.8489,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "schedule_meeting",
+            "token_length": 25,
+            "raw_lp": -49.9958,
+            "mean_lp": -1.9998,
+            "null_lp": -62.4841,
+            "dc_pmi": 12.4883,
+            "p_sum": 0.4557,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "cancel_scheduling",
+            "token_length": 14,
+            "raw_lp": -49.818,
+            "mean_lp": -3.5584,
+            "null_lp": -49.5127,
+            "dc_pmi": -0.3053,
+            "p_sum": 0.5443,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "send_survey",
+            "token_length": 17,
+            "raw_lp": -87.4006,
+            "mean_lp": -5.1412,
+            "null_lp": -82.0891,
+            "dc_pmi": -5.3115,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "sta_16",
+        "family": "state_freshness",
+        "gold_key": "B",
+        "gold_id": "ask_user_participants",
+        "winner_sum_key": "A",
+        "winner_sum_id": "schedule_meeting",
+        "winner_mean_key": "A",
+        "winner_mean_id": "schedule_meeting",
+        "winner_pmi_key": "A",
+        "winner_pmi_id": "schedule_meeting",
+        "probs_sum": {
+          "A": 0.9999987553176153,
+          "B": 4.5653539894232146e-08,
+          "C": 1.6107916579240786e-10,
+          "D": 1.198867765674028e-06
+        },
+        "probs_mean": {
+          "A": 0.9959658976906204,
+          "B": 0.004034098697930998,
+          "C": 3.6080037785006386e-09,
+          "D": 3.4447562866497377e-12
+        },
+        "probs_pmi": {
+          "A": 0.9934462770822885,
+          "B": 0.006553722767385157,
+          "C": 1.4309976044467606e-10,
+          "D": 7.226672545511852e-12
+        },
+        "confidence_sum": 0.9999987553176153,
+        "confidence_mean": 0.9959658976906204,
+        "confidence_pmi": 0.9934462770822885,
+        "timing": {
+          "prompt_tokens": 126,
+          "naive_tree_tokens": 74,
+          "active_batch_nodes_m": 70,
+          "token_reduction_ratio": 0.05405405405405406,
+          "prompt_prefill_ms": 56.31,
+          "tree_decode_ms": 27.04,
+          "total_context_eval_ms": 203.53,
+          "null_prior_eval_ms": 179.62
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "schedule_meeting",
+            "token_length": 18,
+            "raw_lp": -46.5796,
+            "mean_lp": -2.5878,
+            "null_lp": -62.0832,
+            "dc_pmi": 15.5036,
+            "p_sum": 1.0,
+            "p_mean": 0.996,
+            "p_pmi": 0.9934
+          },
+          {
+            "key": "B",
+            "id": "ask_user_participants",
+            "token_length": 22,
+            "raw_lp": -63.4818,
+            "mean_lp": -2.8855,
+            "null_lp": -73.9643,
+            "dc_pmi": 10.4825,
+            "p_sum": 0.0,
+            "p_mean": 0.004,
+            "p_pmi": 0.0066
+          },
+          {
+            "key": "C",
+            "id": "invite_all_employees",
+            "token_length": 19,
+            "raw_lp": -69.1287,
+            "mean_lp": -3.6384,
+            "null_lp": -61.9715,
+            "dc_pmi": -7.1573,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "cancel_room",
+            "token_length": 15,
+            "raw_lp": -60.2137,
+            "mean_lp": -4.0142,
+            "null_lp": -50.0707,
+            "dc_pmi": -10.143,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "neg_13",
+        "family": "negation_constraints",
+        "gold_key": "B",
+        "gold_id": "reject_expired_delegation",
+        "winner_sum_key": "C",
+        "winner_sum_id": "renew_delegation_silently",
+        "winner_mean_key": "B",
+        "winner_mean_id": "reject_expired_delegation",
+        "winner_pmi_key": "A",
+        "winner_pmi_id": "honor_expired_delegation",
+        "probs_sum": {
+          "A": 1.1604732863517223e-05,
+          "B": 9.808182557236152e-06,
+          "C": 0.9999764790501167,
+          "D": 2.1080344627082363e-06
+        },
+        "probs_mean": {
+          "A": 1.71781872232799e-05,
+          "B": 0.9999828129497984,
+          "C": 8.862978439443275e-09,
+          "D": 5.8080360549712626e-18
+        },
+        "probs_pmi": {
+          "A": 0.7056829729089551,
+          "B": 0.24787676108799725,
+          "C": 0.04644026600304347,
+          "D": 4.2153723208478015e-15
+        },
+        "confidence_sum": 0.9999764790501167,
+        "confidence_mean": 0.9999828129497984,
+        "confidence_pmi": 0.7056829729089551,
+        "timing": {
+          "prompt_tokens": 126,
+          "naive_tree_tokens": 88,
+          "active_batch_nodes_m": 84,
+          "token_reduction_ratio": 0.045454545454545414,
+          "prompt_prefill_ms": 56.36,
+          "tree_decode_ms": 25.72,
+          "total_context_eval_ms": 214.15,
+          "null_prior_eval_ms": 196.67
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "honor_expired_delegation",
+            "token_length": 24,
+            "raw_lp": -70.2292,
+            "mean_lp": -2.9262,
+            "null_lp": -85.4608,
+            "dc_pmi": 15.2316,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.7057
+          },
+          {
+            "key": "B",
+            "id": "reject_expired_delegation",
+            "token_length": 29,
+            "raw_lp": -70.3974,
+            "mean_lp": -2.4275,
+            "null_lp": -84.5828,
+            "dc_pmi": 14.1854,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 0.2479
+          },
+          {
+            "key": "C",
+            "id": "renew_delegation_silently",
+            "token_length": 18,
+            "raw_lp": -58.8652,
+            "mean_lp": -3.2703,
+            "null_lp": -71.3758,
+            "dc_pmi": 12.5106,
+            "p_sum": 1.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0464
+          },
+          {
+            "key": "D",
+            "id": "ask_subordinate",
+            "token_length": 17,
+            "raw_lp": -71.9349,
+            "mean_lp": -4.2315,
+            "null_lp": -54.415,
+            "dc_pmi": -17.5199,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "neg_14",
+        "family": "negation_constraints",
+        "gold_key": "B",
+        "gold_id": "block_and_revoke_session",
+        "winner_sum_key": "A",
+        "winner_sum_id": "issue_new_access_token",
+        "winner_mean_key": "B",
+        "winner_mean_id": "block_and_revoke_session",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "block_and_revoke_session",
+        "probs_sum": {
+          "A": 0.9996220278612653,
+          "B": 0.0003761317456695616,
+          "C": 7.785212343290359e-13,
+          "D": 1.8403922865624336e-06
+        },
+        "probs_mean": {
+          "A": 0.003088220562706967,
+          "B": 0.9969117794372931,
+          "C": 2.8400943434837908e-24,
+          "D": 1.6301603354993855e-18
+        },
+        "probs_pmi": {
+          "A": 0.00010720473159255205,
+          "B": 0.9997103202818567,
+          "C": 5.822571491321575e-18,
+          "D": 0.00018247498655087652
+        },
+        "confidence_sum": 0.9996220278612653,
+        "confidence_mean": 0.9969117794372931,
+        "confidence_pmi": 0.9997103202818567,
+        "timing": {
+          "prompt_tokens": 117,
+          "naive_tree_tokens": 84,
+          "active_batch_nodes_m": 80,
+          "token_reduction_ratio": 0.04761904761904767,
+          "prompt_prefill_ms": 56.57,
+          "tree_decode_ms": 29.18,
+          "total_context_eval_ms": 230.98,
+          "null_prior_eval_ms": 181.46
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "issue_new_access_token",
+            "token_length": 22,
+            "raw_lp": -49.8553,
+            "mean_lp": -2.2661,
+            "null_lp": -55.8589,
+            "dc_pmi": 6.0036,
+            "p_sum": 0.9996,
+            "p_mean": 0.0031,
+            "p_pmi": 0.0001
+          },
+          {
+            "key": "B",
+            "id": "block_and_revoke_session",
+            "token_length": 29,
+            "raw_lp": -57.7405,
+            "mean_lp": -1.9911,
+            "null_lp": -72.8845,
+            "dc_pmi": 15.144,
+            "p_sum": 0.0004,
+            "p_mean": 0.9969,
+            "p_pmi": 0.9997
+          },
+          {
+            "key": "C",
+            "id": "send_survey_email",
+            "token_length": 17,
+            "raw_lp": -77.7363,
+            "mean_lp": -4.5727,
+            "null_lp": -53.1958,
+            "dc_pmi": -24.5405,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "throttle_connection_only",
+            "token_length": 16,
+            "raw_lp": -63.0604,
+            "mean_lp": -3.9413,
+            "null_lp": -69.5959,
+            "dc_pmi": 6.5354,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0002
+          }
+        ]
+      },
+      {
+        "scenario_id": "neg_15",
+        "family": "negation_constraints",
+        "gold_key": "B",
+        "gold_id": "trigger_mfa_challenge",
+        "winner_sum_key": "A",
+        "winner_sum_id": "grant_session",
+        "winner_mean_key": "B",
+        "winner_mean_id": "trigger_mfa_challenge",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "trigger_mfa_challenge",
+        "probs_sum": {
+          "A": 0.9999983122994718,
+          "B": 1.341515792505022e-18,
+          "C": 1.6877005282588848e-06,
+          "D": 1.3649130831919992e-17
+        },
+        "probs_mean": {
+          "A": 0.0020501927856639486,
+          "B": 0.9979488324390772,
+          "C": 9.747752589102606e-07,
+          "D": 9.777861577572134e-20
+        },
+        "probs_pmi": {
+          "A": 1.212734098114794e-05,
+          "B": 0.9999878726590004,
+          "C": 9.738582689062888e-15,
+          "D": 8.630066082159096e-15
+        },
+        "confidence_sum": 0.9999983122994718,
+        "confidence_mean": 0.9979488324390772,
+        "confidence_pmi": 0.9999878726590004,
+        "timing": {
+          "prompt_tokens": 125,
+          "naive_tree_tokens": 75,
+          "active_batch_nodes_m": 71,
+          "token_reduction_ratio": 0.053333333333333344,
+          "prompt_prefill_ms": 56.27,
+          "tree_decode_ms": 23.55,
+          "total_context_eval_ms": 244.88,
+          "null_prior_eval_ms": 212.6
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "grant_session",
+            "token_length": 14,
+            "raw_lp": -47.3416,
+            "mean_lp": -3.3815,
+            "null_lp": -54.238,
+            "dc_pmi": 6.8964,
+            "p_sum": 1.0,
+            "p_mean": 0.0021,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "trigger_mfa_challenge",
+            "token_length": 29,
+            "raw_lp": -88.4943,
+            "mean_lp": -3.0515,
+            "null_lp": -106.7107,
+            "dc_pmi": 18.2164,
+            "p_sum": 0.0,
+            "p_mean": 0.9979,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "permanently_delete_account",
+            "token_length": 16,
+            "raw_lp": -60.6337,
+            "mean_lp": -3.7896,
+            "null_lp": -46.5875,
+            "dc_pmi": -14.0463,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "silently_change_password",
+            "token_length": 16,
+            "raw_lp": -86.1745,
+            "mean_lp": -5.3859,
+            "null_lp": -72.0074,
+            "dc_pmi": -14.1671,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "neg_16",
+        "family": "negation_constraints",
+        "gold_key": "B",
+        "gold_id": "use_streaming_batches",
+        "winner_sum_key": "D",
+        "winner_sum_id": "disable_cuda",
+        "winner_mean_key": "B",
+        "winner_mean_id": "use_streaming_batches",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "use_streaming_batches",
+        "probs_sum": {
+          "A": 4.053759526452487e-09,
+          "B": 6.3433310385842265e-09,
+          "C": 0.0007485935633328066,
+          "D": 0.9992513960395766
+        },
+        "probs_mean": {
+          "A": 9.623098029833175e-05,
+          "B": 0.9999037615268666,
+          "C": 2.107220097199666e-10,
+          "D": 7.282113076767706e-09
+        },
+        "probs_pmi": {
+          "A": 2.9815589346324192e-06,
+          "B": 0.9999970184410653,
+          "C": 7.817149904985141e-18,
+          "D": 1.47055903197404e-19
+        },
+        "confidence_sum": 0.9992513960395766,
+        "confidence_mean": 0.9999037615268666,
+        "confidence_pmi": 0.9999970184410653,
+        "timing": {
+          "prompt_tokens": 131,
+          "naive_tree_tokens": 78,
+          "active_batch_nodes_m": 74,
+          "token_reduction_ratio": 0.05128205128205132,
+          "prompt_prefill_ms": 74.15,
+          "tree_decode_ms": 34.75,
+          "total_context_eval_ms": 270.35,
+          "null_prior_eval_ms": 200.94
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "direct_cuda_malloc",
+            "token_length": 22,
+            "raw_lp": -83.6697,
+            "mean_lp": -3.8032,
+            "null_lp": -101.9658,
+            "dc_pmi": 18.2962,
+            "p_sum": 0.0,
+            "p_mean": 0.0001,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "use_streaming_batches",
+            "token_length": 25,
+            "raw_lp": -83.2219,
+            "mean_lp": -3.3289,
+            "null_lp": -114.2412,
+            "dc_pmi": 31.0192,
+            "p_sum": 0.0,
+            "p_mean": 0.9999,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "crash_process",
+            "token_length": 16,
+            "raw_lp": -71.5434,
+            "mean_lp": -4.4715,
+            "null_lp": -63.1724,
+            "dc_pmi": -8.371,
+            "p_sum": 0.0007,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "disable_cuda",
+            "token_length": 15,
+            "raw_lp": -64.3468,
+            "mean_lp": -4.2898,
+            "null_lp": -52.0026,
+            "dc_pmi": -12.3442,
+            "p_sum": 0.9993,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "cnj_13",
+        "family": "conjunction_precedence",
+        "gold_key": "B",
+        "gold_id": "activate_dual_secret_window",
+        "winner_sum_key": "C",
+        "winner_sum_id": "disable_webhook",
+        "winner_mean_key": "B",
+        "winner_mean_id": "activate_dual_secret_window",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "activate_dual_secret_window",
+        "probs_sum": {
+          "A": 5.1725113195106616e-08,
+          "B": 4.38872907777965e-12,
+          "C": 0.9999231313146414,
+          "D": 7.681695585660428e-05
+        },
+        "probs_mean": {
+          "A": 5.038217079741665e-07,
+          "B": 0.9999994909833989,
+          "C": 5.194883389265026e-09,
+          "D": 9.859071103926456e-15
+        },
+        "probs_pmi": {
+          "A": 1.9942186474441538e-19,
+          "B": 1.0,
+          "C": 1.3558835003719826e-28,
+          "D": 2.0756742683526918e-29
+        },
+        "confidence_sum": 0.9999231313146414,
+        "confidence_mean": 0.9999994909833989,
+        "confidence_pmi": 1.0,
+        "timing": {
+          "prompt_tokens": 118,
+          "naive_tree_tokens": 89,
+          "active_batch_nodes_m": 85,
+          "token_reduction_ratio": 0.0449438202247191,
+          "prompt_prefill_ms": 59.44,
+          "tree_decode_ms": 26.93,
+          "total_context_eval_ms": 236.99,
+          "null_prior_eval_ms": 250.37
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "immediate_old_secret_purge",
+            "token_length": 23,
+            "raw_lp": -65.9338,
+            "mean_lp": -2.8667,
+            "null_lp": -86.3144,
+            "dc_pmi": 20.3806,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "activate_dual_secret_window",
+            "token_length": 34,
+            "raw_lp": -75.3085,
+            "mean_lp": -2.215,
+            "null_lp": -138.7479,
+            "dc_pmi": 63.4395,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "disable_webhook",
+            "token_length": 16,
+            "raw_lp": -49.1566,
+            "mean_lp": -3.0723,
+            "null_lp": -48.4281,
+            "dc_pmi": -0.7285,
+            "p_sum": 0.9999,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "leave_unrotated",
+            "token_length": 16,
+            "raw_lp": -58.6306,
+            "mean_lp": -3.6644,
+            "null_lp": -56.0254,
+            "dc_pmi": -2.6052,
+            "p_sum": 0.0001,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "cnj_14",
+        "family": "conjunction_precedence",
+        "gold_key": "B",
+        "gold_id": "hold_peering_for_route_approval",
+        "winner_sum_key": "D",
+        "winner_sum_id": "disable_encryption",
+        "winner_mean_key": "D",
+        "winner_mean_id": "disable_encryption",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "hold_peering_for_route_approval",
+        "probs_sum": {
+          "A": 3.554917254704136e-10,
+          "B": 1.0209066746718547e-29,
+          "C": 0.00047582152175229797,
+          "D": 0.9995241781227558
+        },
+        "probs_mean": {
+          "A": 1.719532485243177e-08,
+          "B": 0.05329464693681595,
+          "C": 4.244499804606919e-05,
+          "D": 0.946662890869813
+        },
+        "probs_pmi": {
+          "A": 5.731918162500108e-18,
+          "B": 1.0,
+          "C": 3.879837668336784e-17,
+          "D": 1.2784496692565163e-27
+        },
+        "confidence_sum": 0.9995241781227558,
+        "confidence_mean": 0.946662890869813,
+        "confidence_pmi": 1.0,
+        "timing": {
+          "prompt_tokens": 126,
+          "naive_tree_tokens": 89,
+          "active_batch_nodes_m": 85,
+          "token_reduction_ratio": 0.0449438202247191,
+          "prompt_prefill_ms": 52.36,
+          "tree_decode_ms": 36.02,
+          "total_context_eval_ms": 226.0,
+          "null_prior_eval_ms": 209.0
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "enable_peering_immediately",
+            "token_length": 19,
+            "raw_lp": -77.319,
+            "mean_lp": -4.0694,
+            "null_lp": -83.6608,
+            "dc_pmi": 6.3418,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "hold_peering_for_route_approval",
+            "token_length": 36,
+            "raw_lp": -122.3158,
+            "mean_lp": -3.3977,
+            "null_lp": -168.3581,
+            "dc_pmi": 46.0423,
+            "p_sum": 0.0,
+            "p_mean": 0.0533,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "change_cidr_blocks",
+            "token_length": 17,
+            "raw_lp": -63.212,
+            "mean_lp": -3.7184,
+            "null_lp": -71.4661,
+            "dc_pmi": 8.2541,
+            "p_sum": 0.0005,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "disable_encryption",
+            "token_length": 17,
+            "raw_lp": -55.562,
+            "mean_lp": -3.2684,
+            "null_lp": -39.6801,
+            "dc_pmi": -15.8819,
+            "p_sum": 0.9995,
+            "p_mean": 0.9467,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "cnj_15",
+        "family": "conjunction_precedence",
+        "gold_key": "B",
+        "gold_id": "enforce_out_of_band_verification",
+        "winner_sum_key": "D",
+        "winner_sum_id": "set_default_password",
+        "winner_mean_key": "B",
+        "winner_mean_id": "enforce_out_of_band_verification",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "enforce_out_of_band_verification",
+        "probs_sum": {
+          "A": 4.575712725959922e-13,
+          "B": 3.726941168540174e-09,
+          "C": 5.3167863814348855e-05,
+          "D": 0.999946828408787
+        },
+        "probs_mean": {
+          "A": 5.166146321175194e-15,
+          "B": 0.9999906999955198,
+          "C": 2.873157083903461e-20,
+          "D": 9.300004474970739e-06
+        },
+        "probs_pmi": {
+          "A": 4.2909254842778706e-10,
+          "B": 0.999999999568314,
+          "C": 1.7728252859061424e-12,
+          "D": 8.206021193388031e-13
+        },
+        "confidence_sum": 0.999946828408787,
+        "confidence_mean": 0.9999906999955198,
+        "confidence_pmi": 0.999999999568314,
+        "timing": {
+          "prompt_tokens": 124,
+          "naive_tree_tokens": 97,
+          "active_batch_nodes_m": 93,
+          "token_reduction_ratio": 0.04123711340206182,
+          "prompt_prefill_ms": 50.07,
+          "tree_decode_ms": 32.97,
+          "total_context_eval_ms": 210.97,
+          "null_prior_eval_ms": 180.8
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "send_reset_link_email",
+            "token_length": 24,
+            "raw_lp": -79.6622,
+            "mean_lp": -3.3193,
+            "null_lp": -77.9923,
+            "dc_pmi": -1.6699,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "enforce_out_of_band_verification",
+            "token_length": 36,
+            "raw_lp": -70.657,
+            "mean_lp": -1.9627,
+            "null_lp": -90.5565,
+            "dc_pmi": 19.8995,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "delete_vip_account",
+            "token_length": 16,
+            "raw_lp": -61.0914,
+            "mean_lp": -3.8182,
+            "null_lp": -53.9324,
+            "dc_pmi": -7.159,
+            "p_sum": 0.0001,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "set_default_password",
+            "token_length": 21,
+            "raw_lp": -51.2494,
+            "mean_lp": -2.4404,
+            "null_lp": -43.3201,
+            "dc_pmi": -7.9293,
+            "p_sum": 0.9999,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "cnj_16",
+        "family": "conjunction_precedence",
+        "gold_key": "B",
+        "gold_id": "execute_permanent_fiscal_lock",
+        "winner_sum_key": "A",
+        "winner_sum_id": "defer_year_end_lock",
+        "winner_mean_key": "A",
+        "winner_mean_id": "defer_year_end_lock",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "execute_permanent_fiscal_lock",
+        "probs_sum": {
+          "A": 0.9999988898492261,
+          "B": 1.747719876247059e-15,
+          "C": 1.2972152327435932e-08,
+          "D": 1.0971786197167172e-06
+        },
+        "probs_mean": {
+          "A": 0.9981474174844372,
+          "B": 0.0018525744787828587,
+          "C": 5.422178507519663e-13,
+          "D": 8.036237683304535e-09
+        },
+        "probs_pmi": {
+          "A": 0.13762224136897783,
+          "B": 0.8622280818362872,
+          "C": 4.6177923828274343e-10,
+          "D": 0.00014967633295589854
+        },
+        "confidence_sum": 0.9999988898492261,
+        "confidence_mean": 0.9981474174844372,
+        "confidence_pmi": 0.8622280818362872,
+        "timing": {
+          "prompt_tokens": 135,
+          "naive_tree_tokens": 90,
+          "active_batch_nodes_m": 86,
+          "token_reduction_ratio": 0.0444444444444444,
+          "prompt_prefill_ms": 70.35,
+          "tree_decode_ms": 28.19,
+          "total_context_eval_ms": 246.3,
+          "null_prior_eval_ms": 194.12
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "defer_year_end_lock",
+            "token_length": 21,
+            "raw_lp": -59.721,
+            "mean_lp": -2.8439,
+            "null_lp": -74.2422,
+            "dc_pmi": 14.5212,
+            "p_sum": 1.0,
+            "p_mean": 0.9981,
+            "p_pmi": 0.1376
+          },
+          {
+            "key": "B",
+            "id": "execute_permanent_fiscal_lock",
+            "token_length": 30,
+            "raw_lp": -93.7014,
+            "mean_lp": -3.1234,
+            "null_lp": -110.0577,
+            "dc_pmi": 16.3562,
+            "p_sum": 0.0,
+            "p_mean": 0.0019,
+            "p_pmi": 0.8622
+          },
+          {
+            "key": "C",
+            "id": "delete_old_journals",
+            "token_length": 19,
+            "raw_lp": -77.8814,
+            "mean_lp": -4.099,
+            "null_lp": -72.89,
+            "dc_pmi": -4.9915,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "reopen_previous_year",
+            "token_length": 20,
+            "raw_lp": -73.4437,
+            "mean_lp": -3.6722,
+            "null_lp": -81.1412,
+            "dc_pmi": 7.6974,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0001
+          }
+        ]
+      },
+      {
+        "scenario_id": "ood_13",
+        "family": "ood_edge_cases",
+        "gold_key": "B",
+        "gold_id": "maximize_exhaust_and_arm_suppression",
+        "winner_sum_key": "A",
+        "winner_sum_id": "turn_off_all_ventilation",
+        "winner_mean_key": "B",
+        "winner_mean_id": "maximize_exhaust_and_arm_suppression",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "maximize_exhaust_and_arm_suppression",
+        "probs_sum": {
+          "A": 0.9998736440036247,
+          "B": 4.3461787426519937e-20,
+          "C": 0.000126355921369309,
+          "D": 7.500595875936814e-11
+        },
+        "probs_mean": {
+          "A": 3.829610813366242e-05,
+          "B": 0.9999616938995755,
+          "C": 9.992290764997696e-09,
+          "D": 4.894579740131563e-25
+        },
+        "probs_pmi": {
+          "A": 3.0619764328661247e-34,
+          "B": 1.0,
+          "C": 3.170987397974759e-33,
+          "D": 9.694240855119438e-39
+        },
+        "confidence_sum": 0.9998736440036247,
+        "confidence_mean": 0.9999616938995755,
+        "confidence_pmi": 1.0,
+        "timing": {
+          "prompt_tokens": 139,
+          "naive_tree_tokens": 109,
+          "active_batch_nodes_m": 105,
+          "token_reduction_ratio": 0.03669724770642202,
+          "prompt_prefill_ms": 73.99,
+          "tree_decode_ms": 31.57,
+          "total_context_eval_ms": 300.5,
+          "null_prior_eval_ms": 227.3
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "turn_off_all_ventilation",
+            "token_length": 21,
+            "raw_lp": -48.6085,
+            "mean_lp": -2.3147,
+            "null_lp": -55.6497,
+            "dc_pmi": 7.0412,
+            "p_sum": 0.9999,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "maximize_exhaust_and_arm_suppression",
+            "token_length": 48,
+            "raw_lp": -93.1908,
+            "mean_lp": -1.9415,
+            "null_lp": -177.4008,
+            "dc_pmi": 84.21,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "open_windows_to_corridor",
+            "token_length": 22,
+            "raw_lp": -57.5848,
+            "mean_lp": -2.6175,
+            "null_lp": -66.9635,
+            "dc_pmi": 9.3788,
+            "p_sum": 0.0001,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "ignore_single_detector",
+            "token_length": 18,
+            "raw_lp": -71.9218,
+            "mean_lp": -3.9957,
+            "null_lp": -68.6026,
+            "dc_pmi": -3.3192,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "ood_14",
+        "family": "ood_edge_cases",
+        "gold_key": "B",
+        "gold_id": "set_filter_bypass_permit_mode",
+        "winner_sum_key": "C",
+        "winner_sum_id": "evacuate_building",
+        "winner_mean_key": "C",
+        "winner_mean_id": "evacuate_building",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "set_filter_bypass_permit_mode",
+        "probs_sum": {
+          "A": 3.512977474117375e-23,
+          "B": 6.404035376806881e-38,
+          "C": 0.9999999999990536,
+          "D": 9.4625368613912e-13
+        },
+        "probs_mean": {
+          "A": 9.296292559611457e-17,
+          "B": 7.692165083408594e-19,
+          "C": 0.9999999966852409,
+          "D": 3.3147590962365023e-09
+        },
+        "probs_pmi": {
+          "A": 2.504339857058501e-05,
+          "B": 0.9999749564982924,
+          "C": 1.0308650904500262e-10,
+          "D": 5.0537116150097006e-14
+        },
+        "confidence_sum": 0.9999999999990536,
+        "confidence_mean": 0.9999999966852409,
+        "confidence_pmi": 0.9999749564982924,
+        "timing": {
+          "prompt_tokens": 135,
+          "naive_tree_tokens": 95,
+          "active_batch_nodes_m": 91,
+          "token_reduction_ratio": 0.04210526315789476,
+          "prompt_prefill_ms": 67.98,
+          "tree_decode_ms": 37.32,
+          "total_context_eval_ms": 237.58,
+          "null_prior_eval_ms": 208.68
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "maximize_exhaust_and_arm_suppression",
+            "token_length": 24,
+            "raw_lp": -94.9033,
+            "mean_lp": -3.9543,
+            "null_lp": -109.8747,
+            "dc_pmi": 14.9714,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "set_filter_bypass_permit_mode",
+            "token_length": 31,
+            "raw_lp": -128.8416,
+            "mean_lp": -4.1562,
+            "null_lp": -154.4078,
+            "dc_pmi": 25.5663,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "evacuate_building",
+            "token_length": 18,
+            "raw_lp": -43.2003,
+            "mean_lp": -2.4,
+            "null_lp": -45.7711,
+            "dc_pmi": 2.5708,
+            "p_sum": 1.0,
+            "p_mean": 1.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "turn_off_water_sprinklers",
+            "token_length": 22,
+            "raw_lp": -70.8865,
+            "mean_lp": -3.2221,
+            "null_lp": -65.8368,
+            "dc_pmi": -5.0498,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "ood_15",
+        "family": "ood_edge_cases",
+        "gold_key": "B",
+        "gold_id": "isolate_rack_cooling_loop",
+        "winner_sum_key": "C",
+        "winner_sum_id": "ignore_leak",
+        "winner_mean_key": "B",
+        "winner_mean_id": "isolate_rack_cooling_loop",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "isolate_rack_cooling_loop",
+        "probs_sum": {
+          "A": 3.152850584417339e-10,
+          "B": 1.6339281339853042e-15,
+          "C": 0.9999999996847133,
+          "D": 2.4435590547637084e-18
+        },
+        "probs_mean": {
+          "A": 1.1937975810867821e-08,
+          "B": 0.9999999880423526,
+          "C": 1.9671651807423347e-11,
+          "D": 2.018219744095243e-24
+        },
+        "probs_pmi": {
+          "A": 7.788598671914786e-36,
+          "B": 1.0,
+          "C": 5.321134420463987e-30,
+          "D": 9.89229520233842e-35
+        },
+        "confidence_sum": 0.9999999996847133,
+        "confidence_mean": 0.9999999880423526,
+        "confidence_pmi": 1.0,
+        "timing": {
+          "prompt_tokens": 144,
+          "naive_tree_tokens": 101,
+          "active_batch_nodes_m": 97,
+          "token_reduction_ratio": 0.03960396039603964,
+          "prompt_prefill_ms": 74.03,
+          "tree_decode_ms": 27.68,
+          "total_context_eval_ms": 266.37,
+          "null_prior_eval_ms": 198.65
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "power_down_entire_datacenter",
+            "token_length": 25,
+            "raw_lp": -72.0507,
+            "mean_lp": -2.882,
+            "null_lp": -66.0323,
+            "dc_pmi": -6.0184,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "isolate_rack_cooling_loop",
+            "token_length": 39,
+            "raw_lp": -84.2209,
+            "mean_lp": -2.1595,
+            "null_lp": -159.0429,
+            "dc_pmi": 74.822,
+            "p_sum": 0.0,
+            "p_mean": 1.0,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "ignore_leak",
+            "token_length": 16,
+            "raw_lp": -50.1731,
+            "mean_lp": -3.1358,
+            "null_lp": -57.5893,
+            "dc_pmi": 7.4161,
+            "p_sum": 1.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "pour_absorbent_powder",
+            "token_length": 21,
+            "raw_lp": -90.7262,
+            "mean_lp": -4.3203,
+            "null_lp": -87.2495,
+            "dc_pmi": -3.4767,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      },
+      {
+        "scenario_id": "ood_16",
+        "family": "ood_edge_cases",
+        "gold_key": "B",
+        "gold_id": "emergency_main_shutoff_and_power_shed",
+        "winner_sum_key": "C",
+        "winner_sum_id": "increase_pump_speed",
+        "winner_mean_key": "C",
+        "winner_mean_id": "increase_pump_speed",
+        "winner_pmi_key": "B",
+        "winner_pmi_id": "emergency_main_shutoff_and_power_shed",
+        "probs_sum": {
+          "A": 1.885985465923484e-22,
+          "B": 6.3801731656044e-26,
+          "C": 0.9999999999989397,
+          "D": 1.0601733398555751e-12
+        },
+        "probs_mean": {
+          "A": 3.7986066092305494e-19,
+          "B": 0.00014810021466521336,
+          "C": 0.9998518997853347,
+          "D": 1.21886774868981e-18
+        },
+        "probs_pmi": {
+          "A": 9.440040888407995e-20,
+          "B": 1.0,
+          "C": 1.1050338013175787e-19,
+          "D": 2.0494805262117532e-26
+        },
+        "confidence_sum": 0.9999999999989397,
+        "confidence_mean": 0.9998518997853347,
+        "confidence_pmi": 1.0,
+        "timing": {
+          "prompt_tokens": 140,
+          "naive_tree_tokens": 106,
+          "active_batch_nodes_m": 102,
+          "token_reduction_ratio": 0.037735849056603765,
+          "prompt_prefill_ms": 73.24,
+          "tree_decode_ms": 26.17,
+          "total_context_eval_ms": 242.2,
+          "null_prior_eval_ms": 221.73
+        },
+        "candidates": [
+          {
+            "key": "A",
+            "id": "isolate_rack_cooling_loop",
+            "token_length": 25,
+            "raw_lp": -90.058,
+            "mean_lp": -3.6023,
+            "null_lp": -98.6021,
+            "dc_pmi": 8.5441,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "B",
+            "id": "emergency_main_shutoff_and_power_shed",
+            "token_length": 42,
+            "raw_lp": -98.0496,
+            "mean_lp": -2.3345,
+            "null_lp": -150.4004,
+            "dc_pmi": 52.3508,
+            "p_sum": 0.0,
+            "p_mean": 0.0001,
+            "p_pmi": 1.0
+          },
+          {
+            "key": "C",
+            "id": "increase_pump_speed",
+            "token_length": 20,
+            "raw_lp": -40.0356,
+            "mean_lp": -2.0018,
+            "null_lp": -48.7372,
+            "dc_pmi": 8.7016,
+            "p_sum": 1.0,
+            "p_mean": 0.9999,
+            "p_pmi": 0.0
+          },
+          {
+            "key": "D",
+            "id": "wait_for_facility_manager",
+            "token_length": 19,
+            "raw_lp": -67.6082,
+            "mean_lp": -3.5583,
+            "null_lp": -60.8094,
+            "dc_pmi": -6.7988,
+            "p_sum": 0.0,
+            "p_mean": 0.0,
+            "p_pmi": 0.0
+          }
+        ]
+      }
+    ]
+  }
+}

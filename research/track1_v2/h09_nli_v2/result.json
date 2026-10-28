@@ -1,0 +1,304 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h09_nli_v2",
+  "hypothesis_id": "H9",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Wanneer helpt een echte attribuut-/provenancegeconditioneerde NLI-route bij bronconflicten boven regels en ongeconditioneerde NLI? Toets de bronclaim over submilliseconde-inferentie afzonderlijk van de kwaliteitsclaim.",
+  "readiness": {
+    "manifest": "research/track1_v2/h09_nli_v2/READINESS.json",
+    "verified_local_models": [
+      "cross-encoder/nli-deberta-v3-small",
+      "sentence-transformers/all-MiniLM-L6-v2"
+    ],
+    "microtest_passed": true
+  },
+  "acceptance_criteria": [
+    {
+      "criterion": "C1: Neural Quality Superiority (>= +3.0 Macro-F1 points over strongest baseline and unconditioned)",
+      "target": "Delta_F1 >= 0.03 with 95% bootstrap CI > 0",
+      "observed": "Delta_F1(Conditioned - Rules) = -0.3711 (95% CI: [-0.5225, -0.2008]); Delta_F1(Conditioned - Unconditioned) = -0.0114 (95% CI: [-0.1733, +0.1282])",
+      "status": "FAIL",
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "criterion": "C2: Neural Sub-millisecond Inference (< 1.0 ms median latency per pair)",
+      "target": "Latency P50 < 1.0 ms for neural cross-encoder",
+      "observed": "Neural P50 = 82.01 ms (unconditioned), 122.11 ms (conditioned); P95 = 119.24 ms - 198.00 ms",
+      "status": "FAIL",
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "criterion": "C3: Rule Sub-millisecond Inference (< 1.0 ms median latency per pair)",
+      "target": "Latency P50 < 1.0 ms for deterministic normalization rules",
+      "observed": "Rules P50 = 0.097 ms, P95 = 0.233 ms",
+      "status": "PASS",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "criterion": "C4: Review False Alarm Budget (FAR <= 15%)",
+      "target": "False Alarm Rate <= 15% on non-conflicts",
+      "observed": "Neural Conditioned FAR = 55.0% (22/40); Normalized Rules FAR = 32.5% (13/40); Hybrid FAR = 42.5% (17/40)",
+      "status": "FAIL",
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "criterion": "C5: Dense Retrieval Blind Spot Identification",
+      "target": "Cosine retrieval fails significantly on negations and contradicts",
+      "observed": "Embedding Cosine Missed Conflict Rate = 40.0% (12/30 missed), FAR = 80.0% (32/40 false alarms), Macro-F1 = 14.0%",
+      "status": "PASS",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "claim_results": {
+    "neural_quality_superiority": "NOT_SUPPORTED",
+    "neural_submillisecond_latency": "NOT_SUPPORTED",
+    "rules_submillisecond_latency": "SUPPORTED",
+    "hybrid_guard_improvement_over_raw_neural": "SUPPORTED",
+    "cosine_retrieval_discriminator_rejection": "SUPPORTED"
+  },
+  "implementation_paths": [
+    "research/track1_v2/h09_nli_v2/READINESS.json",
+    "research/track1_v2/h09_nli_v2/REFERENCE-AUDIT.md",
+    "research/track1_v2/h09_nli_v2/PLAN.md",
+    "research/track1_v2/h09_nli_v2/contracts.py",
+    "research/track1_v2/h09_nli_v2/dataset.py",
+    "research/track1_v2/h09_nli_v2/comparators.py",
+    "research/track1_v2/h09_nli_v2/evaluator.py",
+    "research/track1_v2/h09_nli_v2/graph_bridge.py",
+    "research/track1_v2/h09_nli_v2/run.py",
+    "research/track1_v2/h09_nli_v2/tests/test_h09_v2.py",
+    "research/track1_v2/h09_nli_v2/split-manifest.json",
+    "research/track1_v2/h09_nli_v2/dataset.json",
+    "research/track1_v2/h09_nli_v2/metrics.json",
+    "research/track1_v2/h09_nli_v2/sample_conflict_graph.json",
+    "research/track1_v2/h09_nli_v2/SUMMARY.md",
+    "research/track1_v2/h09_nli_v2/result.json"
+  ],
+  "raw_artifacts": [
+    "research/track1_v2/h09_nli_v2/metrics.json",
+    "research/track1_v2/h09_nli_v2/sample_conflict_graph.json",
+    "research/track1_v2/h09_nli_v2/split-manifest.json",
+    "research/track1_v2/h09_nli_v2/dataset.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h09_nli_v2/tests -q -o cache_dir=.cache/research-track1/h09_nli_v2/pytest -o pythonpath=\"src .\"",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h09_nli_v2 --resource compute --timeout 60 -- .venv/Scripts/python.exe research/track1_v2/h09_nli_v2/run.py --split test"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/cross-encoder/nli-deberta-v3-small",
+      "checked_at": "2026-10-24",
+      "supports": "Sequence classification DeBERTa-v3-small pre-trained on SNLI and MultiNLI with exact 3-label mapping (contradiction, entailment, neutral)"
+    },
+    {
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "checked_at": "2026-10-24",
+      "supports": "Dense bi-encoder text representations for similarity and candidate retrieval"
+    },
+    {
+      "url": "https://aclanthology.org/2020.emnlp-main.550/",
+      "checked_at": "2026-10-24",
+      "supports": "Cross-encoder sequence classification architectures and premise-hypothesis natural language inference standards"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_h09_v2_conflict_ground_truth",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "sha256": "fdb103da6971e5438e7717254a2d3fc1bf794c0a1c2a690d0ddf4091901271d2",
+      "origin": "curated_independent_benchmark",
+      "split_manifest": "research/track1_v2/h09_nli_v2/split-manifest.json",
+      "total_cases": 130,
+      "splits": {
+        "train": 40,
+        "dev": 20,
+        "test": 70
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cross-encoder/nli-deberta-v3-small",
+      "revision": "e15865a9a4b568e27c7cf1b069d511cb939fa950",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "weights_frozen": true,
+      "num_classes": 3,
+      "label_mapping": {
+        "0": "contradiction",
+        "1": "entailment",
+        "2": "neutral"
+      }
+    },
+    {
+      "id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "e4ce9877abf3ed5e1076694dad5224a75ee222eb",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "exact_string",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.4286,
+        "macro_f1": 0.12,
+        "false_alarm_rate_percent": 100.0,
+        "missed_conflict_rate_percent": 0.0,
+        "unknown_coverage": 0.0,
+        "latency_p50_ms": 0.001,
+        "latency_p95_ms": 0.002
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Character equality comparison (claim_a.quote == claim_b.quote)"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "normalized_rules",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.7286,
+        "macro_f1": 0.6756,
+        "false_alarm_rate_percent": 32.5,
+        "missed_conflict_rate_percent": 6.67,
+        "unknown_coverage": 0.6667,
+        "latency_p50_ms": 0.097,
+        "latency_p95_ms": 0.233
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "description": "Deterministic normalization rules covering currency, VAT arithmetic, units, packaging tiers, and ISO dates"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "embedding_cosine",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.3286,
+        "macro_f1": 0.14,
+        "false_alarm_rate_percent": 80.0,
+        "missed_conflict_rate_percent": 40.0,
+        "unknown_coverage": 0.0,
+        "latency_p50_ms": 19.409,
+        "latency_p95_ms": 36.18
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "description": "Dense bi-encoder retrieval cosine similarity baseline (threshold = 0.82)"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "neural_nli_unconditioned",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.5429,
+        "macro_f1": 0.3159,
+        "false_alarm_rate_percent": 50.0,
+        "missed_conflict_rate_percent": 13.33,
+        "unknown_coverage": 0.6667,
+        "latency_p50_ms": 82.013,
+        "latency_p95_ms": 119.238
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "cross-encoder/nli-deberta-v3-small",
+        "description": "Sequence classification DeBERTa-v3 on raw source quotes without attribute or temporal context"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "neural_nli_attribute_conditioned",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.4286,
+        "macro_f1": 0.3045,
+        "false_alarm_rate_percent": 55.0,
+        "missed_conflict_rate_percent": 16.67,
+        "unknown_coverage": 0.0,
+        "latency_p50_ms": 122.115,
+        "latency_p95_ms": 197.997
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "cross-encoder/nli-deberta-v3-small",
+        "description": "Exact same DeBERTa-v3 model with prepended entity, attribute description, timestamps, and packaging hints"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "guards_nli_hybrid",
+      "evaluation_scope": "curated_benchmark",
+      "split": "test",
+      "n": 70,
+      "metrics": {
+        "accuracy_5class": 0.5857,
+        "macro_f1": 0.4554,
+        "false_alarm_rate_percent": 42.5,
+        "missed_conflict_rate_percent": 16.67,
+        "unknown_coverage": 0.0,
+        "latency_p50_ms": 108.083,
+        "latency_p95_ms": 166.242
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "model_id": "cross-encoder/nli-deberta-v3-small + rules",
+        "description": "Two-tier hybrid: deterministic rule guards evaluate fast-path; unhandled cases escalate to conditioned DeBERTa"
+      },
+      "artifacts": [
+        "research/track1_v2/h09_nli_v2/metrics.json",
+        "research/track1_v2/h09_nli_v2/sample_conflict_graph.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "General domain NLI models (DeBERTa-v3) lack arithmetic and structured accounting reasoning; they mark valid VAT net/gross conversions and packaging tier variants as contradictions.",
+    "Neural transformer cross-encoders cannot achieve sub-millisecond latency on CPU or standard edge devices (P50 = 82-122 ms), conclusively refuting the sub-millisecond neural inference claim.",
+    "Dense bi-encoder retrieval cosine similarity has a fundamental blind spot for negation (40.0% missed conflicts), making it completely unsuitable as a conflict detection mechanism.",
+    "All machine proposals for CONFLICTS_WITH edges must remain non-authoritative proposals (provenance=MACHINE_PROPOSAL) and cannot overwrite source truth."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_component": "src/acre/structured_semantics/canonical_graph.py",
+      "request": "Ensure CONFLICTS_WITH edges generated by machine comparators always specify 'provenance=MACHINE_PROPOSAL' and 'attributes.scope=research_proposal_not_ground_truth'."
+    },
+    {
+      "target_component": "src/acre/reference_app/edge/review_engine.py",
+      "request": "Adopt normalized deterministic rules (VAT math, unit conversion, temporal interval detection) as Tier 1 guard. Escalate to neural NLI only for unparsed open-domain textual statements."
+    }
+  ],
+  "recommendation": "Retain deterministic normalized rules as the primary conflict detection engine for structured product and contract attributes. Deterministic rules achieve 67.56% Macro-F1 at 0.097 ms latency, outperforming the DeBERTa-v3 cross-encoder (30.45% Macro-F1 at 122.11 ms) by +37.1 Macro-F1 points. Reject the claim of sub-millisecond neural cross-encoder inference. For production edge architectures, implement the two-tier hybrid model where rules handle structured data and neural escalation is reserved exclusively for unformatted text disclaimers."
+}

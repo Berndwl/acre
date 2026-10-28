@@ -1,0 +1,54 @@
+{
+  "format": "acre.research.v2.split-manifest/1",
+  "created_date": "2026-10-25",
+  "splits": {
+    "train": {
+      "file": "train_scenarios.json",
+      "count": 30,
+      "sha256": "df3f38d23a932a9063c9e29696bfbc5a0b3f43a668a334287632e98b49e7c1bf",
+      "families": {
+        "intent_routing": 6,
+        "state_freshness": 6,
+        "negation_constraints": 6,
+        "conjunction_precedence": 6,
+        "ood_edge_cases": 6
+      }
+    },
+    "calibration": {
+      "file": "calibration_scenarios.json",
+      "count": 20,
+      "sha256": "955808c5a06a0a60e2864056e0210646adebb652480cd70c0ccda9c5d8654404",
+      "families": {
+        "intent_routing": 4,
+        "state_freshness": 4,
+        "negation_constraints": 4,
+        "conjunction_precedence": 4,
+        "ood_edge_cases": 4
+      }
+    },
+    "dev": {
+      "file": "dev_scenarios.json",
+      "count": 10,
+      "sha256": "158881ad755ce4529ef5f637ce0578bcd58cc74d544066c42deaa18ffcb1ef52",
+      "families": {
+        "intent_routing": 2,
+        "state_freshness": 2,
+        "negation_constraints": 2,
+        "conjunction_precedence": 2,
+        "ood_edge_cases": 2
+      }
+    },
+    "test": {
+      "file": "test_scenarios.json",
+      "count": 20,
+      "sha256": "6210ef252c683627a4cf134014079cf04de915476073b9c5b908830bc83032c6",
+      "families": {
+        "intent_routing": 4,
+        "state_freshness": 4,
+        "negation_constraints": 4,
+        "conjunction_precedence": 4,
+        "ood_edge_cases": 4
+      }
+    }
+  }
+}

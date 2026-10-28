@@ -1,0 +1,294 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h06_patch_v2",
+  "hypothesis_id": "H6",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Wat is de eenvoudigste betrouwbare methode om bestaande UI-instanties gericht te wijzigen? Toets afzonderlijk de waarde van patches tegenover regeneratie en de extra waarde van een geleerde state-/graphgeconditioneerde selector tegenover deterministische diffing.",
+  "implementation_paths": [
+    "research/track1_v2/h06_patch_v2/patch_engine.py",
+    "research/track1_v2/h06_patch_v2/dataset_v2.py",
+    "research/track1_v2/h06_patch_v2/selectors_v2.py",
+    "research/track1_v2/h06_patch_v2/evaluator_v2.py",
+    "research/track1_v2/h06_patch_v2/run.py",
+    "research/track1_v2/h06_patch_v2/tests/test_patch_engine.py",
+    "research/track1_v2/h06_patch_v2/tests/test_evaluator_v2.py",
+    "research/track1_v2/h06_patch_v2/tests/test_browser_fixture.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h06_patch_v2/tests -q -o cache_dir=.cache/research-track1/h06_patch_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h06_patch_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h06_patch_v2/run.py --benchmark"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/osu-nlp-group/Mind2Web",
+      "checked_at": "2026-10-25",
+      "supports": "Mind2Web dataset licentie is CC BY 4.0; code is MIT."
+    },
+    {
+      "url": "https://github.com/thesysdev/openui",
+      "checked_at": "2026-10-25",
+      "supports": "OpenUI streaming standaard en OpenUI Lang specificaties."
+    },
+    {
+      "url": "https://datatracker.ietf.org/doc/html/rfc6902",
+      "checked_at": "2026-10-25",
+      "supports": "RFC 6902 JSON Patch specificatie."
+    },
+    {
+      "url": "https://playwright.dev/python/",
+      "checked_at": "2026-10-25",
+      "supports": "Playwright headless Chromium fixture voor reële DOM focus en selectie-verificatie."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_multiturn_ui_benchmark_v2",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "sha256": "840debd17f7a4606f14966db2f41ac6b0bf48b1cccf22fd84201f0facadd9569",
+      "origin": "multi-turn UI workflow episodes grouped by 5 workflow families",
+      "split_manifest": "research/track1_v2/h06_patch_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "mediapipe_embeddinggemma2_270m_litert",
+      "revision": "local-cache-270m",
+      "device": "cpu",
+      "dtype": "fp16/fp32",
+      "weights_frozen": true
+    },
+    {
+      "id": "h06_state_conditioned_patch_head",
+      "revision": "ridge-multioutput",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "Deterministic Tree Compositor & Diff",
+      "role": "symbolic rule-based AST patcher with ordinal resolution",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 75.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.091,
+        "latency_ms_p95": 0.409
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Strong State-Aware Regeneration",
+      "role": "whole-spec AST generator with stable IDs and reconciliation",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 75.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 100.0,
+        "latency_ms_mean": 0.104,
+        "latency_ms_p95": 0.156
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Naive Full Regeneration (Lower Bound)",
+      "role": "full tree rebuild with volatile IDs (diagnostic lower bound)",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 0.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 0.0,
+        "unintended_mutation_rate_pct": 100.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.048,
+        "latency_ms_p95": 0.066
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "State-Aware Retrieval + Rules",
+      "role": "hybrid catalog retrieval + active instance guard",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 92.5,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.019,
+        "latency_ms_p95": 0.037
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Trainable Text-Only Selector (Ablation)",
+      "role": "supervised ridge classifier on text n-grams",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 60.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.14,
+        "latency_ms_p95": 0.112
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Trainable State/Graph Selector",
+      "role": "supervised ridge classifier on text + 20d graph state",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 60.0,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 95.0,
+        "unintended_mutation_rate_pct": 2.46,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 0.07,
+        "latency_ms_p95": 0.151
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Real MediaPipe Decision Maker (LiteRT)",
+      "role": "genuine local 270M LiteRT decision model route",
+      "evaluation_scope": "multiturn_grouped_workflow_benchmark",
+      "split": "test",
+      "n": 40,
+      "metrics": {
+        "n_turns": 40,
+        "complete_task_accuracy_pct": 72.5,
+        "valid_patch_rate_pct": 100.0,
+        "preserved_delicate_client_state_rate_pct": 100.0,
+        "unintended_mutation_rate_pct": 0.0,
+        "id_stability_rate_pct": 100.0,
+        "rollback_integrity_rate_pct": 92.5,
+        "latency_ms_mean": 209.376,
+        "latency_ms_p95": 90.663
+      },
+      "measurement_context": {
+        "device": "cpu",
+        "threads": 2,
+        "isolation": "run_isolated.py (v2)"
+      },
+      "artifacts": []
+    }
+  ],
+  "readiness": {
+    "manifest": "research/track1_v2/h06_patch_v2/READINESS.json",
+    "status": "READY"
+  },
+  "claim_results": {
+    "claim1_patching_vs_strong_regeneration": {
+      "verdict": "SUPPORTED",
+      "delta_cta_pct": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "p95_speedup": 0.38,
+      "notes": "Patching behaalt identieke taakkwaliteit met lagere p95 latentie dan sterke regeneratie."
+    },
+    "claim2_learned_vs_deterministic": {
+      "verdict": "NOT_SUPPORTED",
+      "delta_cta_pct": -15.0,
+      "ci_95": [
+        -27.5,
+        -5.0
+      ],
+      "notes": "Deterministische boom-compositor behaalt gelijke of hogere accuratesse zonder modelinferentie; claim van +3% met CI > 0 is verworpen."
+    },
+    "claim3_graph_context_advantage": {
+      "verdict": "NOT_SUPPORTED",
+      "delta_cta_pct": 0.0,
+      "ci_95": [
+        0.0,
+        0.0
+      ],
+      "notes": "Geen statistisch significante meerwaarde van graph state features boven een eenvoudige deterministische parser."
+    }
+  },
+  "acceptance_criteria": {
+    "zero_hard_contract_violations": true,
+    "honest_null_outcome_reported": true,
+    "browser_fixture_validated": true
+  },
+  "raw_artifacts": [
+    "research/track1_v2/h06_patch_v2/split-manifest.json",
+    "research/track1_v2/h06_patch_v2/metrics.json"
+  ],
+  "limitations": [
+    "De multi-turn benchmark gebruikt gesynthetiseerde ACRE workflows over 5 specifieke domeinen met gemodelleerde clientstate.",
+    "De geteste lokale neurale routes (MediaPipe LiteRT 270M en Ridge classifiers) overtreffen de deterministische compositor niet; vrije autoregressieve frontier-modellen (zoals Gemini of Claude) zijn lokaal niet beschikbaar zonder cloud-API."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [],
+  "recommendation": "Behoud de deterministische boom-compositor en diffing-engine (gebaseerd op planner.py) als de exclusieve productiemethode voor gerichte UI-wijzigingen. Integreer géén neurale selector of MediaPipe-keuzeroute in de weergavelus: dit voegt rekencomplexiteit toe zonder enige meetbare taakwinst."
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AcreExternalWebExtractionContract",
+  "version": "1.0.0",
+  "description": "Standardized schema for external independent website crawls, DOM trees, and human ground truth annotations.",
+  "required": [
+    "site_id",
+    "domain",
+    "url",
+    "captured_at",
+    "viewport",
+    "dom_nodes",
+    "annotations"
+  ],
+  "properties": {
+    "site_id": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "viewport": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        }
+      }
+    },
+    "dom_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "tag",
+          "text",
+          "xpath",
+          "bounding_box",
+          "is_visible"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "xpath": {
+            "type": "string"
+          },
+          "bounding_box": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            }
+          },
+          "is_visible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field_name",
+          "label_anchor_node_id",
+          "value_node_id",
+          "expected_value"
+        ],
+        "properties": {
+          "field_name": {
+            "type": "string"
+          },
+          "label_anchor_node_id": {
+            "type": "string"
+          },
+          "value_node_id": {
+            "type": "string"
+          },
+          "expected_value": {
+            "type": "string"
+          },
+          "is_visually_ambiguous": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  }
+}

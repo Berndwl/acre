@@ -1,0 +1,90 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h06_patch_v2",
+  "hypothesis_id": "H6",
+  "prepared_date": "2026-10-25",
+  "interpreter": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "version": "3.14.5"
+  },
+  "dependencies": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.4",
+    "scipy": "1.16.2",
+    "playwright": "1.58.0",
+    "pydantic": "2.14.2",
+    "pytest": "9.1.1"
+  },
+  "local_model_assets": [
+    {
+      "model_id": "mediapipe_embeddinggemma2_270m_litert",
+      "path": ".cache/genui-models/gemma-decision/embeddinggemma-2-text-270m.litertlm",
+      "architecture": "LiteRT LM / MediaPipe Decision Maker (270M)",
+      "device": "cpu",
+      "dtype": "fp16_text_fp32_encoder",
+      "parameters": 270000000,
+      "weights_source": "pre-existing local cache asset",
+      "verified_callable": true
+    },
+    {
+      "model_id": "h06_state_conditioned_patch_head",
+      "architecture": "MultiOutput Ridge Classifier (text 64d + graph state 20d -> 6 action classes)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 504,
+      "weights_source": "trained locally on isolated training split (stratified by workflow family)"
+    },
+    {
+      "model_id": "h06_text_only_patch_head",
+      "architecture": "Text-Only Ridge Classifier (text 64d -> 6 action classes)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 384,
+      "weights_source": "trained locally on isolated training split without graph features"
+    }
+  ],
+  "allowed_datasets": [
+    {
+      "name": "acre_multiturn_ui_benchmark_v2",
+      "origin": "multi-turn UI workflow episodes with stable instance IDs, separated selection, scroll, focus, open panels, and dirty form state",
+      "license": "Apache-2.0 compatible test fixture",
+      "workflow_families": [
+        "wf_analytics_metrics_charts",
+        "wf_project_management_tasks",
+        "wf_system_admin_settings",
+        "wf_crm_forms_feedback",
+        "wf_commercial_pricing_tiers"
+      ]
+    }
+  ],
+  "browser_fixture": {
+    "engine": "playwright",
+    "browser": "chromium",
+    "headless": true,
+    "verified_functional": true
+  },
+  "resource_status": {
+    "gpu_required": false,
+    "device_used": "cpu",
+    "threads_limit": 2,
+    "shared_server_needed": false
+  },
+  "baseline_verification": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "reference_path": "research/research-track1.md",
+    "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+    "matches": {
+      "src/acre/reference_app/edge/contracts.py": true,
+      "src/acre/reference_app/edge/planner.py": true,
+      "src/acre/reference_app/web/frontend/edge/renderer.tsx": true,
+      "src/acre/reference_app/web/frontend/edge/types.ts": true,
+      "src/acre/developer_platform/decision_maker.py": true
+    },
+    "deviations": []
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h06_patch_v2",
+    "cache": ".cache/research-track1/h06_patch_v2",
+    "coordination_root": ".cache/research-track1/coordination"
+  }
+}

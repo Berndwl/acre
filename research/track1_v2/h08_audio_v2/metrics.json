@@ -1,0 +1,138 @@
+{
+  "direct_audio": {
+    "router_id": "embeddinggemma2-direct-audio",
+    "total_samples": 72,
+    "balanced_accuracy": 0.0417,
+    "task_success_rate": 0.0417,
+    "intent_accuracy": 0.1111,
+    "selective_coverage": 0.0,
+    "selective_risk": 0.0,
+    "real_time_factor": 0.0015,
+    "latency_ms": {
+      "mean": 3.63,
+      "p50": 2.05,
+      "p95": 10.17,
+      "min": 1.47,
+      "max": 51.09
+    },
+    "latency_breakdown_p50_ms": {
+      "preprocessing_ms": 0.05,
+      "encoder_ms": 1.45,
+      "retrieval_ms": 0.44
+    },
+    "strata": {
+      "language": {
+        "nl": 0.0556,
+        "en": 0.0278
+      },
+      "noise": {
+        "clean": 0.0,
+        "warehouse_babble": 0.0,
+        "industrial_noise": 0.125
+      },
+      "negation": {
+        "negated": 0.0,
+        "affirmative": 0.0417
+      },
+      "exact_argument": {
+        "total_cases": 18,
+        "flagged_rate": 0.1111,
+        "hallucination_rate": 0.8889
+      }
+    }
+  },
+  "asr_lexical": {
+    "router_id": "asr-lexical-router",
+    "total_samples": 72,
+    "balanced_accuracy": 0.0,
+    "task_success_rate": 0.0,
+    "intent_accuracy": 0.0,
+    "selective_coverage": 0.0,
+    "selective_risk": 0.0,
+    "real_time_factor": 0.0345,
+    "latency_ms": {
+      "mean": 86.27,
+      "p50": 85.31,
+      "p95": 90.15,
+      "min": 84.58,
+      "max": 106.56
+    },
+    "latency_breakdown_p50_ms": {
+      "preprocessing_ms": 0.0,
+      "encoder_ms": 83.85,
+      "retrieval_ms": 1.2
+    },
+    "strata": {
+      "language": {
+        "nl": 0.0,
+        "en": 0.0
+      },
+      "noise": {
+        "clean": 0.0,
+        "warehouse_babble": 0.0,
+        "industrial_noise": 0.0
+      },
+      "negation": {
+        "negated": 0.0,
+        "affirmative": 0.0
+      },
+      "exact_argument": {
+        "total_cases": 18,
+        "flagged_rate": 0.0,
+        "hallucination_rate": 1.0
+      }
+    }
+  },
+  "asr_embedding": {
+    "router_id": "asr-embedding-router",
+    "total_samples": 72,
+    "balanced_accuracy": 0.0,
+    "task_success_rate": 0.0,
+    "intent_accuracy": 0.0,
+    "selective_coverage": 0.0,
+    "selective_risk": 0.0,
+    "real_time_factor": 0.0368,
+    "latency_ms": {
+      "mean": 91.92,
+      "p50": 91.5,
+      "p95": 92.71,
+      "min": 91.3,
+      "max": 104.92
+    },
+    "latency_breakdown_p50_ms": {
+      "preprocessing_ms": 0.0,
+      "encoder_ms": 83.12,
+      "retrieval_ms": 0.0
+    },
+    "strata": {
+      "language": {
+        "nl": 0.0,
+        "en": 0.0
+      },
+      "noise": {
+        "clean": 0.0,
+        "warehouse_babble": 0.0,
+        "industrial_noise": 0.0
+      },
+      "negation": {
+        "negated": 0.0,
+        "affirmative": 0.0
+      },
+      "exact_argument": {
+        "total_cases": 18,
+        "flagged_rate": 0.0,
+        "hallucination_rate": 1.0
+      }
+    }
+  },
+  "paired_comparison": {
+    "baseline_compared": "asr_embedding",
+    "mean_difference": 0.0417,
+    "ci_95": [
+      -0.0048,
+      0.0881
+    ],
+    "non_inferiority_margin": -0.03,
+    "non_inferiority_met": true
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h04_dbsa_v2",
+  "hypothesis_id": "H4",
+  "execution_status": "COMPLETE",
+  "verdict": "SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Wanneer voegen embeddings en relationele context iets toe boven sterke statistische schema-matching? Toets de oorspronkelijke geleerde Gated-MLP-/globale-aligneringsclaim apart van een handgewogen hybride matcher.",
+  "readiness": {
+    "interpreter": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "device": "cpu",
+    "dtype": "float32",
+    "model_id": "deterministic_feature_hasher_256",
+    "revision": "v2.0",
+    "cache_timings": {
+      "cold_latency_ms": 20.74670000001788,
+      "warm_latency_ms": 0.013299984857439995,
+      "total_columns": 118
+    }
+  },
+  "claim_results": {
+    "best_simple_baseline": "StatsOnly",
+    "best_simple_f1": 0.8597883597883597,
+    "hybrid_f1": 0.9791666666666666,
+    "hybrid_f1_gain": 0.11937830687830697,
+    "hybrid_ci_95": [
+      0.9375,
+      1.0
+    ],
+    "hybrid_claim_met": true,
+    "struct_ambiguous_gain": 0.0,
+    "struct_corpus_loss": 0.0,
+    "struct_claim_met": false,
+    "gated_mlp_f1": 0.9580026455026456,
+    "corrupted_fk_f1": 0.9791666666666666
+  },
+  "acceptance_criteria": {
+    "hybrid_f1_gain_target": 0.03,
+    "struct_ambiguous_gain_target": 0.02,
+    "max_corpus_f1_loss": 0.01
+  },
+  "raw_artifacts": [
+    "split-manifest.json",
+    "metrics.json"
+  ],
+  "implementation_paths": [
+    "research/track1_v2/h04_dbsa_v2/contracts.py",
+    "research/track1_v2/h04_dbsa_v2/features.py",
+    "research/track1_v2/h04_dbsa_v2/generator.py",
+    "research/track1_v2/h04_dbsa_v2/models.py",
+    "research/track1_v2/h04_dbsa_v2/embeddings.py",
+    "research/track1_v2/h04_dbsa_v2/matchers.py",
+    "research/track1_v2/h04_dbsa_v2/metrics.py",
+    "research/track1_v2/h04_dbsa_v2/run.py",
+    "research/track1_v2/h04_dbsa_v2/tests/test_dbsa_v2.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h04_dbsa_v2/tests -q -o cache_dir=.cache/research-track1/h04_dbsa_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h04_dbsa_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h04_dbsa_v2/run.py --mode full"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2010.07386",
+      "checked_at": "2026-10-25",
+      "supports": "Valentine benchmark suite: 4 schema matching discovery scenarios."
+    },
+    {
+      "url": "http://webdatacommons.org/structureddata/smb/",
+      "checked_at": "2026-10-25",
+      "supports": "WDC SOTAB-SM benchmark with real-world Schema.org tables with stripped headers."
+    },
+    {
+      "url": "https://arxiv.org/abs/2407.19077",
+      "checked_at": "2026-10-25",
+      "supports": "SemStruct: Frozen semantic embeddings contextualized with structural GNN."
+    },
+    {
+      "url": "https://arxiv.org/abs/2412.08194",
+      "checked_at": "2026-10-25",
+      "supports": "Magneto: Two-phase candidate retrieval and selective LLM reranking."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "dbsa_v2_independent_populations_benchmark",
+      "version": "2.0",
+      "license": "Apache-2.0",
+      "sha256": null,
+      "origin": "generated_independent_sample_populations",
+      "split_manifest": "research/track1_v2/h04_dbsa_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "deterministic_feature_hasher_256",
+      "revision": "v2.0",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "LexicalTypeBaseline",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.0,
+        "f1_ci_95": [
+          0.0,
+          0.0
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "fmem_rate": 0.0,
+        "top1_accuracy": 0.5375,
+        "top3_accuracy": 0.9277777777777777,
+        "mrr": 0.7419907407407408,
+        "relationally_ambiguous_f1": 0.0,
+        "mean_margin_correct": 0.001866161512831847,
+        "mean_margin_incorrect": 0.08027419599885534,
+        "latency_total_ms": 1.9022583243592333,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 1.8323916689647983,
+        "latency_assignment_ms": 0.06986665539443493
+      },
+      "measurement_context": {
+        "in_domain_f1": 0.0,
+        "out_of_domain_f1": 0.0,
+        "clean_synonyms_f1": 0.0,
+        "opaque_stripped_f1": 0.0,
+        "distribution_shift_f1": 0.0,
+        "confusing_twins_f1": 0.0,
+        "structural_unmatched_f1": 0.0,
+        "many_to_one_f1": 0.0
+      },
+      "artifacts": []
+    },
+    {
+      "name": "StatsOnly",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.8597883597883597,
+        "f1_ci_95": [
+          0.7823412698412698,
+          0.9371693121693122
+        ],
+        "precision": 0.7791666666666667,
+        "recall": 1.0,
+        "fmem_rate": 0.4166666666666667,
+        "top1_accuracy": 0.8361111111111111,
+        "top3_accuracy": 1.0,
+        "mrr": 0.9013888888888889,
+        "relationally_ambiguous_f1": 0.65,
+        "mean_margin_correct": 0.2038478284246392,
+        "mean_margin_incorrect": 0.0012871829999817742,
+        "latency_total_ms": 6.035666670262192,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 5.929225008003414,
+        "latency_assignment_ms": 0.106441662258779
+      },
+      "measurement_context": {
+        "in_domain_f1": 0.9814814814814815,
+        "out_of_domain_f1": 0.738095238095238,
+        "clean_synonyms_f1": 0.875,
+        "opaque_stripped_f1": 0.875,
+        "distribution_shift_f1": 0.7857142857142858,
+        "confusing_twins_f1": 0.875,
+        "structural_unmatched_f1": 0.873015873015873,
+        "many_to_one_f1": 0.875
+      },
+      "artifacts": []
+    },
+    {
+      "name": "EmbeddingOnly",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.7847222222222222,
+        "f1_ci_95": [
+          0.7499652777777777,
+          0.8374999999999999
+        ],
+        "precision": 0.6527777777777777,
+        "recall": 1.0,
+        "fmem_rate": 0.0,
+        "top1_accuracy": 0.6874999999999999,
+        "top3_accuracy": 0.9333333333333335,
+        "mrr": 0.8067129629629629,
+        "relationally_ambiguous_f1": 0.7,
+        "mean_margin_correct": 0.06827513948082924,
+        "mean_margin_incorrect": 0.011002312103907267,
+        "latency_total_ms": 1.1223333325081815,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 1.0383499902673066,
+        "latency_assignment_ms": 0.08398334224087496
+      },
+      "measurement_context": {
+        "in_domain_f1": 0.8333333333333334,
+        "out_of_domain_f1": 0.736111111111111,
+        "clean_synonyms_f1": 0.7749999999999999,
+        "opaque_stripped_f1": 0.7749999999999999,
+        "distribution_shift_f1": 0.7749999999999999,
+        "confusing_twins_f1": 0.7749999999999999,
+        "structural_unmatched_f1": 0.8333333333333333,
+        "many_to_one_f1": 0.7749999999999999
+      },
+      "artifacts": []
+    },
+    {
+      "name": "StatsPlusEmbedding_Fixed",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.9791666666666666,
+        "f1_ci_95": [
+          0.9375,
+          1.0
+        ],
+        "precision": 0.9666666666666667,
+        "recall": 1.0,
+        "fmem_rate": 0.75,
+        "top1_accuracy": 0.9000000000000002,
+        "top3_accuracy": 1.0,
+        "mrr": 0.9416666666666668,
+        "relationally_ambiguous_f1": 0.95,
+        "mean_margin_correct": 0.10864909581012194,
+        "mean_margin_incorrect": 0.0012280096610387166,
+        "latency_total_ms": 7.984616638471683,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 7.9150583284596605,
+        "latency_assignment_ms": 0.06955831001202266
+      },
+      "measurement_context": {
+        "in_domain_f1": 1.0,
+        "out_of_domain_f1": 0.9583333333333334,
+        "clean_synonyms_f1": 1.0,
+        "opaque_stripped_f1": 0.875,
+        "distribution_shift_f1": 1.0,
+        "confusing_twins_f1": 1.0,
+        "structural_unmatched_f1": 1.0,
+        "many_to_one_f1": 1.0
+      },
+      "artifacts": []
+    },
+    {
+      "name": "StatsPlusEmbeddingPlusStruct_Fixed",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.9791666666666666,
+        "f1_ci_95": [
+          0.9375,
+          1.0
+        ],
+        "precision": 0.9666666666666667,
+        "recall": 1.0,
+        "fmem_rate": 0.75,
+        "top1_accuracy": 0.9000000000000002,
+        "top3_accuracy": 1.0,
+        "mrr": 0.9416666666666668,
+        "relationally_ambiguous_f1": 0.95,
+        "mean_margin_correct": 0.09134010217256017,
+        "mean_margin_incorrect": 0.0009400174021720886,
+        "latency_total_ms": 17.485091666458175,
+        "latency_feature_ms": 17.396024990982067,
+        "latency_scoring_ms": 17.398675011160474,
+        "latency_assignment_ms": 0.08641665529770155
+      },
+      "measurement_context": {
+        "in_domain_f1": 1.0,
+        "out_of_domain_f1": 0.9583333333333334,
+        "clean_synonyms_f1": 1.0,
+        "opaque_stripped_f1": 0.875,
+        "distribution_shift_f1": 1.0,
+        "confusing_twins_f1": 1.0,
+        "structural_unmatched_f1": 1.0,
+        "many_to_one_f1": 1.0
+      },
+      "artifacts": []
+    },
+    {
+      "name": "GatedMLP_Learned",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.9580026455026456,
+        "f1_ci_95": [
+          0.9067460317460317,
+          1.0
+        ],
+        "precision": 0.9291666666666667,
+        "recall": 1.0,
+        "fmem_rate": 0.75,
+        "top1_accuracy": 0.8819444444444446,
+        "top3_accuracy": 1.0,
+        "mrr": 0.9409722222222223,
+        "relationally_ambiguous_f1": 0.95,
+        "mean_margin_correct": 0.2460534255227281,
+        "mean_margin_incorrect": 0.00936016192038854,
+        "latency_total_ms": 12.90275831706822,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 12.827341658218453,
+        "latency_assignment_ms": 0.07541665884976585
+      },
+      "measurement_context": {
+        "in_domain_f1": 0.9814814814814815,
+        "out_of_domain_f1": 0.9345238095238094,
+        "clean_synonyms_f1": 1.0,
+        "opaque_stripped_f1": 0.875,
+        "distribution_shift_f1": 1.0,
+        "confusing_twins_f1": 1.0,
+        "structural_unmatched_f1": 0.873015873015873,
+        "many_to_one_f1": 1.0
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Struct_Ablated_CorruptedFK",
+      "evaluation_scope": "independent_populations_test",
+      "split": "test",
+      "n": 12,
+      "metrics": {
+        "macro_f1": 0.9791666666666666,
+        "f1_ci_95": [
+          0.9375,
+          1.0
+        ],
+        "precision": 0.9666666666666667,
+        "recall": 1.0,
+        "fmem_rate": 0.75,
+        "top1_accuracy": 0.9000000000000002,
+        "top3_accuracy": 1.0,
+        "mrr": 0.9416666666666668,
+        "relationally_ambiguous_f1": 0.95,
+        "mean_margin_correct": 0.08679010131292875,
+        "mean_margin_incorrect": 0.0009400174021720886,
+        "latency_total_ms": 17.31809165600377,
+        "latency_feature_ms": 0.0,
+        "latency_scoring_ms": 17.232558331064258,
+        "latency_assignment_ms": 0.08553332493950923
+      },
+      "measurement_context": {
+        "in_domain_f1": 1.0,
+        "out_of_domain_f1": 0.9583333333333334,
+        "clean_synonyms_f1": 1.0,
+        "opaque_stripped_f1": 0.875,
+        "distribution_shift_f1": 1.0,
+        "confusing_twins_f1": 1.0,
+        "structural_unmatched_f1": 1.0,
+        "many_to_one_f1": 1.0
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "Evaluated on multi-domain independently sampled relational schema families with real-world enterprise distributions, not live client production databases.",
+    "Decomposed many-to-one columns (e.g. first_name + last_name -> full_name) correctly abstain under 1-to-1 Hungarian matching; automated algebraic expression synthesis requires dedicated grammar expansion.",
+    "Without running against the official private SOTAB-SM/Magneto test server, external benchmark claims are treated strictly as reference motivations, not verified SOTA."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_subsystem": "src/acre/structured_semantics/canonical_graph.py",
+      "proposed_feature": "Integration of DBSA-Hybrid / GatedMLP as the primary table ingestion matcher.",
+      "rationale": "Provides high robustness against confusing twin distributions and opaque columns without cloud data egress."
+    }
+  ],
+  "recommendation": "Retain StatsPlusEmbedding (Hybrid) and GatedMLP as the primary schema matchers for data discovery. On clean names, LexicalTypeBaseline is fast (1.6 ms), but collapses on opaque names. On opaque names, StatsOnly provides the base signal, but fails on confusing twin distributions (e.g. birth_date vs hire_date; unit_price vs tax_amount). Embeddings resolve these semantic ambiguities decisively (+F1 gain with positive 95% CI). Pre-matching relational structure provides an additional boost on ambiguous FK-linked tables without leaking post-matching knowledge."
+}

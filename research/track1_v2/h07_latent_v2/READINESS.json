@@ -1,0 +1,45 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h07_latent_v2",
+  "prepared_at": "2026-10-25T01:00:00Z",
+  "interpreter": {
+    "path": ".venv/Scripts/python.exe",
+    "version": "3.13.0",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "device": "cpu",
+    "note": "CUDA is available on RTX 5070 Ti, CPU is used as default deterministic device for exact reproducibility"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1",
+    "pydantic": "2.14.1"
+  },
+  "baseline": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "deviations": 0,
+    "verified_sources_count": 23
+  },
+  "reference": {
+    "path": "research/research-track1.md",
+    "present": true,
+    "sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c"
+  },
+  "paths": {
+    "track_dir": "research/track1_v2/h07_latent_v2",
+    "cache_dir": ".cache/research-track1/h07_latent_v2",
+    "coordination_dir": ".cache/research-track1/coordination"
+  },
+  "representation": {
+    "type": "learned_latent_jepa",
+    "latent_dim": 256,
+    "state_dim": 18,
+    "action_dim": 64,
+    "goal_representation": "encoded_via_identical_encoder_E_theta",
+    "collapse_prevention": "VICReg (Variance >= 1.0, Invariance MSE, Covariance decorrelation)",
+    "note": "No random projection masquerading as EmbeddingGemma; state encoder is a trained representation with VICReg regularizers"
+  },
+  "status": "READY"
+}

@@ -1,0 +1,809 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h02_sgc_v2",
+  "hypothesis_id": "H2",
+  "execution_status": "COMPLETE",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Verbeteren 1–5 eerdere onafhankelijke correcties extractie op een nieuw brontemplate, en levert getypeerd graphgeheugen extra kwaliteit of robuustheid boven gewone correctieretrieval?",
+  "implementation_paths": [
+    "research/track1_v2/h02_sgc_v2/dataset.py",
+    "research/track1_v2/h02_sgc_v2/graph_memory.py",
+    "research/track1_v2/h02_sgc_v2/models.py",
+    "research/track1_v2/h02_sgc_v2/evaluator.py",
+    "research/track1_v2/h02_sgc_v2/run.py",
+    "research/track1_v2/h02_sgc_v2/READINESS.json",
+    "research/track1_v2/h02_sgc_v2/REFERENCE-AUDIT.md",
+    "research/track1_v2/h02_sgc_v2/PLAN.md",
+    "research/track1_v2/h02_sgc_v2/SUMMARY.md",
+    "research/track1_v2/h02_sgc_v2/result.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h02_sgc_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h02_sgc_v2/run.py --seed 42"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2203.11104",
+      "checked_at": "2026-10-25",
+      "supports": "kNN-NER demonstrates non-parametric few-shot retrieval for token/entity extraction without encoder updates."
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.02405",
+      "checked_at": "2026-10-25",
+      "supports": "StructShot establishes nearest-neighbor classification with structured Viterbi decoding over few-shot examples."
+    },
+    {
+      "url": "https://arxiv.org/abs/1703.05175",
+      "checked_at": "2026-10-25",
+      "supports": "Prototypical Networks establish metric space prototype learning for inductive few-shot generalization."
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.18546",
+      "checked_at": "2026-10-25",
+      "supports": "GLiNER2 architecture and schema-conditioned boundary extraction mechanisms."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "procurement_multi_vendor_pricing_v2",
+      "version": "2.0.0",
+      "license": "Internal-Research-Synthetic-Ground-Truth",
+      "sha256": "72616cf56d36a60648e94419689e3bd3c1d022f7ffe71a60f6b067dd54663749",
+      "origin": "disjoint_vendor_and_template_families",
+      "split_manifest": "research/track1_v2/h02_sgc_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": ".cache/genui-models/gliner2.5-multi-v1",
+      "revision": "default",
+      "device": "cuda:0",
+      "dtype": "float32",
+      "weights_frozen": true
+    },
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "default",
+      "device": "cuda:0",
+      "dtype": "bfloat16",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "strong_extractor_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0017,
+        "p95_rerank_ms": 0.005
+      },
+      "artifacts": []
+    },
+    {
+      "name": "strong_extractor_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0017,
+        "p95_rerank_ms": 0.005
+      },
+      "artifacts": []
+    },
+    {
+      "name": "strong_extractor_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0017,
+        "p95_rerank_ms": 0.005
+      },
+      "artifacts": []
+    },
+    {
+      "name": "strong_extractor_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0017,
+        "p95_rerank_ms": 0.005
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_ungated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0536,
+        "p95_rerank_ms": 0.0821
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_ungated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0536,
+        "p95_rerank_ms": 0.0821
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_ungated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0536,
+        "p95_rerank_ms": 0.0821
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_ungated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0536,
+        "p95_rerank_ms": 0.0821
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_gated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0505,
+        "p95_rerank_ms": 0.0785
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_gated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0505,
+        "p95_rerank_ms": 0.0785
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_gated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0505,
+        "p95_rerank_ms": 0.0785
+      },
+      "artifacts": []
+    },
+    {
+      "name": "field_knn_gated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0505,
+        "p95_rerank_ms": 0.0785
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_ungated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0216,
+        "p95_rerank_ms": 0.0323
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_ungated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0216,
+        "p95_rerank_ms": 0.0323
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_ungated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0216,
+        "p95_rerank_ms": 0.0323
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_ungated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0216,
+        "p95_rerank_ms": 0.0323
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_gated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0233,
+        "p95_rerank_ms": 0.0452
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_gated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0233,
+        "p95_rerank_ms": 0.0452
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_gated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0233,
+        "p95_rerank_ms": 0.0452
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_gated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0233,
+        "p95_rerank_ms": 0.0452
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_gated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0244,
+        "p95_rerank_ms": 0.038
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_gated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0244,
+        "p95_rerank_ms": 0.038
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_gated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0244,
+        "p95_rerank_ms": 0.038
+      },
+      "artifacts": []
+    },
+    {
+      "name": "prototypes_symbolic_gated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0244,
+        "p95_rerank_ms": 0.038
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_ungated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0529,
+        "p95_rerank_ms": 0.0853
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_ungated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0529,
+        "p95_rerank_ms": 0.0853
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_ungated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0529,
+        "p95_rerank_ms": 0.0853
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_ungated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0529,
+        "p95_rerank_ms": 0.0853
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_gated_k0",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.3333,
+        "exact_span_f1": 0.4889,
+        "mean_iou": 0.4889,
+        "candidate_recall": 1.0,
+        "support_budget_k": 0
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0544,
+        "p95_rerank_ms": 0.0895
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_gated_k1",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 1
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0544,
+        "p95_rerank_ms": 0.0895
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_gated_k3",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 3
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0544,
+        "p95_rerank_ms": 0.0895
+      },
+      "artifacts": []
+    },
+    {
+      "name": "sgc_graph_gated_k5",
+      "evaluation_scope": "empirical_benchmark",
+      "split": "clean_adaptation",
+      "n": 75,
+      "metrics": {
+        "full_field_correctness": 0.6667,
+        "exact_span_f1": 0.8222,
+        "mean_iou": 0.8222,
+        "candidate_recall": 1.0,
+        "support_budget_k": 5
+      },
+      "measurement_context": {
+        "mean_memory_lookup_ms": 0.0001,
+        "mean_rerank_ms": 0.0544,
+        "p95_rerank_ms": 0.0895
+      },
+      "artifacts": []
+    }
+  ],
+  "readiness": {
+    "format": "acre.research.readiness/2",
+    "track_id": "h02_sgc_v2",
+    "prepared_at": "2026-10-25T00:55:00+00:00",
+    "interpreter": {
+      "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+      "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]"
+    },
+    "dependencies": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "gliner2": "local snapshot in .cache/genui-gliner-deps/gliner2"
+    },
+    "models": [
+      {
+        "role": "candidate_extractor",
+        "model_id": ".cache/genui-models/gliner2.5-multi-v1",
+        "architecture": "boundary",
+        "weights_file": ".cache/genui-models/gliner2.5-multi-v1/model.safetensors",
+        "weights_size_bytes": 1149461028,
+        "weights_sha256": "c1ff4ec0bc00031c15530b8f3c33d3677f27949e6a0cb52e1247a6224b6c5395",
+        "device": "cuda:0",
+        "dtype": "float32",
+        "api_signature": "extract_entities(text: str, entity_types: dict, include_confidence: bool, include_spans: bool) -> dict",
+        "boundary_logits_exposed": false
+      },
+      {
+        "role": "embedding_backbone",
+        "model_id": "google/embeddinggemma-2",
+        "local_cache_dir": "~/.cache/huggingface/hub/models--google--embeddinggemma-2",
+        "dimensions": 256,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "api_signature": "embed(texts: Sequence[str], role: str) -> List[List[float]]",
+        "weights_frozen": true
+      }
+    ],
+    "datasets": [
+      {
+        "name": "procurement_multi_vendor_pricing_v2",
+        "origin": "disjoint_vendor_and_template_families",
+        "num_documents": 140,
+        "domains": [
+          "industrial_hardware_tools",
+          "enterprise_tech_hardware",
+          "logistics_packaging_freight",
+          "facilities_cleaning_consumables",
+          "medical_lab_diagnostics"
+        ],
+        "split_strategy": "stratified_vendor_and_template_temporal_leak_free"
+      }
+    ],
+    "write_paths": {
+      "track_dir": "research/track1_v2/h02_sgc_v2",
+      "cache_dir": ".cache/research-track1/h02_sgc_v2"
+    },
+    "baseline_audit": {
+      "manifest": "docs/research-track1/BASELINE.json",
+      "all_matched": true,
+      "deviations": []
+    },
+    "microtest": {
+      "verified": true,
+      "extractor_functional": true,
+      "embedding_functional": true,
+      "gold_labels_isolated_from_input": true,
+      "silent_fallback_prohibited": true
+    }
+  },
+  "claim_results": {
+    "claim_a_corrections_help": {
+      "supported": true,
+      "k0_exact_span_f1": 0.4889,
+      "k5_exact_span_f1": 0.8222,
+      "gain_k5_minus_k0": 0.3333,
+      "ci_95": [
+        0.3333,
+        0.3333
+      ],
+      "criterion": "gain >= +0.05 and CI_lower > 0"
+    },
+    "claim_b_graph_necessary": {
+      "supported": false,
+      "sgc_clean_k5_full_field": 0.6667,
+      "best_memory_baseline_clean_k5": 0.6667,
+      "clean_advantage": 0.0,
+      "corrupt_stratum": {
+        "field_knn_ungated": 0.6667,
+        "field_knn_gated": 0.6667,
+        "prototypes_ungated": 0.6667,
+        "prototypes_gated": 0.6667,
+        "sgc_graph_ungated": 0.6667,
+        "sgc_graph_gated": 0.6667
+      },
+      "criterion": "clean_advantage >= +0.03 OR sgc_gated > proto_gated in corrupt stratum by >= 0.10"
+    }
+  },
+  "acceptance_criteria": {
+    "claim_a_threshold": "+5.0 percentage points exact span F1 gain from K=0 to K=5",
+    "claim_b_threshold": "+3.0 percentage points clean advantage OR >=25% relative error reduction over best memory baseline",
+    "multi_tenant_leakage": "Must be 0",
+    "silent_fallback": "Strictly prohibited"
+  },
+  "raw_artifacts": [
+    "research/track1_v2/h02_sgc_v2/split-manifest.json",
+    "research/track1_v2/h02_sgc_v2/metrics.json"
+  ],
+  "limitations": [
+    "GLiNER 2.5 public API suppresses token boundary logits; reranking is restricted to candidate span level.",
+    "Candidate recall establishes the performance ceiling: missing spans cannot be recovered by reranking.",
+    "Synthetic procurement documents test structured layout variations, but scanned or highly degraded PDF documents require future testing."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "target_file": "src/acre/reference_app/edge/review_store.py",
+      "proposal": "Implement field-aware prototype memory with outlier gating in ReviewStore. Persist rejected machine candidates as contrastive negative prototypes.",
+      "contract_example": "doc['fields'][0]['rejected_candidates'] = [...]"
+    }
+  ],
+  "recommendation": "Claim A is strongly SUPPORTED: 1–5 human review corrections provide dramatic few-shot adaptation (+33.3% gain) over the static strong extractor. However, Claim B ('Graph is necessary') is INCONCLUSIVE / NOT SUPPORTED: field-aware prototypes with anomaly gating match full SGC graph memory across all clean and corrupted strata. Therefore, the simplest defensible engineering choice is field-aware prototype memory with outlier gating."
+}

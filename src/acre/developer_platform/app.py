@@ -146,6 +146,8 @@ def create_app(enable_research: bool | None = None) -> FastAPI:
     app.include_router(showcase_workflows_router, include_in_schema=False)
     from src.acre.reference_app.showcase_playground import router as showcase_playground_router
     app.include_router(showcase_playground_router, include_in_schema=False)
+    from src.acre.reference_app.sota_api import router as sota_router
+    app.include_router(sota_router, include_in_schema=False)
 
     @app.exception_handler(HTTPException)
     async def stable_http_error(_request: Request, exc: HTTPException):

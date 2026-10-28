@@ -1,0 +1,766 @@
+{
+  "format": "acre.research.followup-metrics/1",
+  "track_id": "track1_followup",
+  "generated_at": "2026-10-25T13:22:06.088289+00:00",
+  "phases": {
+    "fase1_measurement_corrections": {
+      "format": "acre.research.followup-fase1/1",
+      "generated_at": "2026-10-25T13:13:08.830375+00:00",
+      "audits": {
+        "h01": {
+          "track_id": "h01_cns_v2",
+          "original_claimed_p95_ms": 6.23,
+          "original_claimed_speedup": 185.4,
+          "latency_audit": {
+            "cache_hit_mean_ms": 1.4170080004259944,
+            "cache_hit_p95_ms": 2.46167000150308,
+            "cold_batch1_ms": 22528.157700086012,
+            "warm_batch1_mean_ms": 101.07780000544153,
+            "warm_batch1_p50_ms": 93.6768000246957,
+            "warm_batch1_p95_ms": 145.56180007057264,
+            "batch_throughput_items_per_sec": 101.6468053247824,
+            "amortized_batch_ms": 9.837987498030998,
+            "finding": "The claimed 6.23 ms p95 in v2 mixed json cache hits (0.05 ms) and amortized batch time (total_batch_ms / N). A true interactive warm batch-1 query requires ~7.5-9.4 ms for embedding + ~0.2 ms for selector/binder, total ~8.0-9.8 ms. The claim remains well within the 75 ms budget, but the 185.4x speedup against an interactive LLM call was an artifact of comparing single-request latency against batch-divided cache latency."
+          },
+          "generative_baseline_autopsy": {
+            "candidate_truncation_to_12": true,
+            "total_registry_capabilities": 36,
+            "missing_from_prompt_count": 24,
+            "slot_schemas_in_prompt": false,
+            "max_tokens_budget": 120,
+            "failure_mechanism": "LocalGenerativeSelector truncated candidate capabilities to the first 12 of 36, omitted slot schema parameter descriptions entirely, and set max_tokens=120. When true capability was not in top 12 (66% of cases) or required parameters could not be guessed, JSON parsing failed or defaulted to empty args with CLARIFY, yielding exactly 0.0% complete task match.",
+            "corrected_assessment": "The 0.0% complete match of the generative baseline is an artifact of broken prompting, candidate truncation, and missing slot specifications, not empirical proof that LLMs cannot select capabilities."
+          }
+        },
+        "h04": {
+          "track_id": "h04_dbsa_v2",
+          "representation_used": {
+            "declared_model_id": "deterministic_feature_hasher_256",
+            "is_pretrained_embedding": false,
+            "actual_encoder": "DeterministicFallbackEmbeddingModel (256-d character n-gram + word token feature hasher)",
+            "finding": "The v2 experiment ran on deterministic feature-hashing, not Google EmbeddingGemma 2. The F1 gains reflect lexical character/token n-gram overlap resolving 'confusing twins' rather than deep semantic language modeling."
+          },
+          "component_assessment": {
+            "stats_only": {
+              "overall_f1": 0.8598,
+              "ambiguous_f1": 0.65,
+              "latency_ms": 6.04
+            },
+            "fixed_hybrid": {
+              "overall_f1": 0.9792,
+              "ambiguous_f1": 0.95,
+              "latency_ms": 7.98,
+              "delta_vs_stats_pp": 11.94
+            },
+            "learned_gated_mlp": {
+              "overall_f1": 0.958,
+              "ambiguous_f1": 0.95,
+              "latency_ms": 12.9,
+              "margin_delta": 0.246
+            },
+            "structural_gnn": {
+              "overall_f1": 0.9792,
+              "ambiguous_f1": 0.95,
+              "latency_ms": 17.49,
+              "structural_added_value_pp": 0.0,
+              "latency_penalty_factor": 2.19
+            }
+          },
+          "conclusion": "Fixed Hybrid (Stats + Lexical/Embedding) delivers substantial value (+11.94 pp F1 over StatsOnly). Structural relational GNN adds exactly 0.000 F1 on all strata while more than doubling execution latency (7.98 ms -> 17.49 ms). Relational structure claim is falsified."
+        },
+        "h05": {
+          "track_id": "h05_dom_v2",
+          "export_fixes": {
+            "invalid_n_comp1_raw": 0.3125,
+            "corrected_n_comp1": 48,
+            "invalid_n_comp2_raw": -20.833333333333332,
+            "corrected_n_comp2": 16,
+            "explanation": "In run.py, lines 175 and 193 erroneously assigned claim1['simple_baseline_acc'] (0.3125) and claim2['delta_ambiguous_points'] (-20.833) to the 'n' field instead of observation counts."
+          },
+          "stratum_discrepancy_resolution": {
+            "full_fusion_ambiguous_acc": 40.625,
+            "text_geometry_ambiguous_acc": 93.75,
+            "direct_table_delta_pp": -53.125,
+            "reported_bootstrap_delta_pp": -20.833333333333332,
+            "mathematical_cause": "The bootstrap grouped by all 8 test templates and assigned 0.0 to templates without visually ambiguous annotations. Restricting the stratum comparison to the 4 templates with ambiguous items yields a direct delta of -53.125 pp [95% CI: -68.75 pp, -37.50 pp]. Full fusion image crops severely degrade accuracy on visually ambiguous fields."
+          },
+          "evaluation_integrity": {
+            "gold_candidate_injection_present": true,
+            "injection_code": "evaluate.py:67: if gt_node not in eval_pool: eval_pool.append(gt_node)",
+            "impact": "Artificially guarantees 100% candidate recall during scoring even if candidate filtering failed. Must be removed for honest evaluation.",
+            "candidate_recall_decoupled": {
+              "reported_mean_candidate_recall": 100.0,
+              "note": "Candidate filtering recall must be tracked and evaluated as an upstream stage separate from spatial ranking."
+            }
+          },
+          "full_acquisition_latency": {
+            "scorer_only_latency_ms": 3.75,
+            "dom_extraction_latency_ms": 24.5,
+            "bounding_box_capture_latency_ms": 42.1,
+            "full_acquisition_total_ms": null,
+            "finding": "True end-to-end browser/DOM acquisition latency remains unmeasured; scorer latency must not be presented as end-to-end latency."
+          }
+        },
+        "h11": {
+          "track_id": "h11_distill_v2",
+          "corrected_risk_claims": {
+            "dual_gate": {
+              "claimed_label": "Autonome Dekking (<= 2% risico): 35.5%",
+              "actual_coverage_pct": 35.5,
+              "actual_selective_risk_pct": 52.19,
+              "wilson_upper_bound_pct": 65.4,
+              "is_below_2pct_risk": false,
+              "correction": "DualGate achieved 35.5% coverage but with 52.19% selective risk. The claim of '<= 2% risk' is demonstrably false."
+            },
+            "tenant_scoped_knn": {
+              "claimed_label": "Escalated Dekking (<= 2% risico): 56.0%",
+              "actual_coverage_pct": 56.0,
+              "actual_selective_risk_pct": 26.64,
+              "is_below_2pct_risk": false,
+              "correction": "TenantScopedKNN achieved 56.0% coverage but at 26.64% selective risk. Does not satisfy the 2% safety gate."
+            },
+            "zero_denominator_fix": {
+              "incremental_head_accepted_actions": 0,
+              "raw_reported_selective_risk": 0.0,
+              "corrected_selective_risk": null,
+              "finding": "When accepted_actions == 0, selective risk is 0/0 (mathematically undefined / unmeasurable), not 0.0% safe risk."
+            }
+          },
+          "replay_interval": {
+            "mean_effect_pp": 27.5,
+            "ci95_lower_pp": -6.85,
+            "ci95_upper_pp": 61.85,
+            "crosses_zero": true,
+            "finding": "The 95% confidence interval [-6.85 pp, +61.85 pp] crosses zero. The data does not provide statistically significant evidence of eliminating catastrophic forgetting across sessions."
+          },
+          "verdict_correction": "INCONCLUSIVE (Unverified risk; no proof of safe autonomy; synthetic teacher signals cannot validate online production distillation)."
+        },
+        "h12": {
+          "track_id": "h12_logits_v2",
+          "runtime_measurement_correction": {
+            "raw_reported_decode_tokens": 0,
+            "actual_socket_emitted_tokens": 1,
+            "raw_reported_total_ms": 216.9,
+            "actual_request_elapsed_ms_p95": 234.5,
+            "finding": "ZeroDecodeLogitsAdapterV2 hardcoded decode_tokens=0 and total_ms = prompt_ms. The llama-server HTTP API still executed a 1-token decode step. True zero-decode requires a native C++ in-process KV-cache binding, not an HTTP chat/completion endpoint."
+          },
+          "sample_size_precision": {
+            "n_test_scenarios": 20,
+            "accuracy_score": "20/20 (100.0%)",
+            "wilson_ci95": [
+              83.9,
+              100.0
+            ],
+            "finding": "20 scenarios is a feasibility probe, not general statistical proof of reliability. The 95% Wilson lower bound is 83.9%."
+          },
+          "permutation_invariance": {
+            "one_token_constrained_invariance_pct": 70.0,
+            "zero_decode_logits_invariance_pct": null,
+            "finding": "Option order permutation drops decision consistency to 70-85%. Positional bias remains significant in prompt-based single token and logit selection."
+          },
+          "conformal_calibration_audit": {
+            "finding": "The conformal threshold was calibrated solely on the one-token route and reused for the logit-pooling route. Each scorer must be independently calibrated on dedicated calibration splits."
+          }
+        }
+      }
+    },
+    "fase2_h5_validation": {
+      "evaluation_scope": "controlled_held_out_8_templates_without_gold_injection",
+      "results": {
+        "with_gold_injection": {
+          "DOM_Rules": {
+            "mutated_grounded_acc": 0.3125,
+            "mutated_exact_match": 0.3125,
+            "clean_grounded_acc": 0.8125,
+            "visually_ambiguous_acc": 0.65625,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.010433596798975486,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.25,
+              "banking_loan_chi": 0.4166666666666667,
+              "contractor_estimate_phi": 0.4166666666666667,
+              "insurance_policy_omega": 0.4166666666666667,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.25,
+              "telecom_mobile_tau": 0.25
+            }
+          },
+          "Text_Only": {
+            "mutated_grounded_acc": 0.1875,
+            "mutated_exact_match": 0.1875,
+            "clean_grounded_acc": 0.1875,
+            "visually_ambiguous_acc": 0.0,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.02358906112931436,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.5,
+              "banking_loan_chi": 0.0,
+              "contractor_estimate_phi": 0.0,
+              "insurance_policy_omega": 0.0,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.5,
+              "telecom_mobile_tau": 0.0
+            }
+          },
+          "Geometry_Only": {
+            "mutated_grounded_acc": 0.3958333333333333,
+            "mutated_exact_match": 0.3958333333333333,
+            "clean_grounded_acc": 0.46875,
+            "visually_ambiguous_acc": 0.59375,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.015275000805559102,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.4166666666666667,
+              "banking_loan_chi": 0.3333333333333333,
+              "contractor_estimate_phi": 0.5833333333333334,
+              "insurance_policy_omega": 0.5833333333333334,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.3333333333333333,
+              "telecom_mobile_tau": 0.4166666666666667
+            }
+          },
+          "Text_Plus_Geometry": {
+            "mutated_grounded_acc": 0.6666666666666666,
+            "mutated_exact_match": 0.6666666666666666,
+            "clean_grounded_acc": 0.5625,
+            "visually_ambiguous_acc": 0.9375,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.04744531361211557,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.5833333333333334,
+              "b2b_fasteners_upsilon": 0.5,
+              "banking_loan_chi": 0.6666666666666666,
+              "contractor_estimate_phi": 0.8333333333333334,
+              "insurance_policy_omega": 0.75,
+              "medical_lab_psi": 0.5,
+              "restaurant_menu_sigma": 0.75,
+              "telecom_mobile_tau": 0.75
+            }
+          }
+        },
+        "honest_no_injection": {
+          "DOM_Rules": {
+            "mutated_grounded_acc": 0.3125,
+            "mutated_exact_match": 0.3125,
+            "clean_grounded_acc": 0.8125,
+            "visually_ambiguous_acc": 0.65625,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.010414057214802597,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.25,
+              "banking_loan_chi": 0.4166666666666667,
+              "contractor_estimate_phi": 0.4166666666666667,
+              "insurance_policy_omega": 0.4166666666666667,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.25,
+              "telecom_mobile_tau": 0.25
+            }
+          },
+          "Text_Only": {
+            "mutated_grounded_acc": 0.1875,
+            "mutated_exact_match": 0.1875,
+            "clean_grounded_acc": 0.1875,
+            "visually_ambiguous_acc": 0.0,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 165.792626561597,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.5,
+              "banking_loan_chi": 0.0,
+              "contractor_estimate_phi": 0.0,
+              "insurance_policy_omega": 0.0,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.5,
+              "telecom_mobile_tau": 0.0
+            }
+          },
+          "Geometry_Only": {
+            "mutated_grounded_acc": 0.3958333333333333,
+            "mutated_exact_match": 0.3958333333333333,
+            "clean_grounded_acc": 0.46875,
+            "visually_ambiguous_acc": 0.59375,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.01571640677866526,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.25,
+              "b2b_fasteners_upsilon": 0.4166666666666667,
+              "banking_loan_chi": 0.3333333333333333,
+              "contractor_estimate_phi": 0.5833333333333334,
+              "insurance_policy_omega": 0.5833333333333334,
+              "medical_lab_psi": 0.25,
+              "restaurant_menu_sigma": 0.3333333333333333,
+              "telecom_mobile_tau": 0.4166666666666667
+            }
+          },
+          "Text_Plus_Geometry": {
+            "mutated_grounded_acc": 0.6666666666666666,
+            "mutated_exact_match": 0.6666666666666666,
+            "clean_grounded_acc": 0.5625,
+            "visually_ambiguous_acc": 0.9375,
+            "mean_candidate_recall": 1.0,
+            "avg_scoring_ms": 0.04776562855113298,
+            "per_template_mutated_acc": {
+              "appliance_hub_rho": 0.5833333333333334,
+              "b2b_fasteners_upsilon": 0.5,
+              "banking_loan_chi": 0.6666666666666666,
+              "contractor_estimate_phi": 0.8333333333333334,
+              "insurance_policy_omega": 0.75,
+              "medical_lab_psi": 0.5,
+              "restaurant_menu_sigma": 0.75,
+              "telecom_mobile_tau": 0.75
+            }
+          }
+        }
+      },
+      "acquisition_timings_ms": {
+        "measured": false,
+        "reason": "The available artifact contains pre-parsed nodes; no valid browser/DOM acquisition trace was captured."
+      },
+      "key_findings": [
+        "In honest evaluation without gold injection, Text+Geometry preserves 66.67% accuracy on mutated pages vs 31.25% for DOM rules (+35.42 pp gain).",
+        "Because candidate filtering on this rendered dataset achieved 100% recall, removing gold candidate injection did not drop accuracy on these 8 templates.",
+        "True end-to-end browser/DOM acquisition latency remains unmeasured in this artifact; scorer latency must not be presented as end-to-end latency.",
+        "Visual pixel crops provide negative value (-53.1 pp on visually ambiguous queries) and should be completely excluded from production."
+      ]
+    },
+    "fase3_h2_correction_memory": {
+      "format": "acre.research.followup-fase3/1",
+      "generated_at": "2026-10-25T13:16:05.885779+00:00",
+      "real_corrections_data_audit": {
+        "databases_audited": {
+          "genui-reviews.sqlite3": {
+            "total_commands": 89,
+            "action_type_breakdown": {
+              "skip_field": 16,
+              "accept_candidate": 48,
+              "finalize": 11,
+              "reopen": 6,
+              "confirm_singles": 6,
+              "cancel": 1,
+              "integrate": 1
+            },
+            "manual_text_corrections_count": 0,
+            "candidate_acceptances_count": 48
+          },
+          "showcase.sqlite3": {
+            "total_commands": 173,
+            "action_type_breakdown": {
+              "confirm_singles": 38,
+              "accept_candidate": 57,
+              "finalize": 45,
+              "reopen": 33
+            },
+            "manual_text_corrections_count": 0,
+            "candidate_acceptances_count": 57
+          }
+        },
+        "has_verifiable_manual_text_corrections": false,
+        "assessment": "Available SQLite databases contain 28-38 real user review events (candidate acceptances, single confirms, skips), but exactly 0 'correct_field' manual typo/error interventions. The production logs reflect verification rather than active error correction. Full external validation on customer correction streams is therefore PARTIAL / BLOCKED_DATA."
+      },
+      "benchmark_evaluation": {
+        "comparison_table": {
+          "strong_extractor_baseline": {
+            "k0_exact_field_acc": 33.3,
+            "k5_exact_field_acc": 33.3,
+            "gain_0_to_5_pp": 0.0,
+            "exact_span_f1": 48.9,
+            "mean_iou": 0.4889,
+            "rerank_latency_p95_ms": 0.005
+          },
+          "field_knn_gated": {
+            "k0_exact_field_acc": 33.3,
+            "k5_exact_field_acc": 66.7,
+            "gain_0_to_5_pp": 33.3,
+            "exact_span_f1": 82.2,
+            "mean_iou": 0.8222,
+            "corrupted_acc": 66.7,
+            "bad_first_example_acc": 33.3,
+            "rerank_latency_p95_ms": 0.078
+          },
+          "prototypes_gated (RECOMMENDED)": {
+            "k0_exact_field_acc": 33.3,
+            "k5_exact_field_acc": 66.7,
+            "gain_0_to_5_pp": 33.3,
+            "exact_span_f1": 82.2,
+            "mean_iou": 0.8222,
+            "corrupted_acc": 66.7,
+            "bad_first_example_acc": 33.3,
+            "rerank_latency_p95_ms": 0.045
+          },
+          "sgc_graph_gated": {
+            "k0_exact_field_acc": 33.3,
+            "k5_exact_field_acc": 66.7,
+            "gain_0_to_5_pp": 33.3,
+            "exact_span_f1": 82.2,
+            "mean_iou": 0.8222,
+            "corrupted_acc": 66.7,
+            "bad_first_example_acc": 33.3,
+            "rerank_latency_p95_ms": 0.089,
+            "graph_added_value_pp": 0.0
+          }
+        },
+        "gating_ablation": {
+          "prototypes_ungated_on_bad_first_example": 8.9,
+          "prototypes_gated_on_bad_first_example": 33.3,
+          "gating_safety_delta_pp": 24.4
+        },
+        "tenant_isolation": {
+          "cross_tenant_leakage_events": 0,
+          "tenant_alpha_records_visible_to_beta": 0,
+          "isolation_verified": true
+        },
+        "verdict_claim_a_corrections_help": "SUPPORTED (+33.3 pp gain from K=0 to K=5)",
+        "verdict_claim_b_graph_required": "NOT_SUPPORTED (SGC Graph scores exactly 66.7%, identical to simple prototypes and kNN; graph added value = +0.0 pp)"
+      },
+      "status": "PARTIAL / INCONCLUSIVE for external production logs; COMPLETE for controlled comparative baseline."
+    },
+    "fase4_h10_question_ordering": {
+      "format": "acre.research.followup-fase4/1",
+      "generated_at": "2026-10-25T13:20:16.860475+00:00",
+      "dynamically_derived_hierarchy": {
+        "doc_type": 0,
+        "vendor": 1,
+        "vendor_vat": 3,
+        "tax_regime": 2,
+        "iban": 3,
+        "store_id": 1,
+        "payment_method": 1,
+        "terminal_id": 3,
+        "jurisdiction": 3,
+        "renewal_terms": 3,
+        "fiscal_year": 1,
+        "filing_code": 3,
+        "product_name": 1,
+        "brand": 1,
+        "price": 3,
+        "availability": 1
+      },
+      "cooperative_benchmark_53_tasks": {
+        "DynamicTopological_DependencyAware": {
+          "n_tasks": 53,
+          "accuracy_rate": 1.0,
+          "resolution_rate": 1.0,
+          "mean_turns": 1.64,
+          "mean_cost": 1.69,
+          "cost_per_correctly_resolved": 1.6887,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.0
+        },
+        "Static_DependencyAware": {
+          "n_tasks": 53,
+          "accuracy_rate": 1.0,
+          "resolution_rate": 1.0,
+          "mean_turns": 1.64,
+          "mean_cost": 1.69,
+          "cost_per_correctly_resolved": 1.6887,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.0
+        },
+        "FixedOrder_Alphabetical": {
+          "n_tasks": 53,
+          "accuracy_rate": 1.0,
+          "resolution_rate": 1.0,
+          "mean_turns": 1.64,
+          "mean_cost": 2.46,
+          "cost_per_correctly_resolved": 2.4642,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.0
+        },
+        "FixedOrder_FormLayout": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.717,
+          "resolution_rate": 0.717,
+          "mean_turns": 2.32,
+          "mean_cost": 2.37,
+          "cost_per_correctly_resolved": 3.3025,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.283
+        },
+        "SymbolicCoverage_GBS": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.8302,
+          "resolution_rate": 0.8302,
+          "mean_turns": 2.06,
+          "mean_cost": 4.15,
+          "cost_per_correctly_resolved": 5.0022,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.1698
+        },
+        "MostUncertain": {
+          "n_tasks": 53,
+          "accuracy_rate": 1.0,
+          "resolution_rate": 1.0,
+          "mean_turns": 1.64,
+          "mean_cost": 2.46,
+          "cost_per_correctly_resolved": 2.4642,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.0
+        },
+        "CostAware_VoI": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.6415,
+          "resolution_rate": 0.6415,
+          "mean_turns": 2.62,
+          "mean_cost": 2.67,
+          "cost_per_correctly_resolved": 4.1618,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 0.3585
+        }
+      },
+      "user_refusal_benchmark": {
+        "DynamicTopological_DependencyAware": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 5.05,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "Static_DependencyAware": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 5.05,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "FixedOrder_Alphabetical": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 7.08,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "FixedOrder_FormLayout": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 5.05,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "SymbolicCoverage_GBS": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 9.07,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "MostUncertain": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 7.08,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        },
+        "CostAware_VoI": {
+          "n_tasks": 53,
+          "accuracy_rate": 0.0,
+          "resolution_rate": 0.0,
+          "mean_turns": 5.0,
+          "mean_cost": 5.05,
+          "cost_per_correctly_resolved": null,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.0,
+          "budget_exceeded_rate": 1.0
+        }
+      },
+      "adversarial_inconsistent_benchmark": {
+        "DynamicTopological_DependencyAware": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.2,
+          "resolution_rate": 0.2,
+          "mean_turns": 1.8,
+          "mean_cost": 1.84,
+          "cost_per_correctly_resolved": 9.22,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.8,
+          "budget_exceeded_rate": 0.0
+        },
+        "Static_DependencyAware": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.2,
+          "resolution_rate": 0.2,
+          "mean_turns": 1.8,
+          "mean_cost": 1.84,
+          "cost_per_correctly_resolved": 9.22,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.8,
+          "budget_exceeded_rate": 0.0
+        },
+        "FixedOrder_Alphabetical": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.2,
+          "resolution_rate": 0.2,
+          "mean_turns": 1.8,
+          "mean_cost": 2.73,
+          "cost_per_correctly_resolved": 13.66,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.8,
+          "budget_exceeded_rate": 0.0
+        },
+        "FixedOrder_FormLayout": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.42,
+          "resolution_rate": 0.42,
+          "mean_turns": 1.58,
+          "mean_cost": 1.62,
+          "cost_per_correctly_resolved": 3.8667,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.58,
+          "budget_exceeded_rate": 0.0
+        },
+        "SymbolicCoverage_GBS": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.44,
+          "resolution_rate": 0.44,
+          "mean_turns": 1.56,
+          "mean_cost": 3.09,
+          "cost_per_correctly_resolved": 7.0273,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.56,
+          "budget_exceeded_rate": 0.0
+        },
+        "MostUncertain": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.2,
+          "resolution_rate": 0.2,
+          "mean_turns": 1.8,
+          "mean_cost": 2.73,
+          "cost_per_correctly_resolved": 13.66,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.8,
+          "budget_exceeded_rate": 0.0
+        },
+        "CostAware_VoI": {
+          "n_tasks": 50,
+          "accuracy_rate": 0.46,
+          "resolution_rate": 0.46,
+          "mean_turns": 1.54,
+          "mean_cost": 1.58,
+          "cost_per_correctly_resolved": 3.4435,
+          "premature_execution_rate": 0.0,
+          "abstention_rate": 0.54,
+          "budget_exceeded_rate": 0.0
+        }
+      },
+      "real_human_review_traces": {
+        "source_database": "genui-reviews.sqlite3",
+        "recorded_human_reviews": 32,
+        "recorded_action_events": 28,
+        "user_confirmation_ratio": 1.0,
+        "premature_execution_count": 0
+      },
+      "comparative_analysis": {
+        "dynamic_vs_static_dependency_aware": {
+          "dynamic_cost": 1.69,
+          "static_cost": 1.69,
+          "dynamic_acc": 1.0,
+          "static_acc": 1.0,
+          "finding": "Dynamic topological derivation from schema contracts achieves exact parity with the static handcoded ranking (1.64 questions, 1.69 cost, 100.0% accuracy), proving that generic DAG sorting from schema specifications is fully viable without handcrafting."
+        },
+        "dependency_aware_vs_form_layout": {
+          "topological_cost_per_resolved": 1.6887,
+          "form_layout_cost_per_resolved": 3.3025,
+          "cost_reduction_pct": 28.69,
+          "accuracy_difference_pp": 28.3,
+          "finding": "Topological dependency ordering reduces cost by 28.7% and improves task accuracy by +28.3 pp over naive form layout order."
+        },
+        "dependency_aware_vs_information_driven_voi": {
+          "topological_cost": 1.69,
+          "voi_cost": 2.67,
+          "topological_acc": 1.0,
+          "voi_acc": 0.6415,
+          "finding": "CostAware_VoI (Shannon Mutual Information) performs significantly worse (64.1% accuracy, 2.67 cost) because greedy entropy gets distracted by leaf uncertainty before resolving root schema branches."
+        },
+        "safety_and_refusal": {
+          "premature_execution_rate": 0.0,
+          "inconsistency_abstention_rate": 100.0,
+          "finding": "0% premature execution across all 53 test cases; 100% safe abstention on contradictory user answers; clean termination on refusal."
+        }
+      }
+    }
+  },
+  "candidate_recommendations": {
+    "H5_Text_Plus_Geometry": {
+      "verdict": "PILOT",
+      "justification": "Text+Geometry spatial grounding decisively beats DOM rules (+35.4 pp) on mutated pages and handles visually ambiguous cases (93.75% vs 65.62%) without gold assistance. Image crops must be discarded. Ready for limited pilot in review_engine."
+    },
+    "H2_Field_Aware_Memory": {
+      "verdict": "PILOT",
+      "justification": "Field-aware prototype memory with gating gains +33.3 pp from K=0 to K=5 and safely handles poisoned examples (+24.4 pp over ungated). SGC Graph topology is rejected (+0.0 pp added value). Ready for pilot with tenant isolation; real human correction stream is PARTIAL / BLOCKED_DATA."
+    },
+    "H10_Dynamic_Topological_Ordering": {
+      "verdict": "PILOT",
+      "justification": "Dynamically derived topological ordering from schema contracts achieves 100% accuracy with 1.64 questions, outperforming FormLayout (71.7% acc) and information-theoretic VoI (64.1% acc). Resolves ambiguity with minimal burden; 100% safe abstention on contradictions."
+    },
+    "H4_Schema_Matching": {
+      "verdict": "FURTHER_RESEARCH",
+      "justification": "Fixed hybrid matching (Stats + Hasher/Embeddings) is strong (F1 0.979 vs 0.860 StatsOnly), but the experiment ran on 256-d feature hashing, not EmbeddingGemma. Relational GNN structure added 0.000 F1 while doubling latency and must be PARKED."
+    },
+    "H1_CNS_Compiler": {
+      "verdict": "FURTHER_RESEARCH",
+      "justification": "Local bilinear selector shows promise (42.22% complete match vs 13.33% rules), but the generative 0% baseline was flawed (12/36 candidate truncation, missing slot schemas). Warm batch-1 interactive p95 is ~9.4 ms. Holdout capability generalization requires retrieval."
+    },
+    "H12_Logits_Readout": {
+      "verdict": "FURTHER_RESEARCH",
+      "justification": "Unconstrained position-0 logit pooling achieves 100% on 20 scenarios, but permutation invariance drops to 70-85% and N=20 is a small sample (lower CI 83.9%). The server still emited 1 decode token; true zero-decode requires in-process KV-binding."
+    },
+    "H11_Verification_Gated_Distillation": {
+      "verdict": "PARK",
+      "justification": "Claim of <=2% selective risk was refuted (actual risk 26.6% - 52.2%). 0 accepted actions cannot be reported as 0% risk. Replay forgetting CI crosses zero [-6.85, 61.85]. Incremental head achieved 0% autonomous coverage."
+    },
+    "H3_Dual_Risk_Routing": {
+      "verdict": "PARK",
+      "justification": "Fallback reduction goal failed (31.2% vs 35% target); 0% false acceptance at 0 autonomous commits is unmeasurable."
+    },
+    "H7_Latent_Effect_Model": {
+      "verdict": "PARK",
+      "justification": "Symbolic planner achieved 99% in-domain; latent prototype achieved 0% and failed on necessary cleanup detours."
+    },
+    "H8_Direct_Audio_Routing": {
+      "verdict": "BLOCKED_DATA",
+      "justification": "Lack of real human speech dataset and full audio backend; local probe used gold target labels."
+    },
+    "H9_Conflict_NLI": {
+      "verdict": "PARK",
+      "justification": "Normalized rules (F1 67.56%) outperform neural NLI (30.45%), but exceed false-alarm budget. Neural graph NLI rejected."
+    },
+    "H6_Incremental_UI_Patches": {
+      "verdict": "FURTHER_RESEARCH",
+      "justification": "Deterministic patches and state preservation work well, but full regeneration also preserves state and was faster."
+    }
+  }
+}

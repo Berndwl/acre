@@ -1,0 +1,424 @@
+{
+  "benchmark_summary": {
+    "splits": {
+      "train_count": 30,
+      "calibration_count": 20,
+      "dev_count": 10,
+      "test_count": 20
+    },
+    "conformal_calibration": {
+      "alpha": 0.1,
+      "q_hat": 0.99877,
+      "inclusion_tau": 0.0012299999999999534
+    },
+    "statistical_comparisons": {
+      "delta_acc_one_token_minus_short_json": {
+        "observed": -0.2,
+        "ci_95": [
+          -0.4,
+          -0.05
+        ],
+        "non_inferior": false
+      },
+      "delta_acc_one_token_minus_full_cot": {
+        "observed": -0.15,
+        "ci_95": [
+          -0.35,
+          0.05
+        ]
+      },
+      "latency_speedup_p95": {
+        "vs_short_json": 1.4989307228221542,
+        "vs_full_cot": 15.986984315731753,
+        "reaches_2x_target": false
+      },
+      "permutation_invariance": {
+        "consistency_rate": 0.7
+      },
+      "lazy_explanation": {
+        "cache_hit_rate": 1.0,
+        "consistency_rate": 1.0
+      }
+    }
+  },
+  "routes": {
+    "rule_based": {
+      "n_samples": 20,
+      "correct_count": 10,
+      "top1_accuracy": 0.5,
+      "accuracy_ci_95": [
+        0.2992980081982123,
+        0.7007019918017877
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.5,
+      "brier_score": 1.0,
+      "latency_total_ms": {
+        "p50": 0.0165,
+        "p90": 0.02150000000000001,
+        "p95": 0.026400000000000003,
+        "p99": 0.032479999999999995,
+        "mean": 0.017550000000000003,
+        "min": 0.012,
+        "max": 0.034
+      },
+      "latency_prompt_ms": {
+        "p50": 0.0165,
+        "p90": 0.02150000000000001,
+        "p95": 0.026400000000000003,
+        "p99": 0.032479999999999995,
+        "mean": 0.017550000000000003,
+        "min": 0.012,
+        "max": 0.034
+      },
+      "latency_decode_ms": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_decode_tokens": 0.0,
+      "conformal_coverage": 0.5,
+      "conformal_coverage_ci_95": [
+        0.2992980081982123,
+        0.7007019918017877
+      ],
+      "conformal_avg_set_size": 1.0,
+      "credible_mass_coverage": 0.5,
+      "credible_mass_coverage_ci_95": [
+        0.2992980081982123,
+        0.7007019918017877
+      ],
+      "credible_mass_avg_set_size": 1.0
+    },
+    "bi_encoder_embeddinggemma": {
+      "n_samples": 20,
+      "correct_count": 14,
+      "top1_accuracy": 0.7,
+      "accuracy_ci_95": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.3014575085266297,
+      "brier_score": 0.42239656649586016,
+      "latency_total_ms": {
+        "p50": 6800.674999999999,
+        "p90": 8374.947,
+        "p95": 8598.074999999999,
+        "p99": 8642.535,
+        "mean": 6444.476499999999,
+        "min": 3895.54,
+        "max": 8653.65
+      },
+      "latency_prompt_ms": {
+        "p50": 6800.264999999999,
+        "p90": 8374.328000000001,
+        "p95": 8597.5615,
+        "p99": 8642.1203,
+        "mean": 6443.9375,
+        "min": 3895.1,
+        "max": 8653.26
+      },
+      "latency_decode_ms": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_decode_tokens": 0.0,
+      "conformal_coverage": 1.0,
+      "conformal_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "conformal_avg_set_size": 3.6,
+      "credible_mass_coverage": 1.0,
+      "credible_mass_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "credible_mass_avg_set_size": 3.6
+    },
+    "mediapipe_litert_270m": {
+      "n_samples": 20,
+      "correct_count": 16,
+      "top1_accuracy": 0.8,
+      "accuracy_ci_95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.13639272600412372,
+      "brier_score": 0.26897071730959465,
+      "latency_total_ms": {
+        "p50": 336.585,
+        "p90": 450.38200000000006,
+        "p95": 515.7340000000002,
+        "p99": 644.2347999999998,
+        "mean": 362.259,
+        "min": 298.7,
+        "max": 676.36
+      },
+      "latency_prompt_ms": {
+        "p50": 336.585,
+        "p90": 450.38200000000006,
+        "p95": 515.7340000000002,
+        "p99": 644.2347999999998,
+        "mean": 362.259,
+        "min": 298.7,
+        "max": 676.36
+      },
+      "latency_decode_ms": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_decode_tokens": 0.0,
+      "conformal_coverage": 0.95,
+      "conformal_coverage_ci_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "conformal_avg_set_size": 1.4,
+      "credible_mass_coverage": 0.95,
+      "credible_mass_coverage_ci_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "credible_mass_avg_set_size": 1.4
+    },
+    "zero_decode_prefill_logits": {
+      "n_samples": 20,
+      "correct_count": 20,
+      "top1_accuracy": 1.0,
+      "accuracy_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.00714999999999999,
+      "brier_score": 0.00021264949102208,
+      "latency_total_ms": {
+        "p50": 143.35500000000002,
+        "p90": 164.197,
+        "p95": 216.85000000000073,
+        "p99": 1014.8499999999985,
+        "mean": 192.9925,
+        "min": 114.76,
+        "max": 1214.35
+      },
+      "latency_prompt_ms": {
+        "p50": 143.35500000000002,
+        "p90": 164.197,
+        "p95": 216.85000000000073,
+        "p99": 1014.8499999999985,
+        "mean": 192.9925,
+        "min": 114.76,
+        "max": 1214.35
+      },
+      "latency_decode_ms": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_decode_tokens": 0.0,
+      "conformal_coverage": 1.0,
+      "conformal_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "conformal_avg_set_size": 2.3,
+      "credible_mass_coverage": 1.0,
+      "credible_mass_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "credible_mass_avg_set_size": 1.0
+    },
+    "one_token_constrained": {
+      "n_samples": 20,
+      "correct_count": 16,
+      "top1_accuracy": 0.8,
+      "accuracy_ci_95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.13611049999999997,
+      "brier_score": 0.28627982137,
+      "latency_total_ms": {
+        "p50": 192.53500000000003,
+        "p90": 210.265,
+        "p95": 216.96900000000002,
+        "p99": 237.47379999999995,
+        "mean": 193.5,
+        "min": 148.44,
+        "max": 242.6
+      },
+      "latency_prompt_ms": {
+        "p50": 133.9,
+        "p90": 153.154,
+        "p95": 157.4665,
+        "p99": 165.0133,
+        "mean": 133.19400000000002,
+        "min": 100.77,
+        "max": 166.9
+      },
+      "latency_decode_ms": {
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mean_decode_tokens": 1.0,
+      "conformal_coverage": 1.0,
+      "conformal_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "conformal_avg_set_size": 2.7,
+      "credible_mass_coverage": 0.8,
+      "credible_mass_coverage_ci_95": [
+        0.5839825677481064,
+        0.919342337420202
+      ],
+      "credible_mass_avg_set_size": 1.35
+    },
+    "short_constrained_json": {
+      "n_samples": 20,
+      "correct_count": 20,
+      "top1_accuracy": 1.0,
+      "accuracy_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "parse_errors": 0,
+      "truncations": 0,
+      "abstentions": 0,
+      "ece": 0.0,
+      "brier_score": 0.0,
+      "latency_total_ms": {
+        "p50": 277.06,
+        "p90": 304.29900000000004,
+        "p95": 325.2215,
+        "p99": 334.21229999999997,
+        "mean": 279.3135,
+        "min": 233.28,
+        "max": 336.46
+      },
+      "latency_prompt_ms": {
+        "p50": 135.39,
+        "p90": 148.947,
+        "p95": 151.53400000000002,
+        "p99": 158.4348,
+        "mean": 133.868,
+        "min": 107.69,
+        "max": 160.16
+      },
+      "latency_decode_ms": {
+        "p50": 125.94,
+        "p90": 132.61900000000003,
+        "p95": 144.86650000000003,
+        "p99": 186.15729999999994,
+        "mean": 129.6075,
+        "min": 117.87,
+        "max": 196.48
+      },
+      "mean_decode_tokens": 7.0,
+      "conformal_coverage": 1.0,
+      "conformal_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "conformal_avg_set_size": 1.0,
+      "credible_mass_coverage": 1.0,
+      "credible_mass_coverage_ci_95": [
+        0.8388748419471806,
+        1.0
+      ],
+      "credible_mass_avg_set_size": 1.0
+    },
+    "full_cot_reasoning": {
+      "n_samples": 20,
+      "correct_count": 19,
+      "top1_accuracy": 0.95,
+      "accuracy_ci_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "parse_errors": 1,
+      "truncations": 1,
+      "abstentions": 1,
+      "ece": 0.0,
+      "brier_score": 0.05,
+      "latency_total_ms": {
+        "p50": 2148.325,
+        "p90": 3217.772,
+        "p95": 3468.680000000003,
+        "p99": 6451.831999999995,
+        "mean": 2487.8345,
+        "min": 1423.76,
+        "max": 7197.62
+      },
+      "latency_prompt_ms": {
+        "p50": 142.72,
+        "p90": 160.667,
+        "p95": 162.1545,
+        "p99": 163.2869,
+        "mean": 142.6365,
+        "min": 110.45,
+        "max": 163.57
+      },
+      "latency_decode_ms": {
+        "p50": 2011.435,
+        "p90": 3047.257,
+        "p95": 3293.713500000003,
+        "p99": 6294.702699999994,
+        "mean": 2331.0134999999996,
+        "min": 1273.75,
+        "max": 7044.95
+      },
+      "mean_decode_tokens": 128.0,
+      "conformal_coverage": 0.95,
+      "conformal_coverage_ci_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "conformal_avg_set_size": 1.0,
+      "credible_mass_coverage": 0.95,
+      "credible_mass_coverage_ci_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "credible_mass_avg_set_size": 1.0
+    }
+  }
+}

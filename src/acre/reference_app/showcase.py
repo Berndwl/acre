@@ -320,9 +320,15 @@ def page():
     return FileResponse(WEB / 'showcase.html', headers={'Cache-Control': 'no-cache'})
 
 
+@router.get('/research')
+def research_page():
+    return FileResponse(WEB / 'research.html', headers={'Cache-Control': 'no-cache'})
+
+
 @router.get('/api/showcase/assets/{filename}')
+@router.get('/api/research/assets/{filename}')
 def asset(filename: str):
-    if filename not in {'showcase.js', 'showcase.css'}:
+    if filename not in {'showcase.js', 'showcase.css', 'research.js', 'research.css'}:
         raise HTTPException(404, 'Onbekend bestand.')
     return FileResponse(WEB / 'assets' / filename, headers={'Cache-Control': 'no-cache'})
 

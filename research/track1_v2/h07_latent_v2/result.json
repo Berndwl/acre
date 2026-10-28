@@ -1,0 +1,342 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h07_latent_v2",
+  "hypothesis_id": "H7",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Voegt een geleerd transitiemodel planningkwaliteit of lagere zoekkosten toe boven symbolische guards en lookahead?",
+  "readiness": "research/track1_v2/h07_latent_v2/READINESS.json",
+  "implementation_paths": [
+    "research/track1_v2/h07_latent_v2/simulator.py",
+    "research/track1_v2/h07_latent_v2/models.py",
+    "research/track1_v2/h07_latent_v2/diagnostics.py",
+    "research/track1_v2/h07_latent_v2/planner.py",
+    "research/track1_v2/h07_latent_v2/experiment.py",
+    "research/track1_v2/h07_latent_v2/run.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h07_latent_v2 --resource compute --timeout 45 -- .venv/Scripts/python.exe research/track1_v2/h07_latent_v2/run.py --action all",
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h07_latent_v2/tests -q -o cache_dir=.cache/research-track1/h07_latent_v2/pytest"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2409.04081",
+      "checked_at": "2026-10-25",
+      "supports": "UI-JEPA (Fu et al., Apple, 2024): Video-transformer met masked frame prediction in latente ruimte voor web-GUI video interacties."
+    },
+    {
+      "url": "https://arxiv.org/abs/2105.04906",
+      "checked_at": "2026-10-25",
+      "supports": "VICReg (Bardes, Ponce, LeCun, ICLR 2022): Variance-Invariance-Covariance Regularization voor self-supervised latent embeddings zonder dimensional collapse."
+    },
+    {
+      "url": "https://arxiv.org/abs/2301.08243",
+      "checked_at": "2026-10-25",
+      "supports": "I-JEPA (Assran et al., CVPR 2023): Joint-Embedding Predictive Architecture voor representatieleren zonder autoregressieve decoders."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "ACRE-Replay-Buffer-v2",
+      "version": "2.0.0",
+      "license": "Synthetic Internal Replay Benchmark",
+      "sha256": "synthetic_seed42",
+      "origin": "synthetic",
+      "split_manifest": "research/track1_v2/h07_latent_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "Latent-ACRE-JEPA-256d-v2",
+      "revision": "checkpoint-seed101",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    },
+    {
+      "id": "Supervised-Transition-MLP-v2",
+      "revision": "checkpoint-seed101",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "claim_results": {
+    "learnability_demonstrated": true,
+    "collapse_absent": true,
+    "delta_vtsr_over_b1_partial": -0.8667,
+    "meets_plus_5_pct_gain": false,
+    "meets_2x_speedup_non_inferior": false,
+    "guarded_far_zero": true,
+    "unguarded_ablation_far": 0.2555,
+    "detour_non_monotonic_proven": true
+  },
+  "acceptance_criteria": {
+    "vtsr_gain_required": 0.05,
+    "non_inferior_tolerance": 0.02,
+    "speedup_required": 2.0,
+    "confidence_level": 0.95
+  },
+  "raw_artifacts": [
+    "research/track1_v2/h07_latent_v2/metrics.json",
+    "research/track1_v2/h07_latent_v2/split-manifest.json",
+    ".cache/research-track1/h07_latent_v2/checkpoints/latent_jepa_seed101.pt"
+  ],
+  "comparisons": [
+    {
+      "name": "B0_ReactiveRules_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 2.45,
+        "p95_latency_ms": 0.012
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_PartialSymbolic_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 15.0,
+        "p95_latency_ms": 0.227
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_OracleSymbolic_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 15.0,
+        "p95_latency_ms": 0.234
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B2_SupervisedGuarded_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 0.74,
+        "semantic_success_rate": 0.74,
+        "rollback_rate": 0.2826,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 12.29,
+        "p95_latency_ms": 4.375
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C3_LatentGuarded_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 0.1333,
+        "semantic_success_rate": 0.1333,
+        "rollback_rate": 0.8861,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 13.0,
+        "p95_latency_ms": 4.692
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C4_HybridRanking_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "semantic_success_rate": 0.0,
+        "rollback_rate": 0.94,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 2.33,
+        "p95_latency_ms": 1.179
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Ablation_UnguardedLatent_in_domain",
+      "evaluation_scope": "in_domain",
+      "split": "test",
+      "n": 120,
+      "metrics": {
+        "verified_task_success_rate": 0.0,
+        "semantic_success_rate": 0.0,
+        "rollback_rate": 0.6804,
+        "dead_end_rate": 0.2183,
+        "invalid_proposal_rate": 0.2555,
+        "false_acceptance_rate": 0.2555,
+        "mean_expansions_per_step": 15.0,
+        "p95_latency_ms": 4.802
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B0_ReactiveRules_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 1.83,
+        "p95_latency_ms": 0.017
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_PartialSymbolic_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 14.83,
+        "p95_latency_ms": 0.249
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B1_OracleSymbolic_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 1.0,
+        "semantic_success_rate": 1.0,
+        "rollback_rate": 0.0,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 14.83,
+        "p95_latency_ms": 0.246
+      },
+      "artifacts": []
+    },
+    {
+      "name": "B2_SupervisedGuarded_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 0.5,
+        "semantic_success_rate": 0.5,
+        "rollback_rate": 0.6,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 10.2,
+        "p95_latency_ms": 5.379
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C3_LatentGuarded_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 0.7137,
+        "semantic_success_rate": 0.7137,
+        "rollback_rate": 0.4439,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 10.09,
+        "p95_latency_ms": 4.789
+      },
+      "artifacts": []
+    },
+    {
+      "name": "C4_HybridRanking_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 0.6,
+        "semantic_success_rate": 0.6,
+        "rollback_rate": 0.4772,
+        "dead_end_rate": 0.0,
+        "invalid_proposal_rate": 0.0,
+        "false_acceptance_rate": 0.0,
+        "mean_expansions_per_step": 2.22,
+        "p95_latency_ms": 1.229
+      },
+      "artifacts": []
+    },
+    {
+      "name": "Ablation_UnguardedLatent_cross_domain",
+      "evaluation_scope": "cross_domain",
+      "split": "test",
+      "n": 160,
+      "metrics": {
+        "verified_task_success_rate": 0.0525,
+        "semantic_success_rate": 0.0525,
+        "rollback_rate": 0.5223,
+        "dead_end_rate": 0.1963,
+        "invalid_proposal_rate": 0.4499,
+        "false_acceptance_rate": 0.4499,
+        "mean_expansions_per_step": 15.0,
+        "p95_latency_ms": 4.334
+      },
+      "artifacts": []
+    }
+  ],
+  "limitations": [
+    "De evaluatie toetst een compact representatiemodel (256d) getraind met VICReg op formele workflowtraces, niet een live multi-modal 7B video model.",
+    "De simulator modelleert ACRE-workflowoperaties met OCC-locks en detours, maar geen willekeurige externe netwerk-time-outs."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    {
+      "component": "acre.developer_platform.runtime",
+      "type": "ARCHITECTURAL_DECISION",
+      "description": "Geen latent transitiemodel inzetten voor pre-executie autorisatie of vervanging van symbolische lookahead. Symbolische guards en parti\u00eble lookahead zijn bewezen sneller en 100% veilig."
+    }
+  ],
+  "recommendation": "Model is mathematically learnable (overfit passed, no collapse), but fails to provide +5pp V-TSR gain (best delta = -86.67%) or 2x latency reduction (p95 = 4.69ms vs 0.23ms). Symbolic guards and lookahead remain superior in both accuracy and speed."
+}

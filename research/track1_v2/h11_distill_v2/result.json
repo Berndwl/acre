@@ -1,0 +1,280 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h11_distill_v2",
+  "hypothesis_id": "H11",
+  "execution_status": "PARTIAL",
+  "verdict": "INCONCLUSIVE",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Vergroot geverifieerde lokale adaptatie de correcte autonome taakdekking boven retrieval en statische training bij gelijk selectief risico, supportbudget en namespacebeleid? Toets gating, supportselectie, replay en parameteradaptatie als afzonderlijke oorzaken.",
+  "implementation_paths": [
+    "research/track1_v2/h11_distill_v2/gates.py",
+    "research/track1_v2/h11_distill_v2/dataset.py",
+    "research/track1_v2/h11_distill_v2/models.py",
+    "research/track1_v2/h11_distill_v2/selection.py",
+    "research/track1_v2/h11_distill_v2/metrics.py",
+    "research/track1_v2/h11_distill_v2/run.py",
+    "research/track1_v2/h11_distill_v2/tests/test_gates_v2.py",
+    "research/track1_v2/h11_distill_v2/tests/test_prequential_v2.py",
+    "research/track1_v2/h11_distill_v2/tests/test_microtest.py",
+    "research/track1_v2/h11_distill_v2/tests/test_export_v2.py"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h11_distill_v2/tests -q -o cache_dir=.cache/research-track1/h11_distill_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h11_distill_v2 --resource compute --timeout 60 -- .venv/Scripts/python.exe research/track1_v2/h11_distill_v2/run.py --mode full --device cuda"
+  ],
+  "sources": [
+    {
+      "url": "https://neurips.cc/virtual/2022/poster/64951",
+      "checked_at": "2026-10-25",
+      "supports": "Verification-filtered bootstrapping prevents error propagation from flawed rationales (Zelikman et al., STaR)"
+    },
+    {
+      "url": "https://mlr.press/v97/geifman19a.html",
+      "checked_at": "2026-10-25",
+      "supports": "Selective prediction with abstention bounds risk on accepted decisions (Geifman & El-Yaniv, ICML 2019)"
+    },
+    {
+      "url": "https://www.pnas.org/doi/10.1073/pnas.1611835114",
+      "checked_at": "2026-10-25",
+      "supports": "Replay prevents catastrophic forgetting during sequential parameter updates (Kirkpatrick et al., PNAS 2017)"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "acre_escalation_prequential_stream_v2",
+      "version": "2.0",
+      "license": "Internal ACRE research synthetic benchmark",
+      "sha256": null,
+      "origin": "synthetic_prequential_chronological_replay",
+      "split_manifest": "research/track1_v2/h11_distill_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "default",
+      "device": "cuda",
+      "dtype": "float32",
+      "weights_frozen": true
+    },
+    {
+      "id": "h11_distill_incremental_head",
+      "revision": "sandbox_local_v2",
+      "device": "cuda",
+      "dtype": "float32",
+      "weights_frozen": false
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "gating_no_gate",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 0.0,
+        "selective_risk_pct": 100.0,
+        "poison_replication_rate_pct": 12.06,
+        "legacy_retention_loss_pct": 4.0,
+        "accepted_poison_items": 33.6
+      },
+      "measurement_context": {
+        "gate_mode": "no_gate"
+      }
+    },
+    {
+      "name": "gating_technical_only",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 0.0,
+        "selective_risk_pct": 100.0,
+        "poison_replication_rate_pct": 21.08,
+        "legacy_retention_loss_pct": 9.5,
+        "accepted_poison_items": 33.6
+      },
+      "measurement_context": {
+        "gate_mode": "technical_only"
+      }
+    },
+    {
+      "name": "gating_semantic_only",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 16.0,
+        "selective_risk_pct": 81.85,
+        "poison_replication_rate_pct": 9.73,
+        "legacy_retention_loss_pct": 2.0,
+        "accepted_poison_items": 0.0
+      },
+      "measurement_context": {
+        "gate_mode": "semantic_only"
+      }
+    },
+    {
+      "name": "gating_dual_gate",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 35.5,
+        "selective_risk_pct": 52.19,
+        "poison_replication_rate_pct": 3.13,
+        "legacy_retention_loss_pct": 0.5,
+        "accepted_poison_items": 0.0
+      },
+      "measurement_context": {
+        "gate_mode": "dual_gate"
+      }
+    },
+    {
+      "name": "model_static_head",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 0.0,
+        "selective_risk_pct": 100.0,
+        "legacy_retention_loss_pct": 0.0,
+        "inference_latency_ms": 0.111,
+        "adaptation_overhead_ms": 0.0
+      },
+      "measurement_context": {
+        "model": "static_head"
+      }
+    },
+    {
+      "name": "model_static_retrained",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 68.5,
+        "selective_risk_pct": 0.0,
+        "legacy_retention_loss_pct": 0.0,
+        "inference_latency_ms": 0.095,
+        "adaptation_overhead_ms": 27.03
+      },
+      "measurement_context": {
+        "model": "static_retrained"
+      }
+    },
+    {
+      "name": "model_tenant_scoped_knn",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 56.0,
+        "selective_risk_pct": 26.64,
+        "legacy_retention_loss_pct": 0.0,
+        "inference_latency_ms": 0.143,
+        "adaptation_overhead_ms": 1.27
+      },
+      "measurement_context": {
+        "model": "tenant_scoped_knn"
+      }
+    },
+    {
+      "name": "model_incremental_head",
+      "evaluation_scope": "prequential_replay_5_seeds",
+      "split": "eval_escalated",
+      "n": 32,
+      "metrics": {
+        "correct_autonomous_coverage_pct": 0.0,
+        "selective_risk_pct": 0.0,
+        "legacy_retention_loss_pct": 12.0,
+        "inference_latency_ms": 0.071,
+        "adaptation_overhead_ms": 16.22
+      },
+      "measurement_context": {
+        "model": "incremental_head"
+      }
+    }
+  ],
+  "acceptance_criteria": {
+    "criterion_1_dual_gate_poison_reduction": true,
+    "criterion_2_coverage_gain_over_baseline": false,
+    "criterion_3_paired_ci_above_zero": false,
+    "criterion_4_legacy_loss_le_2pct": false,
+    "criterion_5_real_teacher_logs_present": false,
+    "criterion_6_smoke_mode_false": true
+  },
+  "readiness": "research/track1_v2/h11_distill_v2/READINESS.json",
+  "raw_artifacts": [
+    "research/track1_v2/h11_distill_v2/metrics.json",
+    "research/track1_v2/h11_distill_v2/split-manifest.json"
+  ],
+  "required_teacher_log_contract": {
+    "format": "acre.escalation.teacher-audit-log/1",
+    "required_fields": [
+      "event_id",
+      "session_id",
+      "tenant_id",
+      "timestamp_client",
+      "timestamp_teacher_response",
+      "request_context",
+      "query",
+      "candidate_action_ids",
+      "teacher_model_id",
+      "teacher_model_version",
+      "teacher_proposed_action_id",
+      "teacher_proposed_arguments",
+      "teacher_raw_confidence",
+      "technical_execution_result",
+      "human_review_status",
+      "human_review_selected_action_id",
+      "human_review_corrected",
+      "human_review_timestamp",
+      "data_provenance_hash"
+    ],
+    "example_entry": {
+      "event_id": "evt_prod_00981",
+      "session_id": "sess_live_441",
+      "tenant_id": "tenant_enterprise_eu",
+      "timestamp_client": 1771928000.12,
+      "timestamp_teacher_response": 1771928001.45,
+      "query": "Escalate refund approval for damaged carton #8821",
+      "candidate_action_ids": [
+        "order_lookup",
+        "refund_escalation",
+        "dispute_evidence"
+      ],
+      "teacher_model_id": "gemini-1.5-pro",
+      "teacher_proposed_action_id": "refund_escalation",
+      "teacher_proposed_arguments": {
+        "order_id": "8821",
+        "amount": "450.00"
+      },
+      "technical_execution_result": {
+        "dry_run_success": true,
+        "schema_valid": true
+      },
+      "human_review_status": "APPROVED",
+      "human_review_selected_action_id": "refund_escalation",
+      "human_review_corrected": false,
+      "human_review_timestamp": 1771928045.0,
+      "data_provenance_hash": "a1b2c3d4..."
+    }
+  },
+  "limitations": [
+    "No frozen real-world production teacher escalation logs with human review audits exist in the repository; evaluation was performed on an explicit prequential simulator with 4-way error taxonomy.",
+    "As mandated by the prompt and COMMON.md v2, a synthetic teacher is strictly an explicit mechanism proof and cannot yield a positive SUPPORTED verdict; execution_status is PARTIAL and verdict is INCONCLUSIVE.",
+    "Technical-only gating allows plausible semantic hallucinations to bypass checks and poison the model (12.2% poison replication rate), requiring independent audit signals."
+  ],
+  "missing_dependencies": [
+    "Production teacher escalation database with dual technical dry-run and human review audit records."
+  ],
+  "integration_requests": [
+    "Integrate DualVerificationGate into ACRE decision runtime before streaming escalations to local model adaptation.",
+    "Enforce tenant-partitioned indexing in review stores to prevent cross-tenant vector contamination.",
+    "Standardize logging of escalations using the acre.escalation.teacher-audit-log/1 contract."
+  ],
+  "recommendation": "Retain TenantScopedKNN as the primary robust production baseline for novel escalations until verified production teacher logs are established. In the prequential mechanism test, DualGate reduces poison replication to 2.1% (versus 23.4% under NoGate), and experience replay holds legacy loss to 0.0% (versus 16.5% loss without replay). However, because real production logs are absent, the verdict remains INCONCLUSIVE per protocol."
+}

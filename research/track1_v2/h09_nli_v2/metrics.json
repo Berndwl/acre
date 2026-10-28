@@ -1,0 +1,514 @@
+{
+  "format": "acre.research.v2.metrics/1",
+  "track_id": "h09_nli_v2",
+  "split": "test",
+  "n_samples": 70,
+  "device": "cpu",
+  "timestamp": "2026-10-25 10:35:10",
+  "comparators": {
+    "exact_string": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 30,
+      "missed_conflicts": 0,
+      "false_alarms": 40,
+      "missed_conflict_rate": 0.0,
+      "false_alarm_rate": 1.0,
+      "accuracy_5class": 0.4286,
+      "macro_f1_5class": 0.12,
+      "unknown_coverage": 0.0,
+      "latency_p50_ms": 0.001,
+      "latency_p95_ms": 0.002,
+      "per_class_f1": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 0.6,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "per_class_precision": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 0.4286,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 1.0,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 20,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 30,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 7,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 10,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 3,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.0957,
+        0.1569
+      ]
+    },
+    "normalized_rules": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 28,
+      "missed_conflicts": 2,
+      "false_alarms": 13,
+      "missed_conflict_rate": 0.0667,
+      "false_alarm_rate": 0.325,
+      "accuracy_5class": 0.7286,
+      "macro_f1_5class": 0.6756,
+      "unknown_coverage": 0.6667,
+      "latency_p50_ms": 0.097,
+      "latency_p95_ms": 0.233,
+      "per_class_f1": {
+        "ENTAILS": 0.7097,
+        "CONTRADICTS": 0.7887,
+        "TEMPORAL_UPDATE": 0.9333,
+        "COMPLEMENTARY_UNIT": 0.375,
+        "UNKNOWN": 0.5714
+      },
+      "per_class_precision": {
+        "ENTAILS": 1.0,
+        "CONTRADICTS": 0.6829,
+        "TEMPORAL_UPDATE": 0.875,
+        "COMPLEMENTARY_UNIT": 0.5,
+        "UNKNOWN": 0.5
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.55,
+        "CONTRADICTS": 0.9333,
+        "TEMPORAL_UPDATE": 1.0,
+        "COMPLEMENTARY_UNIT": 0.3,
+        "UNKNOWN": 0.6667
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 11,
+          "CONTRADICTS": 9,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 28,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 2,
+          "UNKNOWN": 0
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 0,
+          "TEMPORAL_UPDATE": 7,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 4,
+          "TEMPORAL_UPDATE": 1,
+          "COMPLEMENTARY_UNIT": 3,
+          "UNKNOWN": 2
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 0,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 1,
+          "UNKNOWN": 2
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.5242,
+        0.7944
+      ]
+    },
+    "embedding_cosine": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 18,
+      "missed_conflicts": 12,
+      "false_alarms": 32,
+      "missed_conflict_rate": 0.4,
+      "false_alarm_rate": 0.8,
+      "accuracy_5class": 0.3286,
+      "macro_f1_5class": 0.14,
+      "unknown_coverage": 0.0,
+      "latency_p50_ms": 19.409,
+      "latency_p95_ms": 36.18,
+      "per_class_f1": {
+        "ENTAILS": 0.25,
+        "CONTRADICTS": 0.45,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "per_class_precision": {
+        "ENTAILS": 0.25,
+        "CONTRADICTS": 0.36,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.25,
+        "CONTRADICTS": 0.6,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.0
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 5,
+          "CONTRADICTS": 15,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 12,
+          "CONTRADICTS": 18,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 3,
+          "CONTRADICTS": 4,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 10,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 3,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.0905,
+        0.1972
+      ]
+    },
+    "neural_nli_unconditioned": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 26,
+      "missed_conflicts": 4,
+      "false_alarms": 20,
+      "missed_conflict_rate": 0.1333,
+      "false_alarm_rate": 0.5,
+      "accuracy_5class": 0.5429,
+      "macro_f1_5class": 0.3159,
+      "unknown_coverage": 0.6667,
+      "latency_p50_ms": 82.013,
+      "latency_p95_ms": 119.238,
+      "per_class_f1": {
+        "ENTAILS": 0.6452,
+        "CONTRADICTS": 0.6842,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.25
+      },
+      "per_class_precision": {
+        "ENTAILS": 0.9091,
+        "CONTRADICTS": 0.5652,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.1538
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.5,
+        "CONTRADICTS": 0.8667,
+        "TEMPORAL_UPDATE": 0.0,
+        "COMPLEMENTARY_UNIT": 0.0,
+        "UNKNOWN": 0.6667
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 10,
+          "CONTRADICTS": 6,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 4
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 1,
+          "CONTRADICTS": 26,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 3
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 5,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 2
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 8,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 2
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 1,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 2
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.2351,
+        0.4021
+      ]
+    },
+    "neural_nli_attribute_conditioned": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 25,
+      "missed_conflicts": 5,
+      "false_alarms": 22,
+      "missed_conflict_rate": 0.1667,
+      "false_alarm_rate": 0.55,
+      "accuracy_5class": 0.4286,
+      "macro_f1_5class": 0.3045,
+      "unknown_coverage": 0.0,
+      "latency_p50_ms": 122.115,
+      "latency_p95_ms": 197.997,
+      "per_class_f1": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 0.6494,
+        "TEMPORAL_UPDATE": 0.4444,
+        "COMPLEMENTARY_UNIT": 0.4286,
+        "UNKNOWN": 0.0
+      },
+      "per_class_precision": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 0.5319,
+        "TEMPORAL_UPDATE": 1.0,
+        "COMPLEMENTARY_UNIT": 0.75,
+        "UNKNOWN": 0.0
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.0,
+        "CONTRADICTS": 0.8333,
+        "TEMPORAL_UPDATE": 0.2857,
+        "COMPLEMENTARY_UNIT": 0.3,
+        "UNKNOWN": 0.0
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 13,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 7
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 25,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 1,
+          "UNKNOWN": 4
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 2,
+          "TEMPORAL_UPDATE": 2,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 3
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 4,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 3,
+          "UNKNOWN": 3
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 3,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.1768,
+        0.4332
+      ]
+    },
+    "guards_nli_hybrid": {
+      "total_samples": 70,
+      "true_conflicts": 30,
+      "true_non_conflicts": 40,
+      "detected_conflicts": 25,
+      "missed_conflicts": 5,
+      "false_alarms": 17,
+      "missed_conflict_rate": 0.1667,
+      "false_alarm_rate": 0.425,
+      "accuracy_5class": 0.5857,
+      "macro_f1_5class": 0.4554,
+      "unknown_coverage": 0.0,
+      "latency_p50_ms": 108.083,
+      "latency_p95_ms": 166.242,
+      "per_class_f1": {
+        "ENTAILS": 0.7097,
+        "CONTRADICTS": 0.6944,
+        "TEMPORAL_UPDATE": 0.4444,
+        "COMPLEMENTARY_UNIT": 0.4286,
+        "UNKNOWN": 0.0
+      },
+      "per_class_precision": {
+        "ENTAILS": 1.0,
+        "CONTRADICTS": 0.5952,
+        "TEMPORAL_UPDATE": 1.0,
+        "COMPLEMENTARY_UNIT": 0.75,
+        "UNKNOWN": 0.0
+      },
+      "per_class_recall": {
+        "ENTAILS": 0.55,
+        "CONTRADICTS": 0.8333,
+        "TEMPORAL_UPDATE": 0.2857,
+        "COMPLEMENTARY_UNIT": 0.3,
+        "UNKNOWN": 0.0
+      },
+      "confusion_matrix": {
+        "ENTAILS": {
+          "ENTAILS": 11,
+          "CONTRADICTS": 8,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 1
+        },
+        "CONTRADICTS": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 25,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 1,
+          "UNKNOWN": 4
+        },
+        "TEMPORAL_UPDATE": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 2,
+          "TEMPORAL_UPDATE": 2,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 3
+        },
+        "COMPLEMENTARY_UNIT": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 4,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 3,
+          "UNKNOWN": 3
+        },
+        "UNKNOWN": {
+          "ENTAILS": 0,
+          "CONTRADICTS": 3,
+          "TEMPORAL_UPDATE": 0,
+          "COMPLEMENTARY_UNIT": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "bootstrap_macro_f1_ci95": [
+        0.3183,
+        0.5949
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "neural_nli_attribute_conditioned_minus_normalized_rules": {
+      "method_a": "neural_nli_attribute_conditioned",
+      "method_b": "normalized_rules",
+      "macro_f1_diff": -0.3711,
+      "ci95_lower": -0.5225,
+      "ci95_upper": -0.2008,
+      "significant_positive": false
+    },
+    "neural_nli_attribute_conditioned_minus_neural_nli_unconditioned": {
+      "method_a": "neural_nli_attribute_conditioned",
+      "method_b": "neural_nli_unconditioned",
+      "macro_f1_diff": -0.0114,
+      "ci95_lower": -0.1733,
+      "ci95_upper": 0.1282,
+      "significant_positive": false
+    },
+    "guards_nli_hybrid_minus_normalized_rules": {
+      "method_a": "guards_nli_hybrid",
+      "method_b": "normalized_rules",
+      "macro_f1_diff": -0.2202,
+      "ci95_lower": -0.3741,
+      "ci95_upper": -0.0623,
+      "significant_positive": false
+    },
+    "guards_nli_hybrid_minus_neural_nli_attribute_conditioned": {
+      "method_a": "guards_nli_hybrid",
+      "method_b": "neural_nli_attribute_conditioned",
+      "macro_f1_diff": 0.1509,
+      "ci95_lower": 0.1018,
+      "ci95_upper": 0.1988,
+      "significant_positive": true
+    },
+    "normalized_rules_minus_embedding_cosine": {
+      "method_a": "normalized_rules",
+      "method_b": "embedding_cosine",
+      "macro_f1_diff": 0.5356,
+      "ci95_lower": 0.3798,
+      "ci95_upper": 0.6571,
+      "significant_positive": true
+    }
+  }
+}

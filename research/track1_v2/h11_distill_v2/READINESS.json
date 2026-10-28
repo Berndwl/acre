@@ -1,0 +1,78 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h11_distill_v2",
+  "hypothesis_id": "H11",
+  "prepared_date": "2026-10-25",
+  "interpreter": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "version": "3.14.5"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.3.4",
+    "scipy": "1.16.2",
+    "sentence_transformers": "3.4.1",
+    "sqlite3": "3.45.3",
+    "pytest": "9.1.1"
+  },
+  "local_model_assets": [
+    {
+      "model_id": "google/embeddinggemma-2",
+      "architecture": "EmbeddingGemma 2 (SentenceTransformers / Matryoshka 256-d)",
+      "device": "cuda",
+      "dtype": "float32",
+      "weights_frozen": true,
+      "weights_source": "local_huggingface_hub_cache"
+    },
+    {
+      "model_id": "h11_distill_incremental_head",
+      "architecture": "BaseClassifierHead(256 -> 128 -> 10, ReLU)",
+      "device": "cuda",
+      "dtype": "float32",
+      "parameters": 34186,
+      "weights_source": "trained_locally_with_online_replay_and_dual_gating"
+    },
+    {
+      "model_id": "h11_distill_tenant_scoped_knn",
+      "architecture": "TenantScopedKNN(cosine_similarity, tau=0.80)",
+      "device": "cpu",
+      "dtype": "float32",
+      "weights_source": "non_parametric_exemplar_memory"
+    }
+  ],
+  "allowed_datasets": [
+    {
+      "name": "acre_escalation_prequential_stream_v2",
+      "origin": "chronological_predict_then_observe_stream_with_explicit_technical_and_semantic_faults",
+      "license": "Internal Apache-2.0 compatible test fixture",
+      "session_families": ["legacy_base_sessions", "early_stream_sessions", "mid_stream_drift_sessions", "late_stream_novel_sessions", "eval_holdout_sessions"]
+    }
+  ],
+  "missing_dependencies": [
+    {
+      "dependency": "real_production_teacher_escalation_log",
+      "impact": "No pre-recorded multi-tenant cloud-LLM teacher logs with human review audit exist in repository; synthetic prequential stream used as explicit mechanism test, capping verdict at PARTIAL / INCONCLUSIVE."
+    }
+  ],
+  "resource_status": {
+    "gpu_available": true,
+    "device_used": "cuda",
+    "threads_limit": 2,
+    "shared_server_needed": false
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h11_distill_v2",
+    "cache": ".cache/research-track1/h11_distill_v2",
+    "coordination_root": ".cache/research-track1/coordination"
+  },
+  "baseline_hash_check": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "verified_all_23_sources": true,
+    "deviations_count": 0
+  },
+  "microtest": {
+    "description": "Verifies that distinct query inputs alter feature embeddings and router logits, gold labels are strictly inaccessible at predict() time, and chronological prequential step guarantees strictly past-only visibility for student updates.",
+    "status": "PASSING",
+    "verified_by_test": "tests/test_microtest.py::test_microtest_inference_and_label_isolation"
+  }
+}

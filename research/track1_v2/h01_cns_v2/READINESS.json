@@ -1,0 +1,63 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h01_cns_v2",
+  "checked_at": "2026-10-25T00:54:30+02:00",
+  "environment": {
+    "python_interpreter": "c:/Users/bernd/source/repos/acre/.venv/Scripts/python.exe",
+    "python_version": "3.12",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "total_vram_gb": 8.0,
+    "sentence_transformers_version": "6.1.0",
+    "sklearn_version": "1.9.1"
+  },
+  "models": {
+    "embedding_model": {
+      "id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "path": "C:/Users/bernd/.cache/huggingface/hub/models--google--embeddinggemma-2/snapshots/914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "dtype": "bfloat16",
+      "dimensions": 256,
+      "weights_frozen": true,
+      "local_files_only": true,
+      "status": "READY"
+    },
+    "generative_reference_model": {
+      "id": "genui-gemma-e4b",
+      "server_url": "http://127.0.0.1:1237",
+      "server_type": "llamacpp",
+      "health_status": "ok",
+      "params": 7463013674,
+      "status": "READY"
+    },
+    "mediapipe_decision_maker": {
+      "status": "UNAVAILABLE",
+      "reason": "mediapipe.tasks.python.decision module not found; litertlm assets not provided in standard pip build"
+    }
+  },
+  "datasets": {
+    "allowed_origin": "grounded_acre_codebase",
+    "licensing": "Proprietary internal ACRE codebase schemas and catalog",
+    "capabilities_source": "src/acre/developer_platform/registry.py",
+    "ui_components_source": "src/acre/reference_app/edge/catalog.py",
+    "leakage_guard": "Grouped split on intent template, tool family, and session. 0 exact/normalized query overlap between train and test."
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h01_cns_v2",
+    "cache": ".cache/research-track1/h01_cns_v2",
+    "launcher": "docs/research-track1/v2/run_isolated.py",
+    "coordination_root": ".cache/research-track1/coordination"
+  },
+  "baseline_audit": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "checked_files": 23,
+    "deviations": []
+  },
+  "microtest": {
+    "input_sensitivity_verified": true,
+    "gold_labels_inaccessible_to_predict": true,
+    "real_model_inference_verified": true
+  },
+  "readiness_verdict": "READY"
+}

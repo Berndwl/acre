@@ -1,0 +1,71 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h04_dbsa_v2",
+  "hypothesis_id": "H4",
+  "prepared_date": "2026-10-25",
+  "interpreter": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "version": "3.14.5"
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "sentence_transformers": "6.1.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "pytest": "9.1.1"
+  },
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "local_model_assets": [
+    {
+      "model_id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "path": "C:/Users/bernd/.cache/huggingface/hub/models--google--embeddinggemma-2/snapshots/914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cuda",
+      "dtype": "bfloat16/float32",
+      "weights_frozen": true,
+      "dimension": 256
+    },
+    {
+      "model_id": "h04_gated_mlp_head",
+      "architecture": "GatedMLP(input_dim=8, hidden_dim=32, output_dim=1)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 1409,
+      "weights_source": "trained_locally_on_train_split"
+    }
+  ],
+  "allowed_datasets": [
+    {
+      "name": "dbsa_v2_independent_populations_benchmark",
+      "origin": "generated_from_independent_sample_populations_with_distribution_shift",
+      "license": "Apache-2.0 compatible test suite",
+      "schema_families": [
+        "Ecommerce_Retail",
+        "HR_Enterprise",
+        "Financial_Banking",
+        "Healthcare_Clinical",
+        "Logistics_Fleet_Holdout"
+      ]
+    }
+  ],
+  "resource_status": {
+    "gpu_required": false,
+    "gpu_available": true,
+    "device_used": "cuda_or_cpu_isolated",
+    "threads_limit": 2,
+    "shared_server_needed": false
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h04_dbsa_v2",
+    "cache": ".cache/research-track1/h04_dbsa_v2",
+    "coordination_root": ".cache/research-track1/coordination"
+  },
+  "microtest": {
+    "name": "input_sensitivity_and_gold_isolation_probe",
+    "status": "PASSING",
+    "details": "Verified that varying column textual content and distributions changes model embeddings and affinity scores, and gold labels are strictly isolated from candidate feature extractors and predictor inputs."
+  }
+}

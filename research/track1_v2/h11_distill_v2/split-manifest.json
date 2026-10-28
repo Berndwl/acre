@@ -1,0 +1,29 @@
+{
+  "format": "acre.research.split-manifest/2",
+  "seed": 42,
+  "counts": {
+    "base_train": 80,
+    "stream_events": 140,
+    "eval_legacy": 40,
+    "eval_escalated": 40,
+    "eval_poison_probe": 31,
+    "eval_tenant_conflict": 40
+  },
+  "stream_error_breakdown": {
+    "clean": 65,
+    "plausible_hallucination": 31,
+    "sem_ok_tech_fail": 28,
+    "total_failure": 16
+  },
+  "session_families": [
+    "session_fam_early_1",
+    "session_fam_early_2",
+    "session_fam_late_novel_4",
+    "session_fam_late_novel_5",
+    "session_fam_mid_drift_3"
+  ],
+  "tenants": [
+    "tenant_logistics",
+    "tenant_retail"
+  ]
+}

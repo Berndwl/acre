@@ -1,0 +1,783 @@
+{
+  "splits": {
+    "train": 111,
+    "dev": 31,
+    "calibration": 24,
+    "test": 53
+  },
+  "claims_evaluation": {
+    "claim_a": {
+      "description": "CostAware_VoI achieves >= 20.0% lower cognitive cost than the best simple baseline with accuracy difference >= -0.02",
+      "best_simple_baseline": "FixedOrder_DependencyAware",
+      "best_simple_cost": 1.6887,
+      "voi_cost": 2.6698,
+      "reduction_pct": -58.1,
+      "accuracy_difference": -0.3585,
+      "supported": false
+    },
+    "claim_b": {
+      "description": "EGER_LearnedCalibrated achieves >= 10.0% lower cognitive cost than SymbolicCoverage_GBS without quality loss",
+      "gbs_cost": 4.1528,
+      "eger_learned_calibrated_cost": 5.8509,
+      "reduction_pct": -40.89,
+      "accuracy_difference": -0.1887,
+      "supported": false
+    }
+  },
+  "test_comparisons": {
+    "FixedOrder_FormLayout": {
+      "n_tasks": 53,
+      "resolution_rate": 0.717,
+      "accuracy_rate": 0.717,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.283,
+      "mean_turns": 2.3208,
+      "ci95_turns": [
+        1.8521,
+        2.7894
+      ],
+      "mean_turns_resolved_only": 1.2632,
+      "mean_cost": 2.3679,
+      "ci95_cost": [
+        1.9024,
+        2.8335
+      ],
+      "mean_cost_resolved_only": 1.3289,
+      "cost_per_correctly_resolved_task": 3.3025,
+      "mean_irrelevant_questions": 1.4151,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -0.6792,
+        "ci95": [
+          -1.2066,
+          -0.1518
+        ],
+        "p_value": 0.014684,
+        "pct_reduction": -40.22
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": 0.0962,
+        "ci95": [
+          -0.4989,
+          0.6913
+        ],
+        "p_value": 0.752573,
+        "pct_reduction": 3.91
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 1.7849,
+        "ci95": [
+          0.4455,
+          3.1243
+        ],
+        "p_value": 0.011739,
+        "pct_reduction": 42.98
+      }
+    },
+    "FixedOrder_Alphabetical": {
+      "n_tasks": 53,
+      "resolution_rate": 1.0,
+      "accuracy_rate": 1.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.6415,
+      "ci95_turns": [
+        1.5112,
+        1.7719
+      ],
+      "mean_turns_resolved_only": 1.6415,
+      "mean_cost": 2.4642,
+      "ci95_cost": [
+        2.2154,
+        2.7129
+      ],
+      "mean_cost_resolved_only": 2.4642,
+      "cost_per_correctly_resolved_task": 2.4642,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -0.7755,
+        "ci95": [
+          -0.9412,
+          -0.6098
+        ],
+        "p_value": 0.0,
+        "pct_reduction": -45.92
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -0.0962,
+        "ci95": [
+          -0.6913,
+          0.4989
+        ],
+        "p_value": 0.752573,
+        "pct_reduction": -4.06
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 1.6887,
+        "ci95": [
+          0.6027,
+          2.7747
+        ],
+        "p_value": 0.00362,
+        "pct_reduction": 40.66
+      }
+    },
+    "FixedOrder_DependencyAware": {
+      "n_tasks": 53,
+      "resolution_rate": 1.0,
+      "accuracy_rate": 1.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.6415,
+      "ci95_turns": [
+        1.5112,
+        1.7719
+      ],
+      "mean_turns_resolved_only": 1.6415,
+      "mean_cost": 1.6887,
+      "ci95_cost": [
+        1.5514,
+        1.8259
+      ],
+      "mean_cost_resolved_only": 1.6887,
+      "cost_per_correctly_resolved_task": 1.6887,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": 0.6792,
+        "ci95": [
+          0.1518,
+          1.2066
+        ],
+        "p_value": 0.014684,
+        "pct_reduction": 28.69
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": 0.7755,
+        "ci95": [
+          0.6098,
+          0.9412
+        ],
+        "p_value": 0.0,
+        "pct_reduction": 31.47
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 2.4642,
+        "ci95": [
+          1.4679,
+          3.4604
+        ],
+        "p_value": 1.2e-05,
+        "pct_reduction": 59.34
+      }
+    },
+    "MostUncertain": {
+      "n_tasks": 53,
+      "resolution_rate": 1.0,
+      "accuracy_rate": 1.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.6415,
+      "ci95_turns": [
+        1.5112,
+        1.7719
+      ],
+      "mean_turns_resolved_only": 1.6415,
+      "mean_cost": 2.4642,
+      "ci95_cost": [
+        2.2154,
+        2.7129
+      ],
+      "mean_cost_resolved_only": 2.4642,
+      "cost_per_correctly_resolved_task": 2.4642,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -0.7755,
+        "ci95": [
+          -0.9412,
+          -0.6098
+        ],
+        "p_value": 0.0,
+        "pct_reduction": -45.92
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -0.0962,
+        "ci95": [
+          -0.6913,
+          0.4989
+        ],
+        "p_value": 0.752573,
+        "pct_reduction": -4.06
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 1.6887,
+        "ci95": [
+          0.6027,
+          2.7747
+        ],
+        "p_value": 0.00362,
+        "pct_reduction": 40.66
+      }
+    },
+    "SymbolicCoverage_GBS": {
+      "n_tasks": 53,
+      "resolution_rate": 0.8302,
+      "accuracy_rate": 0.8302,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.1698,
+      "mean_turns": 2.0566,
+      "ci95_turns": [
+        1.6743,
+        2.4389
+      ],
+      "mean_turns_resolved_only": 1.4545,
+      "mean_cost": 4.1528,
+      "ci95_cost": [
+        3.1018,
+        5.2038
+      ],
+      "mean_cost_resolved_only": 2.4455,
+      "cost_per_correctly_resolved_task": 5.0022,
+      "mean_irrelevant_questions": 0.8491,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -2.4642,
+        "ci95": [
+          -3.4604,
+          -1.4679
+        ],
+        "p_value": 1.2e-05,
+        "pct_reduction": -145.92
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -1.7849,
+        "ci95": [
+          -3.1243,
+          -0.4455
+        ],
+        "p_value": 0.011739,
+        "pct_reduction": -75.38
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": -1.6887,
+        "ci95": [
+          -2.7747,
+          -0.6027
+        ],
+        "p_value": 0.00362,
+        "pct_reduction": -68.53
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      }
+    },
+    "EGER_Uniform": {
+      "n_tasks": 53,
+      "resolution_rate": 0.8302,
+      "accuracy_rate": 0.8302,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.1698,
+      "mean_turns": 2.0566,
+      "ci95_turns": [
+        1.6743,
+        2.4389
+      ],
+      "mean_turns_resolved_only": 1.4545,
+      "mean_cost": 4.1528,
+      "ci95_cost": [
+        3.1018,
+        5.2038
+      ],
+      "mean_cost_resolved_only": 2.4455,
+      "cost_per_correctly_resolved_task": 5.0022,
+      "mean_irrelevant_questions": 0.8491,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -2.4642,
+        "ci95": [
+          -3.4604,
+          -1.4679
+        ],
+        "p_value": 1.2e-05,
+        "pct_reduction": -145.92
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -1.7849,
+        "ci95": [
+          -3.1243,
+          -0.4455
+        ],
+        "p_value": 0.011739,
+        "pct_reduction": -75.38
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": -1.6887,
+        "ci95": [
+          -2.7747,
+          -0.6027
+        ],
+        "p_value": 0.00362,
+        "pct_reduction": -68.53
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_value": 1.0,
+        "pct_reduction": 0.0
+      }
+    },
+    "EGER_LearnedCalibrated": {
+      "n_tasks": 53,
+      "resolution_rate": 0.6415,
+      "accuracy_rate": 0.6415,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.3585,
+      "mean_turns": 2.6226,
+      "ci95_turns": [
+        2.1295,
+        3.1158
+      ],
+      "mean_turns_resolved_only": 1.2941,
+      "mean_cost": 5.8509,
+      "ci95_cost": [
+        4.648,
+        7.0539
+      ],
+      "mean_cost_resolved_only": 2.5765,
+      "cost_per_correctly_resolved_task": 9.1207,
+      "mean_irrelevant_questions": 1.7925,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -4.1623,
+        "ci95": [
+          -5.4014,
+          -2.9231
+        ],
+        "p_value": 0.0,
+        "pct_reduction": -246.48
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -3.483,
+        "ci95": [
+          -4.6511,
+          -2.3149
+        ],
+        "p_value": 0.0,
+        "pct_reduction": -147.09
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": -3.3868,
+        "ci95": [
+          -4.7834,
+          -1.9902
+        ],
+        "p_value": 1.6e-05,
+        "pct_reduction": -137.44
+      },
+      "paired_vs_gbs": {
+        "mean_diff": -1.6981,
+        "ci95": [
+          -2.7912,
+          -0.605
+        ],
+        "p_value": 0.003648,
+        "pct_reduction": -40.89
+      }
+    },
+    "CostAware_VoI": {
+      "n_tasks": 53,
+      "resolution_rate": 0.6415,
+      "accuracy_rate": 0.6415,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.3585,
+      "mean_turns": 2.6226,
+      "ci95_turns": [
+        2.1295,
+        3.1158
+      ],
+      "mean_turns_resolved_only": 1.2941,
+      "mean_cost": 2.6698,
+      "ci95_cost": [
+        2.1818,
+        3.1578
+      ],
+      "mean_cost_resolved_only": 1.3676,
+      "cost_per_correctly_resolved_task": 4.1618,
+      "mean_irrelevant_questions": 1.7925,
+      "mean_redundant_questions": 0.0,
+      "paired_vs_dependency_aware": {
+        "mean_diff": -0.9811,
+        "ci95": [
+          -1.5157,
+          -0.4466
+        ],
+        "p_value": 0.000715,
+        "pct_reduction": -58.1
+      },
+      "paired_vs_form_layout": {
+        "mean_diff": -0.3019,
+        "ci95": [
+          -0.8546,
+          0.2508
+        ],
+        "p_value": 0.289331,
+        "pct_reduction": -12.75
+      },
+      "paired_vs_alphabetical": {
+        "mean_diff": -0.2057,
+        "ci95": [
+          -0.8985,
+          0.4871
+        ],
+        "p_value": 0.563188,
+        "pct_reduction": -8.35
+      },
+      "paired_vs_gbs": {
+        "mean_diff": 1.483,
+        "ci95": [
+          0.542,
+          2.424
+        ],
+        "p_value": 0.003221,
+        "pct_reduction": 35.71
+      }
+    }
+  },
+  "noisy_comparisons": {
+    "FixedOrder_DependencyAware": {
+      "n_tasks": 53,
+      "resolution_rate": 1.0,
+      "accuracy_rate": 1.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 2.283,
+      "ci95_turns": [
+        2.0223,
+        2.5437
+      ],
+      "mean_turns_resolved_only": 2.283,
+      "mean_cost": 2.3679,
+      "ci95_cost": [
+        2.0919,
+        2.644
+      ],
+      "mean_cost_resolved_only": 2.3679,
+      "cost_per_correctly_resolved_task": 2.3679,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0
+    },
+    "SymbolicCoverage_GBS": {
+      "n_tasks": 53,
+      "resolution_rate": 0.8302,
+      "accuracy_rate": 0.8302,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.1698,
+      "mean_turns": 2.434,
+      "ci95_turns": [
+        2.0336,
+        2.8344
+      ],
+      "mean_turns_resolved_only": 1.9091,
+      "mean_cost": 4.7943,
+      "ci95_cost": [
+        3.756,
+        5.8326
+      ],
+      "mean_cost_resolved_only": 3.2182,
+      "cost_per_correctly_resolved_task": 5.7749,
+      "mean_irrelevant_questions": 0.8491,
+      "mean_redundant_questions": 0.0
+    },
+    "EGER_LearnedCalibrated": {
+      "n_tasks": 53,
+      "resolution_rate": 0.6415,
+      "accuracy_rate": 0.6415,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.3585,
+      "mean_turns": 2.8113,
+      "ci95_turns": [
+        2.3244,
+        3.2983
+      ],
+      "mean_turns_resolved_only": 1.5882,
+      "mean_cost": 6.0774,
+      "ci95_cost": [
+        4.9021,
+        7.2526
+      ],
+      "mean_cost_resolved_only": 2.9294,
+      "cost_per_correctly_resolved_task": 9.4737,
+      "mean_irrelevant_questions": 1.7925,
+      "mean_redundant_questions": 0.0
+    },
+    "CostAware_VoI": {
+      "n_tasks": 53,
+      "resolution_rate": 0.6415,
+      "accuracy_rate": 0.6415,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 0.3585,
+      "mean_turns": 2.8113,
+      "ci95_turns": [
+        2.3244,
+        3.2983
+      ],
+      "mean_turns_resolved_only": 1.5882,
+      "mean_cost": 2.8962,
+      "ci95_cost": [
+        2.4076,
+        3.3848
+      ],
+      "mean_cost_resolved_only": 1.7206,
+      "cost_per_correctly_resolved_task": 4.5147,
+      "mean_irrelevant_questions": 1.7925,
+      "mean_redundant_questions": 0.0
+    }
+  },
+  "adversarial_ood_comparisons": {
+    "FixedOrder_DependencyAware": {
+      "n_tasks": 50,
+      "resolution_rate": 0.2,
+      "accuracy_rate": 0.2,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.8,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.8,
+      "ci95_turns": [
+        1.688,
+        1.912
+      ],
+      "mean_turns_resolved_only": 1.0,
+      "mean_cost": 1.844,
+      "ci95_cost": [
+        1.7237,
+        1.9643
+      ],
+      "mean_cost_resolved_only": 1.0,
+      "cost_per_correctly_resolved_task": 9.22,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0
+    },
+    "SymbolicCoverage_GBS": {
+      "n_tasks": 50,
+      "resolution_rate": 0.44,
+      "accuracy_rate": 0.44,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.56,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.56,
+      "ci95_turns": [
+        1.421,
+        1.699
+      ],
+      "mean_turns_resolved_only": 1.0,
+      "mean_cost": 3.092,
+      "ci95_cost": [
+        2.7579,
+        3.4261
+      ],
+      "mean_cost_resolved_only": 2.0364,
+      "cost_per_correctly_resolved_task": 7.0273,
+      "mean_irrelevant_questions": 0.4,
+      "mean_redundant_questions": 0.0
+    },
+    "EGER_LearnedCalibrated": {
+      "n_tasks": 50,
+      "resolution_rate": 0.46,
+      "accuracy_rate": 0.46,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.54,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.54,
+      "ci95_turns": [
+        1.4004,
+        1.6796
+      ],
+      "mean_turns_resolved_only": 1.0,
+      "mean_cost": 3.36,
+      "ci95_cost": [
+        3.0608,
+        3.6592
+      ],
+      "mean_cost_resolved_only": 2.3565,
+      "cost_per_correctly_resolved_task": 7.3043,
+      "mean_irrelevant_questions": 0.64,
+      "mean_redundant_questions": 0.0
+    },
+    "CostAware_VoI": {
+      "n_tasks": 50,
+      "resolution_rate": 0.46,
+      "accuracy_rate": 0.46,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.54,
+      "budget_exceeded_rate": 0.0,
+      "mean_turns": 1.54,
+      "ci95_turns": [
+        1.4004,
+        1.6796
+      ],
+      "mean_turns_resolved_only": 1.0,
+      "mean_cost": 1.584,
+      "ci95_cost": [
+        1.4317,
+        1.7363
+      ],
+      "mean_cost_resolved_only": 1.0,
+      "cost_per_correctly_resolved_task": 3.4435,
+      "mean_irrelevant_questions": 0.64,
+      "mean_redundant_questions": 0.0
+    }
+  },
+  "refusal_comparisons": {
+    "FixedOrder_DependencyAware": {
+      "n_tasks": 20,
+      "resolution_rate": 0.0,
+      "accuracy_rate": 0.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 1.0,
+      "mean_turns": 5.0,
+      "ci95_turns": [
+        5.0,
+        5.0
+      ],
+      "mean_turns_resolved_only": null,
+      "mean_cost": 5.0,
+      "ci95_cost": [
+        5.0,
+        5.0
+      ],
+      "mean_cost_resolved_only": null,
+      "cost_per_correctly_resolved_task": null,
+      "mean_irrelevant_questions": 0.0,
+      "mean_redundant_questions": 0.0
+    },
+    "SymbolicCoverage_GBS": {
+      "n_tasks": 20,
+      "resolution_rate": 0.0,
+      "accuracy_rate": 0.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 1.0,
+      "mean_turns": 5.0,
+      "ci95_turns": [
+        5.0,
+        5.0
+      ],
+      "mean_turns_resolved_only": null,
+      "mean_cost": 9.8,
+      "ci95_cost": [
+        8.3597,
+        11.2403
+      ],
+      "mean_cost_resolved_only": null,
+      "cost_per_correctly_resolved_task": null,
+      "mean_irrelevant_questions": 1.25,
+      "mean_redundant_questions": 0.0
+    },
+    "EGER_LearnedCalibrated": {
+      "n_tasks": 20,
+      "resolution_rate": 0.0,
+      "accuracy_rate": 0.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 1.0,
+      "mean_turns": 5.0,
+      "ci95_turns": [
+        5.0,
+        5.0
+      ],
+      "mean_turns_resolved_only": null,
+      "mean_cost": 11.6,
+      "ci95_cost": [
+        11.2696,
+        11.9304
+      ],
+      "mean_cost_resolved_only": null,
+      "cost_per_correctly_resolved_task": null,
+      "mean_irrelevant_questions": 1.75,
+      "mean_redundant_questions": 0.0
+    },
+    "CostAware_VoI": {
+      "n_tasks": 20,
+      "resolution_rate": 0.0,
+      "accuracy_rate": 0.0,
+      "premature_execution_rate": 0.0,
+      "abstained_inconsistency_rate": 0.0,
+      "budget_exceeded_rate": 1.0,
+      "mean_turns": 5.0,
+      "ci95_turns": [
+        5.0,
+        5.0
+      ],
+      "mean_turns_resolved_only": null,
+      "mean_cost": 5.0,
+      "ci95_cost": [
+        5.0,
+        5.0
+      ],
+      "mean_cost_resolved_only": null,
+      "cost_per_correctly_resolved_task": null,
+      "mean_irrelevant_questions": 1.75,
+      "mean_redundant_questions": 0.0
+    }
+  }
+}

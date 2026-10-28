@@ -1,0 +1,74 @@
+@import "tailwindcss" source(none);
+
+@source "./research/**/*.tsx";
+@source "./research/**/*.ts";
+@source "./components/**/*.tsx";
+
+@theme inline {
+  --color-background: #0a0d0c;
+  --color-foreground: #ededeb;
+  --color-card: #121614;
+  --color-card-foreground: #ededeb;
+  --color-primary: #274e3c;
+  --color-primary-foreground: #f1f6ec;
+  --color-border: #222c24;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #ededeb;
+  background: #0a0d0c;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+/* Custom modern scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0e1210;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #243328;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #354a3b;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out forwards;
+}
+
+code, pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

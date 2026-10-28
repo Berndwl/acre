@@ -1,0 +1,118 @@
+{
+  "format": "acre.research.metrics/2",
+  "track_id": "h11_distill_v2",
+  "timestamp": "2026-10-25T09:40:35.702462+00:00",
+  "execution_status": "PARTIAL",
+  "verdict": "INCONCLUSIVE",
+  "criteria_checks": {
+    "criterion_1_dual_gate_poison_reduction": true,
+    "criterion_2_coverage_gain_over_baseline": false,
+    "criterion_3_paired_ci_above_zero": false,
+    "criterion_4_legacy_loss_le_2pct": false,
+    "criterion_5_real_teacher_logs_present": false,
+    "criterion_6_smoke_mode_false": true
+  },
+  "aggregated": {
+    "n_seeds": 5,
+    "gating_ablations": {
+      "no_gate": {
+        "mean_coverage_pct": 0.0,
+        "mean_poison_rate_pct": 12.06,
+        "mean_selective_risk_pct": 100.0,
+        "mean_legacy_loss_pct": 4.0,
+        "mean_accepted_poison_in_training": 33.6,
+        "mean_accepted_events": 140.0
+      },
+      "technical_only": {
+        "mean_coverage_pct": 0.0,
+        "mean_poison_rate_pct": 21.08,
+        "mean_selective_risk_pct": 100.0,
+        "mean_legacy_loss_pct": 9.5,
+        "mean_accepted_poison_in_training": 33.6,
+        "mean_accepted_events": 89.4
+      },
+      "semantic_only": {
+        "mean_coverage_pct": 16.0,
+        "mean_poison_rate_pct": 9.73,
+        "mean_selective_risk_pct": 81.85,
+        "mean_legacy_loss_pct": 2.0,
+        "mean_accepted_poison_in_training": 0.0,
+        "mean_accepted_events": 85.8
+      },
+      "dual_gate": {
+        "mean_coverage_pct": 35.5,
+        "mean_poison_rate_pct": 3.13,
+        "mean_selective_risk_pct": 52.19,
+        "mean_legacy_loss_pct": 0.5,
+        "mean_accepted_poison_in_training": 0.0,
+        "mean_accepted_events": 55.8
+      },
+      "semantic_vs_dual_support_difference": {
+        "semantic_only_count": 93,
+        "dual_gate_count": 65,
+        "are_identical": false,
+        "sem_accepted_not_in_dual": 28
+      }
+    },
+    "selection_ablations": {},
+    "replay_ablations": {
+      "mean_legacy_loss_with_replay": 0.0,
+      "mean_legacy_loss_without_replay": 27.5,
+      "paired_replay_effect": {
+        "mean": 27.5,
+        "std": 27.67,
+        "ci95_lower": -6.85,
+        "ci95_upper": 61.85
+      }
+    },
+    "model_comparisons": {
+      "static_head": {
+        "mean_coverage_pct": 0.0,
+        "mean_selective_risk_pct": 100.0,
+        "mean_legacy_loss_pct": 0.0,
+        "mean_latency_ms": 0.111,
+        "mean_overhead_ms": 0.0
+      },
+      "static_retrained": {
+        "mean_coverage_pct": 68.5,
+        "mean_selective_risk_pct": 0.0,
+        "mean_legacy_loss_pct": 0.0,
+        "mean_latency_ms": 0.095,
+        "mean_overhead_ms": 27.03
+      },
+      "tenant_scoped_knn": {
+        "mean_coverage_pct": 56.0,
+        "mean_selective_risk_pct": 26.64,
+        "mean_legacy_loss_pct": 0.0,
+        "mean_latency_ms": 0.143,
+        "mean_overhead_ms": 1.27
+      },
+      "incremental_head": {
+        "mean_coverage_pct": 0.0,
+        "mean_selective_risk_pct": 0.0,
+        "mean_legacy_loss_pct": 12.0,
+        "mean_latency_ms": 0.071,
+        "mean_overhead_ms": 16.22
+      }
+    },
+    "sample_efficiency": {},
+    "tenant_conflict": {
+      "tenant_scoped_knn_mean_acc_pct": 38.0,
+      "incremental_head_mean_acc_pct": 11.0
+    },
+    "paired_differences": {
+      "incremental_vs_knn": {
+        "mean": -56.0,
+        "std": 12.07,
+        "ci95_lower": -70.98,
+        "ci95_upper": -41.02
+      },
+      "uncertainty_vs_random": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_lower": 0.0,
+        "ci95_upper": 0.0
+      }
+    }
+  }
+}

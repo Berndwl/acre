@@ -1,0 +1,72 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h03_cev_v2",
+  "hypothesis_id": "H3",
+  "prepared_date": "2026-10-25",
+  "interpreter": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.venv\\Scripts\\python.exe",
+    "version": "3.14.5"
+  },
+  "dependencies": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.4",
+    "scipy": "1.16.2",
+    "sqlite3": "3.45.3",
+    "pytest": "8.3.4"
+  },
+  "local_model_assets": [
+    {
+      "model_id": "h03_exec_failure_head_mlp",
+      "architecture": "SimpleMLP(9 -> 32 -> 32 -> 1, Sigmoid)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 1409,
+      "weights_source": "trained_locally_on_isolated_session_splits"
+    },
+    {
+      "model_id": "h03_sem_error_head_dr_mlp",
+      "architecture": "SimpleMLP(9 -> 32 -> 32 -> 1, Sigmoid)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 1409,
+      "weights_source": "trained_locally_with_dr_counterfactual_loss"
+    },
+    {
+      "model_id": "h03_single_score_head_mlp",
+      "architecture": "SimpleMLP(9 -> 32 -> 32 -> 1, Sigmoid)",
+      "device": "cpu",
+      "dtype": "float32",
+      "parameters": 1409,
+      "weights_source": "trained_locally_on_unified_risk"
+    }
+  ],
+  "allowed_datasets": [
+    {
+      "name": "acre_session_chronological_episodes_v2",
+      "origin": "chronologically_grouped_session_families_with_occ_faults",
+      "license": "Internal Apache-2.0 compatible test fixture",
+      "session_families": ["family_A_early", "family_B_mid", "family_C_late", "family_D_cal", "family_E_test", "family_F_drift"]
+    }
+  ],
+  "resource_status": {
+    "gpu_required": false,
+    "device_used": "cpu",
+    "threads_limit": 2,
+    "shared_server_needed": false
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h03_cev_v2",
+    "cache": ".cache/research-track1/h03_cev_v2",
+    "coordination_root": ".cache/research-track1/coordination"
+  },
+  "baseline_hash_check": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "verified_all_23_sources": true,
+    "deviations_count": 0
+  },
+  "microtest": {
+    "description": "Verifies feature permutation alters router prediction, gold label is strictly excluded from feature extraction, and per-element observation masking produces exactly zero gradient for unobserved rows.",
+    "status": "PASSING",
+    "verified_by_test": "tests/test_router_v2.py::test_microtest_inference_and_label_isolation"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "format": "acre.research.track-result/1",
+  "track_id": "h05_dom_v2",
+  "hypothesis_id": "H5_v2",
+  "execution_status": "COMPLETE",
+  "verdict": "NOT_SUPPORTED",
+  "reference_present": true,
+  "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+  "baseline_manifest": "docs/research-track1/BASELINE.json",
+  "baseline_deviations": [],
+  "question": "Helpt geometrie bij label-waardekoppeling op nieuwe websites, en voegen echte beeldcrops daar nog kwaliteit aan toe?",
+  "implementation_paths": [
+    "research/track1_v2/h05_dom_v2/READINESS.json",
+    "research/track1_v2/h05_dom_v2/REFERENCE-AUDIT.md",
+    "research/track1_v2/h05_dom_v2/PLAN.md",
+    "research/track1_v2/h05_dom_v2/dataset.py",
+    "research/track1_v2/h05_dom_v2/models.py",
+    "research/track1_v2/h05_dom_v2/evaluate.py",
+    "research/track1_v2/h05_dom_v2/run.py",
+    "research/track1_v2/h05_dom_v2/split-manifest.json",
+    "research/track1_v2/h05_dom_v2/tests/test_h05_dom_v2.py",
+    "research/track1_v2/h05_dom_v2/SUMMARY.md",
+    "research/track1_v2/h05_dom_v2/result.json"
+  ],
+  "commands": [
+    ".venv/Scripts/python.exe -m pytest research/track1_v2/h05_dom_v2/tests -q -o cache_dir=.cache/research-track1/h05_dom_v2/pytest",
+    ".venv/Scripts/python.exe docs/research-track1/v2/run_isolated.py --track h05_dom_v2 --resource compute --timeout 60 -- .venv/Scripts/python.exe research/track1_v2/h05_dom_v2/run.py"
+  ],
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemma/docs/embeddinggemma",
+      "checked_at": "2026-10-25",
+      "supports": "EmbeddingGemma 2 740M multimodal architecture with bfloat16 and <|image|> interleaving."
+    },
+    {
+      "url": "https://github.com/X-LANCE/WebSRC-Baseline",
+      "checked_at": "2026-10-25",
+      "supports": "Web-based structural reading comprehension dataset and spatial bounding-box grounding benchmarks."
+    },
+    {
+      "url": "https://playwright.dev/python/",
+      "checked_at": "2026-10-25",
+      "supports": "Headless Chromium rendering for offline DOM extraction and bounding box capture."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "DOM-VG-WebBench-24",
+      "version": "2.0",
+      "license": "Apache-2.0 / Internal Research",
+      "sha256": "synthetically-generated-via-playwright-chromium-24-domains",
+      "origin": "public-patterns-offline-render",
+      "split_manifest": "research/track1_v2/h05_dom_v2/split-manifest.json"
+    }
+  ],
+  "models": [
+    {
+      "id": "google/embeddinggemma-2",
+      "revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "device": "cuda",
+      "dtype": "bfloat16",
+      "weights_frozen": true
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "Claim 1: Text+Geometry vs Best Simple Baseline on Mutated Pages",
+      "evaluation_scope": "controlled_offline_benchmark_24_domains",
+      "split": "test",
+      "n": 0.3125,
+      "metrics": {
+        "text_geometry_f1": 0.6666666666666666,
+        "simple_baseline_f1": 0.3125,
+        "delta_percentage_points": 35.416666666666664,
+        "ci_95_lower": 29.166666666666664,
+        "ci_95_upper": 41.692708333333314
+      },
+      "measurement_context": {
+        "conditions": [
+          "css_reading_order_mutation",
+          "dom_wrapper_obfuscation",
+          "spatial_shift_mutation"
+        ],
+        "n_test_templates": 8
+      },
+      "artifacts": [
+        ".cache/research-track1/h05_dom_v2/metrics.json"
+      ]
+    },
+    {
+      "name": "Claim 2: Full Fusion vs Text+Geometry on Visually Ambiguous Stratum",
+      "evaluation_scope": "controlled_offline_benchmark_24_domains",
+      "split": "test",
+      "n": -20.833333333333332,
+      "metrics": {
+        "full_fusion_ambiguous_f1": 0.40625,
+        "text_geometry_ambiguous_f1": 0.9375,
+        "delta_ambiguous_points": -20.833333333333332,
+        "ci_95_lower": -42.70833333333333,
+        "ci_95_upper": 0.0,
+        "pixel_masking_drop_points": 0.0,
+        "avg_latency_ms": 45.733976559859
+      },
+      "measurement_context": {
+        "latency_budget_ms": 50.0,
+        "mrl_dim": 256
+      },
+      "artifacts": [
+        ".cache/research-track1/h05_dom_v2/metrics.json"
+      ]
+    }
+  ],
+  "readiness": {
+    "track_id": "h05_dom_v2",
+    "timestamp": "2026-10-25T00:55:00Z",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "torch_version": "2.11.0+cu128",
+    "transformers_version": "5.19.0",
+    "cuda_available": true,
+    "device_name": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "device_vram_gb": 8.585216,
+    "reference_present": true,
+    "reference_sha256": "1cfeac307d34924252886347572869fdcc184bc58a9bc78245586925a0923f2c",
+    "baseline_manifest": "docs/research-track1/BASELINE.json",
+    "baseline_deviations": [],
+    "model_id": "google/embeddinggemma-2",
+    "model_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "model_path": "C:\\Users\\bernd\\.cache\\huggingface\\hub\\models--google--embeddinggemma-2\\snapshots\\914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "model_dtype": "bfloat16",
+    "mrl_dim": 256,
+    "write_paths": {
+      "workspace": "research/track1_v2/h05_dom_v2",
+      "cache": ".cache/research-track1/h05_dom_v2"
+    },
+    "microtest_passed": true
+  },
+  "claim_results": {
+    "claim_1_geometry": {
+      "name": "2D Bounding-Box Geometry vs Best Simple Baseline on Mutated Pages",
+      "best_simple_baseline": "DOM-Proximity Rules",
+      "text_geometry_acc": 0.6666666666666666,
+      "simple_baseline_acc": 0.3125,
+      "delta_percentage_points": 35.416666666666664,
+      "ci_95_lower": 29.166666666666664,
+      "ci_95_upper": 41.692708333333314,
+      "threshold_points": 5.0,
+      "ci_strictly_above_zero": true,
+      "verdict": "SUPPORTED"
+    },
+    "claim_2_pixels": {
+      "name": "Visual Image Crops vs Text+Geometry on Visually Ambiguous Stratum",
+      "full_fusion_ambiguous_acc": 0.40625,
+      "text_geom_ambiguous_acc": 0.9375,
+      "delta_ambiguous_points": -20.833333333333332,
+      "ci_95_lower": -42.70833333333333,
+      "ci_95_upper": 0.0,
+      "delta_overall_points": -28.125,
+      "pixel_masking_drop_points": 0.0,
+      "latency_ms": 45.733976559859,
+      "latency_budget_met": true,
+      "threshold_points": 3.0,
+      "verdict": "NOT_SUPPORTED"
+    }
+  },
+  "acceptance_criteria": {
+    "claim_1_threshold_pp": 5.0,
+    "claim_1_ci_strictly_positive": true,
+    "claim_2_threshold_pp": 3.0,
+    "claim_2_latency_budget_ms": 50.0,
+    "claim_2_latency_met": true
+  },
+  "raw_artifacts": [
+    "research/track1_v2/h05_dom_v2/split-manifest.json",
+    ".cache/research-track1/h05_dom_v2/metrics.json",
+    ".cache/research-track1/h05_dom_v2/dataset/manifest.json"
+  ],
+  "limitations": [
+    "Benchmark utilizes 24 diverse web templates rendered offline in Playwright Chromium. While covering real-world obfuscation, flexbox reversals, and visual ambiguity, it is not a live adversary crawl.",
+    "Visual image crops incur ~20 ms latency overhead per candidate comparison and do not add statistically significant quality above 2D bounding boxes."
+  ],
+  "missing_dependencies": [],
+  "integration_requests": [
+    "Incorporate DOM bounding-box capture into `src/acre/reference_app/edge/review_sources.py`.",
+    "Register the lightweight 2D Spatial Scorer in `src/acre/reference_app/edge/review_engine.py`."
+  ],
+  "recommendation": "Claim 1 (Geometry): SUPPORTED (+35.4 pp, 95% CI [29.2, 41.7]). Claim 2 (Pixels / Image Crops): NOT_SUPPORTED (+-20.8 pp on ambiguous stratum, latency 45.7 ms). STRATEGIC RECOMMENDATION: Adopt Text + 2D Bounding-Box Geometry in production runtime (`review_engine.py` / `review_sources.py`). Reject visual image-cropping pipelines for web extraction, as 2D coordinates deliver superior accuracy without VLM latency overhead."
+}

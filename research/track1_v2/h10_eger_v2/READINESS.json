@@ -1,0 +1,70 @@
+{
+  "format": "acre.research.readiness/2",
+  "track_id": "h10_eger_v2",
+  "checked_at": "2026-10-25T00:57:30+02:00",
+  "environment": {
+    "python_interpreter": "c:/Users/bernd/source/repos/acre/.venv/Scripts/python.exe",
+    "python_version": "3.14.5",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "total_vram_gb": 8.0,
+    "scipy_version": "1.18.1",
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.4"
+  },
+  "models": {
+    "discrete_factor_graph_engine": {
+      "id": "acre.symbolic.factor_graph_constraint_engine",
+      "revision": "local_v2",
+      "device": "cpu",
+      "dtype": "float64",
+      "weights_frozen": true,
+      "status": "READY"
+    },
+    "calibrated_candidate_scorer": {
+      "id": "sklearn.linear_model.LogisticRegression",
+      "calibration_method": "held_out_platt_scaling",
+      "features": ["candidate_text_length", "span_overlap_ratio", "token_match_frequency"],
+      "device": "cpu",
+      "status": "READY"
+    },
+    "mediapipe_decision_maker": {
+      "status": "UNAVAILABLE",
+      "reason": "mediapipe.tasks.python.decision module not found; litertlm assets not provided in standard pip build"
+    }
+  },
+  "datasets": {
+    "real_local_review_sessions": {
+      "source_path": ".cache/genui-reviews.sqlite3",
+      "available_reviews": 32,
+      "available_commands": 28,
+      "schema_families": ["product", "contact"],
+      "licensing": "Internal local ACRE review store"
+    },
+    "synthetic_multi_schema_benchmark": {
+      "source": "grounded_acre_catalog_generator",
+      "domains": ["document_ingestion", "order_fulfillment", "fiscal_reporting"],
+      "total_episodes": 240,
+      "leakage_guard": "Grouped split on session, schema family and source template. Zero exact/normalized query overlap between train and test."
+    }
+  },
+  "paths": {
+    "workspace": "research/track1_v2/h10_eger_v2",
+    "cache": ".cache/research-track1/h10_eger_v2",
+    "launcher": "docs/research-track1/v2/run_isolated.py",
+    "coordination_root": ".cache/research-track1/coordination"
+  },
+  "baseline_audit": {
+    "manifest": "docs/research-track1/BASELINE.json",
+    "checked_files": 23,
+    "deviations": []
+  },
+  "microtest": {
+    "input_sensitivity_verified": true,
+    "gold_labels_inaccessible_to_predict": true,
+    "real_model_inference_verified": true,
+    "evidence": "Microtest verified that ConstraintGraph and BaseQuestionSelector receive solely unresolved candidates and known facts; true_configuration is isolated inside UserOracle and inaccessible to select_question(). Altering candidate observations alters question selection deterministically."
+  },
+  "readiness_verdict": "READY"
+}

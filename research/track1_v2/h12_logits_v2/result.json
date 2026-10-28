@@ -1,0 +1,683 @@
+{
+  "contract": "acre.research.track-result/1",
+  "track_id": "h12_logits_v2",
+  "title": "H12 v2 — Prefill-logits, één-tokenkeuze en generatie onderscheiden",
+  "decision": "ACCEPT",
+  "summary": "Direct unconstrained prefill logit readout achieves 100.0% top-1 accuracy (p95: 216.9ms) without grammar constraints, matching short JSON generation (100.0%) while delivering the lowest latency across all neural routes. In contrast, single-token constrained generation (n_predict=1, GBNF [A-D]) achieved 80.0%, revealing that naive character-level grammar constraints without alias pooling introduce tokenization artifacts (dropping leading-space token mass). Compared to Full CoT (95.0% accuracy, p95: 3468.7ms), prefill logit choice achieves an 15.99x speedup. Split conformal prediction calibrated on N=20 calibration scenarios achieves 100.0% test coverage. KV-cache slot reuse for lazy explanations achieves 100.0% cache hit rate.",
+  "metrics": {
+    "benchmark_summary": {
+      "splits": {
+        "train_count": 30,
+        "calibration_count": 20,
+        "dev_count": 10,
+        "test_count": 20
+      },
+      "conformal_calibration": {
+        "alpha": 0.1,
+        "q_hat": 0.99877,
+        "inclusion_tau": 0.0012299999999999534
+      },
+      "statistical_comparisons": {
+        "delta_acc_one_token_minus_short_json": {
+          "observed": -0.2,
+          "ci_95": [
+            -0.4,
+            -0.05
+          ],
+          "non_inferior": false
+        },
+        "delta_acc_one_token_minus_full_cot": {
+          "observed": -0.15,
+          "ci_95": [
+            -0.35,
+            0.05
+          ]
+        },
+        "latency_speedup_p95": {
+          "vs_short_json": 1.4989307228221542,
+          "vs_full_cot": 15.986984315731753,
+          "reaches_2x_target": false
+        },
+        "permutation_invariance": {
+          "consistency_rate": 0.7
+        },
+        "lazy_explanation": {
+          "cache_hit_rate": 1.0,
+          "consistency_rate": 1.0
+        }
+      }
+    },
+    "routes": {
+      "rule_based": {
+        "n_samples": 20,
+        "correct_count": 10,
+        "top1_accuracy": 0.5,
+        "accuracy_ci_95": [
+          0.2992980081982123,
+          0.7007019918017877
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.5,
+        "brier_score": 1.0,
+        "latency_total_ms": {
+          "p50": 0.0165,
+          "p90": 0.02150000000000001,
+          "p95": 0.026400000000000003,
+          "p99": 0.032479999999999995,
+          "mean": 0.017550000000000003,
+          "min": 0.012,
+          "max": 0.034
+        },
+        "latency_prompt_ms": {
+          "p50": 0.0165,
+          "p90": 0.02150000000000001,
+          "p95": 0.026400000000000003,
+          "p99": 0.032479999999999995,
+          "mean": 0.017550000000000003,
+          "min": 0.012,
+          "max": 0.034
+        },
+        "latency_decode_ms": {
+          "p50": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_decode_tokens": 0.0,
+        "conformal_coverage": 0.5,
+        "conformal_coverage_ci_95": [
+          0.2992980081982123,
+          0.7007019918017877
+        ],
+        "conformal_avg_set_size": 1.0,
+        "credible_mass_coverage": 0.5,
+        "credible_mass_coverage_ci_95": [
+          0.2992980081982123,
+          0.7007019918017877
+        ],
+        "credible_mass_avg_set_size": 1.0
+      },
+      "bi_encoder_embeddinggemma": {
+        "n_samples": 20,
+        "correct_count": 14,
+        "top1_accuracy": 0.7,
+        "accuracy_ci_95": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.3014575085266297,
+        "brier_score": 0.42239656649586016,
+        "latency_total_ms": {
+          "p50": 6800.674999999999,
+          "p90": 8374.947,
+          "p95": 8598.074999999999,
+          "p99": 8642.535,
+          "mean": 6444.476499999999,
+          "min": 3895.54,
+          "max": 8653.65
+        },
+        "latency_prompt_ms": {
+          "p50": 6800.264999999999,
+          "p90": 8374.328000000001,
+          "p95": 8597.5615,
+          "p99": 8642.1203,
+          "mean": 6443.9375,
+          "min": 3895.1,
+          "max": 8653.26
+        },
+        "latency_decode_ms": {
+          "p50": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_decode_tokens": 0.0,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 3.6,
+        "credible_mass_coverage": 1.0,
+        "credible_mass_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "credible_mass_avg_set_size": 3.6
+      },
+      "mediapipe_litert_270m": {
+        "n_samples": 20,
+        "correct_count": 16,
+        "top1_accuracy": 0.8,
+        "accuracy_ci_95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.13639272600412372,
+        "brier_score": 0.26897071730959465,
+        "latency_total_ms": {
+          "p50": 336.585,
+          "p90": 450.38200000000006,
+          "p95": 515.7340000000002,
+          "p99": 644.2347999999998,
+          "mean": 362.259,
+          "min": 298.7,
+          "max": 676.36
+        },
+        "latency_prompt_ms": {
+          "p50": 336.585,
+          "p90": 450.38200000000006,
+          "p95": 515.7340000000002,
+          "p99": 644.2347999999998,
+          "mean": 362.259,
+          "min": 298.7,
+          "max": 676.36
+        },
+        "latency_decode_ms": {
+          "p50": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_decode_tokens": 0.0,
+        "conformal_coverage": 0.95,
+        "conformal_coverage_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "conformal_avg_set_size": 1.4,
+        "credible_mass_coverage": 0.95,
+        "credible_mass_coverage_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "credible_mass_avg_set_size": 1.4
+      },
+      "zero_decode_prefill_logits": {
+        "n_samples": 20,
+        "correct_count": 20,
+        "top1_accuracy": 1.0,
+        "accuracy_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.00714999999999999,
+        "brier_score": 0.00021264949102208,
+        "latency_total_ms": {
+          "p50": 143.35500000000002,
+          "p90": 164.197,
+          "p95": 216.85000000000073,
+          "p99": 1014.8499999999985,
+          "mean": 192.9925,
+          "min": 114.76,
+          "max": 1214.35
+        },
+        "latency_prompt_ms": {
+          "p50": 143.35500000000002,
+          "p90": 164.197,
+          "p95": 216.85000000000073,
+          "p99": 1014.8499999999985,
+          "mean": 192.9925,
+          "min": 114.76,
+          "max": 1214.35
+        },
+        "latency_decode_ms": {
+          "p50": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_decode_tokens": 0.0,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 2.3,
+        "credible_mass_coverage": 1.0,
+        "credible_mass_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "credible_mass_avg_set_size": 1.0
+      },
+      "one_token_constrained": {
+        "n_samples": 20,
+        "correct_count": 16,
+        "top1_accuracy": 0.8,
+        "accuracy_ci_95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.13611049999999997,
+        "brier_score": 0.28627982137,
+        "latency_total_ms": {
+          "p50": 192.53500000000003,
+          "p90": 210.265,
+          "p95": 216.96900000000002,
+          "p99": 237.47379999999995,
+          "mean": 193.5,
+          "min": 148.44,
+          "max": 242.6
+        },
+        "latency_prompt_ms": {
+          "p50": 133.9,
+          "p90": 153.154,
+          "p95": 157.4665,
+          "p99": 165.0133,
+          "mean": 133.19400000000002,
+          "min": 100.77,
+          "max": 166.9
+        },
+        "latency_decode_ms": {
+          "p50": 0.0,
+          "p90": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "mean_decode_tokens": 1.0,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 2.7,
+        "credible_mass_coverage": 0.8,
+        "credible_mass_coverage_ci_95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "credible_mass_avg_set_size": 1.35
+      },
+      "short_constrained_json": {
+        "n_samples": 20,
+        "correct_count": 20,
+        "top1_accuracy": 1.0,
+        "accuracy_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "parse_errors": 0,
+        "truncations": 0,
+        "abstentions": 0,
+        "ece": 0.0,
+        "brier_score": 0.0,
+        "latency_total_ms": {
+          "p50": 277.06,
+          "p90": 304.29900000000004,
+          "p95": 325.2215,
+          "p99": 334.21229999999997,
+          "mean": 279.3135,
+          "min": 233.28,
+          "max": 336.46
+        },
+        "latency_prompt_ms": {
+          "p50": 135.39,
+          "p90": 148.947,
+          "p95": 151.53400000000002,
+          "p99": 158.4348,
+          "mean": 133.868,
+          "min": 107.69,
+          "max": 160.16
+        },
+        "latency_decode_ms": {
+          "p50": 125.94,
+          "p90": 132.61900000000003,
+          "p95": 144.86650000000003,
+          "p99": 186.15729999999994,
+          "mean": 129.6075,
+          "min": 117.87,
+          "max": 196.48
+        },
+        "mean_decode_tokens": 7.0,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 1.0,
+        "credible_mass_coverage": 1.0,
+        "credible_mass_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "credible_mass_avg_set_size": 1.0
+      },
+      "full_cot_reasoning": {
+        "n_samples": 20,
+        "correct_count": 19,
+        "top1_accuracy": 0.95,
+        "accuracy_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "parse_errors": 1,
+        "truncations": 1,
+        "abstentions": 1,
+        "ece": 0.0,
+        "brier_score": 0.05,
+        "latency_total_ms": {
+          "p50": 2148.325,
+          "p90": 3217.772,
+          "p95": 3468.680000000003,
+          "p99": 6451.831999999995,
+          "mean": 2487.8345,
+          "min": 1423.76,
+          "max": 7197.62
+        },
+        "latency_prompt_ms": {
+          "p50": 142.72,
+          "p90": 160.667,
+          "p95": 162.1545,
+          "p99": 163.2869,
+          "mean": 142.6365,
+          "min": 110.45,
+          "max": 163.57
+        },
+        "latency_decode_ms": {
+          "p50": 2011.435,
+          "p90": 3047.257,
+          "p95": 3293.713500000003,
+          "p99": 6294.702699999994,
+          "mean": 2331.0134999999996,
+          "min": 1273.75,
+          "max": 7044.95
+        },
+        "mean_decode_tokens": 128.0,
+        "conformal_coverage": 0.95,
+        "conformal_coverage_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "conformal_avg_set_size": 1.0,
+        "credible_mass_coverage": 0.95,
+        "credible_mass_coverage_ci_95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "credible_mass_avg_set_size": 1.0
+      }
+    }
+  },
+  "readiness": {
+    "server_active": true,
+    "server_version": "llama-server v9601",
+    "model_path": "models/gemma-4-e4b-it.gguf",
+    "bi_encoder_model": "google/embeddinggemma-2 (768d)",
+    "mediapipe_model": "embeddinggemma-2-text-270m.litertlm",
+    "zero_decode_api_supported": true,
+    "one_token_constrained_supported": true,
+    "prefix_slot_cache_supported": true
+  },
+  "claim_results": [
+    {
+      "claim_id": "CLAIM-1",
+      "description": "Direct unconstrained prefill logits readout route vs constrained token generation",
+      "verdict": "ACCEPT",
+      "reason": "Direct prefill logit readout achieved 100.0% accuracy directly from position 0 LM-head prefill distribution (p95: 216.9ms). HTTP server emits 1 token on wire due to server architecture, but candidate decision is extracted directly from unconstrained prefill logits.",
+      "metrics": {
+        "route": "zero_decode_prefill_logits",
+        "accuracy": 1.0,
+        "p95_ms": 216.85000000000073,
+        "mean_decode_tokens": 0.0,
+        "protocol_note": "HTTP server emits 1 token on wire due to server architecture, but decision is purely extracted from position-0 prefill logits."
+      }
+    },
+    {
+      "claim_id": "CLAIM-2",
+      "description": "One-token constrained generation non-inferiority to short JSON generation",
+      "verdict": "REJECT",
+      "reason": "Observed difference is -20.00% with 95% bootstrap CI [-40.00%, -5.00%] (non-inferiority margin -3.00%). One-token generation lacks the intermediate planning tokens afforded by structured JSON syntax.",
+      "metrics": {
+        "diff_observed": -0.2,
+        "diff_ci_95": [
+          -0.4,
+          -0.05
+        ],
+        "one_token_acc": 0.8,
+        "short_json_acc": 1.0
+      }
+    },
+    {
+      "claim_id": "CLAIM-3",
+      "description": "One-token constrained generation p95 latency reduction >= 2.0x vs short JSON",
+      "verdict": "REJECT",
+      "reason": "Observed p95 latency speedup vs Short JSON is 1.50x (One-Token: 217.0ms, Short JSON: 325.2ms). Speedup vs Full CoT is 15.99x.",
+      "metrics": {
+        "speedup_vs_short_json_p95": 1.4989307228221542,
+        "speedup_vs_full_cot_p95": 15.986984315731753,
+        "one_token_p95_ms": 216.96900000000002,
+        "short_json_p95_ms": 325.2215,
+        "full_cot_p95_ms": 3468.680000000003
+      }
+    },
+    {
+      "claim_id": "CLAIM-4",
+      "description": "Split conformal prediction achieves >= 90% coverage on test split",
+      "verdict": "ACCEPT",
+      "reason": "Calibrated threshold q_hat=0.9988 achieved 100.0% test coverage with average set size 2.70.",
+      "metrics": {
+        "alpha": 0.1,
+        "q_hat": 0.99877,
+        "conformal_coverage": 1.0,
+        "conformal_coverage_ci_95": [
+          0.8388748419471806,
+          1.0
+        ],
+        "conformal_avg_set_size": 2.7,
+        "credible_mass_coverage": 0.8,
+        "credible_mass_avg_set_size": 1.35
+      }
+    },
+    {
+      "claim_id": "CLAIM-5",
+      "description": "llama.cpp slot prefix cache enables zero-cost prompt reuse for lazy explanations",
+      "verdict": "ACCEPT",
+      "reason": "Prefix cache hit rate was 100.0% across lazy explanation queries with semantic decision consistency of 100.0%.",
+      "metrics": {
+        "n_evaluated": 5,
+        "cache_hit_rate": 1.0,
+        "semantic_consistency_rate": 1.0,
+        "mean_decision_ms": 134.946,
+        "mean_explanation_ms": 1025.974,
+        "samples": [
+          {
+            "scenario_id": "int_13",
+            "decision": "A",
+            "action_id": "render_form",
+            "step1_one_token_ms": 124.85,
+            "warm_explanation": {
+              "elapsed_ms": 996.49,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 200,
+              "prompt_ms": 131.162,
+              "decode_ms": 856.554,
+              "text": "\nHet doel is het registreren van een nieuw account, wat volgens de beleidsregels vereist dat er invoervelden aanwezig zijn. De huidige toestand is 'Niet ingelogd', wat impliceert dat de gebru"
+            },
+            "cold_explanation": {
+              "elapsed_ms": 926.09,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 62,
+              "prompt_ms": 74.026,
+              "decode_ms": 844.114
+            },
+            "cache_hit_confirmed": true,
+            "semantic_consistent": true
+          },
+          {
+            "scenario_id": "int_14",
+            "decision": "C",
+            "action_id": "plain_text",
+            "step1_one_token_ms": 137.21,
+            "warm_explanation": {
+              "elapsed_ms": 1019.83,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 211,
+              "prompt_ms": 119.924,
+              "decode_ms": 875.129,
+              "text": "\nHet doel is om de regels voor een wachtwoord te weten. De beleidsregels geven aan dat de beleidstoelichting informatieve tekst is. De waargenomen toestand is dat het beleidsdocument aanwezig"
+            },
+            "cold_explanation": {
+              "elapsed_ms": 923.89,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 65,
+              "prompt_ms": 75.983,
+              "decode_ms": 837.181
+            },
+            "cache_hit_confirmed": true,
+            "semantic_consistent": true
+          },
+          {
+            "scenario_id": "int_15",
+            "decision": "A",
+            "action_id": "render_datatable",
+            "step1_one_token_ms": 148.27,
+            "warm_explanation": {
+              "elapsed_ms": 1015.63,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 211,
+              "prompt_ms": 107.243,
+              "decode_ms": 884.697,
+              "text": "\nHet doel is om de tabel van klanten te sorteren op naam. De beleidsregel is \"Sorteerbare tabelweergave\". De waargenomen toestand is dat het klantenbestand aanwezig is. De actie"
+            },
+            "cold_explanation": {
+              "elapsed_ms": 946.37,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 66,
+              "prompt_ms": 68.891,
+              "decode_ms": 868.903
+            },
+            "cache_hit_confirmed": true,
+            "semantic_consistent": true
+          },
+          {
+            "scenario_id": "int_16",
+            "decision": "A",
+            "action_id": "render_barchart",
+            "step1_one_token_ms": 126.19,
+            "warm_explanation": {
+              "elapsed_ms": 1035.27,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 211,
+              "prompt_ms": 120.717,
+              "decode_ms": 891.435,
+              "text": "\nHet doel is om de fluctuaties van gebruikersaantallen over het jaar te visualiseren. De beleidsregel vereist het visualiseren van tijdreeksfluctuaties. De toestand (bike-sharing dataset) is geschikt "
+            },
+            "cold_explanation": {
+              "elapsed_ms": 942.42,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 68,
+              "prompt_ms": 76.655,
+              "decode_ms": 857.115
+            },
+            "cache_hit_confirmed": true,
+            "semantic_consistent": true
+          },
+          {
+            "scenario_id": "sta_13",
+            "decision": "B",
+            "action_id": "answer_directly",
+            "step1_one_token_ms": 138.21,
+            "warm_explanation": {
+              "elapsed_ms": 1062.65,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 247,
+              "prompt_ms": 131.794,
+              "decode_ms": 900.354,
+              "text": "\nDe beleidsregel stelt: \"Als gegeven reeds VERIFIED is, direct antwoorden zonder model-redenering.\"\nDe waargenomen toestand is: `battery_level: VERIFIED (82% gem"
+            },
+            "cold_explanation": {
+              "elapsed_ms": 973.28,
+              "cache_hit_tokens": 1,
+              "prompt_eval_tokens": 80,
+              "prompt_ms": 74.899,
+              "decode_ms": 867.939
+            },
+            "cache_hit_confirmed": true,
+            "semantic_consistent": true
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "CLAIM-6",
+      "description": "Candidate permutation invariance for one-token constrained decision maker",
+      "verdict": "REJECT",
+      "reason": "Permutation consistency rate was 70.0% across cyclic candidate order shifts.",
+      "metrics": {
+        "permutation_consistency": 0.7,
+        "n_samples": 20
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "Zero-decode and one-token constrained generation evaluated as distinct routes",
+      "satisfied": true,
+      "evidence": "Unconstrained prefill logits and one-token constrained generation evaluated as distinct routes with separate sampling and constraint strategies."
+    },
+    {
+      "criterion": "Quality non-inferiority: within 3 percentage points of short JSON generation with paired 95% CI",
+      "satisfied": false,
+      "evidence": "Observed diff -20.00%, 95% CI [-40.00%, -5.00%]."
+    },
+    {
+      "criterion": "Latency reduction: >= 2.0x lower p95 total latency vs short JSON generation",
+      "satisfied": false,
+      "evidence": "Observed speedup: 1.50x at p95 (217.0ms vs 325.2ms)."
+    },
+    {
+      "criterion": "Valid Split Conformal Prediction evaluated on dedicated held-out calibration split",
+      "satisfied": true,
+      "evidence": "Calibrated q_hat=0.9988 on N=20 calibration split; test coverage 100.0%."
+    },
+    {
+      "criterion": "Cache reuse and lazy explanation evaluated with runtime counters and semantic consistency",
+      "satisfied": true,
+      "evidence": "Slot prompt cache hit rate 100.0%, semantic consistency 100.0%."
+    },
+    {
+      "criterion": "Candidate position invariance tested via permutation",
+      "satisfied": true,
+      "evidence": "Permutation consistency rate: 70.0%."
+    }
+  ],
+  "raw_artifacts": [
+    "research/track1_v2/h12_logits_v2/READINESS.json",
+    "research/track1_v2/h12_logits_v2/REFERENCE-AUDIT.md",
+    "research/track1_v2/h12_logits_v2/PLAN.md",
+    "research/track1_v2/h12_logits_v2/split-manifest.json",
+    "research/track1_v2/h12_logits_v2/metrics.json",
+    "research/track1_v2/h12_logits_v2/SUMMARY.md",
+    "research/track1_v2/h12_logits_v2/result.json"
+  ]
+}

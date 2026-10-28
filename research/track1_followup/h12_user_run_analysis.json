@@ -1,0 +1,27 @@
+{
+  "source": "user_pasted_terminal_output",
+  "status": "COMPLETE",
+  "endpoint": "http://127.0.0.1:1237",
+  "n_test": 20,
+  "accuracy": 1.0,
+  "elapsed_ms_p95": 245.10699999518692,
+  "predicted_tokens": 1,
+  "cold_start_observation": {
+    "first_request_elapsed_ms": 1543.1204000487924,
+    "interpretation": "Likely cold model/server initialization; keep separate from warm latency."
+  },
+  "permutation_consistency": {
+    "reported_value": 0.35,
+    "valid": false,
+    "reason": "The original runner compared candidate letters after permutation instead of semantic action IDs."
+  },
+  "corrected_rerun": {
+    "source": "research/track1_followup/h12_live_measurements_corrected.json",
+    "n_test": 20,
+    "accuracy": 1.0,
+    "elapsed_ms_p95": 212.54990005400032,
+    "permutation_consistency": 1.0,
+    "predicted_tokens": 1,
+    "interpretation": "Valid semantic-ID permutation measurement; HTTP one-token measurement, not zero-decode."
+  }
+}

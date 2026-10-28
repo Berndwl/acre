@@ -1,0 +1,245 @@
+{
+  "graph_id": "graph_conflict_v2_te_01_guards_nli_hybrid",
+  "version": "v6.0",
+  "query": "Verify conflict on attribute 'stock_status' for Dyson V15 Detect",
+  "language": null,
+  "action_polarity": "POSITIVE",
+  "execution_policy": "CLARIFICATION_REQUIRED",
+  "nodes": [
+    {
+      "id": "entity_te_01",
+      "node_type": "ENTITY",
+      "value": "Dyson V15 Detect",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "name": "Dyson V15 Detect",
+        "category": "negation"
+      },
+      "provenance": "DEFAULT_FALLBACK",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "attr_te_01_stock_status",
+      "node_type": "ATTRIBUTE",
+      "value": "stock_status",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "attribute_name": "stock_status",
+        "description": "Voorraadindicatie"
+      },
+      "provenance": "DEFAULT_FALLBACK",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "doc_te_01_a",
+      "node_type": "FILE",
+      "value": "doc_te_01_a",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "doc_id": "doc_te_01_a",
+        "timestamp": "2026-10-20"
+      },
+      "provenance": "SOURCE_DOCUMENT",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "frag_te_01_a",
+      "node_type": "ATTRIBUTE",
+      "value": "Ruime voorraad, voor 23:59 besteld morgen in huis.",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "quote": "Ruime voorraad, voor 23:59 besteld morgen in huis.",
+        "timestamp": "2026-10-20",
+        "scope": "verbatim_source_span"
+      },
+      "provenance": "SOURCE_DOCUMENT",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "cand_te_01_a",
+      "node_type": "CONCEPT",
+      "value": "Ruime voorraad, voor 23:59 besteld morgen in huis.",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "timestamp": "2026-10-20",
+        "origin_doc": "doc_te_01_a"
+      },
+      "provenance": "MACHINE_PROPOSAL",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "doc_te_01_b",
+      "node_type": "FILE",
+      "value": "doc_te_01_b",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "doc_id": "doc_te_01_b",
+        "timestamp": "2026-10-20"
+      },
+      "provenance": "SOURCE_DOCUMENT",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "frag_te_01_b",
+      "node_type": "ATTRIBUTE",
+      "value": "Artikel is tijdelijk niet leverbaar, geen voorraad.",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "quote": "Artikel is tijdelijk niet leverbaar, geen voorraad.",
+        "timestamp": "2026-10-20",
+        "scope": "verbatim_source_span"
+      },
+      "provenance": "SOURCE_DOCUMENT",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    },
+    {
+      "id": "cand_te_01_b",
+      "node_type": "CONCEPT",
+      "value": "Artikel is tijdelijk niet leverbaar, geen voorraad.",
+      "raw_text": "",
+      "span": [
+        0,
+        0
+      ],
+      "attributes": {
+        "timestamp": "2026-10-20",
+        "origin_doc": "doc_te_01_b"
+      },
+      "provenance": "MACHINE_PROPOSAL",
+      "confidence": 1.0,
+      "is_inferred": false,
+      "validation_state": "VALID"
+    }
+  ],
+  "edges": [
+    {
+      "source": "entity_te_01",
+      "relation": "HAS_ATTRIBUTE",
+      "target": "attr_te_01_stock_status",
+      "confidence": 1.0,
+      "provenance": "SERVER_REGISTRY",
+      "attributes": {}
+    },
+    {
+      "source": "frag_te_01_a",
+      "relation": "REFERS_TO",
+      "target": "doc_te_01_a",
+      "confidence": 1.0,
+      "provenance": "EXACT_SOURCE_SPAN",
+      "attributes": {}
+    },
+    {
+      "source": "attr_te_01_stock_status",
+      "relation": "HAS_VALUE",
+      "target": "cand_te_01_a",
+      "confidence": 1.0,
+      "provenance": "EXTRACTION_PROPOSAL",
+      "attributes": {}
+    },
+    {
+      "source": "cand_te_01_a",
+      "relation": "SUPPORTED_BY",
+      "target": "frag_te_01_a",
+      "confidence": 1.0,
+      "provenance": "EXACT_SOURCE_SPAN",
+      "attributes": {
+        "scope": "verbatim_span_only"
+      }
+    },
+    {
+      "source": "frag_te_01_b",
+      "relation": "REFERS_TO",
+      "target": "doc_te_01_b",
+      "confidence": 1.0,
+      "provenance": "EXACT_SOURCE_SPAN",
+      "attributes": {}
+    },
+    {
+      "source": "attr_te_01_stock_status",
+      "relation": "HAS_VALUE",
+      "target": "cand_te_01_b",
+      "confidence": 1.0,
+      "provenance": "EXTRACTION_PROPOSAL",
+      "attributes": {}
+    },
+    {
+      "source": "cand_te_01_b",
+      "relation": "SUPPORTED_BY",
+      "target": "frag_te_01_b",
+      "confidence": 1.0,
+      "provenance": "EXACT_SOURCE_SPAN",
+      "attributes": {
+        "scope": "verbatim_span_only"
+      }
+    },
+    {
+      "source": "cand_te_01_a",
+      "relation": "CONFLICTS_WITH",
+      "target": "cand_te_01_b",
+      "confidence": 0.9996,
+      "provenance": "MACHINE_PROPOSAL",
+      "attributes": {
+        "scope": "research_proposal_not_ground_truth",
+        "detection_method": "guards_nli_hybrid",
+        "model_id": "guards_nli_hybrid:deberta-v3-small",
+        "rationale": "[Tier 2 Neural Escalate] Conditioned Neural NLI contradiction (p=1.000)",
+        "independent_truth_verified": false
+      }
+    }
+  ],
+  "uncertainty_flags": [],
+  "metadata": {
+    "case_id": "te_01",
+    "category": "negation",
+    "attribute": "stock_status",
+    "entity": "Dyson V15 Detect",
+    "comparator": "guards_nli_hybrid",
+    "predicted_label": "CONTRADICTS",
+    "ground_truth": "CONTRADICTS",
+    "verification_scope": "research_conflict_detection_v2",
+    "independent_source_truth_verified": false,
+    "model_id": "guards_nli_hybrid:deberta-v3-small"
+  }
+}

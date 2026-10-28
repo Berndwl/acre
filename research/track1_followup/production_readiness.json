@@ -1,0 +1,40 @@
+{
+  "status": "BLOCKED",
+  "gates": [
+    {
+      "id": "H5",
+      "status": "BLOCKED",
+      "record_count": 8,
+      "annotated_records": 0,
+      "reason": "At least 8 independently sourced, fully annotated sites are required."
+    },
+    {
+      "id": "H2",
+      "status": "BLOCKED",
+      "manual_corrections_verified": false,
+      "reason": "Real, tenant-scoped manual corrections are required before enabling adaptation."
+    },
+    {
+      "id": "H10",
+      "status": "PASS",
+      "accuracy_rate": 1.0,
+      "premature_execution_rate": 0.0,
+      "reason": "H10 benchmark safety gate satisfied."
+    },
+    {
+      "id": "H12",
+      "status": "BLOCKED",
+      "n_test": 20,
+      "accuracy": 1.0,
+      "elapsed_ms_p95": 198.24519997928292,
+      "permutation_consistency": 1.0,
+      "reason": "At least 100 measured scenarios with token and permutation telemetry are required."
+    }
+  ],
+  "blocked_gates": [
+    "H5",
+    "H2",
+    "H12"
+  ],
+  "policy": "Missing evidence blocks release; it is never replaced with an estimate."
+}
