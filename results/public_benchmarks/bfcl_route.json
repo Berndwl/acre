@@ -1,0 +1,239 @@
+{
+  "benchmark": "bfcl_route",
+  "run_at": "2026-10-29T20:58:40",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "dataset": "BFCL v3 (gorilla-llm/Berkeley-Function-Calling-Leaderboard): multiple, live_multiple, irrelevance",
+  "scope": "function-name selection and declining irrelevant requests; arguments are not scored",
+  "model": "Qwen3-8B UD-Q4_K_XL (llama.cpp), thinking off",
+  "protocol": "100 test items per category, the next 100 per category as calibration slice, seed 13, temperature 0",
+  "systems": {
+    "route": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.0,
+          "ci95": [
+            0.0,
+            0.037
+          ],
+          "declined_as_no_fit": 0.0,
+          "median_ms": 100.1
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.93,
+          "ci95": [
+            0.8625,
+            0.9657
+          ],
+          "executed_share": 0.98,
+          "accuracy_when_executed": 0.9286,
+          "wrongly_declined": 0.0,
+          "median_ms": 214.8
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.99,
+          "ci95": [
+            0.9455,
+            0.9982
+          ],
+          "executed_share": 1.0,
+          "accuracy_when_executed": 0.99,
+          "wrongly_declined": 0.0,
+          "median_ms": 150.7
+        }
+      },
+      "note": "Adapter defaults (execute >= 0.70, conformal alpha 0.10), no decline path."
+    },
+    "route_mass": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.76,
+          "ci95": [
+            0.6677,
+            0.8331
+          ],
+          "declined_as_no_fit": 0.76,
+          "median_ms": 100.1
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.92,
+          "ci95": [
+            0.85,
+            0.9589
+          ],
+          "executed_share": 0.98,
+          "accuracy_when_executed": 0.9286,
+          "wrongly_declined": 0.01,
+          "median_ms": 214.8
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.99,
+          "ci95": [
+            0.9455,
+            0.9982
+          ],
+          "executed_share": 1.0,
+          "accuracy_when_executed": 0.99,
+          "wrongly_declined": 0.0,
+          "median_ms": 150.7
+        }
+      },
+      "min_candidate_mass": 0.99,
+      "note": "Declines when total next-token probability on the tool letters is below min_candidate_mass (tuned on the calibration slice)."
+    },
+    "route_none": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.89,
+          "ci95": [
+            0.8137,
+            0.9375
+          ],
+          "declined_as_no_fit": 0.89,
+          "median_ms": 83.7
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.88,
+          "ci95": [
+            0.8019,
+            0.93
+          ],
+          "executed_share": 0.92,
+          "accuracy_when_executed": 0.9348,
+          "wrongly_declined": 0.05,
+          "median_ms": 87.6
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.98,
+          "ci95": [
+            0.93,
+            0.9945
+          ],
+          "executed_share": 0.98,
+          "accuracy_when_executed": 1.0,
+          "wrongly_declined": 0.02,
+          "median_ms": 88.7
+        }
+      },
+      "note": "Extra menu option 'none of these tools fits' as abstain_candidate_id; declines when it wins."
+    },
+    "route_none_mass": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.89,
+          "ci95": [
+            0.8137,
+            0.9375
+          ],
+          "declined_as_no_fit": 0.89,
+          "median_ms": 83.7
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.88,
+          "ci95": [
+            0.8019,
+            0.93
+          ],
+          "executed_share": 0.92,
+          "accuracy_when_executed": 0.9348,
+          "wrongly_declined": 0.05,
+          "median_ms": 87.6
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.98,
+          "ci95": [
+            0.93,
+            0.9945
+          ],
+          "executed_share": 0.98,
+          "accuracy_when_executed": 1.0,
+          "wrongly_declined": 0.02,
+          "median_ms": 88.7
+        }
+      },
+      "min_candidate_mass": 0.0,
+      "note": "route_none plus the mass threshold, tuned on the calibration slice."
+    },
+    "route_raw_argmax": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.0,
+          "ci95": [
+            0.0,
+            0.037
+          ],
+          "median_ms": 100.1
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.93,
+          "ci95": [
+            0.8625,
+            0.9657
+          ],
+          "median_ms": 214.8
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.99,
+          "ci95": [
+            0.9455,
+            0.9982
+          ],
+          "median_ms": 150.7
+        }
+      },
+      "note": "Same single call, plain argmax letter, no calibration or abstention."
+    },
+    "generate": {
+      "by_category": {
+        "irrelevance": {
+          "n": 100,
+          "correctly_declined": 0.87,
+          "ci95": [
+            0.7902,
+            0.9224
+          ],
+          "median_ms": 387.0
+        },
+        "live_multiple": {
+          "n": 100,
+          "selection_accuracy": 0.97,
+          "ci95": [
+            0.9155,
+            0.9897
+          ],
+          "median_ms": 1778.7
+        },
+        "multiple": {
+          "n": 100,
+          "selection_accuracy": 0.99,
+          "ci95": [
+            0.9455,
+            0.9982
+          ],
+          "median_ms": 1525.4
+        }
+      },
+      "note": "Model writes the full JSON call (up to 256 tokens); tool name parsed from it."
+    }
+  }
+}

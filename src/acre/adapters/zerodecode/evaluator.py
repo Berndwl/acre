@@ -9,6 +9,7 @@ Orchestrates:
 
 from __future__ import annotations
 
+import math
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
@@ -46,6 +47,8 @@ class ZeroDecodeASTEvaluator:
         execute_threshold: float = 0.70,
         terminal_token_id: int = 106,  # <turn|> in Gemma 4
         enable_leaf_elision: bool = True,
+        min_candidate_mass: Optional[float] = None,
+        abstain_candidate_id: Optional[str] = None,
     ) -> None:
         """
         Args:
@@ -56,6 +59,11 @@ class ZeroDecodeASTEvaluator:
             execute_threshold: Minimum posterior probability required for direct EXECUTE.
             terminal_token_id: Special token marking end-of-turn / leaf.
             enable_leaf_elision: Whether to elide terminal leaves to save final LM-head projection.
+            min_candidate_mass: Decline (NO_FIT_ESCALATE) when the model puts less than this total
+                probability on the real candidates. The posterior is renormalised over candidates, so
+                without this a request that fits no tool still gets a confident pick. Requires
+                root_logits over the full vocabulary (or with a bucket for the remaining mass).
+            abstain_candidate_id: Candidate that stands for "none of these fits"; when it wins, decline.
         """
         self.tokenizer = tokenizer if tokenizer is not None else _default_simple_tokenizer
         self.alpha_pmi = float(alpha_pmi)
@@ -64,6 +72,8 @@ class ZeroDecodeASTEvaluator:
         self.execute_threshold = float(execute_threshold)
         self.terminal_token_id = int(terminal_token_id)
         self.enable_leaf_elision = bool(enable_leaf_elision)
+        self.min_candidate_mass = None if min_candidate_mass is None else float(min_candidate_mass)
+        self.abstain_candidate_id = abstain_candidate_id
 
     def prepare_trie(
         self,
@@ -108,9 +118,16 @@ class ZeroDecodeASTEvaluator:
         batch_node_logits: Sequence[np.ndarray],
         null_prior_logprobs: Optional[Sequence[float]] = None,
         temperature: float = 1.0,
+        shared_prefix_logprob: float = 0.0,
     ) -> ZeroDecodeInferenceResult:
         """
         Evaluates pre-computed or mock logits from a single prefill pass over the AST Prefix-Trie.
+
+        Token healing moves the tokens all candidates share into the prompt, so root_logits must be
+        the distribution after that shared prefix. Its own log-probability is invisible here; pass it
+        as shared_prefix_logprob so candidate_mass (and the min_candidate_mass check) includes it.
+        With a single candidate the whole candidate is shared, and this is the only place its
+        probability enters.
         """
         t_start = time.perf_counter()
         trie, cand_ids, cand_payloads = self.prepare_trie(prompt_text, candidates)
@@ -136,8 +153,27 @@ class ZeroDecodeASTEvaluator:
             cid for cid in cand_ids if score_details[cid].in_prediction_set
         ]
 
-        # Tripartite ACRE Decision Governance
-        if len(prediction_set) == 1 and top_prob >= self.execute_threshold:
+        real_ids = [cid for cid in cand_ids if cid != self.abstain_candidate_id]
+        real_lls = [score_details[cid].raw_log_likelihood for cid in real_ids]
+        top_ll = max(real_lls) if real_lls else 0.0
+        candidate_mass = (
+            math.exp(shared_prefix_logprob + top_ll + math.log(sum(math.exp(ll - top_ll) for ll in real_lls)))
+            if real_lls else 0.0
+        )
+
+        # Tripartite ACRE Decision Governance, preceded by the no-fit check
+        if top_cid == self.abstain_candidate_id or (
+            self.min_candidate_mass is not None and candidate_mass < self.min_candidate_mass
+        ):
+            action = VisualPolicyAction.ESCALATE
+            epistemic = EpistemicStatus.REJECTED
+            diag_state = ZeroDecodeDiagnosticState.NO_FIT_ESCALATE
+            reason = (
+                f"abstain candidate {top_cid} selected" if top_cid == self.abstain_candidate_id
+                else f"candidate mass {candidate_mass:.3f} below {self.min_candidate_mass:.3f}"
+            )
+            explanation = f"No-fit ESCALATE: {reason}. No candidate is executed."
+        elif len(prediction_set) == 1 and top_prob >= self.execute_threshold:
             action = VisualPolicyAction.EXECUTE
             epistemic = EpistemicStatus.LOGICALLY_PROVEN
             diag_state = ZeroDecodeDiagnosticState.SINGLETON_EXECUTE
@@ -179,4 +215,5 @@ class ZeroDecodeASTEvaluator:
             compression_ratio=trie.compression_ratio,
             latency_ms=elapsed_ms,
             explanation=explanation,
+            candidate_mass=candidate_mass,
         )

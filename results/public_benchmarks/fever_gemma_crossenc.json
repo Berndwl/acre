@@ -1,0 +1,113 @@
+{
+  "benchmark": "fever_gemma_crossenc",
+  "run_at": "2026-10-29T19:39:14",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "dataset": "copenlu/fever_gold_evidence: train for fine-tuning, same validation test/calibration slice as fever_firewall.json",
+  "protocol": "50001 train pairs, 2 epochs, batch 8, lr 2e-05 (layers) / 0.001 (head), max_len 160, bf16 autocast, seed 13; embedding tables and vision/audio towers frozen",
+  "training": {
+    "trainable_params_millions": 130.1,
+    "cal_accuracy_before": 0.3433,
+    "cal_accuracy_epoch1": 0.8433,
+    "cal_accuracy_epoch2": 0.8767,
+    "train_minutes": 60.4
+  },
+  "systems": {
+    "gemma_ce_concat": {
+      "n": 900,
+      "accuracy": 0.8711,
+      "accuracy_ci95": [
+        0.8476,
+        0.8914
+      ],
+      "macro_f1": 0.8709,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.8929,
+          "recall": 0.9167,
+          "f1": 0.9046
+        },
+        "REFUTES": {
+          "precision": 0.8771,
+          "recall": 0.8567,
+          "f1": 0.8668
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.8428,
+          "recall": 0.84,
+          "f1": 0.8414
+        }
+      },
+      "predicted_distribution": {
+        "SUPPORTS": 308,
+        "NOT ENOUGH INFO": 299,
+        "REFUTES": 293
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.1289,
+          "80%": 0.075,
+          "60%": 0.0389,
+          "40%": 0.025,
+          "20%": 0.0222
+        },
+        "aurc": 0.0462
+      },
+      "ms_per_claim": 5.449,
+      "note": "EmbeddingGemma 2 text tower fine-tuned as a cross-encoder on 50001 FEVER pairs; all evidence joined."
+    },
+    "gemma_ce_belnap": {
+      "n": 900,
+      "accuracy": 0.8522,
+      "accuracy_ci95": [
+        0.8275,
+        0.8739
+      ],
+      "macro_f1": 0.8527,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.8946,
+          "recall": 0.8767,
+          "f1": 0.8855
+        },
+        "REFUTES": {
+          "precision": 0.8715,
+          "recall": 0.8367,
+          "f1": 0.8537
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.7956,
+          "recall": 0.8433,
+          "f1": 0.8188
+        }
+      },
+      "predicted_distribution": {
+        "SUPPORTS": 294,
+        "NOT ENOUGH INFO": 318,
+        "REFUTES": 288
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.1478,
+          "80%": 0.0861,
+          "60%": 0.0574,
+          "40%": 0.0361,
+          "20%": 0.0222
+        },
+        "aurc": 0.058
+      },
+      "ms_per_claim": 5.174,
+      "note": "Same model per source through the adapter's Belnap aggregation and decision matrix, API thresholds.",
+      "belnap_states": {
+        "TRUE": 294,
+        "UNKNOWN": 318,
+        "FALSE": 288
+      }
+    }
+  }
+}

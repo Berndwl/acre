@@ -1,0 +1,240 @@
+{
+  "benchmark": "fever_firewall_trained",
+  "run_at": "2026-10-29T17:42:01",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "dataset": "copenlu/fever_gold_evidence: train split for training, same validation test/calibration slice as fever_firewall.json",
+  "protocol": "900 test claims, 300 calibration claims, 18000 train claims, seed 13",
+  "systems": {
+    "firewall_trained": {
+      "n": 900,
+      "accuracy": 0.5889,
+      "accuracy_ci95": [
+        0.5564,
+        0.6206
+      ],
+      "macro_f1": 0.5863,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.7692,
+          "recall": 0.4,
+          "f1": 0.5263
+        },
+        "REFUTES": {
+          "precision": 0.7292,
+          "recall": 0.5833,
+          "f1": 0.6481
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.4663,
+          "recall": 0.7833,
+          "f1": 0.5846
+        }
+      },
+      "predicted_distribution": {
+        "NOT ENOUGH INFO": 504,
+        "SUPPORTS": 156,
+        "REFUTES": 240
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.4111,
+          "80%": 0.3542,
+          "60%": 0.2741,
+          "40%": 0.1972,
+          "20%": 0.1389
+        },
+        "aurc": 0.2447
+      },
+      "ms_per_claim": 0.482,
+      "note": "Adapter weights trained on 18000 FEVER train claims (6000 per label), best epoch by calibration-set loss; API thresholds.",
+      "belnap_states": {
+        "UNKNOWN": 499,
+        "TRUE": 156,
+        "FALSE": 240,
+        "CONFLICT": 5
+      },
+      "training": {
+        "dev_loss_per_epoch": [
+          0.9852,
+          0.948,
+          0.9621,
+          0.9486,
+          0.9669,
+          1.0107,
+          0.9681,
+          1.0023,
+          0.9854,
+          1.0275,
+          0.9944,
+          1.0361,
+          1.046,
+          1.0966,
+          1.0993,
+          1.1281,
+          1.1908,
+          1.2334,
+          1.2577,
+          1.3257,
+          1.3845,
+          1.4762,
+          1.5629,
+          1.6976,
+          1.8239,
+          1.9275,
+          2.0985,
+          2.2746,
+          2.4573,
+          2.5632
+        ],
+        "best_dev_loss": 0.948
+      }
+    },
+    "probe_logreg": {
+      "n": 900,
+      "accuracy": 0.6878,
+      "accuracy_ci95": [
+        0.6568,
+        0.7172
+      ],
+      "macro_f1": 0.6876,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.6961,
+          "recall": 0.6567,
+          "f1": 0.6758
+        },
+        "REFUTES": {
+          "precision": 0.7059,
+          "recall": 0.68,
+          "f1": 0.6927
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.6646,
+          "recall": 0.7267,
+          "f1": 0.6943
+        }
+      },
+      "predicted_distribution": {
+        "REFUTES": 289,
+        "NOT ENOUGH INFO": 328,
+        "SUPPORTS": 283
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.3122,
+          "80%": 0.2569,
+          "60%": 0.2148,
+          "40%": 0.15,
+          "20%": 0.1056
+        },
+        "aurc": 0.1832
+      },
+      "ms_per_claim": 0.0,
+      "note": "Logistic regression on frozen EmbeddingGemma features [u, v, |u-v|, u*v]; what the embeddings allow without Belnap structure."
+    },
+    "nli_belnap_default": {
+      "n": 900,
+      "accuracy": 0.6178,
+      "accuracy_ci95": [
+        0.5856,
+        0.649
+      ],
+      "macro_f1": 0.6097,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.8789,
+          "recall": 0.5567,
+          "f1": 0.6816
+        },
+        "REFUTES": {
+          "precision": 0.5808,
+          "recall": 0.8867,
+          "f1": 0.7018
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.4881,
+          "recall": 0.41,
+          "f1": 0.4457
+        }
+      },
+      "predicted_distribution": {
+        "NOT ENOUGH INFO": 252,
+        "REFUTES": 458,
+        "SUPPORTS": 190
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.3822,
+          "80%": 0.3333,
+          "60%": 0.2944,
+          "40%": 0.2889,
+          "20%": 0.2056
+        },
+        "aurc": 0.2727
+      },
+      "ms_per_claim": 0.335,
+      "note": "Per-source NLI scores through the adapter's aggregation and decision matrix, API thresholds (tau_act 0.50, tau_low 0.40).",
+      "belnap_states": {
+        "UNKNOWN": 248,
+        "FALSE": 458,
+        "TRUE": 190,
+        "CONFLICT": 4
+      }
+    },
+    "nli_belnap_tuned": {
+      "n": 900,
+      "accuracy": 0.6167,
+      "accuracy_ci95": [
+        0.5845,
+        0.6479
+      ],
+      "macro_f1": 0.6066,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.8711,
+          "recall": 0.5633,
+          "f1": 0.6842
+        },
+        "REFUTES": {
+          "precision": 0.576,
+          "recall": 0.8967,
+          "f1": 0.7014
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.4895,
+          "recall": 0.39,
+          "f1": 0.4341
+        }
+      },
+      "predicted_distribution": {
+        "NOT ENOUGH INFO": 239,
+        "REFUTES": 467,
+        "SUPPORTS": 194
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.3833,
+          "80%": 0.3333,
+          "60%": 0.2944,
+          "40%": 0.2889,
+          "20%": 0.2056
+        },
+        "aurc": 0.2727
+      },
+      "ms_per_claim": 0.169,
+      "note": "As above with tau_act=0.3, tau_low=0.2 picked on the 300 calibration claims.",
+      "belnap_states": {
+        "UNKNOWN": 235,
+        "FALSE": 467,
+        "TRUE": 194,
+        "CONFLICT": 4
+      }
+    }
+  }
+}

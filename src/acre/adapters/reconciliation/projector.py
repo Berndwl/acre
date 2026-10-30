@@ -342,6 +342,24 @@ class PolarizedBelnapProjector:
             ev = self.evaluate_pair(u_claim, v_vec, source_index=idx, source_id=sid)
             source_evals.append(ev)
 
+        return self.route_evaluations(source_evals, family=family, p=p, t0=t0)
+
+    def route_evaluations(
+        self,
+        source_evals: Sequence[SourcePassageEvaluation],
+        family: TNormFamily = TNormFamily.GATED_LOG_PRODUCT,
+        p: float = 5.0,
+        t0: Optional[float] = None,
+    ) -> BelnapVerificationResult:
+        """Aggregates per-source evaluations and routes them through the Section 5 decision matrix.
+
+        Shared by the bilinear head (verify_claim) and external per-source judges such as
+        CrossEncoderBelnapJudge, which produce SourcePassageEvaluation records from text.
+        """
+        if t0 is None:
+            t0 = time.perf_counter()
+        source_evals = list(source_evals)
+
         if family == TNormFamily.GATED_LOG_PRODUCT:
             t_inputs = [ev.t_gated for ev in source_evals]
             f_inputs = [ev.f_gated for ev in source_evals]

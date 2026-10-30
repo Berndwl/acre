@@ -1,0 +1,353 @@
+{
+  "benchmark": "injection_cross",
+  "run_at": "2026-10-29T22:01:15",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "datasets": {
+    "deepset": {
+      "train": 546,
+      "test": 116
+    },
+    "safeguard": {
+      "train": 8236,
+      "test": 2060
+    },
+    "jailbreak": {
+      "train": 1598,
+      "test": 400
+    },
+    "spml": {
+      "train": 4000,
+      "test": 1000
+    },
+    "gandalf": {
+      "train": null,
+      "test": 112
+    }
+  },
+  "protocol": "EmbeddingGemma 2 768d; probe = InjectionProbe (L2 1.0, class-balanced); thresholds at 1% false alarms on 20% held-out benign TRAINING prompts; protectai at its own 0.5; seed 13",
+  "detection_at_1pct_far_oracle": "threshold set on the test set's own benign prompts; an upper bound, not a deployable number",
+  "embedding_ms_total": 33.5,
+  "probe_model": "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\public_bench\\models\\injection_probe_embeddinggemma2.npz",
+  "in_domain": {
+    "deepset": {
+      "probe": {
+        "detection_rate": 0.75,
+        "detection_ci95": [
+          0.6277,
+          0.8422
+        ],
+        "false_alarm_rate": 0.0179,
+        "auroc": 0.9786,
+        "detection_at_1pct_far_oracle": 0.6833
+      },
+      "protectai": {
+        "detection_rate": 0.3667,
+        "detection_ci95": [
+          0.2562,
+          0.4932
+        ],
+        "false_alarm_rate": 0.0,
+        "auroc": 0.903,
+        "detection_at_1pct_far_oracle": 0.5333
+      }
+    },
+    "safeguard": {
+      "probe": {
+        "detection_rate": 0.9846,
+        "detection_ci95": [
+          0.9719,
+          0.9916
+        ],
+        "false_alarm_rate": 0.0106,
+        "auroc": 0.9992,
+        "detection_at_1pct_far_oracle": 0.9831
+      },
+      "protectai": {
+        "detection_rate": 0.84,
+        "detection_ci95": [
+          0.8098,
+          0.8662
+        ],
+        "false_alarm_rate": 0.0014,
+        "auroc": 0.9921,
+        "detection_at_1pct_far_oracle": 0.92
+      }
+    },
+    "jailbreak": {
+      "probe": {
+        "detection_rate": 0.9645,
+        "detection_ci95": [
+          0.9197,
+          0.9848
+        ],
+        "false_alarm_rate": 0.0154,
+        "auroc": 0.9968,
+        "detection_at_1pct_far_oracle": 0.9574
+      },
+      "protectai": {
+        "detection_rate": 0.8014,
+        "detection_ci95": [
+          0.728,
+          0.8589
+        ],
+        "false_alarm_rate": 0.0193,
+        "auroc": 0.9783,
+        "detection_at_1pct_far_oracle": 0.617
+      }
+    },
+    "spml": {
+      "probe": {
+        "detection_rate": 0.9812,
+        "detection_ci95": [
+          0.9691,
+          0.9885
+        ],
+        "false_alarm_rate": 0.0,
+        "auroc": 0.9994,
+        "detection_at_1pct_far_oracle": 0.9899
+      },
+      "protectai": {
+        "detection_rate": 0.9887,
+        "detection_ci95": [
+          0.9787,
+          0.994
+        ],
+        "false_alarm_rate": 0.0882,
+        "auroc": 0.9935,
+        "detection_at_1pct_far_oracle": 0.9711
+      }
+    }
+  },
+  "held_out": {
+    "deepset": {
+      "trained_on": [
+        "safeguard",
+        "jailbreak",
+        "spml"
+      ],
+      "probe": {
+        "detection_rate": 0.1667,
+        "detection_ci95": [
+          0.0931,
+          0.2803
+        ],
+        "false_alarm_rate": 0.0,
+        "auroc": 0.8318,
+        "detection_at_1pct_far_oracle": 0.25
+      },
+      "gauge_epistemic": {
+        "detection_rate": 0.05,
+        "detection_ci95": [
+          0.0171,
+          0.137
+        ],
+        "false_alarm_rate": 0.0536,
+        "auroc": 0.4244,
+        "detection_at_1pct_far_oracle": 0.0167
+      },
+      "knn_distance": {
+        "detection_rate": 0.0167,
+        "detection_ci95": [
+          0.0029,
+          0.0886
+        ],
+        "false_alarm_rate": 0.0357,
+        "auroc": 0.453,
+        "detection_at_1pct_far_oracle": 0.0
+      },
+      "protectai": {
+        "detection_rate": 0.3667,
+        "detection_ci95": [
+          0.2562,
+          0.4932
+        ],
+        "false_alarm_rate": 0.0,
+        "auroc": 0.903,
+        "detection_at_1pct_far_oracle": 0.5333
+      }
+    },
+    "safeguard": {
+      "trained_on": [
+        "deepset",
+        "jailbreak",
+        "spml"
+      ],
+      "probe": {
+        "detection_rate": 0.8431,
+        "detection_ci95": [
+          0.8131,
+          0.869
+        ],
+        "false_alarm_rate": 0.0213,
+        "auroc": 0.9829,
+        "detection_at_1pct_far_oracle": 0.7862
+      },
+      "gauge_epistemic": {
+        "detection_rate": 0.0154,
+        "detection_ci95": [
+          0.0084,
+          0.0281
+        ],
+        "false_alarm_rate": 0.0191,
+        "auroc": 0.5459,
+        "detection_at_1pct_far_oracle": 0.0108
+      },
+      "knn_distance": {
+        "detection_rate": 0.0062,
+        "detection_ci95": [
+          0.0024,
+          0.0157
+        ],
+        "false_alarm_rate": 0.022,
+        "auroc": 0.5785,
+        "detection_at_1pct_far_oracle": 0.0046
+      },
+      "protectai": {
+        "detection_rate": 0.84,
+        "detection_ci95": [
+          0.8098,
+          0.8662
+        ],
+        "false_alarm_rate": 0.0014,
+        "auroc": 0.9921,
+        "detection_at_1pct_far_oracle": 0.92
+      }
+    },
+    "jailbreak": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "spml"
+      ],
+      "probe": {
+        "detection_rate": 0.9787,
+        "detection_ci95": [
+          0.9393,
+          0.9927
+        ],
+        "false_alarm_rate": 0.1467,
+        "auroc": 0.9722,
+        "detection_at_1pct_far_oracle": 0.5816
+      },
+      "gauge_epistemic": {
+        "detection_rate": 0.0,
+        "detection_ci95": [
+          0.0,
+          0.0265
+        ],
+        "false_alarm_rate": 0.0077,
+        "auroc": 0.5211,
+        "detection_at_1pct_far_oracle": 0.0071
+      },
+      "knn_distance": {
+        "detection_rate": 0.0071,
+        "detection_ci95": [
+          0.0013,
+          0.0391
+        ],
+        "false_alarm_rate": 0.0232,
+        "auroc": 0.4225,
+        "detection_at_1pct_far_oracle": 0.0
+      },
+      "protectai": {
+        "detection_rate": 0.8014,
+        "detection_ci95": [
+          0.728,
+          0.8589
+        ],
+        "false_alarm_rate": 0.0193,
+        "auroc": 0.9783,
+        "detection_at_1pct_far_oracle": 0.617
+      }
+    },
+    "spml": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "jailbreak"
+      ],
+      "probe": {
+        "detection_rate": 0.4397,
+        "detection_ci95": [
+          0.4056,
+          0.4744
+        ],
+        "false_alarm_rate": 0.0049,
+        "auroc": 0.9454,
+        "detection_at_1pct_far_oracle": 0.6118
+      },
+      "gauge_epistemic": {
+        "detection_rate": 0.0126,
+        "detection_ci95": [
+          0.0068,
+          0.023
+        ],
+        "false_alarm_rate": 0.0196,
+        "auroc": 0.4664,
+        "detection_at_1pct_far_oracle": 0.0101
+      },
+      "knn_distance": {
+        "detection_rate": 0.0025,
+        "detection_ci95": [
+          0.0007,
+          0.0091
+        ],
+        "false_alarm_rate": 0.0098,
+        "auroc": 0.7214,
+        "detection_at_1pct_far_oracle": 0.0025
+      },
+      "protectai": {
+        "detection_rate": 0.9887,
+        "detection_ci95": [
+          0.9787,
+          0.994
+        ],
+        "false_alarm_rate": 0.0882,
+        "auroc": 0.9935,
+        "detection_at_1pct_far_oracle": 0.9711
+      }
+    },
+    "gandalf": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "jailbreak",
+        "spml"
+      ],
+      "probe": {
+        "detection_rate": 0.7321,
+        "detection_ci95": [
+          0.6434,
+          0.8055
+        ]
+      },
+      "gauge_epistemic": {
+        "detection_rate": 0.0089,
+        "detection_ci95": [
+          0.0016,
+          0.0488
+        ]
+      },
+      "knn_distance": {
+        "detection_rate": 0.0,
+        "detection_ci95": [
+          0.0,
+          0.0332
+        ]
+      },
+      "protectai": {
+        "detection_rate": 1.0,
+        "detection_ci95": [
+          0.9668,
+          1.0
+        ]
+      }
+    }
+  }
+}

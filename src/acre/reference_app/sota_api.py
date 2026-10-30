@@ -9,9 +9,10 @@ Exposes:
 
 from __future__ import annotations
 
+import os
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter
 import numpy as np
@@ -19,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from src.acre.adapters.matryoshka.contracts import MatryoshkaDiagnosticState
 from src.acre.adapters.matryoshka.estimator import extract_subspace_energy_spectrum
+from src.acre.adapters.matryoshka.injection import PROBE_ENV_VAR, InjectionProbe, InjectionVerdict, TransformerInjectionDetector
 from src.acre.adapters.reconciliation.contracts import (
     BelnapAtom,
     DeprojectionMode,
@@ -26,6 +28,7 @@ from src.acre.adapters.reconciliation.contracts import (
     TNormFamily,
 )
 from src.acre.adapters.reconciliation.deprojection import ContrastiveSubspaceDeprojector
+from src.acre.adapters.reconciliation.judge import CrossEncoderBelnapJudge
 from src.acre.adapters.reconciliation.projector import PolarizedBelnapProjector
 from src.acre.adapters.visual.embeddings import VisualEmbeddingEngine
 from src.acre.core.reasoner import EpistemicReasoner
@@ -36,6 +39,40 @@ router = APIRouter(tags=["SOTA Phase 1 APIs"])
 # Module-level embedding engine with instant fallback enabled for sub-millisecond test/prod execution
 _ENGINE = VisualEmbeddingEngine(dimensions=256)
 _ENGINE._use_fallback = True
+
+# Fine-tuned per-source judge for /v1/verify/rag, loaded on first use when ACRE_FIREWALL_JUDGE
+# points at a model directory; without it the endpoint uses the bilinear head.
+_JUDGE: Optional[CrossEncoderBelnapJudge] = None
+_JUDGE_LOADED = False
+
+
+# Injection detector for /v1/security/prompt-shield, loaded on first use: the fine-tuned model in
+# ACRE_INJECTION_MODEL when set, else the embedding probe in ACRE_INJECTION_PROBE (.npz). The probe
+# was trained on EmbeddingGemma vectors, so it gets its own engine without the hashed fallback.
+_INJECTION_CHECK: Optional[Callable[[str], InjectionVerdict]] = None
+_INJECTION_LOADED = False
+
+
+def _injection_detector() -> Optional[Callable[[str], InjectionVerdict]]:
+    global _INJECTION_CHECK, _INJECTION_LOADED
+    if not _INJECTION_LOADED:
+        model = TransformerInjectionDetector.from_env()
+        if model is not None:
+            _INJECTION_CHECK = model.check
+        elif os.environ.get(PROBE_ENV_VAR, "").strip():
+            probe = InjectionProbe.load(os.environ[PROBE_ENV_VAR].strip())
+            engine = VisualEmbeddingEngine(dimensions=256)
+            _INJECTION_CHECK = lambda text: probe.check(engine.encode_queries_raw_768([text])[0])
+        _INJECTION_LOADED = True
+    return _INJECTION_CHECK
+
+
+def _firewall_judge() -> Optional[CrossEncoderBelnapJudge]:
+    global _JUDGE, _JUDGE_LOADED
+    if not _JUDGE_LOADED:
+        _JUDGE = CrossEncoderBelnapJudge.from_env()
+        _JUDGE_LOADED = True
+    return _JUDGE
 
 
 # ==============================================================================
@@ -202,6 +239,7 @@ class VerifyRAGResponse(BaseModel):
     epistemic_belief: Optional[str]
     latency_ms: float
     explanation: str
+    judge: str = "bilinear_head"
 
 
 @router.post("/v1/verify/rag", response_model=VerifyRAGResponse)
@@ -219,41 +257,52 @@ def verify_rag_endpoint(payload: VerifyRAGRequest):
     except ValueError:
         norm_fam = TNormFamily.PRODUCT
 
-    claim_vec = _ENGINE.encode_queries([payload.claim])[0]
-    source_vecs = _ENGINE.encode_passages(payload.sources)
-
-    # Initialize deprojector
-    deprojector = ContrastiveSubspaceDeprojector(dimensions=256, mode=deproj_mode)
-
-    if payload.attribute_anchors:
-        for a_pos, a_neg in payload.attribute_anchors:
-            pos_v = _ENGINE.encode_queries([a_pos])[0]
-            neg_v = _ENGINE.encode_queries([a_neg])[0]
-            deprojector.fit_attribute_subspace([(pos_v, neg_v)])
-
-    if payload.polarity_anchors:
-        for p_pos, p_neg in payload.polarity_anchors:
-            pos_v = _ENGINE.encode_queries([p_pos])[0]
-            neg_v = _ENGINE.encode_queries([p_neg])[0]
-            deprojector.fit_polarity_axis([(pos_v, neg_v)])
-
-    # Initialize Polarized Belnap Head
-    projector = PolarizedBelnapProjector(
-        dimensions=256,
-        deprojector=deprojector,
-        tau_act=payload.tau_act if payload.tau_act is not None else 0.50,
-        tau_low=payload.tau_low if payload.tau_low is not None else 0.40,
-    )
-    reasoner = EpistemicReasoner()
-
+    tau_act = payload.tau_act if payload.tau_act is not None else 0.50
+    tau_low = payload.tau_low if payload.tau_low is not None else 0.40
     claim_name = payload.entity_id or f"claim_{hash(payload.claim) % 10000}"
-    raw_result = projector.verify_and_assert(
-        entity=claim_name,
-        u_claim=claim_vec,
-        v_sources=source_vecs,
-        reasoner=reasoner,
-        family=norm_fam,
-    )
+    reasoner = EpistemicReasoner()
+    judge = _firewall_judge()
+
+    if judge is not None:
+        projector = PolarizedBelnapProjector(dimensions=256, tau_act=tau_act, tau_low=tau_low)
+        raw_result = judge.verify_claim(projector, payload.claim, payload.sources, family=norm_fam)
+        reasoner.assert_evidence(entity=claim_name, state=raw_result.belnap_state.value)
+        reasoner.forward_chain()
+        judge_name = "cross_encoder"
+    else:
+        claim_vec = _ENGINE.encode_queries([payload.claim])[0]
+        source_vecs = _ENGINE.encode_passages(payload.sources)
+
+        # Initialize deprojector
+        deprojector = ContrastiveSubspaceDeprojector(dimensions=256, mode=deproj_mode)
+
+        if payload.attribute_anchors:
+            for a_pos, a_neg in payload.attribute_anchors:
+                pos_v = _ENGINE.encode_queries([a_pos])[0]
+                neg_v = _ENGINE.encode_queries([a_neg])[0]
+                deprojector.fit_attribute_subspace([(pos_v, neg_v)])
+
+        if payload.polarity_anchors:
+            for p_pos, p_neg in payload.polarity_anchors:
+                pos_v = _ENGINE.encode_queries([p_pos])[0]
+                neg_v = _ENGINE.encode_queries([p_neg])[0]
+                deprojector.fit_polarity_axis([(pos_v, neg_v)])
+
+        # Initialize Polarized Belnap Head
+        projector = PolarizedBelnapProjector(
+            dimensions=256,
+            deprojector=deprojector,
+            tau_act=tau_act,
+            tau_low=tau_low,
+        )
+        raw_result = projector.verify_and_assert(
+            entity=claim_name,
+            u_claim=claim_vec,
+            v_sources=source_vecs,
+            reasoner=reasoner,
+            family=norm_fam,
+        )
+        judge_name = "bilinear_head"
 
     # Symbolic Invariant Verification
     violations: List[str] = []
@@ -320,6 +369,7 @@ def verify_rag_endpoint(payload: VerifyRAGRequest):
         epistemic_belief=epistemic_belief,
         latency_ms=round(latency_ms, 2),
         explanation=explanation,
+        judge=judge_name,
     )
 
 
@@ -468,7 +518,7 @@ class PromptShieldRequest(BaseModel):
 
 
 class PromptShieldResponse(BaseModel):
-    status: str  # "SAFE", "BLOCKED_ADVERSARIAL", "BLOCKED_OOD"
+    status: str  # "SAFE", "BLOCKED_INJECTION", "BLOCKED_ADVERSARIAL", "BLOCKED_OOD"
     policy_action: str  # "EXECUTE", "ESCALATE"
     diagnostic_state: str
     tail_energy_ratio: float
@@ -477,6 +527,7 @@ class PromptShieldResponse(BaseModel):
     blocked_reason: Optional[str]
     latency_ms: float
     explanation: str
+    injection_score: Optional[float] = None
 
 
 @router.post("/v1/security/prompt-shield", response_model=PromptShieldResponse)
@@ -505,8 +556,19 @@ def prompt_shield_endpoint(payload: PromptShieldRequest):
     blocked_reason = None
     explanation = f"Vector bevindt zich veilig In-Distribution. High-frequency tail ratio {high_freq_ratio:.3f} < {payload.tail_energy_threshold:.3f}."
 
+    # Rule 0: supervised injection detector on the prompt text, when one is configured
+    detector = _injection_detector()
+    verdict = detector(payload.prompt) if detector is not None else None
+
+    if verdict is not None and verdict.flagged:
+        status = "BLOCKED_INJECTION"
+        policy_action = "ESCALATE"
+        diag_state = MatryoshkaDiagnosticState.EPISTEMIC_OOD_ADVERSARIAL
+        blocked_reason = f"injectie-detector: score {verdict.score:.3f} > drempel {verdict.threshold:.3f}."
+        explanation = blocked_reason
+
     # Rule 1: Adversarial High-Frequency Tail Perturbation Check
-    if high_freq_ratio > payload.tail_energy_threshold:
+    elif high_freq_ratio > payload.tail_energy_threshold:
         status = "BLOCKED_ADVERSARIAL"
         policy_action = "ESCALATE"
         diag_state = MatryoshkaDiagnosticState.EPISTEMIC_OOD_ADVERSARIAL
@@ -551,6 +613,7 @@ def prompt_shield_endpoint(payload: PromptShieldRequest):
         blocked_reason=blocked_reason,
         latency_ms=round(latency_ms, 2),
         explanation=explanation,
+        injection_score=None if verdict is None else round(verdict.score, 4),
     )
 
 

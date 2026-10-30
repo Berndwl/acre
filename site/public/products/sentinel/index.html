@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haillo Sentinel — Notices when the world changes.</title>
+<meta name="description" content="Detects when incoming documents or pages change, and tightens automation automatically until things are stable again.">
+<meta property="og:title" content="Haillo Sentinel — Notices when the world changes.">
+<meta property="og:description" content="Detects when incoming documents or pages change, and tightens automation automatically until things are stable again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haillo.com/products/sentinel/">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://haillo.com/products/sentinel/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=db84b000">
+<link rel="stylesheet" href="/assets/demos.css?v=db84b000">
+</head>
+<body>
+<header class="site-header"><nav class="nav" aria-label="Main">
+  <a class="brand" href="/" aria-label="Haillo home"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18.3" cy="5.7" r="2.4" fill="#f2a93b"/></svg><span class="wordmark">Haillo</span></a>
+  <a class="link " href="/products/">Products</a>
+  <a class="link hide-sm" href="/products/canvas/">Canvas</a>
+  <a class="link hide-sm" href="/products/sight/">Sight</a>
+  <a class="cta" href="mailto:hello@haillo.com">Talk to us</a>
+</nav></header>
+<main>
+
+<section class="p-hero"><div class="wrap">
+  <div class="crumbs"><a href="/products/">Products</a><span>/</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><span>Haillo Sentinel</span></div>
+  <h1 class="display">Know the moment your inputs change, before your output goes wrong.</h1>
+  <p class="lead">Suppliers change invoice templates. Websites restyle. Customers start asking new things. Sentinel watches the stream, builds up evidence that something changed, and tightens automation until things settle down.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#demo">Try the demo</a><a class="btn btn-ghost" href="mailto:hello@haillo.com?subject=Haillo%20Sentinel">Talk to us</a></div>
+</div></section>
+
+<section id="demo" style="scroll-margin-top:90px"><div class="wrap">
+  <div data-demo="sentinel"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Notices when the world changes.</h2></div>
+  <div class="pairs"><div class="ph"><span>Without it</span><span>With Haillo Sentinel</span></div><div class="pr"><span>Accuracy drops silently after a template change</span><span>Sound statistical alarm with a known false-alarm rate</span></div><div class="pr"><span>You hear about it from an unhappy customer</span><span>Automatically routes more items to review during a change</span></div><div class="pr"><span>Fixed confidence thresholds are wrong after a change</span><span>Raises thresholds during a change and relaxes them once things are stable</span></div><div class="pr"><span>Monitoring dashboards need someone watching them</span><span>Runs unattended: microseconds per document, constant memory</span></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">How Sentinel works</h2></div>
+  <ol class="flow"><li><h3>Watch</h3><p>Compare each incoming item to what is normal. No labels are needed.</p></li><li><h3>Gather evidence</h3><p>A statistical betting game whose winnings only grow when the change is real, so random noise doesn&#x27;t trigger alarms.</p></li><li><h3>Adapt</h3><p>Raise thresholds, route to review, notify the team, then relax when things are stable.</p></li></ol>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Where teams use it</h2></div>
+  <dl class="uses"><div><dt>Invoice pipelines</dt><dd>Catch supplier template changes on the first few documents, not the hundredth.</dd></div><div><dt>Scraping fleets</dt><dd>Know which sites changed overnight before bad data flows downstream.</dd></div><div><dt>AI in production</dt><dd>Monitor any model&#x27;s inputs and confidence without needing labelled data.</dd></div><div><dt>Anomaly pre-screening</dt><dd>An early warning for unusual batches in finance or operations.</dd></div></dl>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">In numbers</h2></div>
+  <table class="dtable"><tbody><tr><td class="big"><span class="to">&lt;200 µs</span></td><td>per document check</td></tr><tr><td class="big"><span class="to">O(1)</span></td><td>memory, however long the history</td></tr><tr><td class="big"><span class="to">No labels</span></td><td>needed to detect a change</td></tr></tbody></table><p class="footnote">Lab results from Haillo&#x27;s internal research tracks (October 2026), measured on small test sets. They are not independent benchmarks, and results on your data will differ. We are happy to measure them with you in a pilot.</p>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><h2 class="h2">Call it from Python or HTTP</h2>
+    <p class="lead" style="margin-top:20px">It runs on your own server. Under the hood: Drift adapter · conformal test martingale.</p></div>
+  <div class="codeblock"><div class="cb-head"><span>example.py</span><span>API preview</span></div><pre><code><span class="k">from</span> haillo <span class="k">import</span> Sentinel
+
+watch = Sentinel(alarm_odds=<span class="n">100</span>)   <span class="c"># alarm at 100:1 evidence of change</span>
+
+<span class="k">for</span> doc <span class="k">in</span> stream:
+    state = watch.observe(doc.embedding, doc.confidence)
+    <span class="k">if</span> state.alarm:
+        route_to_review(doc)       <span class="c"># auto-actions paused</span></code></pre></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Questions</h2></div>
+  <div class="faq"><details><summary>How does it avoid false alarms?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>The alarm uses a test martingale: a statistical bet against “nothing changed”. Under normal conditions it rarely builds up winnings, which bounds the false-alarm rate.</p></details><details><summary>Do I need labelled data?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. Sentinel works on the embeddings and confidence scores you already have.</p></details><details><summary>What happens after an alarm?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>You choose: pause auto-actions, raise thresholds, notify someone, or all three. When the stream is stable again, Sentinel relaxes.</p></details></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h3">Works well with</h2></div>
+  <div class="rows"><a class="row" href="/products/ask/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10.2 9.5a2 2 0 1 1 2.6 1.9c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/></svg><h3>Ask</h3><p>Asks one good question instead of guessing.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/gauge/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.4"/></svg><h3>Gauge</h3><p>Knows what it doesn&#x27;t know.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/sight/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="7" y="8" width="4" height="3" rx=".5"/><rect x="7" y="13" width="10" height="3" rx=".5"/><path d="M11 9.5h3"/></svg><h3>Sight</h3><p>Web agents that read structure, not pixels.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/firewall/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M12 8l3.5 3.5L12 15l-3.5-3.5z"/></svg><h3>Firewall</h3><p>Knows when your sources disagree.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap inner">
+  <h2 class="h2">Try Haillo Sentinel on your own data.</h2>
+  <div><p class="lead">A pilot takes two weeks. We run Haillo on your documents or pages and measure the results with you, so you know what it does before you commit.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="mailto:hello@haillo.com?subject=Pilot">Start a pilot</a><a class="btn btn-ghost" href="/products/">See all products</a></div></div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><a href="/" style="display:inline-flex;gap:8px;align-items:center;color:var(--text)"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18.3" cy="5.7" r="2.4" fill="#f2a93b"/></svg><span class="wordmark">Haillo</span></a>
+      <p style="margin:14px 0 0;max-width:34ch">AI building blocks that say when they're unsure. Built to run on your own hardware.</p></div>
+    <div><h2>Products</h2><ul><li><a href="/products/sight/">Sight</a></li><li><a href="/products/firewall/">Firewall</a></li><li><a href="/products/recall/">Recall</a></li><li><a href="/products/canvas/">Canvas</a></li></ul></div>
+    <div><h2>Building blocks</h2><ul><li><a href="/products/ask/">Ask</a></li><li><a href="/products/sentinel/">Sentinel</a></li><li><a href="/products/gauge/">Gauge</a></li><li><a href="/products/route/">Route</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="/products/">All products</a></li><li><a href="mailto:hello@haillo.com">Contact</a></li><li><a href="mailto:hello@haillo.com?subject=Pilot">Start a pilot</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Haillo</span><span>Built on ACRE, our reasoning engine</span></div>
+</div></footer>
+<script src="/assets/demos.js?v=db84b000" defer></script>
+</body>
+</html>

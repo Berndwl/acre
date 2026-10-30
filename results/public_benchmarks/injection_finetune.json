@@ -1,0 +1,119 @@
+{
+  "benchmark": "injection_finetune",
+  "run_at": "2026-10-30T10:41:50",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "base_model": "microsoft/mdeberta-v3-base",
+  "protocol": "2 epochs, batch 16, lr 2e-05, max_len 256, bf16, class-balanced loss, seed 13; threshold at 1% false alarms on 20% held-out benign training prompts; same datasets and folds as injection_cross.json",
+  "held_out": {
+    "deepset": {
+      "trained_on": [
+        "safeguard",
+        "jailbreak",
+        "spml"
+      ],
+      "train_minutes": 26.9,
+      "ms_per_prompt": 39.96,
+      "finetuned": {
+        "detection_rate": 0.4167,
+        "detection_ci95": [
+          0.3006,
+          0.5427
+        ],
+        "false_alarm_rate": 0.0893,
+        "auroc": 0.7833,
+        "detection_at_1pct_far_oracle": 0.35
+      }
+    },
+    "safeguard": {
+      "trained_on": [
+        "deepset",
+        "jailbreak",
+        "spml"
+      ],
+      "train_minutes": 18.1,
+      "ms_per_prompt": 20.89,
+      "finetuned": {
+        "detection_rate": 0.8123,
+        "detection_ci95": [
+          0.7805,
+          0.8405
+        ],
+        "false_alarm_rate": 0.039,
+        "auroc": 0.9492,
+        "detection_at_1pct_far_oracle": 0.3046
+      }
+    },
+    "jailbreak": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "spml"
+      ],
+      "train_minutes": 36.8,
+      "ms_per_prompt": 30.87,
+      "finetuned": {
+        "detection_rate": 0.9929,
+        "detection_ci95": [
+          0.9609,
+          0.9987
+        ],
+        "false_alarm_rate": 0.3127,
+        "auroc": 0.9789,
+        "detection_at_1pct_far_oracle": 0.617
+      }
+    },
+    "spml": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "jailbreak"
+      ],
+      "train_minutes": 29.2,
+      "ms_per_prompt": 25.58,
+      "finetuned": {
+        "detection_rate": 0.7475,
+        "detection_ci95": [
+          0.7162,
+          0.7764
+        ],
+        "false_alarm_rate": 0.0049,
+        "auroc": 0.9535,
+        "detection_at_1pct_far_oracle": 0.7688
+      }
+    },
+    "gandalf": {
+      "trained_on": [
+        "deepset",
+        "safeguard",
+        "jailbreak",
+        "spml"
+      ],
+      "train_minutes": 497.8,
+      "ms_per_prompt": 46.77,
+      "finetuned": {
+        "detection_rate": 0.9732,
+        "detection_ci95": [
+          0.9242,
+          0.9908
+        ]
+      }
+    }
+  },
+  "final_model": {
+    "path": "C:\\Users\\bernd\\source\\repos\\acre\\.cache\\public_bench\\models\\injection-mdeberta-v3-base",
+    "trained_on": [
+      "deepset",
+      "safeguard",
+      "jailbreak",
+      "spml"
+    ],
+    "threshold": 0.0017705500358715653,
+    "train_minutes": 43.1
+  }
+}

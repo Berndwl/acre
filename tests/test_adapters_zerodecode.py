@@ -232,3 +232,66 @@ def test_permutation_invariance_100_percent():
     # Re-evaluate with exact same node logits mapped by token identity
     # Since Trie structure is canonical DFS, candidate A's intrinsic branch probabilities remain identical
     assert score_a_1 is not None
+
+
+def _letter_route(evaluator, letter_logprobs, other_logprob, ids):
+    """Single-token candidates over a toy vocabulary: one token per candidate, a terminal, and 'other'."""
+    k = len(ids)
+    evaluator.terminal_token_id = k
+    candidates = [ZeroDecodeCandidate(candidate_id=cid, payload={"name": cid}, tokens=[i]) for i, cid in enumerate(ids)]
+    root = np.array(list(letter_logprobs) + [-30.0, other_logprob])
+    leaf = np.full(k + 2, -30.0)
+    leaf[k] = 0.0
+    trie, _, _ = evaluator.prepare_trie("route", candidates)
+    return evaluator.evaluate_logits("route", candidates, root, [leaf] * trie.active_batch_size_m)
+
+
+def test_no_fit_decline_on_low_candidate_mass():
+    """A request that fits no tool puts little mass on any candidate; renormalising hides that unless
+    min_candidate_mass is set."""
+    lps = [math.log(0.049), math.log(0.001)]
+    other = math.log(0.95)
+
+    plain = _letter_route(ZeroDecodeASTEvaluator(), lps, other, ["weather", "stocks"])
+    assert plain.policy_action == VisualPolicyAction.EXECUTE
+    assert plain.candidate_mass == pytest.approx(0.05, abs=1e-6)
+    assert plain.declined is False
+
+    guarded = _letter_route(ZeroDecodeASTEvaluator(min_candidate_mass=0.2), lps, other, ["weather", "stocks"])
+    assert guarded.declined is True
+    assert guarded.policy_action == VisualPolicyAction.ESCALATE
+    assert guarded.diagnostic_state == ZeroDecodeDiagnosticState.NO_FIT_ESCALATE
+
+    confident = _letter_route(ZeroDecodeASTEvaluator(min_candidate_mass=0.2), [math.log(0.97), math.log(0.02)], math.log(0.01), ["weather", "stocks"])
+    assert confident.declined is False
+    assert confident.policy_action == VisualPolicyAction.EXECUTE
+
+
+def test_no_fit_decline_when_abstain_candidate_wins():
+    evaluator = ZeroDecodeASTEvaluator(abstain_candidate_id="__none__")
+    res = _letter_route(evaluator, [math.log(0.1), math.log(0.85)], math.log(0.05), ["weather", "__none__"])
+    assert res.declined is True
+    assert res.diagnostic_state == ZeroDecodeDiagnosticState.NO_FIT_ESCALATE
+    assert res.candidate_mass == pytest.approx(0.1, abs=1e-6)  # the abstain option is not a real candidate
+
+    picked = _letter_route(evaluator, [math.log(0.9), math.log(0.05)], math.log(0.05), ["weather", "__none__"])
+    assert picked.declined is False
+    assert picked.selected_candidate_id == "weather"
+
+
+def test_candidate_mass_includes_token_healed_shared_prefix():
+    """With one candidate, token healing moves all of it into the prompt; its probability has to
+    come in through shared_prefix_logprob or the mass check declines every single-tool request."""
+    evaluator = ZeroDecodeASTEvaluator(min_candidate_mass=0.2)
+    evaluator.terminal_token_id = 1
+    candidates = [ZeroDecodeCandidate(candidate_id="weather", payload={"name": "weather"}, tokens=[0])]
+    after_letter = np.array([-30.0, 0.0, -30.0])  # next token is the terminal
+    trie, _, _ = evaluator.prepare_trie("route", candidates)
+    nodes = [after_letter] * trie.active_batch_size_m
+
+    fits = evaluator.evaluate_logits("route", candidates, after_letter, nodes, shared_prefix_logprob=math.log(0.98))
+    assert fits.candidate_mass == pytest.approx(0.98, abs=1e-6)
+    assert fits.declined is False
+
+    no_fit = evaluator.evaluate_logits("route", candidates, after_letter, nodes, shared_prefix_logprob=math.log(0.01))
+    assert no_fit.declined is True

@@ -15,6 +15,7 @@ from src.acre.adapters.matryoshka.contracts import (
     MatryoshkaCalibrationReport,
 )
 from src.acre.adapters.matryoshka.whitening import MatryoshkaWhitener
+from src.acre.adapters.matryoshka.injection import InjectionProbe, InjectionVerdict, TransformerInjectionDetector
 from src.acre.adapters.matryoshka.estimator import (
     extract_subspace_energy_spectrum,
     MatryoshkaConformalEstimator,
@@ -30,4 +31,7 @@ __all__ = [
     "MatryoshkaWhitener",
     "extract_subspace_energy_spectrum",
     "MatryoshkaConformalEstimator",
+    "InjectionProbe",
+    "InjectionVerdict",
+    "TransformerInjectionDetector",
 ]

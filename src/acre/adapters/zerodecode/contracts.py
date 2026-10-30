@@ -20,6 +20,7 @@ class ZeroDecodeDiagnosticState(str, Enum):
     SINGLETON_EXECUTE = "SINGLETON_EXECUTE"      # Exactly 1 candidate in prediction set -> EXECUTE
     AMBIGUOUS_CLARIFY = "AMBIGUOUS_CLARIFY"      # Multiple candidates plausible -> CLARIFY
     OOD_ESCALATE = "OOD_ESCALATE"                # Prediction set empty or top prob below confidence floor -> ESCALATE
+    NO_FIT_ESCALATE = "NO_FIT_ESCALATE"          # No candidate fits: abstain candidate won or candidate mass too low -> ESCALATE
 
 
 @dataclass
@@ -81,6 +82,11 @@ class ZeroDecodeInferenceResult:
     compression_ratio: float                     # Fraction of tokens saved (1 - M / naive_total)
     latency_ms: float = 0.0
     explanation: str = ""
+    candidate_mass: float = 1.0                  # P(any real candidate | x) before renormalising over candidates
+
+    @property
+    def declined(self) -> bool:
+        return self.diagnostic_state == ZeroDecodeDiagnosticState.NO_FIT_ESCALATE
 
     @property
     def is_singleton(self) -> bool:
@@ -102,5 +108,7 @@ class ZeroDecodeInferenceResult:
             "compression_ratio": round(float(self.compression_ratio), 4),
             "latency_ms": round(float(self.latency_ms), 4),
             "explanation": self.explanation,
+            "candidate_mass": round(float(self.candidate_mass), 4),
+            "declined": self.declined,
             "candidate_scores": {k: v.to_dict() for k, v in self.scores.items()},
         }

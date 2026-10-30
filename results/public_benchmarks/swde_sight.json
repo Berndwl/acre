@@ -1,0 +1,158 @@
+{
+  "benchmark": "swde_sight",
+  "run_at": "2026-10-29T17:18:48",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "dataset": "SWDE raw HTML (mirror abdo-Mansour/SWDE), verticals: nbaplayer, camera",
+  "protocol": "10 random pages per site, all sites, zero-shot (no site-specific training), rendered offline 1280px, first 600 text elements per page, seed 13",
+  "n_pages": 200,
+  "llm_reference_model": "Qwen3-8B UD-Q4_K_XL (llama.cpp, thinking off)",
+  "systems": {
+    "sight": {
+      "overall_field_accuracy": 0.2114,
+      "ci95": [
+        0.1828,
+        0.2432
+      ],
+      "executed_share": 0.0443,
+      "accuracy_when_executed": 0.9355,
+      "median_ms_per_page": 1650.0,
+      "by_field": {
+        "camera.manufacturer": {
+          "accuracy": 0.15,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "camera.price": {
+          "accuracy": 0.59,
+          "n": 100,
+          "executed_share": 0.31
+        },
+        "camera.product_title": {
+          "accuracy": 0.02,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.height": {
+          "accuracy": 0.32,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.name": {
+          "accuracy": 0.03,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.team": {
+          "accuracy": 0.05,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.weight": {
+          "accuracy": 0.32,
+          "n": 100,
+          "executed_share": 0.0
+        }
+      }
+    },
+    "sight_text_only": {
+      "overall_field_accuracy": 0.0671,
+      "ci95": [
+        0.0509,
+        0.0881
+      ],
+      "executed_share": 0.0,
+      "accuracy_when_executed": 0.0,
+      "median_ms_per_page": 919.4,
+      "by_field": {
+        "camera.manufacturer": {
+          "accuracy": 0.0,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "camera.price": {
+          "accuracy": 0.24,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "camera.product_title": {
+          "accuracy": 0.0,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.height": {
+          "accuracy": 0.15,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.name": {
+          "accuracy": 0.04,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.team": {
+          "accuracy": 0.0,
+          "n": 100,
+          "executed_share": 0.0
+        },
+        "nbaplayer.weight": {
+          "accuracy": 0.04,
+          "n": 100,
+          "executed_share": 0.0
+        }
+      }
+    },
+    "llm_page_text": {
+      "overall_field_accuracy": 0.8857,
+      "ci95": [
+        0.86,
+        0.9072
+      ],
+      "executed_share": 0.96,
+      "accuracy_when_executed": 0.9226,
+      "median_ms_per_page": 3099.8,
+      "by_field": {
+        "camera.manufacturer": {
+          "accuracy": 0.89,
+          "n": 100,
+          "executed_share": 1.0
+        },
+        "camera.price": {
+          "accuracy": 1.0,
+          "n": 100,
+          "executed_share": 1.0
+        },
+        "camera.product_title": {
+          "accuracy": 0.95,
+          "n": 100,
+          "executed_share": 1.0
+        },
+        "nbaplayer.height": {
+          "accuracy": 0.8,
+          "n": 100,
+          "executed_share": 0.93
+        },
+        "nbaplayer.name": {
+          "accuracy": 0.93,
+          "n": 100,
+          "executed_share": 0.93
+        },
+        "nbaplayer.team": {
+          "accuracy": 0.82,
+          "n": 100,
+          "executed_share": 0.93
+        },
+        "nbaplayer.weight": {
+          "accuracy": 0.81,
+          "n": 100,
+          "executed_share": 0.93
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haillo Recall — Correct it once. It remembers.</title>
+<meta name="description" content="Every correction a user makes takes effect on the next document, without retraining and without forgetting anything else.">
+<meta property="og:title" content="Haillo Recall — Correct it once. It remembers.">
+<meta property="og:description" content="Every correction a user makes takes effect on the next document, without retraining and without forgetting anything else.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haillo.com/products/recall/">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://haillo.com/products/recall/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=db84b000">
+<link rel="stylesheet" href="/assets/demos.css?v=db84b000">
+</head>
+<body>
+<header class="site-header"><nav class="nav" aria-label="Main">
+  <a class="brand" href="/" aria-label="Haillo home"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18.3" cy="5.7" r="2.4" fill="#f2a93b"/></svg><span class="wordmark">Haillo</span></a>
+  <a class="link " href="/products/">Products</a>
+  <a class="link hide-sm" href="/products/canvas/">Canvas</a>
+  <a class="link hide-sm" href="/products/sight/">Sight</a>
+  <a class="cta" href="mailto:hello@haillo.com">Talk to us</a>
+</nav></header>
+<main>
+
+<section class="p-hero"><div class="wrap">
+  <div class="crumbs"><a href="/products/">Products</a><span>/</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><circle cx="12" cy="12" r="2.2"/></svg><span>Haillo Recall</span></div>
+  <h1 class="display">AI that learns from every correction, instantly.</h1>
+  <p class="lead">When a user fixes a mistake today, most AI makes the same mistake tomorrow. Recall stores each correction as a small memory that works right away, only for that supplier or customer. There&#x27;s no retraining, and nothing it already knew gets lost.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="#demo">Try the demo</a><a class="btn btn-ghost" href="mailto:hello@haillo.com?subject=Haillo%20Recall">Talk to us</a></div>
+</div></section>
+
+<section id="demo" style="scroll-margin-top:90px"><div class="wrap">
+  <div data-demo="recall"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Correct it once. It remembers.</h2></div>
+  <div class="pairs"><div class="ph"><span>Without it</span><span>With Haillo Recall</span></div><div class="pr"><span>The same mistake on the same supplier, every month</span><span>Corrections apply to the very next document</span></div><div class="pr"><span>Retraining takes weeks and needs ML engineers</span><span>No retraining: each correction is stored, scoped per supplier or customer</span></div><div class="pr"><span>Retrained models can forget earlier customers</span><span>Updates are kept apart from existing knowledge by construction</span></div><div class="pr"><span>One sloppy correction can poison the model</span><span>A gate rejects suspicious or contradictory corrections</span></div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">How Recall works</h2></div>
+  <ol class="flow"><li><h3>Correct</h3><p>A user fixes a field in the screen they already use. There&#x27;s no separate labelling tool.</p></li><li><h3>Store</h3><p>The correction becomes a compact memory, scoped to the right supplier, customer or tenant.</p></li><li><h3>Apply</h3><p>Matching documents use it immediately. Everything else behaves exactly as before.</p></li></ol>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Where teams use it</h2></div>
+  <dl class="uses"><div><dt>Invoices &amp; receipts</dt><dd>Every supplier has its quirks. Teach each one once and stop fixing it every month.</dd></div><div><dt>Contract data entry</dt><dd>Clause and party fields that people correct once stay correct.</dd></div><div><dt>Support triage</dt><dd>Re-routed tickets teach the router where similar tickets belong.</dd></div><div><dt>Product data</dt><dd>Supplier-specific field mappings for your catalogue, learned from your team&#x27;s fixes.</dd></div></dl>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">In numbers</h2></div>
+  <table class="dtable"><tbody><tr><td class="big"><span class="to">33% → 67%</span></td><td>documents fully correct after a handful of corrections</td></tr><tr><td class="big"><span class="to">49% → 82%</span></td><td>exact field match</td></tr><tr><td class="big"><span class="to">0</span></td><td>retraining runs needed</td></tr></tbody></table><p class="footnote">Lab results from Haillo&#x27;s internal research tracks (October 2026), measured on small test sets. They are not independent benchmarks, and results on your data will differ. We are happy to measure them with you in a pilot.</p>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><h2 class="h2">Call it from Python or HTTP</h2>
+    <p class="lead" style="margin-top:20px">It runs on your own server. Under the hood: Memory adapter · H2 gated null-space memory.</p></div>
+  <div class="codeblock"><div class="cb-head"><span>example.py</span><span>API preview</span></div><pre><code><span class="k">from</span> haillo <span class="k">import</span> Recall
+
+memory = Recall(tenant=<span class="s">&quot;acme&quot;</span>)
+
+fields = memory.extract(invoice)            <span class="c"># uses everything learned so far</span>
+memory.correct(invoice, field=<span class="s">&quot;invoice_date&quot;</span>, value=<span class="s">&quot;12-10-2026&quot;</span>,
+               scope={<span class="s">&quot;supplier&quot;</span>: <span class="s">&quot;Northwind&quot;</span>})
+
+memory.extract(next_invoice)[<span class="s">&quot;invoice_date&quot;</span>]  <span class="c"># right the first time</span></code></pre></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h2">Questions</h2></div>
+  <div class="faq"><details><summary>How fast does a correction take effect?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Immediately. The next matching document already uses it.</p></details><details><summary>What if someone enters a wrong correction?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>Each correction passes a statistical gate first. Corrections that contradict a lot of earlier evidence are held back for review instead of being applied blindly.</p></details><details><summary>Do we need to retrain our model?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. Recall sits on top of your existing (frozen) model and adds memory alongside it.</p></details><details><summary>Is customer A&#x27;s data used for customer B?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>No. Memories are scoped per tenant, and within a tenant per supplier or customer if you want.</p></details></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 class="h3">Works well with</h2></div>
+  <div class="rows"><a class="row" href="/products/sight/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="7" y="8" width="4" height="3" rx=".5"/><rect x="7" y="13" width="10" height="3" rx=".5"/><path d="M11 9.5h3"/></svg><h3>Sight</h3><p>Web agents that read structure, not pixels.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/firewall/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M12 8l3.5 3.5L12 15l-3.5-3.5z"/></svg><h3>Firewall</h3><p>Knows when your sources disagree.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/ask/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10.2 9.5a2 2 0 1 1 2.6 1.9c-.5.2-.8.6-.8 1.1v.5"/><circle cx="12" cy="15.6" r=".6" fill="currentColor"/></svg><h3>Ask</h3><p>Asks one good question instead of guessing.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="row" href="/products/sentinel/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg><h3>Sentinel</h3><p>Notices when the world changes.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+</div></section>
+
+<section class="cta-band"><div class="wrap inner">
+  <h2 class="h2">Try Haillo Recall on your own data.</h2>
+  <div><p class="lead">A pilot takes two weeks. We run Haillo on your documents or pages and measure the results with you, so you know what it does before you commit.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="mailto:hello@haillo.com?subject=Pilot">Start a pilot</a><a class="btn btn-ghost" href="/products/">See all products</a></div></div>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><a href="/" style="display:inline-flex;gap:8px;align-items:center;color:var(--text)"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18.3" cy="5.7" r="2.4" fill="#f2a93b"/></svg><span class="wordmark">Haillo</span></a>
+      <p style="margin:14px 0 0;max-width:34ch">AI building blocks that say when they're unsure. Built to run on your own hardware.</p></div>
+    <div><h2>Products</h2><ul><li><a href="/products/sight/">Sight</a></li><li><a href="/products/firewall/">Firewall</a></li><li><a href="/products/recall/">Recall</a></li><li><a href="/products/canvas/">Canvas</a></li></ul></div>
+    <div><h2>Building blocks</h2><ul><li><a href="/products/ask/">Ask</a></li><li><a href="/products/sentinel/">Sentinel</a></li><li><a href="/products/gauge/">Gauge</a></li><li><a href="/products/route/">Route</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="/products/">All products</a></li><li><a href="mailto:hello@haillo.com">Contact</a></li><li><a href="mailto:hello@haillo.com?subject=Pilot">Start a pilot</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Haillo</span><span>Built on ACRE, our reasoning engine</span></div>
+</div></footer>
+<script src="/assets/demos.js?v=db84b000" defer></script>
+</body>
+</html>

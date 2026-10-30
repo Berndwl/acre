@@ -1,0 +1,259 @@
+{
+  "benchmark": "fever_firewall",
+  "run_at": "2026-10-29T15:17:07",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_device": "NVIDIA RTX 2000 Ada Generation Laptop GPU",
+    "git_commit": "6904f749"
+  },
+  "dataset": "copenlu/fever_gold_evidence (validation)",
+  "protocol": "stratified, 300 test claims per label, 100 per label held out for calibration, seed 13",
+  "label_mapping": {
+    "TRUE": "SUPPORTS",
+    "FALSE": "REFUTES",
+    "UNKNOWN": "NOT ENOUGH INFO",
+    "CONFLICT": "NOT ENOUGH INFO"
+  },
+  "systems": {
+    "majority": {
+      "n": 900,
+      "accuracy": 0.3333,
+      "accuracy_ci95": [
+        0.3033,
+        0.3648
+      ],
+      "macro_f1": 0.1667,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "REFUTES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "predicted_distribution": {
+        "SUPPORTS": 900
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.6667,
+          "80%": 0.6583,
+          "60%": 0.6685,
+          "40%": 0.675,
+          "20%": 0.7222
+        },
+        "aurc": 0.6646
+      },
+      "ms_per_claim": 0.0,
+      "note": "Constant prediction; the floor any system must beat."
+    },
+    "nli_deberta_small": {
+      "n": 900,
+      "accuracy": 0.6278,
+      "accuracy_ci95": [
+        0.5957,
+        0.6588
+      ],
+      "macro_f1": 0.621,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.89,
+          "recall": 0.5933,
+          "f1": 0.712
+        },
+        "REFUTES": {
+          "precision": 0.5841,
+          "recall": 0.88,
+          "f1": 0.7021
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.496,
+          "recall": 0.41,
+          "f1": 0.4489
+        }
+      },
+      "predicted_distribution": {
+        "NOT ENOUGH INFO": 248,
+        "REFUTES": 452,
+        "SUPPORTS": 200
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.3722,
+          "80%": 0.325,
+          "60%": 0.2833,
+          "40%": 0.275,
+          "20%": 0.2222
+        },
+        "aurc": 0.274
+      },
+      "ms_per_claim": 28.781,
+      "note": "Off-the-shelf 3-way NLI cross-encoder (MNLI/SNLI trained), no FEVER tuning."
+    },
+    "firewall_api_mode": {
+      "n": 900,
+      "accuracy": 0.3667,
+      "accuracy_ci95": [
+        0.3358,
+        0.3987
+      ],
+      "macro_f1": 0.2571,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.4622,
+          "recall": 0.1833,
+          "f1": 0.2625
+        },
+        "REFUTES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.3521,
+          "recall": 0.9167,
+          "f1": 0.5088
+        }
+      },
+      "predicted_distribution": {
+        "NOT ENOUGH INFO": 781,
+        "SUPPORTS": 119
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.6333,
+          "80%": 0.6528,
+          "60%": 0.6481,
+          "40%": 0.6611,
+          "20%": 0.6833
+        },
+        "aurc": 0.6641
+      },
+      "ms_per_claim": 0.27,
+      "note": "Belnap adapter with the token-hashed fallback encoder that src/acre/reference_app/sota_api.py forces today.",
+      "belnap_states": {
+        "UNKNOWN": 778,
+        "TRUE": 119,
+        "CONFLICT": 3
+      }
+    },
+    "firewall_gemma": {
+      "n": 900,
+      "accuracy": 0.2611,
+      "accuracy_ci95": [
+        0.2335,
+        0.2908
+      ],
+      "macro_f1": 0.1477,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.2967,
+          "recall": 0.7733,
+          "f1": 0.4288
+        },
+        "REFUTES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.0254,
+          "recall": 0.01,
+          "f1": 0.0144
+        }
+      },
+      "predicted_distribution": {
+        "SUPPORTS": 782,
+        "NOT ENOUGH INFO": 118
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.7389,
+          "80%": 0.7611,
+          "60%": 0.787,
+          "40%": 0.825,
+          "20%": 0.8889
+        },
+        "aurc": 0.8289
+      },
+      "ms_per_claim": 292.251,
+      "note": "Belnap adapter on EmbeddingGemma 2 (256d), default untrained projector weights.",
+      "belnap_states": {
+        "TRUE": 782,
+        "CONFLICT": 118
+      }
+    },
+    "firewall_gemma_cal": {
+      "n": 900,
+      "accuracy": 0.2611,
+      "accuracy_ci95": [
+        0.2335,
+        0.2908
+      ],
+      "macro_f1": 0.1477,
+      "per_label": {
+        "SUPPORTS": {
+          "precision": 0.2967,
+          "recall": 0.7733,
+          "f1": 0.4288
+        },
+        "REFUTES": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "NOT ENOUGH INFO": {
+          "precision": 0.0254,
+          "recall": 0.01,
+          "f1": 0.0144
+        }
+      },
+      "predicted_distribution": {
+        "SUPPORTS": 782,
+        "NOT ENOUGH INFO": 118
+      },
+      "selective": {
+        "risk_at_coverage": {
+          "100%": 0.7389,
+          "80%": 0.7153,
+          "60%": 0.7259,
+          "40%": 0.7611,
+          "20%": 0.8611
+        },
+        "aurc": 0.7905
+      },
+      "ms_per_claim": 193.444,
+      "note": "As above after projector.calibrate() on 300 disjoint FEVER claims (temperatures, noise floor, conformal q_hat).",
+      "belnap_states": {
+        "TRUE": 782,
+        "CONFLICT": 118
+      },
+      "calibration_report": {
+        "alpha": 0.1,
+        "q_hat": 0.8695,
+        "tau_pos_before": 0.3422,
+        "tau_neg_before": 0.3422,
+        "eta_0_before": 0.06,
+        "tau_pos_after": 0.6941,
+        "tau_neg_after": 0.6941,
+        "eta_0_after": 0.08,
+        "brier_score_before": 0.9176,
+        "brier_score_after": 0.8097,
+        "empirical_coverage": 0.9067,
+        "average_set_size": 3.64,
+        "num_calibration_samples": 300
+      }
+    }
+  }
+}
