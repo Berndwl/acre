@@ -1,0 +1,621 @@
+{
+  "train_screens": 3006,
+  "test_screens": 612,
+  "holdout_theme": null,
+  "train_themes": {
+    "random": 3006
+  },
+  "test_themes": {
+    "legacy": 307,
+    "modern": 95,
+    "dense": 210
+  },
+  "segments": {
+    "accuracy": 0.934,
+    "n": 7511,
+    "per_role": {
+      "alert": {
+        "support": 276,
+        "precision": 1.0,
+        "recall": 0.6413
+      },
+      "button": {
+        "support": 438,
+        "precision": 0.93,
+        "recall": 0.9703
+      },
+      "cell": {
+        "support": 297,
+        "precision": 0.9345,
+        "recall": 0.8653
+      },
+      "cell_link": {
+        "support": 150,
+        "precision": 1.0,
+        "recall": 0.98
+      },
+      "header": {
+        "support": 110,
+        "precision": 1.0,
+        "recall": 0.1273
+      },
+      "input_value": {
+        "support": 535,
+        "precision": 0.9922,
+        "recall": 0.9477
+      },
+      "label": {
+        "support": 1304,
+        "precision": 0.9095,
+        "recall": 0.9479
+      },
+      "link": {
+        "support": 480,
+        "precision": 0.9714,
+        "recall": 0.9896
+      },
+      "nav_link": {
+        "support": 2337,
+        "precision": 0.9817,
+        "recall": 0.9653
+      },
+      "text": {
+        "support": 426,
+        "precision": 0.7055,
+        "recall": 0.8662
+      },
+      "title": {
+        "support": 582,
+        "precision": 0.8818,
+        "recall": 1.0
+      },
+      "value": {
+        "support": 576,
+        "precision": 0.9484,
+        "recall": 0.9896
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "nav_link",
+        "predicted": "text",
+        "count": 68
+      },
+      {
+        "true": "alert",
+        "predicted": "label",
+        "count": 58
+      },
+      {
+        "true": "label",
+        "predicted": "nav_link",
+        "count": 41
+      },
+      {
+        "true": "alert",
+        "predicted": "title",
+        "count": 36
+      },
+      {
+        "true": "text",
+        "predicted": "title",
+        "count": 30
+      },
+      {
+        "true": "header",
+        "predicted": "button",
+        "count": 29
+      },
+      {
+        "true": "label",
+        "predicted": "text",
+        "count": 27
+      },
+      {
+        "true": "header",
+        "predicted": "label",
+        "count": 26
+      },
+      {
+        "true": "input_value",
+        "predicted": "text",
+        "count": 20
+      },
+      {
+        "true": "cell",
+        "predicted": "text",
+        "count": 19
+      },
+      {
+        "true": "header",
+        "predicted": "cell",
+        "count": 18
+      },
+      {
+        "true": "header",
+        "predicted": "value",
+        "count": 18
+      }
+    ]
+  },
+  "boxes": {
+    "accuracy": 0.8677,
+    "n": 1353,
+    "per_role": {
+      "button": {
+        "support": 455,
+        "precision": 0.9517,
+        "recall": 0.9099
+      },
+      "input": {
+        "support": 721,
+        "precision": 0.9966,
+        "recall": 0.8183
+      },
+      "none": {
+        "support": 60,
+        "precision": 0.58,
+        "recall": 0.9667
+      },
+      "select": {
+        "support": 117,
+        "precision": 0.4956,
+        "recall": 0.9573
+      }
+    },
+    "top_confusions": [
+      {
+        "true": "input",
+        "predicted": "select",
+        "count": 114
+      },
+      {
+        "true": "button",
+        "predicted": "none",
+        "count": 41
+      },
+      {
+        "true": "input",
+        "predicted": "button",
+        "count": 17
+      },
+      {
+        "true": "select",
+        "predicted": "button",
+        "count": 4
+      },
+      {
+        "true": "none",
+        "predicted": "input",
+        "count": 2
+      },
+      {
+        "true": "select",
+        "predicted": "none",
+        "count": 1
+      }
+    ]
+  },
+  "detection_recall": {
+    "alert": {
+      "found": 276,
+      "total": 319,
+      "recall": 0.8652
+    },
+    "box:button": {
+      "found": 455,
+      "total": 467,
+      "recall": 0.9743
+    },
+    "box:input": {
+      "found": 721,
+      "total": 774,
+      "recall": 0.9315
+    },
+    "box:select": {
+      "found": 117,
+      "total": 118,
+      "recall": 0.9915
+    },
+    "button": {
+      "found": 437,
+      "total": 467,
+      "recall": 0.9358
+    },
+    "cell": {
+      "found": 297,
+      "total": 309,
+      "recall": 0.9612
+    },
+    "cell_link": {
+      "found": 150,
+      "total": 172,
+      "recall": 0.8721
+    },
+    "header": {
+      "found": 110,
+      "total": 123,
+      "recall": 0.8943
+    },
+    "label": {
+      "found": 1304,
+      "total": 1475,
+      "recall": 0.8841
+    },
+    "link": {
+      "found": 477,
+      "total": 523,
+      "recall": 0.912
+    },
+    "nav_link": {
+      "found": 2338,
+      "total": 2545,
+      "recall": 0.9187
+    },
+    "text": {
+      "found": 358,
+      "total": 401,
+      "recall": 0.8928
+    },
+    "title": {
+      "found": 582,
+      "total": 612,
+      "recall": 0.951
+    },
+    "value": {
+      "found": 576,
+      "total": 583,
+      "recall": 0.988
+    }
+  },
+  "segments_by_test_theme": {
+    "dense": {
+      "accuracy": 0.8761,
+      "n": 2648,
+      "per_role": {
+        "alert": {
+          "support": 106,
+          "precision": 1.0,
+          "recall": 0.1038
+        },
+        "button": {
+          "support": 157,
+          "precision": 1.0,
+          "recall": 0.9236
+        },
+        "cell": {
+          "support": 101,
+          "precision": 0.9423,
+          "recall": 0.9703
+        },
+        "cell_link": {
+          "support": 56,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "header": {
+          "support": 45,
+          "precision": null,
+          "recall": 0.0
+        },
+        "input_value": {
+          "support": 166,
+          "precision": 1.0,
+          "recall": 0.8494
+        },
+        "label": {
+          "support": 469,
+          "precision": 0.797,
+          "recall": 0.9041
+        },
+        "link": {
+          "support": 169,
+          "precision": 0.988,
+          "recall": 0.9704
+        },
+        "nav_link": {
+          "support": 908,
+          "precision": 0.9741,
+          "recall": 0.913
+        },
+        "text": {
+          "support": 60,
+          "precision": 0.2622,
+          "recall": 0.7167
+        },
+        "title": {
+          "support": 209,
+          "precision": 0.8101,
+          "recall": 1.0
+        },
+        "value": {
+          "support": 202,
+          "precision": 0.9091,
+          "recall": 0.9901
+        }
+      },
+      "top_confusions": [
+        {
+          "true": "nav_link",
+          "predicted": "text",
+          "count": 66
+        },
+        {
+          "true": "alert",
+          "predicted": "label",
+          "count": 58
+        },
+        {
+          "true": "alert",
+          "predicted": "title",
+          "count": 36
+        },
+        {
+          "true": "label",
+          "predicted": "text",
+          "count": 23
+        },
+        {
+          "true": "label",
+          "predicted": "nav_link",
+          "count": 22
+        },
+        {
+          "true": "input_value",
+          "predicted": "text",
+          "count": 20
+        },
+        {
+          "true": "header",
+          "predicted": "label",
+          "count": 19
+        },
+        {
+          "true": "header",
+          "predicted": "value",
+          "count": 18
+        },
+        {
+          "true": "text",
+          "predicted": "label",
+          "count": 14
+        },
+        {
+          "true": "button",
+          "predicted": "text",
+          "count": 10
+        },
+        {
+          "true": "nav_link",
+          "predicted": "label",
+          "count": 10
+        },
+        {
+          "true": "header",
+          "predicted": "cell",
+          "count": 6
+        }
+      ]
+    },
+    "legacy": {
+      "accuracy": 0.9602,
+      "n": 3773,
+      "per_role": {
+        "alert": {
+          "support": 128,
+          "precision": 1.0,
+          "recall": 0.9688
+        },
+        "button": {
+          "support": 205,
+          "precision": 0.8644,
+          "recall": 0.9951
+        },
+        "cell": {
+          "support": 140,
+          "precision": 1.0,
+          "recall": 0.7357
+        },
+        "cell_link": {
+          "support": 66,
+          "precision": 1.0,
+          "recall": 0.9545
+        },
+        "header": {
+          "support": 47,
+          "precision": 1.0,
+          "recall": 0.2979
+        },
+        "input_value": {
+          "support": 285,
+          "precision": 0.986,
+          "recall": 0.9895
+        },
+        "label": {
+          "support": 627,
+          "precision": 0.9853,
+          "recall": 0.9633
+        },
+        "link": {
+          "support": 226,
+          "precision": 0.9496,
+          "recall": 1.0
+        },
+        "nav_link": {
+          "support": 1144,
+          "precision": 0.9828,
+          "recall": 0.9983
+        },
+        "text": {
+          "support": 345,
+          "precision": 0.9024,
+          "recall": 0.8841
+        },
+        "title": {
+          "support": 278,
+          "precision": 0.9055,
+          "recall": 1.0
+        },
+        "value": {
+          "support": 282,
+          "precision": 0.9619,
+          "recall": 0.9858
+        }
+      },
+      "top_confusions": [
+        {
+          "true": "header",
+          "predicted": "button",
+          "count": 29
+        },
+        {
+          "true": "text",
+          "predicted": "title",
+          "count": 29
+        },
+        {
+          "true": "cell",
+          "predicted": "text",
+          "count": 19
+        },
+        {
+          "true": "label",
+          "predicted": "nav_link",
+          "count": 19
+        },
+        {
+          "true": "cell",
+          "predicted": "value",
+          "count": 11
+        },
+        {
+          "true": "text",
+          "predicted": "link",
+          "count": 9
+        },
+        {
+          "true": "cell",
+          "predicted": "label",
+          "count": 7
+        },
+        {
+          "true": "label",
+          "predicted": "text",
+          "count": 4
+        },
+        {
+          "true": "value",
+          "predicted": "text",
+          "count": 3
+        },
+        {
+          "true": "input_value",
+          "predicted": "button",
+          "count": 3
+        },
+        {
+          "true": "nav_link",
+          "predicted": "text",
+          "count": 2
+        },
+        {
+          "true": "cell_link",
+          "predicted": "text",
+          "count": 2
+        }
+      ]
+    },
+    "modern": {
+      "accuracy": 0.9835,
+      "n": 1090,
+      "per_role": {
+        "alert": {
+          "support": 42,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "button": {
+          "support": 76,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "cell": {
+          "support": 56,
+          "precision": 0.8235,
+          "recall": 1.0
+        },
+        "cell_link": {
+          "support": 28,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "header": {
+          "support": 18,
+          "precision": null,
+          "recall": 0.0
+        },
+        "input_value": {
+          "support": 84,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "label": {
+          "support": 208,
+          "precision": 0.972,
+          "recall": 1.0
+        },
+        "link": {
+          "support": 85,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "nav_link": {
+          "support": 285,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "text": {
+          "support": 21,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "title": {
+          "support": 95,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "value": {
+          "support": 92,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "top_confusions": [
+        {
+          "true": "header",
+          "predicted": "cell",
+          "count": 12
+        },
+        {
+          "true": "header",
+          "predicted": "label",
+          "count": 6
+        }
+      ]
+    }
+  },
+  "segment_label_counts_train": {
+    "nav_link": 12087,
+    "title": 3531,
+    "link": 2307,
+    "cell_link": 866,
+    "cell": 1506,
+    "header": 528,
+    "label": 6960,
+    "button": 2384,
+    "value": 2761,
+    "input_value": 2621,
+    "text": 1844,
+    "alert": 2034
+  }
+}

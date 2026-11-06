@@ -1,0 +1,90 @@
+{
+  "app": "Snipe-IT",
+  "start_paths": [
+    "/companies/create",
+    "/companies",
+    "/locations/create",
+    "/locations",
+    "/departments/create",
+    "/departments",
+    "/manufacturers/create",
+    "/manufacturers",
+    "/hardware/create",
+    "/hardware",
+    "/users/create",
+    "/users"
+  ],
+  "seconds": 3819,
+  "error": null,
+  "pages": 20,
+  "page_loads": 1643,
+  "experiments": 171,
+  "approvals_requested": 0,
+  "crawl_mutations": [],
+  "induced": [
+    {
+      "id": "dashboard.list",
+      "description": "List dashboard",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {},
+      "output_schema": {
+        "sample": {
+          "type": "string"
+        }
+      },
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/"
+          ],
+          "field_labels": {
+            "sample": "Sample"
+          }
+        }
+      }
+    },
+    {
+      "id": "dashboard.get",
+      "description": "Read one dashboard",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output_schema": {
+        "sample": {
+          "type": "string"
+        }
+      },
+      "authoritative_for": [
+        "dashboard.sample"
+      ],
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/hardware/{id}"
+          ],
+          "field_labels": {
+            "sample": "Sample"
+          }
+        }
+      }
+    }
+  ],
+  "replays": []
+}

@@ -1,0 +1,742 @@
+[
+  {
+    "id": "clienten.list",
+    "description": "List clienten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "naam": {
+        "type": "string"
+      },
+      "e_mail": {
+        "type": "string",
+        "format": "email"
+      },
+      "woonplaats": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/clients"
+        ],
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "woonplaats": "Woonplaats",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "clienten.get",
+    "description": "Read one clienten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "naam": {
+        "type": "string"
+      },
+      "e_mail": {
+        "type": "string",
+        "format": "email"
+      },
+      "woonplaats": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      }
+    },
+    "authoritative_for": [
+      "clienten.naam",
+      "clienten.e_mail",
+      "clienten.woonplaats",
+      "clienten.status"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/clients/{id}"
+        ],
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "woonplaats": "Woonplaats",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "leveranciers.list",
+    "description": "List leveranciers",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "naam": {
+        "type": "string"
+      },
+      "e_mail": {
+        "type": "string",
+        "format": "email"
+      },
+      "plaats": {
+        "type": "string"
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/suppliers"
+        ],
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "plaats": "Plaats"
+        }
+      }
+    }
+  },
+  {
+    "id": "leveranciers.get",
+    "description": "Read one leveranciers",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "naam": {
+        "type": "string"
+      },
+      "e_mail": {
+        "type": "string",
+        "format": "email"
+      },
+      "plaats": {
+        "type": "string"
+      }
+    },
+    "authoritative_for": [
+      "leveranciers.naam",
+      "leveranciers.e_mail",
+      "leveranciers.plaats"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/suppliers/{id}"
+        ],
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "plaats": "Plaats"
+        }
+      }
+    }
+  },
+  {
+    "id": "medewerkers.list",
+    "description": "List medewerkers",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "afdeling": {
+        "type": "string"
+      },
+      "startdatum": {
+        "type": "string",
+        "format": "date"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "LEFT"
+        ]
+      },
+      "support": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/employees"
+        ],
+        "field_labels": {
+          "afdeling": "Afdeling",
+          "startdatum": "Startdatum",
+          "status": "Status",
+          "support": "Support"
+        }
+      }
+    }
+  },
+  {
+    "id": "medewerkers.get",
+    "description": "Read one medewerkers",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "afdeling": {
+        "type": "string"
+      },
+      "startdatum": {
+        "type": "string",
+        "format": "date"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "LEFT"
+        ]
+      },
+      "support": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "authoritative_for": [
+      "medewerkers.afdeling",
+      "medewerkers.startdatum",
+      "medewerkers.status",
+      "medewerkers.support"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/employees/{id}"
+        ],
+        "field_labels": {
+          "afdeling": "Afdeling",
+          "startdatum": "Startdatum",
+          "status": "Status",
+          "support": "Support"
+        }
+      }
+    }
+  },
+  {
+    "id": "facturen.list",
+    "description": "List facturen",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "kenmerk": {
+        "type": "string"
+      },
+      "bedrag": {
+        "type": "number"
+      },
+      "vervaldatum": {
+        "type": "string",
+        "format": "date"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/invoices"
+        ],
+        "field_labels": {
+          "kenmerk": "Kenmerk",
+          "bedrag": "Bedrag",
+          "vervaldatum": "Vervaldatum",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "facturen.get",
+    "description": "Read one facturen",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "kenmerk": {
+        "type": "string"
+      },
+      "bedrag": {
+        "type": "number"
+      },
+      "vervaldatum": {
+        "type": "string",
+        "format": "date"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "authoritative_for": [
+      "facturen.kenmerk",
+      "facturen.bedrag",
+      "facturen.vervaldatum",
+      "facturen.status"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/invoices/{id}"
+        ],
+        "field_labels": {
+          "kenmerk": "Kenmerk",
+          "bedrag": "Bedrag",
+          "vervaldatum": "Vervaldatum",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "clienten.create",
+    "description": "Opslaan (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "naam": {
+          "type": "string"
+        },
+        "e_mail": {
+          "type": "string",
+          "format": "email"
+        },
+        "woonplaats": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "naam",
+        "e_mail"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "clienten.naam",
+        "equals": "$args.naam"
+      },
+      {
+        "path": "clienten.e_mail",
+        "equals": "$args.e_mail"
+      },
+      {
+        "path": "clienten.woonplaats",
+        "equals": "$args.woonplaats"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/new"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200",
+          "invalid-empty:/clients/new:400"
+        ],
+        "unverified_arguments": [],
+        "replay": {
+          "page": "/clients/new",
+          "form": "/clients/new#opslaan",
+          "fields": [
+            {
+              "name": "naam",
+              "label": "Naam",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "e_mail",
+              "label": "E-mail",
+              "type": "email",
+              "options": []
+            },
+            {
+              "name": "woonplaats",
+              "label": "Woonplaats",
+              "type": "text",
+              "options": []
+            }
+          ]
+        },
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "woonplaats": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "clienten.activeren",
+    "description": "Activeren (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "clienten.status",
+        "equals": "INACTIVE"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "clienten.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/{id}/activate"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200"
+        ],
+        "unverified_arguments": [],
+        "replay": {
+          "page": "/clients/{id}",
+          "form": "/clients/{id}#activeren",
+          "fields": []
+        },
+        "field_labels": {
+          "naam": "Naam",
+          "e_mail": "E-mail",
+          "woonplaats": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "medewerkers.create",
+    "description": "Opslaan (medewerkers)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "naam": {
+          "type": "string"
+        },
+        "startdatum": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "naam",
+        "startdatum"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "medewerkers.naam",
+        "equals": "$args.naam"
+      },
+      {
+        "path": "medewerkers.startdatum",
+        "equals": "$args.startdatum"
+      }
+    ],
+    "verification_capability": "medewerkers.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/employees/new"
+        ],
+        "evidence": [
+          "valid-1:/employees/{id}:200",
+          "valid-2:/employees/{id}:200",
+          "invalid-empty:/employees/new:400"
+        ],
+        "unverified_arguments": [
+          "afdeling"
+        ],
+        "replay": {
+          "page": "/employees/new",
+          "form": "/employees/new#opslaan",
+          "fields": [
+            {
+              "name": "naam",
+              "label": "Naam",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "afdeling",
+              "label": "Afdeling",
+              "type": "select",
+              "options": []
+            },
+            {
+              "name": "startdatum",
+              "label": "Startdatum",
+              "type": "date",
+              "options": []
+            }
+          ]
+        },
+        "field_labels": {
+          "afdeling": "Afdeling",
+          "startdatum": "Startdatum",
+          "status": "Status",
+          "support": "Support",
+          "naam": "Naam"
+        },
+        "list_route": "/employees",
+        "detail_route": "/employees/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "medewerkers.uit_dienst_melden",
+    "description": "Uit dienst melden (medewerkers)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "medewerkers.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "medewerkers.status",
+        "equals": "LEFT"
+      }
+    ],
+    "verification_capability": "medewerkers.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/employees/{id}/offboard"
+        ],
+        "evidence": [
+          "valid-1:/employees/{id}:200",
+          "valid-2:/employees/{id}:200"
+        ],
+        "unverified_arguments": [],
+        "replay": {
+          "page": "/employees/{id}",
+          "form": "/employees/{id}#uit_dienst_melden",
+          "fields": []
+        },
+        "field_labels": {
+          "afdeling": "Afdeling",
+          "startdatum": "Startdatum",
+          "status": "Status",
+          "support": "Support"
+        },
+        "list_route": "/employees",
+        "detail_route": "/employees/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "facturen.markeer_als_betaald",
+    "description": "Markeer als betaald (facturen)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "facturen.status",
+        "equals": "OPEN"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "facturen.status",
+        "equals": "\"AID"
+      }
+    ],
+    "verification_capability": "facturen.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/invoices/{id}/mark_paid"
+        ],
+        "evidence": [
+          "valid-1:/invoices/{id}:200",
+          "valid-2:/invoices/{id}:200"
+        ],
+        "unverified_arguments": [],
+        "replay": {
+          "page": "/invoices/{id}",
+          "form": "/invoices/{id}#markeer_als_betaald",
+          "fields": []
+        },
+        "field_labels": {
+          "kenmerk": "Kenmerk",
+          "bedrag": "Bedrag",
+          "vervaldatum": "Vervaldatum",
+          "status": "Status"
+        },
+        "list_route": "/invoices",
+        "detail_route": "/invoices/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  }
+]

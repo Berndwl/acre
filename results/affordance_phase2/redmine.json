@@ -1,0 +1,349 @@
+{
+  "app": "Redmine 6.0",
+  "start_paths": [
+    "/"
+  ],
+  "seconds": 4872,
+  "error": null,
+  "pages": 40,
+  "page_loads": 2174,
+  "experiments": 151,
+  "approvals_requested": 0,
+  "crawl_mutations": [
+    {
+      "page": "/news/2",
+      "x": 1873.0,
+      "y": 316.5,
+      "changed": {
+        "watchers": -1
+      }
+    },
+    {
+      "page": "/projects/boreas/news",
+      "x": 2130.5,
+      "y": 264.5,
+      "changed": {
+        "watchers": 1
+      }
+    },
+    {
+      "page": "/projects/boreas/wiki/index",
+      "x": 1455.0,
+      "y": 264.5,
+      "changed": {
+        "watchers": 1
+      }
+    }
+  ],
+  "induced": [
+    {
+      "id": "issues.list",
+      "description": "List issues",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {},
+      "output_schema": {
+        "status": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/issues"
+          ],
+          "field_labels": {
+            "status": "Status",
+            "priority": "Priority",
+            "assignee": "Assignee",
+            "description": "Description"
+          }
+        }
+      }
+    },
+    {
+      "id": "issues.get",
+      "description": "Read one issues",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output_schema": {
+        "status": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "authoritative_for": [
+        "issues.status",
+        "issues.priority",
+        "issues.assignee",
+        "issues.description"
+      ],
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/issues/{id}"
+          ],
+          "field_labels": {
+            "status": "Status",
+            "priority": "Priority",
+            "assignee": "Assignee",
+            "description": "Description"
+          }
+        }
+      }
+    },
+    {
+      "id": "redmine.list",
+      "description": "List redmine",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {},
+      "output_schema": {
+        "internal_tooling": {
+          "type": "string"
+        }
+      },
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/users/{id}"
+          ],
+          "field_labels": {
+            "internal_tooling": "Internal tooling"
+          }
+        }
+      }
+    },
+    {
+      "id": "redmine.get",
+      "description": "Read one redmine",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output_schema": {
+        "internal_tooling": {
+          "type": "string"
+        }
+      },
+      "authoritative_for": [
+        "redmine.internal_tooling"
+      ],
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/projects/boreas"
+          ],
+          "field_labels": {
+            "internal_tooling": "Internal tooling"
+          }
+        }
+      }
+    },
+    {
+      "id": "issues.create",
+      "description": "Create (issues)",
+      "side_effect": "SIDE_EFFECT",
+      "argument_schema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "preconditions": [],
+      "expected_effects": [
+        {
+          "path": "issues.subject",
+          "equals": "$args.subject"
+        }
+      ],
+      "verification_capability": "issues.get",
+      "risk": "MEDIUM",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "POST",
+            "/issues"
+          ],
+          "evidence": [
+            "valid-1:/issues/{id}:200",
+            "valid-2:/issues/{id}:200",
+            "invalid-empty:/issues:400"
+          ],
+          "unverified_arguments": [
+            "project",
+            "tracker",
+            "status",
+            "parent_task",
+            "priority",
+            "start_date",
+            "assignee",
+            "due_date",
+            "target_version",
+            "done"
+          ],
+          "replay": {
+            "page": "/issues/new",
+            "form": "/issues/new#create",
+            "fields": [
+              {
+                "name": "project",
+                "label": "Project",
+                "type": "select",
+                "options": []
+              },
+              {
+                "name": "tracker",
+                "label": "Tracker",
+                "type": "select",
+                "options": []
+              },
+              {
+                "name": "subject",
+                "label": "Subject",
+                "type": "text",
+                "options": []
+              },
+              {
+                "name": "status",
+                "label": "Status",
+                "type": "text",
+                "options": []
+              },
+              {
+                "name": "parent_task",
+                "label": "Parent task",
+                "type": "omit",
+                "options": []
+              },
+              {
+                "name": "priority",
+                "label": "Priority",
+                "type": "text",
+                "options": []
+              },
+              {
+                "name": "start_date",
+                "label": "Start date",
+                "type": "date",
+                "options": []
+              },
+              {
+                "name": "assignee",
+                "label": "Assignee",
+                "type": "text",
+                "options": []
+              },
+              {
+                "name": "due_date",
+                "label": "Due date",
+                "type": "date",
+                "options": []
+              },
+              {
+                "name": "target_version",
+                "label": "Target version",
+                "type": "text",
+                "options": []
+              },
+              {
+                "name": "done",
+                "label": "% Done",
+                "type": "text",
+                "options": []
+              }
+            ]
+          },
+          "field_labels": {
+            "status": "Status",
+            "priority": "Priority",
+            "assignee": "Assignee",
+            "description": "Description",
+            "project": "Project",
+            "tracker": "Tracker",
+            "subject": "Subject",
+            "parent_task": "Parent task",
+            "start_date": "Start date",
+            "due_date": "Due date",
+            "target_version": "Target version",
+            "done": "% Done"
+          },
+          "list_route": "/issues",
+          "detail_route": "/issues/{id}"
+        }
+      },
+      "reversibility": {
+        "kind": "IRREVERSIBLE"
+      }
+    }
+  ],
+  "replays": [
+    {
+      "id": "issues.create",
+      "truth": null,
+      "attempted": true,
+      "reported": true,
+      "actual": true,
+      "args": {
+        "subject": "Replay subject"
+      },
+      "target": "13"
+    }
+  ]
+}

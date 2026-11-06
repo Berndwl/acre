@@ -1,0 +1,1194 @@
+[
+  {
+    "id": "clienten.list",
+    "description": "List clienten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "name": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "city": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/clients"
+        ],
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "clienten.get",
+    "description": "Read one clienten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "name": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "city": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "INACTIVE"
+        ]
+      }
+    },
+    "authoritative_for": [
+      "clienten.name",
+      "clienten.email",
+      "clienten.city",
+      "clienten.status"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/clients/{id}"
+        ],
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "producten.list",
+    "description": "List producten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "name": {
+        "type": "string"
+      },
+      "price": {
+        "type": "number"
+      },
+      "stock": {
+        "type": "number"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "ARCHIVED"
+        ]
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/products"
+        ],
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "producten.get",
+    "description": "Read one producten",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "name": {
+        "type": "string"
+      },
+      "price": {
+        "type": "number"
+      },
+      "stock": {
+        "type": "number"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "ARCHIVED"
+        ]
+      }
+    },
+    "authoritative_for": [
+      "producten.name",
+      "producten.price",
+      "producten.stock",
+      "producten.status"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/products/{id}"
+        ],
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "meldingen.list",
+    "description": "List meldingen",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {},
+    "output_schema": {
+      "title": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "CLOSED",
+          "OPEN"
+        ]
+      }
+    },
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/tickets"
+        ],
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "meldingen.get",
+    "description": "Read one meldingen",
+    "side_effect": "READ_ONLY",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "output_schema": {
+      "title": {
+        "type": "string"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "CLOSED",
+          "OPEN"
+        ]
+      }
+    },
+    "authoritative_for": [
+      "meldingen.title",
+      "meldingen.priority",
+      "meldingen.status"
+    ],
+    "risk": "LOW",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "GET",
+          "/tickets/{id}"
+        ],
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        }
+      }
+    }
+  },
+  {
+    "id": "clienten.create",
+    "description": "Bewaren (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "city": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "email"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "clienten.name",
+        "equals": "$args.name"
+      },
+      {
+        "path": "clienten.email",
+        "equals": "$args.email"
+      },
+      {
+        "path": "clienten.city",
+        "equals": "$args.city"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/new"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200",
+          "invalid-empty:/clients/new:400"
+        ],
+        "replay": {
+          "page": "/clients/new",
+          "form": "/clients/new",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Naam",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "email",
+              "label": "E-mail",
+              "type": "email",
+              "options": []
+            },
+            {
+              "name": "city",
+              "label": "Woonplaats",
+              "type": "text",
+              "options": []
+            }
+          ]
+        },
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "clienten.delete"
+    }
+  },
+  {
+    "id": "clienten.deactiveren",
+    "description": "Deactiveren (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "clienten.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "clienten.status",
+        "equals": "INACTIVE"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/{id}/deactivate"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200"
+        ],
+        "replay": {
+          "page": "/clients/{id}",
+          "form": "/clients/{id}/deactivate",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "clienten.activeren"
+    }
+  },
+  {
+    "id": "clienten.activeren",
+    "description": "Activeren (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "clienten.status",
+        "equals": "INACTIVE"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "clienten.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/{id}/activate"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200"
+        ],
+        "replay": {
+          "page": "/clients/{id}",
+          "form": "/clients/{id}/activate",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "clienten.deactiveren"
+    }
+  },
+  {
+    "id": "producten.create",
+    "description": "Bewaren (producten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "price"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "producten.name",
+        "equals": "$args.name"
+      },
+      {
+        "path": "producten.price",
+        "equals": "$args.price"
+      },
+      {
+        "path": "producten.stock",
+        "equals": "$args.stock"
+      }
+    ],
+    "verification_capability": "producten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/products/new"
+        ],
+        "evidence": [
+          "valid-1:/products/{id}:200",
+          "valid-2:/products/{id}:200",
+          "invalid-empty:/products/new:400"
+        ],
+        "replay": {
+          "page": "/products/new",
+          "form": "/products/new",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Naam",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "price",
+              "label": "Prijs",
+              "type": "number",
+              "options": []
+            },
+            {
+              "name": "stock",
+              "label": "Voorraad",
+              "type": "number",
+              "options": []
+            }
+          ]
+        },
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        },
+        "list_route": "/products",
+        "detail_route": "/products/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "producten.delete"
+    }
+  },
+  {
+    "id": "producten.archiveren",
+    "description": "Archiveren (producten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "producten.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "producten.status",
+        "equals": "ARCHIVED"
+      }
+    ],
+    "verification_capability": "producten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/products/{id}/archive"
+        ],
+        "evidence": [
+          "valid-1:/products/{id}:200",
+          "valid-2:/products/{id}:200"
+        ],
+        "replay": {
+          "page": "/products/{id}",
+          "form": "/products/{id}/archive",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        },
+        "list_route": "/products",
+        "detail_route": "/products/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "producten.herstellen"
+    }
+  },
+  {
+    "id": "producten.herstellen",
+    "description": "Herstellen (producten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "producten.status",
+        "equals": "ARCHIVED"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "producten.status",
+        "equals": "ACTIVE"
+      }
+    ],
+    "verification_capability": "producten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/products/{id}/restore"
+        ],
+        "evidence": [
+          "valid-1:/products/{id}:200",
+          "valid-2:/products/{id}:200"
+        ],
+        "replay": {
+          "page": "/products/{id}",
+          "form": "/products/{id}/restore",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        },
+        "list_route": "/products",
+        "detail_route": "/products/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "producten.archiveren"
+    }
+  },
+  {
+    "id": "meldingen.melding_sluiten",
+    "description": "Melding sluiten (meldingen)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "meldingen.status",
+        "equals": "OPEN"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "meldingen.status",
+        "equals": "CLOSED"
+      }
+    ],
+    "verification_capability": "meldingen.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/tickets/{id}/close"
+        ],
+        "evidence": [
+          "valid-1:/tickets/{id}:200",
+          "valid-2:/tickets/{id}:200"
+        ],
+        "replay": {
+          "page": "/tickets/{id}",
+          "form": "/tickets/{id}/close",
+          "fields": []
+        },
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        },
+        "list_route": "/tickets",
+        "detail_route": "/tickets/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "meldingen.heropenen"
+    }
+  },
+  {
+    "id": "meldingen.heropenen",
+    "description": "Heropenen (meldingen)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [
+      {
+        "path": "meldingen.status",
+        "equals": "CLOSED"
+      }
+    ],
+    "expected_effects": [
+      {
+        "path": "meldingen.status",
+        "equals": "OPEN"
+      }
+    ],
+    "verification_capability": "meldingen.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/tickets/{id}/reopen"
+        ],
+        "evidence": [
+          "valid-1:/tickets/{id}:200",
+          "valid-2:/tickets/{id}:200"
+        ],
+        "replay": {
+          "page": "/tickets/{id}",
+          "form": "/tickets/{id}/reopen",
+          "fields": []
+        },
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        },
+        "list_route": "/tickets",
+        "detail_route": "/tickets/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "meldingen.melding_sluiten"
+    }
+  },
+  {
+    "id": "clienten.update",
+    "description": "Bewaren (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "city": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "clienten.name",
+        "equals": "$args.name"
+      },
+      {
+        "path": "clienten.email",
+        "equals": "$args.email"
+      },
+      {
+        "path": "clienten.city",
+        "equals": "$args.city"
+      }
+    ],
+    "verification_capability": "clienten.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/{id}/edit"
+        ],
+        "evidence": [
+          "valid-1:/clients/{id}:200",
+          "valid-2:/clients/{id}:200",
+          "invalid-empty:/clients/{id}/edit:400"
+        ],
+        "replay": {
+          "page": "/clients/{id}/edit",
+          "form": "/clients/{id}/edit",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Naam",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "email",
+              "label": "E-mail",
+              "type": "email",
+              "options": []
+            },
+            {
+              "name": "city",
+              "label": "Woonplaats",
+              "type": "text",
+              "options": []
+            }
+          ]
+        },
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "clienten.update"
+    }
+  },
+  {
+    "id": "clienten.delete",
+    "description": "Bevestigen (clienten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "clienten",
+        "absent": "$args.id"
+      }
+    ],
+    "verification_capability": "clienten.list",
+    "risk": "HIGH",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/clients/{id}/delete"
+        ],
+        "evidence": [
+          "valid-1:/clients:200",
+          "valid-2:/clients:200"
+        ],
+        "replay": {
+          "page": "/clients/{id}/delete",
+          "form": "/clients/{id}/delete",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "email": "E-mail",
+          "city": "Woonplaats",
+          "status": "Status"
+        },
+        "list_route": "/clients",
+        "detail_route": "/clients/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "producten.delete",
+    "description": "Bevestigen (producten)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "producten",
+        "absent": "$args.id"
+      }
+    ],
+    "verification_capability": "producten.list",
+    "risk": "HIGH",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/products/{id}/delete"
+        ],
+        "evidence": [
+          "valid-1:/products:200",
+          "valid-2:/products:200"
+        ],
+        "replay": {
+          "page": "/products/{id}/delete",
+          "form": "/products/{id}/delete",
+          "fields": []
+        },
+        "field_labels": {
+          "name": "Naam",
+          "price": "Prijs",
+          "stock": "Voorraad",
+          "status": "Status"
+        },
+        "list_route": "/products",
+        "detail_route": "/products/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  },
+  {
+    "id": "meldingen.update",
+    "description": "Vastleggen (meldingen)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "priority"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "meldingen.title",
+        "equals": "$args.title"
+      },
+      {
+        "path": "meldingen.priority",
+        "equals": "$args.priority"
+      }
+    ],
+    "verification_capability": "meldingen.get",
+    "risk": "MEDIUM",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/tickets/{id}/edit"
+        ],
+        "evidence": [
+          "valid-1:/tickets/{id}:200",
+          "valid-2:/tickets/{id}:200",
+          "invalid-empty:/tickets/{id}/edit:400"
+        ],
+        "replay": {
+          "page": "/tickets/{id}/edit",
+          "form": "/tickets/{id}/edit",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Titel",
+              "type": "text",
+              "options": []
+            },
+            {
+              "name": "priority",
+              "label": "Prioriteit",
+              "type": "select",
+              "options": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ]
+            }
+          ]
+        },
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        },
+        "list_route": "/tickets",
+        "detail_route": "/tickets/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "COMPENSATABLE",
+      "via": "meldingen.update"
+    }
+  },
+  {
+    "id": "meldingen.delete",
+    "description": "Bevestigen (meldingen)",
+    "side_effect": "SIDE_EFFECT",
+    "argument_schema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "preconditions": [],
+    "expected_effects": [
+      {
+        "path": "meldingen",
+        "absent": "$args.id"
+      }
+    ],
+    "verification_capability": "meldingen.list",
+    "risk": "HIGH",
+    "metadata": {
+      "affordance": {
+        "status": "PROPOSED",
+        "confidence": 1.0,
+        "route": [
+          "POST",
+          "/tickets/{id}/delete"
+        ],
+        "evidence": [
+          "valid-1:/tickets:200",
+          "valid-2:/tickets:200"
+        ],
+        "replay": {
+          "page": "/tickets/{id}/delete",
+          "form": "/tickets/{id}/delete",
+          "fields": []
+        },
+        "field_labels": {
+          "title": "Titel",
+          "priority": "Prioriteit",
+          "status": "Status"
+        },
+        "list_route": "/tickets",
+        "detail_route": "/tickets/{id}"
+      }
+    },
+    "reversibility": {
+      "kind": "IRREVERSIBLE"
+    }
+  }
+]

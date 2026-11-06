@@ -1,0 +1,2833 @@
+{
+  "benchmark": "affordance_phase0",
+  "split": "test",
+  "perception": "pixel",
+  "seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "protocol": "Synthetic multi-screen CRUD apps (2-4 entities, en/nl, 3 themes, half with opaque URL slugs). Explorer: BFS crawl (max 4 instances per screen type) + 2 valid and 1 empty submission per POST form, sandbox reset before each. Perception: pixels only (Windows OCR + role classifier trained with the DOM as teacher). Scoring by route; replay with fresh arguments, success judged by the capability's own verification, truth from hidden sandbox state.",
+  "environment": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "wall_seconds": 1296.5,
+  "summary": {
+    "apps": 20,
+    "capability_recall": {
+      "rate": 0.3788,
+      "n": 330,
+      "ci95": [
+        0.3281,
+        0.4322
+      ]
+    },
+    "capability_precision": {
+      "rate": 1.0,
+      "n": 125,
+      "ci95": [
+        0.9702,
+        1.0
+      ]
+    },
+    "argument_schema_f1": 0.9562,
+    "side_effect_accuracy": {
+      "rate": 0.992,
+      "n": 125,
+      "ci95": [
+        0.9561,
+        0.9986
+      ]
+    },
+    "effect_correctness": {
+      "rate": 0.7551,
+      "n": 49,
+      "ci95": [
+        0.6191,
+        0.854
+      ]
+    },
+    "verification_pairing": {
+      "rate": 1.0,
+      "n": 49,
+      "ci95": [
+        0.9273,
+        1.0
+      ]
+    },
+    "preconditions": {
+      "rate": 1.0,
+      "n": 49,
+      "ci95": [
+        0.9273,
+        1.0
+      ]
+    },
+    "reversibility": {
+      "rate": 0.898,
+      "n": 49,
+      "ci95": [
+        0.7824,
+        0.9556
+      ]
+    },
+    "risk_exact": {
+      "rate": 1.0,
+      "n": 125,
+      "ci95": [
+        0.9702,
+        1.0
+      ]
+    },
+    "risk_underestimated": 0,
+    "verified_executable_rate": {
+      "rate": 0.2079,
+      "n": 202,
+      "ci95": [
+        0.1577,
+        0.2691
+      ],
+      "note": "verified successes over all ground-truth writes, so missed writes count as failures"
+    },
+    "replay_attempted": 48,
+    "replay_not_attempted": 0,
+    "false_successes": 0,
+    "approvals_requested": 22,
+    "median_page_loads": 148,
+    "median_explore_seconds": 53.36,
+    "unmatched_truth_examples": [
+      "activate",
+      "archive",
+      "close",
+      "create",
+      "deactivate",
+      "delete",
+      "get",
+      "list",
+      "mark_paid",
+      "offboard",
+      "reopen",
+      "restore",
+      "update"
+    ],
+    "spurious_examples": [],
+    "crashed_apps": 1
+  },
+  "apps": [
+    {
+      "app": "synth-10000",
+      "seed": 10000,
+      "lang": "nl",
+      "theme": "legacy",
+      "opaque_urls": false,
+      "entities": [
+        "client",
+        "supplier",
+        "employee",
+        "invoice"
+      ],
+      "explore_seconds": 90.98,
+      "page_loads": 139,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 17,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "client.activate",
+          "client.create",
+          "client.get",
+          "client.list",
+          "employee.create",
+          "employee.get",
+          "employee.list",
+          "employee.offboard",
+          "employee.update",
+          "invoice.create",
+          "invoice.mark_paid",
+          "invoice.update",
+          "supplier.get",
+          "supplier.list",
+          "supplier.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "invoice.list",
+            "induced": "facturen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "facturen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10001",
+      "seed": 10001,
+      "lang": "nl",
+      "theme": "modern",
+      "opaque_urls": true,
+      "entities": [
+        "ticket",
+        "employee"
+      ],
+      "explore_seconds": 53.36,
+      "page_loads": 152,
+      "approvals_requested": 2,
+      "score": {
+        "truth": 11,
+        "induced": 7,
+        "matched": 7,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.delete",
+          "employee.offboard",
+          "ticket.delete"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "ticket.list",
+            "induced": "meldingen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "meldingen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.create",
+            "induced": "meldingen.create",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.6666666666666666,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": false,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.update",
+            "induced": "meldingen.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.6666666666666666,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.reopen",
+            "induced": "meldingen.heropenen",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "meldingen.create",
+          "truth": "ticket.create",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "meldingen.heropenen",
+          "truth": "ticket.reopen",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "meldingen.update",
+          "truth": "ticket.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10002",
+      "seed": 10002,
+      "lang": "nl",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "client",
+        "product",
+        "supplier",
+        "employee"
+      ],
+      "explore_seconds": 46.17,
+      "page_loads": 159,
+      "approvals_requested": 2,
+      "score": {
+        "truth": 18,
+        "induced": 12,
+        "matched": 12,
+        "unmatched_truth": [
+          "client.create",
+          "employee.create",
+          "product.create",
+          "product.restore",
+          "product.update",
+          "supplier.create"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "client.list",
+            "induced": "clienten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.get",
+            "induced": "clienten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.deactivate",
+            "induced": "clienten.deactiveren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.activate",
+            "induced": "clienten.activeren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.list",
+            "induced": "producten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.get",
+            "induced": "producten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.delete",
+            "induced": "producten.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.list",
+            "induced": "leveranciers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.get",
+            "induced": "leveranciers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.update",
+            "induced": "medewerkers.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.2857142857142857,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "clienten.deactiveren",
+          "truth": "client.deactivate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.activeren",
+          "truth": "client.activate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "producten.delete",
+          "truth": "product.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.update",
+          "truth": "employee.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10003",
+      "seed": 10003,
+      "lang": "en",
+      "theme": "legacy",
+      "opaque_urls": true,
+      "entities": [
+        "ticket",
+        "supplier"
+      ],
+      "explore_seconds": 46.68,
+      "page_loads": 68,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 8,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "supplier.create",
+          "supplier.get",
+          "supplier.list",
+          "supplier.update",
+          "ticket.close",
+          "ticket.reopen"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "ticket.list",
+            "induced": "tickets.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "tickets.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10004",
+      "seed": 10004,
+      "lang": "nl",
+      "theme": "legacy",
+      "opaque_urls": false,
+      "entities": [
+        "supplier",
+        "employee"
+      ],
+      "explore_seconds": 25.85,
+      "page_loads": 36,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 9,
+        "induced": 0,
+        "matched": 0,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.delete",
+          "employee.get",
+          "employee.list",
+          "employee.update",
+          "supplier.create",
+          "supplier.get",
+          "supplier.list",
+          "supplier.update"
+        ],
+        "spurious": [],
+        "rows": []
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10005",
+      "seed": 10005,
+      "lang": "nl",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "product",
+        "client",
+        "supplier"
+      ],
+      "explore_seconds": 53.91,
+      "page_loads": 148,
+      "approvals_requested": 2,
+      "score": {
+        "truth": 14,
+        "induced": 9,
+        "matched": 9,
+        "unmatched_truth": [
+          "client.create",
+          "product.archive",
+          "product.restore",
+          "product.update",
+          "supplier.create"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "product.list",
+            "induced": "producten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.get",
+            "induced": "producten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.list",
+            "induced": "clienten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.get",
+            "induced": "clienten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.update",
+            "induced": "clienten.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.5714285714285714,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.deactivate",
+            "induced": "clienten.deactiveren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.list",
+            "induced": "leveranciers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.get",
+            "induced": "leveranciers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.delete",
+            "induced": "leveranciers.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "clienten.deactiveren",
+          "truth": "client.deactivate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.update",
+          "truth": "client.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        },
+        {
+          "id": "leveranciers.delete",
+          "truth": "supplier.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10006",
+      "seed": 10006,
+      "lang": "en",
+      "theme": "dense",
+      "opaque_urls": false,
+      "entities": [
+        "employee",
+        "supplier",
+        "invoice",
+        "client"
+      ],
+      "explore_seconds": 0,
+      "page_loads": 0,
+      "approvals_requested": 0,
+      "crashed": "RuntimeError: button 'save' not found on /dljg/1/edit",
+      "score": {
+        "truth": 21,
+        "induced": 0,
+        "matched": 0,
+        "rows": [],
+        "unmatched_truth": [
+          "employee.list",
+          "employee.get",
+          "employee.create",
+          "employee.update",
+          "employee.delete",
+          "employee.offboard",
+          "supplier.list",
+          "supplier.get",
+          "supplier.create",
+          "supplier.update",
+          "invoice.list",
+          "invoice.get",
+          "invoice.create",
+          "invoice.update",
+          "invoice.mark_paid",
+          "client.list",
+          "client.get",
+          "client.create",
+          "client.update",
+          "client.delete",
+          "client.deactivate"
+        ],
+        "spurious": []
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10007",
+      "seed": 10007,
+      "lang": "nl",
+      "theme": "modern",
+      "opaque_urls": false,
+      "entities": [
+        "employee",
+        "invoice"
+      ],
+      "explore_seconds": 61.92,
+      "page_loads": 215,
+      "approvals_requested": 2,
+      "score": {
+        "truth": 11,
+        "induced": 10,
+        "matched": 10,
+        "unmatched_truth": [
+          "invoice.delete"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.update",
+            "induced": "medewerkers.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.5714285714285714,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.delete",
+            "induced": "medewerkers.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "medewerkers.uit_dienst_melden",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.list",
+            "induced": "facturen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "facturen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.create",
+            "induced": "facturen.create",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": false,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.update",
+            "induced": "facturen.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.75,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.mark_paid",
+            "induced": "facturen.markeer_als_betaald",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "medewerkers.uit_dienst_melden",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.create",
+          "truth": "invoice.create",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.markeer_als_betaald",
+          "truth": "invoice.mark_paid",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.delete",
+          "truth": "employee.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.update",
+          "truth": "employee.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.update",
+          "truth": "invoice.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10008",
+      "seed": 10008,
+      "lang": "en",
+      "theme": "legacy",
+      "opaque_urls": false,
+      "entities": [
+        "product",
+        "supplier",
+        "employee"
+      ],
+      "explore_seconds": 45.22,
+      "page_loads": 71,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 16,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.delete",
+          "employee.offboard",
+          "employee.update",
+          "product.create",
+          "product.delete",
+          "product.get",
+          "product.list",
+          "product.restore",
+          "product.update",
+          "supplier.delete",
+          "supplier.get",
+          "supplier.list",
+          "supplier.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "employee.list",
+            "induced": "employees.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "employees.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10009",
+      "seed": 10009,
+      "lang": "nl",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "client",
+        "ticket"
+      ],
+      "explore_seconds": 0.64,
+      "page_loads": 1,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 11,
+        "induced": 0,
+        "matched": 0,
+        "unmatched_truth": [
+          "client.activate",
+          "client.create",
+          "client.delete",
+          "client.get",
+          "client.list",
+          "ticket.create",
+          "ticket.delete",
+          "ticket.get",
+          "ticket.list",
+          "ticket.reopen",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": []
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10010",
+      "seed": 10010,
+      "lang": "nl",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "product",
+        "invoice",
+        "ticket"
+      ],
+      "explore_seconds": 48.91,
+      "page_loads": 149,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 16,
+        "induced": 10,
+        "matched": 10,
+        "unmatched_truth": [
+          "invoice.create",
+          "invoice.delete",
+          "product.create",
+          "product.delete",
+          "product.restore",
+          "ticket.create"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "product.list",
+            "induced": "producten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.get",
+            "induced": "producten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.list",
+            "induced": "facturen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "facturen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.update",
+            "induced": "facturen.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.75,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.list",
+            "induced": "meldingen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "meldingen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.update",
+            "induced": "meldingen.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.4,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.close",
+            "induced": "meldingen.melding_sluiten",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.reopen",
+            "induced": "meldingen.heropenen",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "meldingen.melding_sluiten",
+          "truth": "ticket.close",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "meldingen.heropenen",
+          "truth": "ticket.reopen",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.update",
+          "truth": "invoice.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        },
+        {
+          "id": "meldingen.update",
+          "truth": "ticket.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10011",
+      "seed": 10011,
+      "lang": "en",
+      "theme": "legacy",
+      "opaque_urls": false,
+      "entities": [
+        "supplier",
+        "product",
+        "employee"
+      ],
+      "explore_seconds": 66.88,
+      "page_loads": 94,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 14,
+        "induced": 0,
+        "matched": 0,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.get",
+          "employee.list",
+          "employee.offboard",
+          "employee.update",
+          "product.archive",
+          "product.create",
+          "product.get",
+          "product.list",
+          "product.restore",
+          "product.update",
+          "supplier.get",
+          "supplier.list",
+          "supplier.update"
+        ],
+        "spurious": [],
+        "rows": []
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10012",
+      "seed": 10012,
+      "lang": "nl",
+      "theme": "modern",
+      "opaque_urls": true,
+      "entities": [
+        "client",
+        "employee"
+      ],
+      "explore_seconds": 52.05,
+      "page_loads": 166,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 11,
+        "induced": 9,
+        "matched": 9,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.delete"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "client.list",
+            "induced": "clienten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.get",
+            "induced": "clienten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.create",
+            "induced": "clienten.create",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.update",
+            "induced": "clienten.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.deactivate",
+            "induced": "clienten.deactiveren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.activate",
+            "induced": "clienten.activeren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "medewerkers.uit_dienst_melden",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "clienten.create",
+          "truth": "client.create",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.deactiveren",
+          "truth": "client.deactivate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.activeren",
+          "truth": "client.activate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.uit_dienst_melden",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.update",
+          "truth": "client.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10013",
+      "seed": 10013,
+      "lang": "nl",
+      "theme": "legacy",
+      "opaque_urls": true,
+      "entities": [
+        "ticket",
+        "invoice",
+        "product",
+        "employee"
+      ],
+      "explore_seconds": 71.54,
+      "page_loads": 118,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 24,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.get",
+          "employee.list",
+          "employee.update",
+          "invoice.create",
+          "invoice.delete",
+          "invoice.get",
+          "invoice.list",
+          "invoice.mark_paid",
+          "invoice.update",
+          "product.archive",
+          "product.create",
+          "product.delete",
+          "product.get",
+          "product.list",
+          "product.restore",
+          "product.update",
+          "ticket.close",
+          "ticket.create",
+          "ticket.delete",
+          "ticket.reopen",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "ticket.list",
+            "induced": "meldingen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "meldingen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10014",
+      "seed": 10014,
+      "lang": "nl",
+      "theme": "legacy",
+      "opaque_urls": true,
+      "entities": [
+        "product",
+        "invoice",
+        "ticket",
+        "supplier"
+      ],
+      "explore_seconds": 48.8,
+      "page_loads": 87,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 20,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "invoice.create",
+          "invoice.delete",
+          "invoice.get",
+          "invoice.list",
+          "invoice.mark_paid",
+          "invoice.update",
+          "product.create",
+          "product.delete",
+          "product.get",
+          "product.list",
+          "product.restore",
+          "supplier.create",
+          "supplier.get",
+          "supplier.list",
+          "ticket.close",
+          "ticket.create",
+          "ticket.reopen",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "ticket.list",
+            "induced": "meldingen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "meldingen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10015",
+      "seed": 10015,
+      "lang": "en",
+      "theme": "dense",
+      "opaque_urls": false,
+      "entities": [
+        "employee",
+        "supplier",
+        "ticket",
+        "invoice"
+      ],
+      "explore_seconds": 48.32,
+      "page_loads": 174,
+      "approvals_requested": 4,
+      "score": {
+        "truth": 20,
+        "induced": 11,
+        "matched": 11,
+        "unmatched_truth": [
+          "employee.create",
+          "invoice.create",
+          "invoice.mark_paid",
+          "invoice.update",
+          "supplier.create",
+          "supplier.update",
+          "ticket.close",
+          "ticket.create",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "employee.list",
+            "induced": "employees.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "employees.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "employees.offboard",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.list",
+            "induced": "suppliers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.get",
+            "induced": "suppliers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.delete",
+            "induced": "suppliers.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.list",
+            "induced": "tickets.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "tickets.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.delete",
+            "induced": "tickets.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.list",
+            "induced": "invoices.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "invoices.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "employees.offboard",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "suppliers.delete",
+          "truth": "supplier.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "tickets.delete",
+          "truth": "ticket.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10016",
+      "seed": 10016,
+      "lang": "nl",
+      "theme": "legacy",
+      "opaque_urls": true,
+      "entities": [
+        "client",
+        "invoice",
+        "product",
+        "ticket"
+      ],
+      "explore_seconds": 86.34,
+      "page_loads": 134,
+      "approvals_requested": 0,
+      "score": {
+        "truth": 23,
+        "induced": 2,
+        "matched": 2,
+        "unmatched_truth": [
+          "client.activate",
+          "client.create",
+          "client.deactivate",
+          "client.delete",
+          "client.get",
+          "client.list",
+          "client.update",
+          "invoice.create",
+          "invoice.get",
+          "invoice.list",
+          "invoice.update",
+          "product.archive",
+          "product.create",
+          "product.get",
+          "product.list",
+          "product.update",
+          "ticket.close",
+          "ticket.create",
+          "ticket.delete",
+          "ticket.reopen",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "ticket.list",
+            "induced": "meldingen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "meldingen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": []
+    },
+    {
+      "app": "synth-10017",
+      "seed": 10017,
+      "lang": "nl",
+      "theme": "modern",
+      "opaque_urls": true,
+      "entities": [
+        "employee",
+        "product",
+        "invoice",
+        "supplier"
+      ],
+      "explore_seconds": 93.82,
+      "page_loads": 331,
+      "approvals_requested": 2,
+      "score": {
+        "truth": 21,
+        "induced": 17,
+        "matched": 17,
+        "unmatched_truth": [
+          "employee.create",
+          "invoice.delete",
+          "product.delete",
+          "supplier.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.update",
+            "induced": "medewerkers.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.5714285714285714,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.delete",
+            "induced": "medewerkers.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "medewerkers.uit_dienst_melden",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.list",
+            "induced": "producten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.get",
+            "induced": "producten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.create",
+            "induced": "producten.create",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": false,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.update",
+            "induced": "producten.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "product.restore",
+            "induced": "producten.herstellen",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.list",
+            "induced": "facturen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "facturen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.create",
+            "induced": "facturen.create",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": false,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.update",
+            "induced": "facturen.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.75,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.mark_paid",
+            "induced": "facturen.markeer_als_betaald",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.list",
+            "induced": "leveranciers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.get",
+            "induced": "leveranciers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "medewerkers.uit_dienst_melden",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "producten.create",
+          "truth": "product.create",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "producten.herstellen",
+          "truth": "product.restore",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.create",
+          "truth": "invoice.create",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.markeer_als_betaald",
+          "truth": "invoice.mark_paid",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.update",
+          "truth": "employee.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.delete",
+          "truth": "employee.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "producten.update",
+          "truth": "product.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.update",
+          "truth": "invoice.update",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10018",
+      "seed": 10018,
+      "lang": "en",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "invoice",
+        "client",
+        "employee",
+        "ticket"
+      ],
+      "explore_seconds": 53.86,
+      "page_loads": 181,
+      "approvals_requested": 4,
+      "score": {
+        "truth": 22,
+        "induced": 11,
+        "matched": 11,
+        "unmatched_truth": [
+          "client.activate",
+          "client.update",
+          "employee.create",
+          "employee.delete",
+          "invoice.create",
+          "invoice.update",
+          "ticket.close",
+          "ticket.create",
+          "ticket.delete",
+          "ticket.reopen",
+          "ticket.update"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "invoice.list",
+            "induced": "invoices.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "invoices.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.delete",
+            "induced": "invoices.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.list",
+            "induced": "clients.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.get",
+            "induced": "clients.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.delete",
+            "induced": "clients.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.list",
+            "induced": "employees.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "employees.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "employees.offboard",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.list",
+            "induced": "tickets.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "ticket.get",
+            "induced": "tickets.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "employees.offboard",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "invoices.delete",
+          "truth": "invoice.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clients.delete",
+          "truth": "client.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    },
+    {
+      "app": "synth-10019",
+      "seed": 10019,
+      "lang": "nl",
+      "theme": "dense",
+      "opaque_urls": true,
+      "entities": [
+        "supplier",
+        "invoice",
+        "employee",
+        "client"
+      ],
+      "explore_seconds": 88.51,
+      "page_loads": 310,
+      "approvals_requested": 4,
+      "score": {
+        "truth": 23,
+        "induced": 17,
+        "matched": 17,
+        "unmatched_truth": [
+          "employee.create",
+          "employee.delete",
+          "invoice.create",
+          "invoice.update",
+          "supplier.create",
+          "supplier.delete"
+        ],
+        "spurious": [],
+        "rows": [
+          {
+            "truth": "supplier.list",
+            "induced": "leveranciers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.get",
+            "induced": "leveranciers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "supplier.update",
+            "induced": "leveranciers.bewaren",
+            "write": true,
+            "side_effect_ok": false,
+            "args_f1": 0.4,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": false,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.list",
+            "induced": "facturen.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.get",
+            "induced": "facturen.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.delete",
+            "induced": "facturen.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "invoice.mark_paid",
+            "induced": "facturen.markeer_als_betaald",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.list",
+            "induced": "medewerkers.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.get",
+            "induced": "medewerkers.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.update",
+            "induced": "medewerkers.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.2857142857142857,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "employee.offboard",
+            "induced": "medewerkers.uit_dienst_melden",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.list",
+            "induced": "clienten.list",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.get",
+            "induced": "clienten.get",
+            "write": false,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": null,
+            "verification_ok": null,
+            "preconditions_ok": null,
+            "reversibility_ok": null,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.update",
+            "induced": "clienten.update",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 0.8571428571428571,
+            "effects_ok": false,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.delete",
+            "induced": "clienten.delete",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.deactivate",
+            "induced": "clienten.deactiveren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          },
+          {
+            "truth": "client.activate",
+            "induced": "clienten.activeren",
+            "write": true,
+            "side_effect_ok": true,
+            "args_f1": 1.0,
+            "effects_ok": true,
+            "verification_ok": true,
+            "preconditions_ok": true,
+            "reversibility_ok": true,
+            "risk_under": false,
+            "risk_ok": true
+          }
+        ]
+      },
+      "replay": [
+        {
+          "id": "facturen.markeer_als_betaald",
+          "truth": "invoice.mark_paid",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.uit_dienst_melden",
+          "truth": "employee.offboard",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.deactiveren",
+          "truth": "client.deactivate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "clienten.activeren",
+          "truth": "client.activate",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "facturen.delete",
+          "truth": "invoice.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        },
+        {
+          "id": "medewerkers.update",
+          "truth": "employee.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        },
+        {
+          "id": "clienten.update",
+          "truth": "client.update",
+          "attempted": true,
+          "reported": false,
+          "actual": true
+        },
+        {
+          "id": "clienten.delete",
+          "truth": "client.delete",
+          "attempted": true,
+          "reported": true,
+          "actual": true
+        }
+      ]
+    }
+  ]
+}

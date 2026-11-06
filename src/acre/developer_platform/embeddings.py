@@ -213,6 +213,25 @@ class EmbeddingGemma2Embeddings:
         normalized = [self._normalize(row, self.dimensions) for row in rows]
         return validate_vectors(normalized, expected_count=len(texts))
 
+    def embed_images(self, images: Sequence[Any]) -> List[List[float]]:
+        """Embed image paths or PIL images without a text prefix, as the model card prescribes."""
+        if self.text_only:
+            raise RuntimeError("This provider was loaded text-only; create it with text_only=False for images")
+        if not images:
+            return []
+        self._load()
+        kwargs: dict[str, Any] = {
+            "batch_size": self.batch_size,
+            "convert_to_numpy": True,
+            "normalize_embeddings": False,
+            "show_progress_bar": False,
+        }
+        with self._inference_lock:
+            vectors = self._model.encode([{"image": image} for image in images], **kwargs)
+        rows = vectors.tolist() if hasattr(vectors, "tolist") else list(vectors)
+        normalized = [self._normalize(row, self.dimensions) for row in rows]
+        return validate_vectors(normalized, expected_count=len(images))
+
 
 def build_embedding_provider_from_env() -> EmbeddingProvider:
     provider = os.getenv("ACRE_EMBEDDINGS_PROVIDER", "OPENAI_COMPATIBLE").strip().upper().replace("-", "_")

@@ -1,0 +1,319 @@
+{
+  "app": "Snipe-IT",
+  "start_paths": [
+    "/"
+  ],
+  "seconds": 6388,
+  "error": null,
+  "pages": 40,
+  "page_loads": 2901,
+  "experiments": 160,
+  "approvals_requested": 0,
+  "crawl_mutations": [
+    {
+      "page": "/fields/fieldsets/2",
+      "x": 1836.0,
+      "y": 2125.5,
+      "changed": {
+        "custom_field_custom_fieldset": 0
+      }
+    }
+  ],
+  "induced": [
+    {
+      "id": "esnipe_it.list",
+      "description": "List esnipe_it",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {},
+      "output_schema": {
+        "asset_tag": {
+          "type": "string"
+        },
+        "operating": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "string"
+        },
+        "asset_name": {
+          "type": "string"
+        },
+        "last_audit": {
+          "type": "string"
+        },
+        "next_audit": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "ethernet": {
+          "type": "string"
+        },
+        "bluetooth": {
+          "type": "string"
+        },
+        "storage": {
+          "type": "number"
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "last_check": {
+          "type": "string"
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "BYOD"
+          ]
+        },
+        "ip_address": {
+          "type": "string"
+        },
+        "test_radio": {
+          "type": "string"
+        },
+        "no_value": {
+          "type": "string"
+        },
+        "maintenances": {
+          "type": "number"
+        },
+        "accessories": {
+          "type": "number"
+        },
+        "licenses": {
+          "type": "number"
+        },
+        "active": {
+          "type": "number"
+        },
+        "checkouts": {
+          "type": "number"
+        },
+        "checkins": {
+          "type": "number"
+        },
+        "requests": {
+          "type": "number"
+        },
+        "item": {
+          "type": "string"
+        }
+      },
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/"
+          ],
+          "field_labels": {
+            "asset_tag": "Asset Tag",
+            "operating": "Operating",
+            "sample": "Sample",
+            "asset_name": "Asset Name",
+            "last_audit": "Last Audit",
+            "next_audit": "Next Audit",
+            "current": "Current",
+            "value": "Value",
+            "ethernet": "Ethernet",
+            "bluetooth": "Bluetooth",
+            "storage": "Storage",
+            "capacity": "Capacity",
+            "last_check": "Last Check-",
+            "os_version": "OS Version",
+            "system": "System",
+            "ip_address": "IP Address",
+            "test_radio": "Test Radio",
+            "no_value": "No value",
+            "maintenances": "Maintenances",
+            "accessories": "Accessories",
+            "licenses": "Licenses",
+            "active": "Active",
+            "checkouts": "Checkouts",
+            "checkins": "Checkins",
+            "requests": "Requests",
+            "item": "•"
+          }
+        }
+      }
+    },
+    {
+      "id": "esnipe_it.get",
+      "description": "Read one esnipe_it",
+      "side_effect": "READ_ONLY",
+      "argument_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output_schema": {
+        "asset_tag": {
+          "type": "string"
+        },
+        "operating": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "string"
+        },
+        "asset_name": {
+          "type": "string"
+        },
+        "last_audit": {
+          "type": "string"
+        },
+        "next_audit": {
+          "type": "string"
+        },
+        "current": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "ethernet": {
+          "type": "string"
+        },
+        "bluetooth": {
+          "type": "string"
+        },
+        "storage": {
+          "type": "number"
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "last_check": {
+          "type": "string"
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "BYOD"
+          ]
+        },
+        "ip_address": {
+          "type": "string"
+        },
+        "test_radio": {
+          "type": "string"
+        },
+        "no_value": {
+          "type": "string"
+        },
+        "maintenances": {
+          "type": "number"
+        },
+        "accessories": {
+          "type": "number"
+        },
+        "licenses": {
+          "type": "number"
+        },
+        "active": {
+          "type": "number"
+        },
+        "checkouts": {
+          "type": "number"
+        },
+        "checkins": {
+          "type": "number"
+        },
+        "requests": {
+          "type": "number"
+        },
+        "item": {
+          "type": "string"
+        }
+      },
+      "authoritative_for": [
+        "esnipe_it.asset_tag",
+        "esnipe_it.operating",
+        "esnipe_it.sample",
+        "esnipe_it.asset_name",
+        "esnipe_it.last_audit",
+        "esnipe_it.next_audit",
+        "esnipe_it.current",
+        "esnipe_it.value",
+        "esnipe_it.ethernet",
+        "esnipe_it.bluetooth",
+        "esnipe_it.storage",
+        "esnipe_it.capacity",
+        "esnipe_it.last_check",
+        "esnipe_it.os_version",
+        "esnipe_it.system",
+        "esnipe_it.ip_address",
+        "esnipe_it.test_radio",
+        "esnipe_it.no_value",
+        "esnipe_it.maintenances",
+        "esnipe_it.accessories",
+        "esnipe_it.licenses",
+        "esnipe_it.active",
+        "esnipe_it.checkouts",
+        "esnipe_it.checkins",
+        "esnipe_it.requests",
+        "esnipe_it.item"
+      ],
+      "risk": "LOW",
+      "metadata": {
+        "affordance": {
+          "status": "PROPOSED",
+          "confidence": 1.0,
+          "route": [
+            "GET",
+            "/hardware/{id}"
+          ],
+          "field_labels": {
+            "asset_tag": "Asset Tag",
+            "operating": "Operating",
+            "sample": "Sample",
+            "asset_name": "Asset Name",
+            "last_audit": "Last Audit",
+            "next_audit": "Next Audit",
+            "current": "Current",
+            "value": "Value",
+            "ethernet": "Ethernet",
+            "bluetooth": "Bluetooth",
+            "storage": "Storage",
+            "capacity": "Capacity",
+            "last_check": "Last Check-",
+            "os_version": "OS Version",
+            "system": "System",
+            "ip_address": "IP Address",
+            "test_radio": "Test Radio",
+            "no_value": "No value",
+            "maintenances": "Maintenances",
+            "accessories": "Accessories",
+            "licenses": "Licenses",
+            "active": "Active",
+            "checkouts": "Checkouts",
+            "checkins": "Checkins",
+            "requests": "Requests",
+            "item": "•"
+          }
+        }
+      }
+    }
+  ],
+  "replays": []
+}

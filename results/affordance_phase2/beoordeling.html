@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affordancemodel beoordelingsdossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: technical review dossier, one column, tables carry the evidence; status pills encode how firm a claim is. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #1b2228; --muted: #58646e; --line: #d8dde2; --accent: #1f5f8b;
+  --good: #1c6b45; --warn: #8a5a00; --bad: #a12f2f;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #14191d; --surface: #1c2329; --ink: #e6ebef; --muted: #9dabb6; --line: #333e47; --accent: #7cb9e4;
+    --good: #6fce9f; --warn: #e3b35c; --bad: #ee8f8f;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14191d; --surface: #1c2329; --ink: #e6ebef; --muted: #9dabb6; --line: #333e47; --accent: #7cb9e4;
+  --good: #6fce9f; --warn: #e3b35c; --bad: #ee8f8f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 32px; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 20px; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-size: 16px; font-weight: 600; margin: 16px 0 6px; }
+p { margin: 0 0 10px; max-width: 68ch; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; max-width: 68ch; }
+li { margin-bottom: 6px; }
+code { font: 400 0.88em var(--mono); overflow-wrap: anywhere; }
+a { color: var(--accent); }
+.meta { color: var(--muted); font-size: 14px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 16px; }
+.verdict p:last-child { margin-bottom: 0; }
+.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.yes { color: var(--good); } .part { color: var(--warn); } .no { color: var(--bad); }
+pre { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; font: 400 13.5px/1.5 var(--mono); margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Affordancemodel: beoordelingsdossier</h1>
+  <p class="meta">Stand 5 november 2026, inclusief de eerste test op een onbekende app. Repository <code>acre</code>, branch <code>argon-poc</code>, niets gecommit. Gevraagd oordeel: toevoegen aan het project ja/nee, en vermarkten ja/nee.</p>
+</header>
+
+<section class="verdict">
+  <h2>Kern</h2>
+  <p>Het affordancemodel maakt van een webapplicatie zonder API een set voorgestelde ACRE-capabilities: argumenten, verwacht effect, de leesactie die dat effect controleert, risico en omkeerbaarheid. Het leest daarvoor schermbeelden en bedient de app met muis en toetsenbord in een sandbox.</p>
+  <p>Op gegenereerde apps werkt het goed. Op de enige echte app die getest is (Redmine) levert het 1 bruikbare schrijfactie op, na tuning op diezelfde app. Op de eerste onbekende echte app (Snipe-IT) levert het met dezelfde code <strong>geen enkele schrijfactie</strong> op, ook niet toen de aanmaakschermen met de hand werden aangereikt. Het is een onderzoeksprototype dat buiten de apps waarop het is afgesteld nog niet werkt. Er is geen koppeling met de ACRE-runtime, geen vergelijking met alternatieven en geen klantbewijs.</p>
+  <p><strong>Advies van de bouwer, dus niet onafhankelijk:</strong> toevoegen als experimentele module, los van de productbelofte. Nu niet vermarkten. Zie de poorten onderaan.</p>
+</section>
+
+<section>
+  <h2>Wat er is gebouwd</h2>
+  <ol>
+    <li><strong>Waarnemen:</strong> Windows-OCR, OpenCV-rechthoeken en een gradient-boosting rolclassificeerder, getraind op 60 gegenereerde thema's met de DOM als leraar.</li>
+    <li><strong>Verkennen:</strong> klikken op wat een link of knop kan zijn. Wat een klik doet, bepaalt wat iets is. Elke proef start vanuit een teruggezette sandbox.</li>
+    <li><strong>Proberen:</strong> formulieren invullen, twee geldige en één lege inzending. Bij een weigering die een veld noemt, probeert het een andere waardevorm.</li>
+    <li><strong>Afleiden:</strong> uit de waarnemingen capability-records maken met status <code>PROPOSED</code>. Argumenten waarvan geen effect is gezien, gaan niet in het contract.</li>
+    <li><strong>Controleren:</strong> herhalen met nieuwe waarden en de melding van het model vergelijken met de verborgen toestand (generator of database).</li>
+  </ol>
+  <p>Omvang: ongeveer 3.700 regels, waarvan 2.600 in <code>src/acre/affordance/</code>. Ontwerp: <a href="https://claude.ai/artifact/GMpJY75Q7roHwfCzrF3GNM">Affordancemodel, ontwerpdocument</a> (mogelijk niet zichtbaar zonder gedeelde toegang). De faseresultaten staan in <code>results/affordance_phase0</code>, <code>phase1</code> en <code>phase2</code>.</p>
+</section>
+
+<section>
+  <h2>Resultaat op 20 gegenereerde apps</h2>
+  <p>Ongeziene visuele stijlen. Herkenning is gemeten tegen de bekende waarheid van de generator.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Meting</th><th>Vóór Redmine (v11)</th><th>Eerste Redmine-fixes (v12)</th><th>Definitief (v14)</th></tr></thead>
+    <tbody>
+      <tr><td>Herkenning (n=330)</td><td class="n">79,7%</td><td class="n">63,9%</td><td class="n"><strong>79,7%</strong> (CI 75,0-83,7)</td></tr>
+      <tr><td>Precisie</td><td class="n">100% (n=263)</td><td class="n">100% (n=211)</td><td class="n">100% (n=263)</td></tr>
+      <tr><td>Valse successen bij herhaling</td><td class="n">0 van 134</td><td class="n">0 van 94</td><td class="n">0 van 143</td></tr>
+      <tr><td>Schrijfacties uitvoerbaar en geverifieerd (n=202)</td><td class="n">57,9%</td><td class="n">46,0%</td><td class="n">70,3%</td></tr>
+      <tr><td>Effecten exact juist</td><td class="n">63,4%</td><td class="n">67,4%</td><td class="n">77,2%</td></tr>
+      <tr><td>Herkenning modern / dense / legacy</td><td class="n">100 / 78 / 73%</td><td class="n">96 / 59 / 56%</td><td class="n">100 / 77 / 75%</td></tr>
+      <tr><td>Verkentijd per app (mediaan)</td><td class="n">89 s</td><td class="n">242 s</td><td class="n">177 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">De herkenning is gelijk in totaal, maar niet dezelfde set: 8 create-acties erbij, 7 update-acties en 1 create-actie kwijt. Die update-acties zijn niet onderzocht. De verkenning kost ongeveer twee keer zoveel tijd en paginaladingen. De tijden zijn deels gemeten terwijl er andere runs tegelijk liepen.</p>
+</section>
+
+<section>
+  <h2>Resultaat op Redmine 6.0</h2>
+  <p>Vanaf alleen de startpagina, met het model dat nooit op Redmine is getraind. De database is de verborgen toestand en het model leest die niet.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Run</th><th>Schermen</th><th>Proefacties</th><th>Capabilities</th><th>Herhaald</th></tr></thead>
+    <tbody>
+      <tr><td>Vóór de fixes</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>Definitieve code (33 min)</td><td class="n">40 (limiet)</td><td class="n">181</td><td>5: <code>issues.list</code>, <code>issues.get</code>, <code>issues.create</code>, plus 2 zinloze leesacties</td><td class="n">1 van 1 klopt</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><code>issues.create</code> leerde zelf dat <code>subject</code> verplicht is, uit Redmine's eigen foutmelding. De andere 10 velden blijven buiten het contract omdat hun effect niet is vastgesteld.</li>
+    <li><strong>Precisie is hier 3 van 5</strong>, tegen 100% op de gegenereerde apps. <code>redmine.list</code> en <code>redmine.get</code> zijn onzin.</li>
+    <li><strong>Niet gevonden:</strong> issues bijwerken, projecten, versies, wiki, tijdregistratie en gebruikers. Wiki en versies schreven wel naar de database, maar leverden geen capability op. Er is geen ground truth, dus geen herkenningscijfer.</li>
+    <li><strong>Een eerdere run verloor <code>issues.create</code> volledig</strong> door een timingfout. Die is gefixt en de definitieve run heeft de actie weer, maar de stabiliteit over herhaalde runs is niet gemeten.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Resultaat op Snipe-IT v8.8.3: de eerste onbekende app</h2>
+  <p>Deze app is vooraf niet bekeken. De modelcode bleef in beide runs ongewijzigd; alleen de testopstelling is aangepast. "Settings" en "Admin" zijn vóór de eerste run uitgesloten. Dit is de zuiverste meting in dit dossier.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>Run</th><th>Duur</th><th>Schermen</th><th>Capabilities</th><th>Inzendingen die de database wijzigden</th><th>Herhaald</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alleen vanaf de startpagina</strong></td><td class="n">106 min</td><td class="n">40 (limiet)</td><td>2 leesacties, <code>esnipe_it.*</code>, onbruikbaar</td><td class="n">3 van 231, geen capability</td><td class="n">0</td></tr>
+      <tr><td>12 startpagina's met de hand, inclusief aanmaakschermen</td><td class="n">64 min</td><td class="n">20 (limiet)</td><td>2 leesacties, <code>dashboard.*</code>, onbruikbaar</td><td class="n">0 van 258</td><td class="n">0</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Geen enkele schrijfactie.</strong> Er is niets herhaald, dus deze test zegt niets over valse successen. Oorzaken, vastgesteld op de schermafbeeldingen:</p>
+  <ol>
+    <li><strong>De pagina verandert tijdens het invullen.</strong> Meldingen duwen velden ongeveer 20 px omlaag. Een open keuzelijst vangt de volgende klik op, waarna tekst op de pagina zelf terechtkomt en spaties ongeveer 94 px scrollen. Save werd daardoor aangeklikt op y=194 terwijl de knop op y=100 stond. Meldingen onder een veld telden niet als weigering, dus er werd geen andere waarde geprobeerd. Gegenereerde apps en Redmine legden dit niet bloot. <em>Nameting met deze reparatie: 12 startpagina's, 20 schermen, 198 proefruns, nog steeds 0 capabilities. De run vanaf <code>/</code> is niet afgemaakt; het werk is hier gestopt. De reparatie kostte eerst 5 schrijfacties op 5 gegenereerde apps. Een aanvullende focus-reparatie herstelde die, maar is niet gemeten op de andere 15 apps, Redmine en Snipe-IT.</em></li>
+    <li><strong>Acties zonder tekst.</strong> Zijbalk, werkbalk en rijacties zijn pictogrammen (<code>+</code>, potlood). OCR leest die niet, dus zonder hulp is geen enkel aanmaak- of bewerkscherm bereikt.</li>
+    <li><strong>Menu's die openen bij een klik.</strong> "Create New" werd gelezen, maar een klik opent een menu en navigeert niet.</li>
+    <li><strong>Beelden tijdens het laden.</strong> Tabellen werden gelezen als "No matching records found" terwijl ze nog laadden.</li>
+    <li><strong>Budget op de verkeerde plek.</strong> Voettekstlinks, kalenderknoppen en getallen in tabellen werden als formulieracties behandeld, en de schermlimiet ging op aan detailpagina's.</li>
+  </ol>
+  <p>Het resultaat op Redmine is dus niet overdraagbaar naar deze app. Of dat na reparatie wel zo is, is onbekend. Repareren op Snipe-IT maakt deze app ook ongeschikt als onbekende test, dus daarna is een derde app nodig.</p>
+</section>
+
+<section>
+  <h2>Wat een beoordelaar moet meewegen</h2>
+  <ul>
+    <li><strong>De testset is niet meer schoon.</strong> <code>run_phase0.py</code> zegt dat test-apps niet bekeken worden tijdens het bouwen, maar ik heb in fase 1c en deze ronde fouten gediagnosticeerd op juist die apps (onder meer seeds 10003, 10005 en 10008). De cijfers zijn daardoor te optimistisch. Nieuwe seeds zijn nodig.</li>
+    <li><strong>De generator en het model komen uit dezelfde hand.</strong> De synthetische apps zijn simpele CRUD-schermen. Redmine laat zien dat die cijfers niet overdraagbaar zijn.</li>
+    <li><strong>De Redmine-fixes zijn op Redmine getuned.</strong> Ze zijn generiek van opzet, maar op de onbekende tweede app (Snipe-IT) leverden ze geen werkende schrijfactie op.</li>
+    <li><strong>"Alleen pixels" klopt niet strikt.</strong> De verkenner leest het adres uit de browser, ziet POST-verzoeken bij het proefklikken en wacht op netwerkrust. Op Citrix of desktop is dat er niet. Die omgevingen zijn ook nooit getest, terwijl het ontwerpdocument ze wel noemt.</li>
+    <li><strong>Eén herhaling op Redmine bewijst weinig.</strong> "0 valse successen" is vooral sterk op de gegenereerde apps.</li>
+    <li><strong>Veiligheid:</strong> de verkenner veranderde op Redmine tijdens het alleen-lezen verkennen 3 keer de database, en drukte in een eerdere run op "Enable authenticator app". Een sandbox is dus een harde eis, en daarmee ook een instapdrempel voor klanten.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Beloftes in het ontwerpdocument tegen het bewijs</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Belofte</th><th>Status</th><th>Bewijs</th></tr></thead>
+    <tbody>
+      <tr><td>Capabilities afleiden uit schermen</td><td><span class="pill part">Deels</span></td><td>Gegenereerde apps ja; Redmine één schrijfactie; Snipe-IT geen</td></tr>
+      <tr><td>Fouten zijn gemiste acties, geen valse claims</td><td><span class="pill part">Deels</span></td><td>0 van 143 op gegenereerde apps, 1 herhaling op Redmine, geen herhaling op Snipe-IT</td></tr>
+      <tr><td>Effecten en read-back leren</td><td><span class="pill part">Deels</span></td><td>77% exact op gegenereerde apps; op Redmine alleen <code>subject</code></td></tr>
+      <tr><td>Agent-ready binnen een middag</td><td><span class="pill no">Niet aangetoond</span></td><td>33 min rekentijd, maar slechts een klein deel van de app gedekt</td></tr>
+      <tr><td>Web, desktop en Citrix</td><td><span class="pill no">Niet aangetoond</span></td><td>Alleen web in Chromium; OCR werkt alleen op Windows</td></tr>
+      <tr><td>Draait op ACRE (<code>POST /v1/runs</code>)</td><td><span class="pill no">Niet aangetoond</span></td><td>Records hebben de vorm van <code>PlatformCapability</code>, maar geen enkele ACRE-module importeert dit pakket</td></tr>
+      <tr><td>Replay zonder model, reparatie na UI-wijziging</td><td><span class="pill no">Niet aangetoond</span></td><td>Replay gebruikt nu de waarneming; reparatie is niet gebouwd</td></tr>
+      <tr><td>Beter dan computer-use, GUI2MCP of Integuru</td><td><span class="pill no">Niet aangetoond</span></td><td>Geen vergelijkende meting uitgevoerd</td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">Het marktdeel van het ontwerpdocument (kopers, verdienmodel, onderscheid) is een hypothese. Er is met geen enkele klant gesproken, er is geen marktomvang of prijsonderzoek gedaan, en de concurrentie-informatie is van 3 november en niet opnieuw gecontroleerd.</p>
+</section>
+
+<section>
+  <h2>Toevoegen aan het project: wat het kost</h2>
+  <ul>
+    <li><strong>Los van de rest:</strong> het zit in een eigen pakket, dus het risico voor bestaande code is klein. Bouwen op de runtime vraagt nog een koppeling.</li>
+    <li><strong>Afhankelijkheden:</strong> <code>opencv</code>, <code>scikit-learn</code>, <code>joblib</code>, <code>playwright</code> en Windows-OCR via PowerShell. Dat laatste bindt het aan Windows.</li>
+    <li><strong>Getraind model staat niet in git:</strong> <code>.cache/</code> wordt genegeerd. Een verse checkout moet opnieuw trainen.</li>
+    <li><strong>Veel kleine regels:</strong> de eerste fixes voor Redmine lieten de herkenning op de gegenereerde apps zakken van 79,7% naar 63,9%, met meerdere oorzaken. Alles is hersteld, maar onderhoud blijft een reëel risico. Er zijn 11 unit tests, en de meeste nieuwe regels hebben er nog geen.</li>
+    <li><strong>Werkboom is gemengd:</strong> er staan ook wijzigingen van anderen in, zoals <code>src/acre/adapters/*</code> en <code>benchmarks/public/*</code>. Commit selectief.</li>
+    <li><strong>Documentatie:</strong> de technische uitwerking staat in <code>results/affordance_phase2/SUMMARY.md</code>. Het ontwerpdocument is niet bijgewerkt.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Voorgestelde poorten voor vermarkten</h2>
+  <p>De drempels zijn mijn voorstel, geen afgeleide meetwaarden. Scherp ze gerust aan.</p>
+  <ol>
+    <li><strong>Twee of drie onbekende echte apps</strong> zonder tuning vooraf. Doel: minstens 3 geverifieerde schrijfacties per app en meer dan 80% zinvolle capabilities. <strong>Niet gehaald op Snipe-IT:</strong> 0 schrijfacties en 0 van 2 zinvolle capabilities.</li>
+    <li><strong>Grotere controle op valse successen:</strong> minstens 50 herhalingen op echte apps, nul valse successen.</li>
+    <li><strong>Nieuwe test-seeds</strong> die tijdens het bouwen niet bekeken zijn.</li>
+    <li><strong>Vergelijkende meting</strong> met een computer-use agent en GUI2MCP op dezelfde apps. Als die evenveel haalt voor minder werk, vervalt het onderscheid.</li>
+    <li><strong>Eén run via ACRE:</strong> een ontdekte, door een mens goedgekeurde capability uitvoeren via <code>POST /v1/runs</code>.</li>
+    <li><strong>Vijf gesprekken met kopers</strong> uit de hypothese: bestaat de pijn, en accepteren ze een sandbox als eis?</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Vragen voor de beoordelaar</h2>
+  <ul>
+    <li>Past dit bij de kern van ACRE (verified control runtime), of leidt het af van een product dat al verkocht moet worden?</li>
+    <li>Is de contractlaag met verificatie het echte onderscheid? Zou die ook bovenop GUI2MCP of een computer-use agent kunnen werken, zonder eigen waarneming?</li>
+    <li>Is een eigen classificeerder de juiste keuze, of is een vision-LLM inmiddels goedkoop en goed genoeg? Die basislijn is nooit gemeten.</li>
+    <li>Wat is de kleinste verkoopbare vorm: onboardingdienst met mens erbij, of zelfbediening?</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Zelf controleren</h2>
+  <p>Vanaf de repository-root in PowerShell, met <code>.venv</code>. Behandel dit dossier als claims van de bouwer en controleer de cijfers in de JSON-bestanden.</p>
+<pre>.venv\Scripts\python.exe -m pytest tests/test_affordance_phase0.py -q
+.venv\Scripts\python.exe benchmarks/affordance/run_phase0.py --split test --n 20 --perception pixel
+.venv\Scripts\python.exe benchmarks/affordance/run_real_app.py
+.venv\Scripts\python.exe benchmarks/affordance/run_real_app.py --app snipeit</pre>
+  <p>Cijfers: <code>results/affordance_phase1/e2e_test20_pixel_v11.json</code> en <code>_v14.json</code>, <code>results/affordance_phase2/redmine_from_start_page.json</code>, <code>snipeit_unseen_first_run.json</code> en <code>snipeit_hinted_start_pages.json</code>. De echte apps vereisen Docker; de laatste run overschrijft die bestanden. De inspectiepagina staat in <code>.claude/launch.json</code> als <code>affordance-view</code>.</p>
+</section>
+
+</main>
+</body>
+</html>
